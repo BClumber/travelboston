@@ -49,11 +49,16 @@ function tmSet(n){TM.len=n;TM.left=n*60;TM.done=false;TM.w={};try{localStorage.s
 function tmTick(s){if(!TM.len||TM.done||mode==='menu')return;const b=TM.left;TM.left=Math.max(0,TM.left-s);
   const at=(t,k,txt,sp)=>{if(b>t&&TM.left<=t&&!TM.w[k]&&TM.len*60>t+20){TM.w[k]=1;msg(txt,5000);say(sp);snd.chime();}};at(120,'a','⏳ 2 more minutes','Two more minutes. Then we are all done.');at(60,'b','⏳ 1 more minute','One more minute.');at(10,'c','⏳ Almost done','Almost done. Time to say bye bye.');
   if((b|0)!==(TM.left|0))tmShow();
-  if(TM.left<=0){TM.done=true;setMode('menu');$('tdone').classList.remove('hide');$('tset').classList.add('hide');tmShow();snd.chime();say('All done! Great job today. Bye bye, trains!');}}
+  if(TM.left<=0){TM.done=true;setMode('menu');$('tgate').classList.add('hide');$('tdone').classList.remove('g');$('tpanel').classList.add('hide');$('tdone').classList.remove('hide');$('tset').classList.add('hide');tmShow();snd.chime();say('All done! Great job today. Bye bye, trains!');}}
 (function(){let n=0;try{n=+localStorage.getItem('tb_timer')||0;}catch(e){}TM.len=n;TM.left=n*60;
-  let h=null;const ts=$('tset'),up=()=>{if(h){clearTimeout(h);h=null;msg('⏱️ Grown-ups: press and hold to change the play timer',3200);}};
-  ts.addEventListener('pointerdown',e=>{e.preventDefault();h=setTimeout(()=>{h=null;const i=TM.steps.indexOf(TM.len);tmSet(TM.steps[(i+1)%TM.steps.length]);msg(TM.len?'⏱️ Play time: '+TM.len+' minutes':'⏱️ Timer off',2600);},650);});ts.addEventListener('pointerup',up);ts.addEventListener('pointerleave',()=>{if(h){clearTimeout(h);h=null;}});
-  let g=null;const tm=$('tmore'),off=()=>{if(g){clearTimeout(g);g=null;}tm.classList.remove('h');};tm.addEventListener('pointerdown',e=>{e.preventDefault();tm.classList.add('h');g=setTimeout(()=>{g=null;tm.classList.remove('h');$('tdone').classList.add('hide');tmSet(TM.len);},3000);});['pointerup','pointerleave','pointercancel'].forEach(k=>tm.addEventListener(k,off));setTimeout(tmShow,0);})();
+  /* setting it: plain taps. Tap the corner button, tap a time. */
+  const opts=()=>{$('topts').innerHTML=TM.steps.map(s=>'<button data-s="'+s+'"'+(s===TM.len?' class="on"':'')+'>'+(s?s+' min':'Off')+'</button>').join('');};
+  $('tset').onclick=()=>{opts();$('tpanel').classList.remove('hide');};$('tclose').onclick=()=>$('tpanel').classList.add('hide');
+  $('topts').onclick=e=>{const b=e.target.closest('button');if(!b)return;tmSet(+b.dataset.s);opts();setTimeout(()=>$('tpanel').classList.add('hide'),350);};
+  /* more time after "All done": a sum only a grown-up can answer, so it works with taps */
+  let ans=0;const ask=()=>{const a=3+(Math.random()*5|0),b=4+(Math.random()*5|0);ans=a+b;const o=[ans,ans+1+(Math.random()*2|0),ans-1-(Math.random()*2|0)].sort(()=>Math.random()-.5);$('tq').textContent=a+' + '+b+' = ?';$('tans').innerHTML=o.map(v=>'<button data-v="'+v+'">'+v+'</button>').join('');$('tgate').classList.remove('hide');$('tdone').classList.add('g');};
+  $('tmore').onclick=ask;$('tans').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(+b.dataset.v===ans){$('tgate').classList.add('hide');$('tdone').classList.remove('g');$('tdone').classList.add('hide');tmSet(TM.len);}else ask();};
+  setTimeout(tmShow,0);})();
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
   for(let w=0;w<(window.__warp||1);w++){if(mode==='train')updTrain(dt);else if(mode==='fly')updFly(dt);else if(mode==='model')updModel(dt);else if(mode==='tunnel')updTunnel(dt);else if(mode==='acela')updAcela(dt);else if(mode==='subway')updSubway(dt);}
