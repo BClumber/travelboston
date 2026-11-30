@@ -17,10 +17,8 @@ function setMode(m){if(m!==mode&&typeof camDip==='function')camDip();mode=m;if(t
   if(m==='menu'){engine(0,200,0,40);try{speechSynthesis.cancel();}catch(e){}}
 }
 /* phones: go full screen and turn the game sideways, even when the phone or the app showing it will not rotate */
-function goWide(){if(!matchMedia('(pointer:coarse)').matches)return;const el=document.documentElement,lock=()=>{try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});}catch(e){}setTimeout(resize,300);setTimeout(resize,900);};
-  try{if(!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen({navigationUI:'hide'}).then(lock).catch(lock);else if(!document.webkitFullscreenElement&&el.webkitRequestFullscreen){el.webkitRequestFullscreen();lock();}else lock();}catch(e){lock();}}
-document.querySelectorAll('.card').forEach(b=>b.onclick=()=>{audioInit();goWide();setMode(b.dataset.m);});
-$('turn').onclick=goWide;
+/* No browser full-screen call: it pops a "site is now full screen" notice on phones. The home-screen app is already full screen. */
+document.querySelectorAll('.card').forEach(b=>b.onclick=()=>{audioInit();setMode(b.dataset.m);});
 ['orientationchange','fullscreenchange'].forEach(ev=>addEventListener(ev,()=>{resize();setTimeout(resize,250);setTimeout(resize,800);}));if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',()=>{setTimeout(resize,250);});if(window.visualViewport)visualViewport.addEventListener('resize',()=>resize());
 $('home').onclick=()=>setMode('menu');
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊';if(master)master.gain.value=muted?0:.8;if(muted)try{speechSynthesis.cancel();}catch(e){}};
@@ -43,13 +41,13 @@ $('camb').addEventListener('click',camBlend,true);
 (function(){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),im=g.createImageData(128,128);for(let i=0;i<im.data.length;i+=4){const k=Math.random()*255|0;im.data[i]=im.data[i+1]=im.data[i+2]=k;im.data[i+3]=255;}g.putImageData(im,0,0);const e=$('grain');if(e)e.style.backgroundImage='url('+c.toDataURL()+')';})();
 /* ---------- play timer: a grown-up sets it, the game counts down and ends itself kindly ---------- */
 const TM={len:0,left:0,done:false,w:{},steps:[0,5,10,15,20,30]};
-function tmShow(){const on=TM.len>0;$('tset').textContent=on?'⏱️ '+TM.len+' min':'⏱️ Off';$('tset').classList.toggle('hide',mode!=='menu');const play=on&&mode!=='menu'&&!TM.done;$('tmr').classList.toggle('hide',!play);$('tbar').classList.toggle('hide',!on||TM.done);
+function tmShow(){const on=TM.len>0;$('tset').textContent=on?'⏱️ Play timer: '+TM.len+' min':'⏱️ Play timer: Off';const play=on&&mode!=='menu'&&!TM.done;$('tmr').classList.toggle('hide',!play);$('tbar').classList.toggle('hide',!on||TM.done);
   if(on){const mins=Math.ceil(TM.left/60);$('tmr').lastChild.textContent=mins;$('tmr').classList.toggle('low',TM.left<=60);const f=TM.left/(TM.len*60),b=$('tbar').firstChild;b.style.width=(f*100)+'%';b.style.background=TM.left<=60?'#e23d3d':TM.left<=120?'#ffd23f':'#35c46a';}}
 function tmSet(n){TM.len=n;TM.left=n*60;TM.done=false;TM.w={};try{localStorage.setItem('tb_timer',n);}catch(e){}tmShow();}
 function tmTick(s){if(!TM.len||TM.done||mode==='menu')return;const b=TM.left;TM.left=Math.max(0,TM.left-s);
   const at=(t,k,txt,sp)=>{if(b>t&&TM.left<=t&&!TM.w[k]&&TM.len*60>t+20){TM.w[k]=1;msg(txt,5000);say(sp);snd.chime();}};at(120,'a','⏳ 2 more minutes','Two more minutes. Then we are all done.');at(60,'b','⏳ 1 more minute','One more minute.');at(10,'c','⏳ Almost done','Almost done. Time to say bye bye.');
   if((b|0)!==(TM.left|0))tmShow();
-  if(TM.left<=0){TM.done=true;setMode('menu');$('tgate').classList.add('hide');$('tdone').classList.remove('g');$('tpanel').classList.add('hide');$('tdone').classList.remove('hide');$('tset').classList.add('hide');tmShow();snd.chime();say('All done! Great job today. Bye bye, trains!');}}
+  if(TM.left<=0){TM.done=true;setMode('menu');$('tgate').classList.add('hide');$('tdone').classList.remove('g');$('tpanel').classList.add('hide');$('tdone').classList.remove('hide');tmShow();snd.chime();say('All done! Great job today. Bye bye, trains!');}}
 (function(){let n=0;try{n=+localStorage.getItem('tb_timer')||0;}catch(e){}TM.len=n;TM.left=n*60;
   /* setting it: plain taps. Tap the corner button, tap a time. */
   const opts=()=>{$('topts').innerHTML=TM.steps.map(s=>'<button data-s="'+s+'"'+(s===TM.len?' class="on"':'')+'>'+(s?s+' min':'Off')+'</button>').join('');};
@@ -58,13 +56,13 @@ function tmTick(s){if(!TM.len||TM.done||mode==='menu')return;const b=TM.left;TM.
   /* more time after "All done": a sum only a grown-up can answer, so it works with taps */
   let ans=0;const ask=()=>{const a=3+(Math.random()*5|0),b=4+(Math.random()*5|0);ans=a+b;const o=[ans,ans+1+(Math.random()*2|0),ans-1-(Math.random()*2|0)].sort(()=>Math.random()-.5);$('tq').textContent=a+' + '+b+' = ?';$('tans').innerHTML=o.map(v=>'<button data-v="'+v+'">'+v+'</button>').join('');$('tgate').classList.remove('hide');$('tdone').classList.add('g');};
   $('tmore').onclick=ask;$('tans').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(+b.dataset.v===ans){$('tgate').classList.add('hide');$('tdone').classList.remove('g');$('tdone').classList.add('hide');tmSet(TM.len);}else ask();};
+  let tl=Date.now();setInterval(()=>{const n=Date.now(),s=Math.min(2,(n-tl)/1000);tl=n;if(!document.hidden)tmTick(s*(window.__tmWarp||1));},500);
   setTimeout(tmShow,0);})();
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
   for(let w=0;w<(window.__warp||1);w++){if(mode==='train')updTrain(dt);else if(mode==='fly')updFly(dt);else if(mode==='model')updModel(dt);else if(mode==='tunnel')updTunnel(dt);else if(mode==='acela')updAcela(dt);else if(mode==='subway')updSubway(dt);}
   if(mode==='menu'){mt+=dt;const a=mt*.06+2.2;cam.position.set(-120+Math.sin(a)*520,170,-180+Math.cos(a)*520);cam.lookAt(-150,40,-260);trainIdle(dt);sunFollow(-200,0,-380,760);}
   if(mode!=='model'&&mode!=='tunnel'&&mode!=='acela'&&mode!=='subway'){updTraffic(dt);updLife(dt);}
-  tmTick(Math.min(1,(now-lastRaw)/1000)*(window.__tmWarp||1));
   camFilm(dt);
   if(window.__dbgCam){const q=window.__dbgCam;cam.position.set(q[0],q[1],q[2]);cam.lookAt(q[3],q[4],q[5]);}
   if(mode==='model')renderer.render(model.scene,cam);else if(mode==='tunnel')renderer.render(tun.scene,cam);else if(mode==='acela')renderer.render(ace.scene,cam);else if(mode==='subway')renderer.render(sub.scene,cam);else{sky.position.copy(cam.position);sunSpr.position.copy(cam.position).addScaledVector(SD,10500);WU.uT.value+=dt;renderer.render(world,cam);}

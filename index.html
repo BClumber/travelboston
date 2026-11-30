@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Travel Boston</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0d1b44">
@@ -77,7 +77,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 @keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
 @media (orientation:portrait){#arrow{top:146px;right:12px}#msg{top:214px;max-width:calc(100% - 28px)}#keys{top:262px}}
 @media (min-width:1200px) and (min-height:760px){#menu{zoom:1.35}}
-#turn{display:none;margin:12px auto 0;padding:10px 18px;border:0;border-radius:20px;background:#1d2440dd;color:#fff;font:inherit;font-weight:800;font-size:16px}
+#turn{display:none;margin:4px auto 0;color:#fff;font-weight:700;font-size:14px;text-shadow:0 1px 3px #000a}#ver{position:fixed;left:8px;bottom:6px;color:#fff9;font-size:11px;font-weight:600}
 @media (orientation:portrait) and (max-width:600px){#turn{display:block}}
 #thorn{left:14px;bottom:22px;background:#ffd23f}#tlight{left:110px;bottom:22px;background:#dfe3e8}#tlight.on{background:#fff27a;box-shadow:0 0 0 6px #fff9,0 0 26px 10px #ffe95a}#txray{left:206px;bottom:22px;background:#9fd8ff}#txray.on{background:#39b6ff;box-shadow:0 0 0 6px #fff9,0 6px 0 #0004}
 #tveh{position:fixed;top:76px;left:10px;display:flex;gap:8px;z-index:5}#tveh button{width:52px;height:52px;border-radius:16px;background:#ffffffcc;font-size:28px;box-shadow:0 4px 0 #0003}#tveh button.on{background:#fff;box-shadow:0 0 0 4px #17a36b,0 4px 0 #0003}
@@ -125,7 +125,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 #tclose{margin-top:12px;height:44px;padding:0 22px;border-radius:22px;border:0;background:#e8ebf3;font:inherit;font-weight:800;font-size:16px}
 #tgate{margin-top:14px}#tdone.g span,#tdone.g p,#tdone.g #tmore{display:none}#tq{display:block;font-size:26px;margin-bottom:8px}#tans{display:flex;gap:12px;justify-content:center}
 #tset,#tmore,#topts button,#tans button,#tclose{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
-#tset{position:fixed;top:10px;right:10px;z-index:8;height:44px;padding:0 16px;border-radius:22px;border:0;background:rgba(255,255,255,.9);font:inherit;font-weight:800;font-size:16px;color:#1d2440;box-shadow:0 4px 0 #0003}
+#tset{flex:none;min-height:52px;padding:0 26px;border-radius:26px;border:3px solid #1d2440;background:#ffd23f;font:inherit;font-weight:800;font-size:19px;color:#1d2440;box-shadow:0 5px 0 #0004}
+@media (orientation:landscape) and (max-height:430px){#tset{min-height:42px;font-size:16px;position:fixed;right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top))}}
 #tmr{position:fixed;top:17px;left:146px;z-index:5;height:44px;padding:0 14px;border-radius:22px;background:rgba(255,255,255,.9);font-weight:800;font-size:20px;display:flex;align-items:center;gap:4px;box-shadow:0 4px 0 #0003;pointer-events:none}
 #tmr.low{background:#ffd23f;animation:pulse 1s infinite}
 #tbar{position:fixed;left:0;right:0;top:0;height:7px;z-index:8;background:#0003;pointer-events:none}#tbar i{display:block;height:100%;width:100%;background:#35c46a;border-radius:0 4px 4px 0;transition:width 1s linear,background 1s}
@@ -135,7 +136,6 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 #tmore i{position:absolute;left:0;top:0;bottom:0;width:0;background:#ffffff40}#tmore.h i{width:100%;transition:width 3s linear}
 </style></head><body>
 <canvas id="c"></canvas>
-<button id="tset" class="hide" aria-label="Play timer">⏱️ Off</button>
 <div id="tmr" class="hide">⏳ <b>5</b></div><div id="tbar" class="hide"><i></i></div>
 <div id="tdone" class="hide"><span>🌙</span><h2>All done!</h2><p>Bye bye, trains! 👋</p><button id="tmore">Grown-ups: more time</button><div id="tgate" class="hide"><b id="tq"></b><div id="tans"></div></div></div>
 <div id="tpanel" class="hide"><div><h3>⏱️ Play time</h3><p>The game ends itself when time is up.</p><div id="topts"></div><button id="tclose">Close</button></div></div>
@@ -153,7 +153,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
     <button class="card u" data-m="tunnel"><span class="e">🚗</span><div><b>Tunnel Drive</b><span>Under the harbor to the airport</span></div></button>
     <button class="card m" data-m="model"><span class="e">🚂</span><div><b>Model Trains</b><span>Draw your own track</span></div></button>
   </div>
-  <button id="turn">📱 Tap to play sideways, full screen</button>
+  <button id="tset" aria-label="Play timer">⏱️ Play timer: Off</button>
+  <div id="turn">📱 Turn the phone sideways for a bigger view</div><div id="ver">v19</div>
 </div>
 
 <div id="hud" class="hide">
