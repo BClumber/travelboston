@@ -115,6 +115,11 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 .card{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
 @media (orientation:landscape){#tbig3{top:auto;bottom:14px;max-width:calc(100% - 310px)}#tbig3 b{white-space:normal}}
 #offl{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:8;padding:6px 14px;border-radius:16px;background:rgba(20,26,54,.72);color:#fff;font-size:14px;font-weight:600;pointer-events:none;transition:opacity .6s}
+/* Car Ride captions: a slim strip along the top edge so the view stays clear */
+#tbig{top:12px!important;gap:8px;padding:5px 16px 5px 10px;border-radius:22px;max-width:calc(100% - 300px);box-shadow:0 4px 12px #0004}
+#tbig span{font-size:28px!important}#tbig b{font-size:clamp(15px,2.6vw,21px)!important;line-height:1.1}
+#tbig .num{width:32px;height:32px;font-size:22px;line-height:32px}#tbig i{transform:scale(.55);margin:-13px}
+@media (orientation:portrait){#tbig{top:124px!important;max-width:calc(100% - 24px)}}
 /* play timer */
 #tpanel{position:fixed;inset:0;z-index:13;background:#0d1b44cc;display:flex;align-items:center;justify-content:center;padding:12px}
 #tpanel>div{background:#fff;border-radius:22px;padding:14px 18px;max-width:440px;text-align:center;box-shadow:0 12px 40px #0006}
@@ -154,7 +159,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
     <button class="card m" data-m="model"><span class="e">🚂</span><div><b>Model Trains</b><span>Draw your own track</span></div></button>
   </div>
   <button id="tset" aria-label="Play timer">⏱️ Play timer: Off</button>
-  <div id="turn">📱 Turn the phone sideways for a bigger view</div><div id="ver">v20</div>
+  <div id="turn">📱 Turn the phone sideways for a bigger view</div><div id="ver">v21</div>
 </div>
 
 <div id="hud" class="hide">
