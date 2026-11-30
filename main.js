@@ -60,7 +60,7 @@ function tmTick(s){if(!TM.len||TM.done||mode==='menu')return;const b=TM.left;TM.
   setTimeout(tmShow,0);})();
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
-  for(let w=0;w<(window.__warp||1);w++){if(mode==='train')updTrain(dt);else if(mode==='fly')updFly(dt);else if(mode==='model')updModel(dt);else if(mode==='tunnel')updTunnel(dt);else if(mode==='acela')updAcela(dt);else if(mode==='subway')updSubway(dt);}
+  for(let w=0;w<(window.__warp||1);w++){if(window.__quizOpen){}else if(mode==='train')updTrain(dt);else if(mode==='fly')updFly(dt);else if(mode==='model')updModel(dt);else if(mode==='tunnel')updTunnel(dt);else if(mode==='acela')updAcela(dt);else if(mode==='subway')updSubway(dt);}
   if(mode==='menu'){mt+=dt;const a=mt*.06+2.2;cam.position.set(-120+Math.sin(a)*520,170,-180+Math.cos(a)*520);cam.lookAt(-150,40,-260);trainIdle(dt);sunFollow(-200,0,-380,760);}
   if(mode!=='model'&&mode!=='tunnel'&&mode!=='acela'&&mode!=='subway'){updTraffic(dt);updLife(dt);}
   camFilm(dt);

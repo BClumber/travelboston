@@ -121,6 +121,17 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 #tbig span{font-size:28px!important}#tbig b{font-size:clamp(15px,2.6vw,21px)!important;line-height:1.1}
 #tbig .num{width:32px;height:32px;font-size:22px;line-height:32px}#tbig i{transform:scale(.55);margin:-13px}
 @media (orientation:portrait){#tbig{top:176px!important;max-width:calc(100% - 24px)}}
+/* lessons */
+#mrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#lset{flex:none;min-height:52px;padding:0 22px;border-radius:26px;border:3px solid #1d2440;background:#bfe3ff;font:inherit;font-weight:800;font-size:19px;color:#1d2440;box-shadow:0 5px 0 #0004;touch-action:manipulation}
+@media (orientation:landscape) and (max-height:430px){#mrow{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));flex-direction:column;align-items:flex-end;gap:6px}#lset,#tset{position:static!important;min-height:38px!important;font-size:14px!important;padding:0 14px!important}}
+#quiz{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:26px;padding:12px 18px 14px;box-shadow:0 14px 40px #0007;text-align:center;max-width:min(92vw,520px)}
+#quiz .qq{font-size:clamp(19px,4.4vw,28px);font-weight:800;color:#1d2440;line-height:1.15}
+#quiz .qs{font-size:clamp(30px,7vw,46px);line-height:1.15;margin:6px 0 2px;letter-spacing:2px}#quiz .qs b{color:#1d2440;font-weight:800;margin:0 6px}#quiz .qs b.big{font-size:clamp(46px,10vw,70px);margin:0}
+#quiz .qa{display:flex;gap:12px;justify-content:center;margin-top:10px}
+#quiz .qa button{min-width:clamp(78px,20vw,112px);min-height:clamp(70px,17vw,96px);padding:4px 8px;border-radius:20px;border:4px solid #1d2440;background:#fff;font:inherit;font-weight:800;font-size:clamp(30px,7.5vw,48px);color:#1d2440;line-height:1;box-shadow:0 6px 0 #0003;touch-action:manipulation;-webkit-tap-highlight-color:transparent;letter-spacing:0}
+#quiz .qa button.ok{background:#35c46a;border-color:#1f8f49;color:#fff}#quiz .qa button.no{background:#ffd9d6;transform:translateX(4px)}#quiz .qa button.hint{box-shadow:0 0 0 6px #ffd23f,0 6px 0 #0003}
+@media (orientation:landscape) and (max-height:430px){#quiz{padding:8px 16px 10px}#quiz .qs{font-size:30px;margin:2px 0}#quiz .qa button{min-height:64px;min-width:92px;font-size:34px}}
 /* play timer */
 #tpanel{position:fixed;inset:0;z-index:13;background:#0d1b44cc;display:flex;align-items:center;justify-content:center;padding:12px}
 #tpanel>div{background:#fff;border-radius:22px;padding:14px 18px;max-width:440px;text-align:center;box-shadow:0 12px 40px #0006}
@@ -146,6 +157,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 <div id="tdone" class="hide"><span>🌙</span><h2>All done!</h2><p>Bye bye, trains! 👋</p><button id="tmore">Grown-ups: more time</button><div id="tgate" class="hide"><b id="tq"></b><div id="tans"></div></div></div>
 <div id="tpanel" class="hide"><div><h3>⏱️ Play time</h3><p>The game ends itself when time is up.</p><div id="topts"></div><button id="tclose">Close</button></div></div>
 <div id="offl" class="hide">✅ Saved. Works with no internet</div>
+<div id="quiz" class="hide"></div>
 <div id="film"></div><div id="grain"></div><div id="fade"></div>
 
 <div id="menu">
@@ -159,8 +171,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
     <button class="card u" data-m="tunnel"><span class="e">🚐</span><div><b>Car Ride</b><span>Buckle up! Stoughton to Boston</span></div></button>
     <button class="card m" data-m="model"><span class="e">🚂</span><div><b>Model Trains</b><span>Draw your own track</span></div></button>
   </div>
-  <button id="tset" aria-label="Play timer">⏱️ Play timer: Off</button>
-  <div id="turn">📱 Turn the phone sideways for a bigger view</div><div id="ver">v22</div>
+  <div id="mrow"><button id="lset" aria-label="Lesson">📚 Lesson</button><button id="tset" aria-label="Play timer">⏱️ Play timer: Off</button></div>
+  <div id="turn">📱 Turn the phone sideways for a bigger view</div><div id="ver">v23</div>
 </div>
 
 <div id="hud" class="hide">
@@ -303,6 +315,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 <script src="acela.js"></script>
 <script src="subway.js"></script>
 <script src="main.js"></script>
+<script src="learn.js"></script>
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>{const sw=navigator.serviceWorker;
   sw.addEventListener("message",e=>{if(e.data&&e.data.saved){window.__offlineReady=true;let seen="";try{seen=localStorage.getItem("tb_off")||"";}catch(x){}const o=document.getElementById("offl");if(o&&!seen){o.classList.remove("hide");setTimeout(()=>{o.style.opacity=0;},5000);try{localStorage.setItem("tb_off","1");}catch(x){}}}});
   sw.register("sw.js").then(()=>sw.ready).then(r=>{const ask=()=>r.active&&r.active.postMessage("check");ask();setTimeout(ask,4000);setTimeout(ask,12000);}).catch(()=>{});});</script>
