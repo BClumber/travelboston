@@ -94,11 +94,11 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 #shorn{left:14px;bottom:22px;background:#ffd23f}
 #sline{position:fixed;top:76px;left:10px;z-index:4;padding:6px 14px;border-radius:16px;color:#fff;font-weight:800;font-size:16px;box-shadow:0 3px 0 #0003}
 #snext{position:fixed;top:116px;left:10px;z-index:4;padding:5px 13px;border-radius:16px;background:#ffffffee;font-weight:800;font-size:16px;border:3px solid #da291c;max-width:60vw}
-#smap,#amap{position:fixed;top:22px;left:50%;transform:translateX(-50%);width:min(40vw,400px);height:30px;z-index:4;--c:#da291c}
-#smap .ln,#amap .ln{position:absolute;left:0;right:0;top:11px;height:8px;border-radius:4px;background:var(--c);box-shadow:0 0 0 3px #fff}
-#smap .dot,#amap .dot{position:absolute;top:5px;width:14px;height:14px;margin-left:-10px;border-radius:50%;background:#fff;border:3px solid var(--c)}#smap .dot.on,#amap .dot.on{background:var(--c);border-color:#fff}
-#smap .me,#amap .me{position:absolute;top:-9px;margin-left:-17px;font-style:normal;font-size:26px;line-height:34px;width:34px;height:34px;text-align:center;background:#fff;border-radius:50%;box-shadow:0 2px 0 #0004;transition:left .3s linear}
-@media (orientation:portrait){#smap,#amap{top:166px;width:74vw}}
+#smap,#amap,#tmap{position:fixed;top:22px;left:50%;transform:translateX(-50%);width:min(40vw,400px);height:30px;z-index:4;--c:#da291c}
+#smap .ln,#amap .ln,#tmap .ln{position:absolute;left:0;right:0;top:11px;height:8px;border-radius:4px;background:var(--c);box-shadow:0 0 0 3px #fff}
+#smap .dot,#amap .dot,#tmap .dot{position:absolute;top:5px;width:14px;height:14px;margin-left:-10px;border-radius:50%;background:#fff;border:3px solid var(--c)}#smap .dot.on,#amap .dot.on,#tmap .dot.on{background:var(--c);border-color:#fff}
+#smap .me,#amap .me,#tmap .me{position:absolute;top:-9px;margin-left:-17px;font-style:normal;font-size:26px;line-height:34px;width:34px;height:34px;text-align:center;background:#fff;border-radius:50%;box-shadow:0 2px 0 #0004;transition:left .3s linear}
+@media (orientation:portrait){#smap,#amap{top:166px;width:74vw}#tmap{top:128px;width:80vw}}
 #amap{width:min(46vw,460px)}#amap .dot.sm{top:9px;width:6px;height:6px;margin-left:-5px;border-width:2px}
 #spick{position:fixed;inset:0;z-index:6;background:#0d1b44cc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 #spick h2{margin:0;color:#fff;font-size:clamp(28px,6vw,44px)}#spick div{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;max-width:560px}
@@ -116,10 +116,11 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 @media (orientation:landscape){#tbig3{top:auto;bottom:14px;max-width:calc(100% - 310px)}#tbig3 b{white-space:normal}}
 #offl{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:8;padding:6px 14px;border-radius:16px;background:rgba(20,26,54,.72);color:#fff;font-size:14px;font-weight:600;pointer-events:none;transition:opacity .6s}
 /* Car Ride captions: a slim strip along the top edge so the view stays clear */
-#tbig{top:12px!important;gap:8px;padding:5px 16px 5px 10px;border-radius:22px;max-width:calc(100% - 300px);box-shadow:0 4px 12px #0004}
+#tmap{top:14px;width:min(44vw,430px)}#tmap .lb{position:absolute;top:21px;margin-left:-11px;font-style:normal;font-size:15px;line-height:1;text-shadow:0 1px 2px #0008}#tmap .me{font-size:22px}
+#tbig{top:66px!important;gap:8px;padding:5px 16px 5px 10px;border-radius:22px;max-width:calc(100% - 300px);box-shadow:0 4px 12px #0004}
 #tbig span{font-size:28px!important}#tbig b{font-size:clamp(15px,2.6vw,21px)!important;line-height:1.1}
 #tbig .num{width:32px;height:32px;font-size:22px;line-height:32px}#tbig i{transform:scale(.55);margin:-13px}
-@media (orientation:portrait){#tbig{top:124px!important;max-width:calc(100% - 24px)}}
+@media (orientation:portrait){#tbig{top:176px!important;max-width:calc(100% - 24px)}}
 /* play timer */
 #tpanel{position:fixed;inset:0;z-index:13;background:#0d1b44cc;display:flex;align-items:center;justify-content:center;padding:12px}
 #tpanel>div{background:#fff;border-radius:22px;padding:14px 18px;max-width:440px;text-align:center;box-shadow:0 12px 40px #0006}
@@ -159,7 +160,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
     <button class="card m" data-m="model"><span class="e">🚂</span><div><b>Model Trains</b><span>Draw your own track</span></div></button>
   </div>
   <button id="tset" aria-label="Play timer">⏱️ Play timer: Off</button>
-  <div id="turn">📱 Turn the phone sideways for a bigger view</div><div id="ver">v21</div>
+  <div id="turn">📱 Turn the phone sideways for a bigger view</div><div id="ver">v22</div>
 </div>
 
 <div id="hud" class="hide">
@@ -222,6 +223,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
     <button class="big" id="tlight" aria-label="Lights">💡</button>
     <button class="big" id="txray" aria-label="See what is above">👀</button>
     <div id="tveh"><button aria-label="Minivan">🚐</button><button aria-label="School bus">🚌</button><button aria-label="Fire truck">🚒</button></div>
+    <div id="tmap"></div>
     <div id="tbig" class="hide" style="opacity:0"></div>
     <div class="lever" id="levU"><i class="a">🐇</i><i class="b">🛑</i><div class="knob">🚗</div></div>
   </div>
