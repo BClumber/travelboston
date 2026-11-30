@@ -11,7 +11,7 @@ function setMode(m){if(m!==mode&&typeof camDip==='function')camDip();mode=m;if(t
   if(m==='train'){resetTrain();msg('Push the lever up to go! 🚆',6000);say('Welcome aboard! Push the lever up to go.');}
   if(m==='fly')openPicker();
   if(m==='model'){if(!model)buildModel();MT.ride=false;msg('Tap ✏️ and draw your own track!',6000);}
-  if(m==='tunnel'){if(!tun)buildTunnel();tReset();$('msg').style.opacity=0;tBig('🚗','Push the lever up to drive!',6000);}
+  if(m==='tunnel'){if(!tun)buildTunnel();tReset();$('msg').style.opacity=0;}
   if(m==='acela'){if(!ace)buildAcela();aReset();$('msg').style.opacity=0;aBig('🚄','Push the lever up to go!',6000);say('All aboard! Push the lever up to go.');}
   if(m==='subway'){$('msg').style.opacity=0;subPick();}
   if(m==='menu'){engine(0,200,0,40);try{speechSynthesis.cancel();}catch(e){}}
@@ -22,7 +22,7 @@ document.querySelectorAll('.card').forEach(b=>b.onclick=()=>{audioInit();setMode
 ['orientationchange','fullscreenchange'].forEach(ev=>addEventListener(ev,()=>{resize();setTimeout(resize,250);setTimeout(resize,800);}));if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',()=>{setTimeout(resize,250);});if(window.visualViewport)visualViewport.addEventListener('resize',()=>resize());
 $('home').onclick=()=>setMode('menu');
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊';if(master)master.gain.value=muted?0:.8;if(muted)try{speechSynthesis.cancel();}catch(e){}};
-$('camb').onclick=()=>{if(mode==='train'){const nv={cab:'nose',nose:'seat',seat:'out',out:'cab'}[TR.view];setView(nv);msg({cab:"🚆 Driver's cab. Drag to look around",nose:'📷 Front camera',seat:'💺 Passenger seat. Drag to look around',out:'🎥 Outside view'}[nv],3000);}else if(mode==='fly'&&FL.phase!=='pick'){setFlyView(FL.view==='chase'?'cockpit':'chase');msg(FL.view==='cockpit'?'🧑‍✈️ Cockpit. Drag to look around':'🎥 Outside view',3000);}else if(mode==='model')MT.ride=!MT.ride;else if(mode==='subway'){subNextView();}else if(mode==='acela'){AC_.view={out:'nose',nose:'side',side:'out'}[AC_.view];msg({out:'🎥 Outside view',nose:'📷 Front of the train',side:'💺 Window seat'}[AC_.view],2500);}else if(mode==='tunnel'){TU.view=TU.view==='chase'?'drive':'chase';if(TU.xray)tXray(false);msg(TU.view==='drive'?"🧑 Driver's seat":'🎥 Outside view',2500);}};
+$('camb').onclick=()=>{if(mode==='train'){const nv={cab:'nose',nose:'seat',seat:'out',out:'cab'}[TR.view];setView(nv);msg({cab:"🚆 Driver's cab. Drag to look around",nose:'📷 Front camera',seat:'💺 Passenger seat. Drag to look around',out:'🎥 Outside view'}[nv],3000);}else if(mode==='fly'&&FL.phase!=='pick'){setFlyView(FL.view==='chase'?'cockpit':'chase');msg(FL.view==='cockpit'?'🧑‍✈️ Cockpit. Drag to look around':'🎥 Outside view',3000);}else if(mode==='model')MT.ride=!MT.ride;else if(mode==='subway'){subNextView();}else if(mode==='acela'){AC_.view={out:'nose',nose:'side',side:'out'}[AC_.view];msg({out:'🎥 Outside view',nose:'📷 Front of the train',side:'💺 Window seat'}[AC_.view],2500);}else if(mode==='tunnel'){tNextView();}};
 $('horn').onclick=()=>{audioInit();snd.horn();};$('bell').onclick=()=>{audioInit();snd.bell();setTimeout(snd.bell,400);};
 $('again').onclick=()=>{$('again').classList.add('hide');if(mode==='train'){resetTrain();msg('Push the lever up to go! 🚆');}else if(mode==='fly')openPicker();};
 
