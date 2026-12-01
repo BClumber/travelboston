@@ -197,7 +197,19 @@ function tone(freq,dur,type,vol,when){if(!AC)return;const t=AC.currentTime+(when
 function puff(vol,dur,cut){if(!AC)return;const t=AC.currentTime,n=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();n.buffer=noiseBuf;f.type='bandpass';f.frequency.value=cut||900;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);n.connect(f);f.connect(g);g.connect(master);n.start(t,Math.random());n.stop(t+dur+.05);}
 const snd={horn(){[277,330,415].forEach(f=>tone(f,1.2,'sawtooth',.1));},bell(){tone(1320,.45,'sine',.16);tone(1975,.35,'sine',.07);},ding(){tone(880,.16,'sine',.22);tone(1320,.35,'sine',.22,.13);},
   whistle(){[587,740,880].forEach(f=>tone(f,.95,'triangle',.12));},fanfare(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.28,'triangle',.2,i*.14));},chime(){tone(659,.4,'sine',.2);tone(523,.6,'sine',.2,.35);}};
-function say(t){try{if(muted||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.rate=.95;u.pitch=1.05;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+/* ---------- voice: use the most natural voice the device has ----------
+   Devices ship several voices; the default is often the most robotic. Score them, prefer the
+   enhanced / natural ones, and let a grown-up pick one on the home screen (saved on the device). */
+const VOX={list:[],pick:null,saved:''};try{VOX.saved=localStorage.getItem('tb_voice')||'';}catch(e){}
+function voxScore(v){const n=v.name||'',l=(v.lang||'').replace('_','-');if(!/^en/i.test(l))return -1;let s=0;if(/^en-US/i.test(l))s+=30;else if(/^en-(GB|AU|CA|IE)/i.test(l))s+=18;else s+=10;
+  if(/premium/i.test(n))s+=60;if(/enhanced/i.test(n))s+=50;if(/natural|neural|online/i.test(n))s+=55;if(/siri/i.test(n))s+=45;if(/google/i.test(n))s+=28;
+  if(/\b(ava|samantha|allison|zoe|susan|nicky|evan|joelle|noelle|aria|jenny|michelle|emma|libby|sonia|karen|serena|moira|tessa)\b/i.test(n))s+=22;
+  if(/compact|espeak|festival|pico/i.test(n))s-=30;if(/\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|rocko|grandma|grandpa|shelley|sandy|flo|eddy|reed|deranged|hysterical|pipe)\b/i.test(n))s-=80;
+  if(v.localService)s+=4;return s;}
+function voxLoad(){try{const all=speechSynthesis.getVoices()||[];VOX.list=all.map(v=>({v,s:voxScore(v)})).filter(q=>q.s>=0).sort((a,b)=>b.s-a.s);VOX.pick=(VOX.saved&&VOX.list.find(q=>q.v.voiceURI===VOX.saved||q.v.name===VOX.saved)||VOX.list[0]||{}).v||null;}catch(e){}}
+if(window.speechSynthesis){voxLoad();try{speechSynthesis.addEventListener('voiceschanged',voxLoad);}catch(e){speechSynthesis.onvoiceschanged=voxLoad;}setTimeout(voxLoad,800);setTimeout(voxLoad,3000);}
+function voxSet(uri){VOX.saved=uri||'';try{localStorage.setItem('tb_voice',VOX.saved);}catch(e){}voxLoad();}
+function say(t,force){try{if((muted&&!force)||!window.speechSynthesis)return;if(!VOX.list.length)voxLoad();const u=new SpeechSynthesisUtterance(t);if(VOX.pick){u.voice=VOX.pick;u.lang=VOX.pick.lang;}else u.lang='en-US';u.rate=.9;u.pitch=1.02;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 
 /* ---------- UI bits ---------- */
 let stars=0;try{stars=+(localStorage.getItem('btp-stars')||0)||0;}catch(e){}

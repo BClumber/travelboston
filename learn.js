@@ -64,3 +64,12 @@ setInterval(()=>{if(document.hidden)return;if(QZ.open){QZ.t+=.5;if(QZ.t>45&&!QZ.
 (function(){let i=-1;try{const v=localStorage.getItem('tb_lesson');if(v!==null)i=+v;}catch(e){}i=(i+1)%6;lSetSub(i,true);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)QZ.hid=Date.now();else if(QZ.hid&&Date.now()-QZ.hid>18e5&&QZ.sub<6){lSetSub((QZ.sub+1)%6,true);}});
   const b=$('lset');if(b)b.onclick=()=>{lSetSub(QZ.sub+1,true);const s=LSUB[QZ.sub];say(s.id==='off'?'No questions.':'Today we learn '+s.n+'.');};})();
+
+/* ---------- voice picker: lists the device's English voices, best first ---------- */
+(function(){const P=$('vpanel'),O=$('vopts');if(!P)return;
+  const draw=()=>{voxLoad();const L=VOX.list.slice(0,14),cur=VOX.pick&&VOX.pick.voiceURI;
+    if(!L.length){O.innerHTML='';$('vnote').textContent=window.speechSynthesis?'This device did not list any voices yet. Close this, wait a moment and try again.':'This device has no built-in speech.';return;}
+    $('vnote').textContent='Tap a voice to hear it. The one you tap last is saved. Better voices can be downloaded in the phone\'s own speech settings.';
+    O.innerHTML='<button data-u=""'+(VOX.saved?'':' class="on"')+'>⭐ Best one (automatic)<small>'+L[0].v.name+'</small></button>'+L.map((q,i)=>'<button data-u="'+q.v.voiceURI.replace(/"/g,'&quot;')+'"'+(VOX.saved&&q.v.voiceURI===cur?' class="on"':'')+'>'+q.v.name+'<small>'+q.v.lang+(/premium|enhanced|natural|neural|siri/i.test(q.v.name)?' · higher quality':'')+'</small></button>').join('');};
+  $('vset').onclick=()=>{audioInit();draw();P.classList.remove('hide');};$('vclose').onclick=()=>P.classList.add('hide');
+  O.onclick=e=>{const b=e.target.closest('button');if(!b)return;voxSet(b.dataset.u);draw();say('All aboard! The train to Boston is ready to go.',true);};})();
