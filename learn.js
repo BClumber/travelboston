@@ -33,25 +33,25 @@ const LSCI=[
   ['What makes a train go on the track?','🛤️',['🌊','☁️'],'Yes! Trains ride on rails.'],['Which one lives in water?','🐟',['🐶','🐦'],'Yes! Fish live in water.'],['What do we see after rain and sun?','🌈',['🌙','⭐'],'Yes! A rainbow.']];
 const LGEN={
   count(){const n=1+lr(6),e=lpick(LTHINGS),w=lshuf([1,2,3,4,5,6].filter(x=>x!==n));return lq('How many?','How many '+LNAMES[e]+'? Count them.',''+n,[''+w[0],''+w[1]],'Yes! '+LNUM[n]+'.',e.repeat(n));},
-  math(){const t=lr(3);if(t===0){const a=1+lr(3),b=1+lr(2),e=lpick(LTHINGS),s=a+b,w=lshuf([1,2,3,4,5,6].filter(x=>x!==s));return lq(a+' and '+b+' more','We have '+LNUM[a]+'. '+LNUM[b]+' more come. How many now?',''+s,[''+w[0],''+w[1]],'Yes! '+LNUM[a]+' and '+LNUM[b]+' make '+LNUM[s]+'.',e.repeat(a)+' <b>+</b> '+e.repeat(b));}
+  math(){const t=lr(3);if(t===0){const a=1+lr(3),b=1+lr(2),e=lpick(LTHINGS),s=a+b,w=lshuf([1,2,3,4,5,6].filter(x=>x!==s));return lq(a+' and '+b+' more','We have '+LNUM[a]+'. '+LNUM[b]+' more '+(b===1?'comes':'come')+'. How many now?',''+s,[''+w[0],''+w[1]],'Yes! '+LNUM[a]+' and '+LNUM[b]+' make '+LNUM[s]+'.',e.repeat(a)+' <b>+</b> '+e.repeat(b));}
     if(t===1){const e=lpick(LTHINGS),a=1+lr(2),b=a+2+lr(2);return lq('Which has MORE?','Which side has more?',e.repeat(b),[e.repeat(a)],'Yes! '+LNUM[b]+' is more than '+LNUM[a]+'.');}
     const n=1+lr(5),w=lshuf([1,2,3,4,5,6,7].filter(x=>x!==n+1));return lq('What comes after '+n+'?','What number comes after '+LNUM[n]+'?',''+(n+1),[''+w[0],''+w[1]],'Yes! '+LNUM[n+1]+' comes after '+LNUM[n]+'.');},
   read(){const t=lr(3),x=lpick(LWORDS),ot=lshuf(LWORDS.filter(y=>y[0]!==x[0])),ol=lshuf([...new Set(LWORDS.map(y=>y[0]))].filter(c=>c!==x[0]));
     if(t===0)return lq('Find the letter '+x[0],'Find the letter '+x[0]+'.',x[0],[ol[0],ol[1]],'Yes! That is '+x[0]+'. '+x[0]+' is for '+x[2]+'.');
     if(t===1)return lq(x[0]+' is for...',x[0]+' is for... which one?',x[1],[ot[0][1],ot[1][1]],'Yes! '+x[0]+' is for '+x[2]+'.','<b class="big">'+x[0]+'</b>');
     return lq('What letter does it start with?',x[2]+'. What letter does '+x[2]+' start with?',x[0],[ol[0],ol[1]],'Yes! '+x[2]+' starts with '+x[0]+'.',x[1]);},
-  shape(){const t=lr(3),x=lpick(LSH),ot=lshuf(LSH.filter(y=>y!==x)),c=lshuf(LCOL.slice());
+  shape(){const t=lr(3),x=lpick(LSH),ot=lshuf(LSH.filter(y=>y!==x&&!((x[0]==='pyr'&&y[0]==='cone')||(x[0]==='cone'&&y[0]==='pyr')))),c=lshuf(LCOL.slice());
     if(t===0)return lq('Find the '+x[1],'Find the '+x[1]+'.',shapeSVG(x[0],c[0]),[shapeSVG(ot[0][0],c[1]),shapeSVG(ot[1][0],c[2])],'Yes! '+x[3]);
     if(t===1)return lq('Which shape is it like?','Look at this. Which shape is it like?',shapeSVG(x[0],c[0]),[shapeSVG(ot[0][0],c[1]),shapeSVG(ot[1][0],c[2])],'Yes! '+x[3],x[2]);
     return lq('Which shape can roll?','Which shape can roll?',shapeSVG('sphere',c[0]),[shapeSVG('cube',c[1]),shapeSVG('pyr',c[2])],'Yes! A sphere rolls. It is round all over.');},
   sci(){const x=lpick(LSCI);return lq(x[0],x[0],x[1],x[2],x[3]);},
   pat(){const p=lshuf(['🔴','🔵','🟡','🟢','🚆','🚗','⭐']),a=p[0],b=p[1],t=lr(2);return t?lq('What comes next?','Look at the pattern. What comes next?',a,[b,p[2]],'Yes! The pattern goes on.',a+b+a+b+'<b>?</b>'):lq('What comes next?','Look at the pattern. What comes next?',b,[a,p[2]],'Yes! The pattern goes on.',a+a+b+a+a+'<b>?</b>');}};
 function lNext(){let id=LSUB[QZ.sub].id;if(id==='mix')id=lpick(['read','count','math','shape','sci','pat']);let q,k=0;do{q=LGEN[id]();}while(q.q+q.say===QZ.last&&++k<6);QZ.last=q.q+q.say;return q;}
-function lShowSub(){const s=LSUB[QZ.sub],b=$('lset');if(b)b.textContent='📚 Lesson: '+s.e+' '+s.n;}
+function lShowSub(){const s=LSUB[QZ.sub],b=$('lset');if(b)b.innerHTML='📚 '+s.e+'<span class="l"> '+s.n+'</span>';}
 function lSetSub(i,save){QZ.sub=(i+LSUB.length)%LSUB.length;if(save)try{localStorage.setItem('tb_lesson',QZ.sub);}catch(e){}lShowSub();}
 function lCanAsk(){if(mode==='menu'||LSUB[QZ.sub].id==='off')return false;if(typeof TM!=='undefined'&&TM.done)return false;
   if(mode==='tunnel'&&(TU.phase==='intro'||TU.need||TU.xray||TU.done))return false;if(mode==='acela'&&(AC_.done||AC_.dwell>0))return false;if(mode==='subway'&&(SB.phase!=='run'||SB.done||SB.dwell>0))return false;
-  if(mode==='model')return false;if(mode==='fly'&&typeof F!=='undefined'&&(F.done||F.landed))return false;return true;}
+  if(mode==='model')return false;if(mode==='fly'&&((typeof F!=='undefined'&&(F.done||F.landed))||!$('pick').classList.contains('hide')))return false;return true;}
 function lAsk(){const q=QZ.cur=lNext();QZ.open=true;window.__quizOpen=true;QZ.wrong=0;QZ.t=0;const el=$('quiz');
   el.innerHTML='<div class="qq">'+LSUB[QZ.sub===6?6:QZ.sub].e+' '+q.q+'</div>'+(q.show?'<div class="qs">'+q.show+'</div>':'')+'<div class="qa">'+q.opts.map((o,i)=>'<button data-i="'+i+'">'+o+'</button>').join('')+'</div>';
   el.classList.remove('hide');say(q.say);try{snd.chime();}catch(e){}}
@@ -59,16 +59,18 @@ function lClose(){QZ.open=false;window.__quizOpen=false;$('quiz').classList.add(
 $('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!QZ.open||QZ.lock)return;const q=QZ.cur,i=+b.dataset.i;
   if(i===q.ans){QZ.lock=true;b.classList.add('ok');say(q.yes);try{snd.ding();addStar(1);}catch(x){}QZ.n++;setTimeout(()=>{QZ.lock=false;lClose();},2600);}
   else{b.classList.add('no');QZ.wrong++;say(QZ.wrong>1?'Look for the one that is glowing.':'Not that one. Try again!');if(QZ.wrong>1){const r=$('quiz').querySelector('button[data-i="'+q.ans+'"]');if(r)r.classList.add('hint');}setTimeout(()=>b.classList.remove('no'),500);}});
-setInterval(()=>{if(document.hidden)return;if(QZ.open){QZ.t+=.5;if(QZ.t>45&&!QZ.lock)lClose();return;}if(!lCanAsk()){return;}QZ.t+=.5*(window.__quizWarp||1);if(QZ.t>=QZ.next)lAsk();},500);
+setInterval(()=>{if(document.hidden)return;if(QZ.open&&!QZ.lock&&(mode==='menu'||(typeof TM!=='undefined'&&TM.done))){lClose();return;}if(QZ.open){QZ.t+=.5;if(QZ.t>45&&!QZ.lock)lClose();return;}if(!lCanAsk()){return;}QZ.t+=.5*(window.__quizWarp||1);if(QZ.t>=QZ.next)lAsk();},500);
 /* a new subject each time the app is opened (or after it has been away for half an hour) */
-(function(){let i=-1;try{const v=localStorage.getItem('tb_lesson');if(v!==null)i=+v;}catch(e){}i=(i+1)%6;lSetSub(i,true);
+(function(){let i=-1,keep=-1;try{const v=localStorage.getItem('tb_lesson'),r=localStorage.getItem('tb_lrot');if(v!==null&&+v>=6)keep=+v;if(r!==null)i=+r;else if(v!==null&&+v<6)i=+v;}catch(e){}i=(i+1)%6;try{localStorage.setItem('tb_lrot',i);}catch(e){}
+  /* "A bit of everything" and "No questions" are a grown-up's choice, so they stay until changed */
+  if(keep>=6)lSetSub(keep,false);else lSetSub(i,true);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)QZ.hid=Date.now();else if(QZ.hid&&Date.now()-QZ.hid>18e5&&QZ.sub<6){lSetSub((QZ.sub+1)%6,true);}});
   const b=$('lset');if(b)b.onclick=()=>{lSetSub(QZ.sub+1,true);const s=LSUB[QZ.sub];say(s.id==='off'?'No questions.':'Today we learn '+s.n+'.');};})();
 
 /* ---------- voice picker: lists the device's English voices, best first ---------- */
 (function(){const P=$('vpanel'),O=$('vopts');if(!P)return;
   const draw=()=>{voxLoad();const L=VOX.list.slice(0,14),cur=VOX.pick&&VOX.pick.voiceURI;
-    if(!L.length){O.innerHTML='';$('vnote').textContent=window.speechSynthesis?'This device did not list any voices yet. Close this, wait a moment and try again.':'This device has no built-in speech.';return;}
+    P.classList.toggle('empty',!L.length);if(!L.length){O.innerHTML='';$('vnote').textContent=window.speechSynthesis?'This device did not list any voices yet. Close this, wait a moment and try again.':'This device has no built-in speech.';return;}
     $('vnote').textContent='Tap a voice to hear it. The one you tap last is saved. Better voices can be downloaded in the phone\'s own speech settings.';
     O.innerHTML='<button data-u=""'+(VOX.saved?'':' class="on"')+'>⭐ Best one (automatic)<small>'+L[0].v.name+'</small></button>'+L.map((q,i)=>'<button data-u="'+q.v.voiceURI.replace(/"/g,'&quot;')+'"'+(VOX.saved&&q.v.voiceURI===cur?' class="on"':'')+'>'+q.v.name+'<small>'+q.v.lang+(/premium|enhanced|natural|neural|siri/i.test(q.v.name)?' · higher quality':'')+'</small></button>').join('');};
   $('vset').onclick=()=>{audioInit();draw();P.classList.remove('hide');};$('vclose').onclick=()=>P.classList.add('hide');

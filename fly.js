@@ -129,7 +129,10 @@ function updFly(dt){
     const gg=PL.userData.gear;gg.scale.y=Math.max(.02,F.gear);gg.visible=F.gear>.04;PL.userData.props.forEach(p=>p.rotation.z+=dt*(12+thr*45));
     if(F.type==='prop')engine(.04+F.v/S.vmax*.12,700,.07+thr*.1,58+thr*70);else engine(.06+thr*.3+F.v/S.vmax*.1,500+thr*2600,.02+thr*.03,180+thr*420);
   }
-  {const hc=hitCheck();if(hc){crash(hc);return;}if(F.onG&&hillH(F.x,F.z)>3){crash('hill');return;}}
+  {const hc=hitCheck();if(hc){crash(hc);return;}if(F.onG&&!isLand(F.x,F.z)){crash('water');return;}
+   /* a child who only pushes the lever gets a nudge */
+   if(!F.auto&&!F.onG&&!F.done){if(F.hwi!==F.wi){F.hwi=F.wi;F.hintT=0;}F.hintT=(F.hintT||0)+dt;if(F.hintT>25){F.hintT=0;msg('➡️ Steer toward the arrow, or tap Autopilot',5200);say('Turn toward the arrow. Or tap autopilot.');}}
+   if(F.onG&&hillH(F.x,F.z)>3){crash('hill');return;}}
   const cp=heli?1:Math.cos(F.pitch);F.x+=Math.sin(F.yaw)*F.v*cp*dt;F.z+=Math.cos(F.yaw)*F.v*cp*dt;
   if(F.x<-8400||F.x>4600||F.z<-8400||F.z>16900){let df=Math.atan2(-1500-F.x,5000-F.z)-F.yaw;df=Math.atan2(Math.sin(df),Math.cos(df));F.yaw+=clamp(df,-1,1)*dt*.9;}
   /* waypoints */

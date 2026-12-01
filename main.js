@@ -41,13 +41,14 @@ $('camb').addEventListener('click',camBlend,true);
 (function(){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),im=g.createImageData(128,128);for(let i=0;i<im.data.length;i+=4){const k=Math.random()*255|0;im.data[i]=im.data[i+1]=im.data[i+2]=k;im.data[i+3]=255;}g.putImageData(im,0,0);const e=$('grain');if(e)e.style.backgroundImage='url('+c.toDataURL()+')';})();
 /* ---------- play timer: a grown-up sets it, the game counts down and ends itself kindly ---------- */
 const TM={len:0,left:0,done:false,w:{},steps:[0,5,10,15,20,30]};
-function tmShow(){const on=TM.len>0;$('tset').textContent=on?'⏱️ Play timer: '+TM.len+' min':'⏱️ Play timer: Off';const play=on&&mode!=='menu'&&!TM.done;$('tmr').classList.toggle('hide',!play);$('tbar').classList.toggle('hide',!on||TM.done);
+function tmShow(){const on=TM.len>0;$('tset').innerHTML=on?'⏱️ '+TM.len+'<span class="l"> min</span>':'⏱️<span class="l"> Timer</span> off';const play=on&&mode!=='menu'&&!TM.done;$('tmr').classList.toggle('hide',!play);$('tbar').classList.toggle('hide',!on||TM.done);
   if(on){const mins=Math.ceil(TM.left/60);$('tmr').lastChild.textContent=mins;$('tmr').classList.toggle('low',TM.left<=60);const f=TM.left/(TM.len*60),b=$('tbar').firstChild;b.style.width=(f*100)+'%';b.style.background=TM.left<=60?'#e23d3d':TM.left<=120?'#ffd23f':'#35c46a';}}
 function tmSet(n){TM.len=n;TM.left=n*60;TM.done=false;TM.w={};try{localStorage.setItem('tb_timer',n);}catch(e){}tmShow();}
-function tmTick(s){if(!TM.len||TM.done||mode==='menu')return;const b=TM.left;TM.left=Math.max(0,TM.left-s);
+function tmPlaying(){if(mode==='menu'||window.__quizOpen)return false;if(mode==='tunnel'&&TU.phase==='intro')return false;if(mode==='subway'&&SB.phase!=='run')return false;if(mode==='fly'&&!$('pick').classList.contains('hide'))return false;return true;}
+function tmTick(s){if(!TM.len||TM.done||!tmPlaying())return;const b=TM.left;TM.left=Math.max(0,TM.left-s);
   const at=(t,k,txt,sp)=>{if(b>t&&TM.left<=t&&!TM.w[k]&&TM.len*60>t+20){TM.w[k]=1;msg(txt,5000);say(sp);snd.chime();}};at(120,'a','⏳ 2 more minutes','Two more minutes. Then we are all done.');at(60,'b','⏳ 1 more minute','One more minute.');at(10,'c','⏳ Almost done','Almost done. Time to say bye bye.');
   if((b|0)!==(TM.left|0))tmShow();
-  if(TM.left<=0){TM.done=true;setMode('menu');$('tgate').classList.add('hide');$('tdone').classList.remove('g');$('tpanel').classList.add('hide');$('tdone').classList.remove('hide');tmShow();snd.chime();say('All done! Great job today. Bye bye, trains!');}}
+  if(TM.left<=0){TM.done=true;setMode('menu');$('tgate').classList.add('hide');$('tdone').classList.remove('g');$('tpanel').classList.add('hide');$('tdone').classList.remove('hide');try{localStorage.setItem('tb_tdone',Date.now());}catch(e){}tmShow();snd.chime();say('All done! Great job today. Bye bye, trains!');}}
 (function(){let n=0;try{n=+localStorage.getItem('tb_timer')||0;}catch(e){}TM.len=n;TM.left=n*60;
   /* setting it: plain taps. Tap the corner button, tap a time. */
   const opts=()=>{$('topts').innerHTML=TM.steps.map(s=>'<button data-s="'+s+'"'+(s===TM.len?' class="on"':'')+'>'+(s?s+' min':'Off')+'</button>').join('');};
@@ -55,7 +56,9 @@ function tmTick(s){if(!TM.len||TM.done||mode==='menu')return;const b=TM.left;TM.
   $('topts').onclick=e=>{const b=e.target.closest('button');if(!b)return;tmSet(+b.dataset.s);opts();setTimeout(()=>$('tpanel').classList.add('hide'),350);};
   /* more time after "All done": a sum only a grown-up can answer, so it works with taps */
   let ans=0;const ask=()=>{const a=3+(Math.random()*5|0),b=4+(Math.random()*5|0);ans=a+b;const o=[ans,ans+1+(Math.random()*2|0),ans-1-(Math.random()*2|0)].sort(()=>Math.random()-.5);$('tq').textContent=a+' + '+b+' = ?';$('tans').innerHTML=o.map(v=>'<button data-v="'+v+'">'+v+'</button>').join('');$('tgate').classList.remove('hide');$('tdone').classList.add('g');};
-  $('tmore').onclick=ask;$('tans').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(+b.dataset.v===ans){$('tgate').classList.add('hide');$('tdone').classList.remove('g');$('tdone').classList.add('hide');tmSet(TM.len);}else ask();};
+  $('tmore').onclick=ask;$('tans').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(+b.dataset.v===ans){$('tgate').classList.add('hide');$('tdone').classList.remove('g');$('tdone').classList.add('hide');try{localStorage.removeItem('tb_tdone');}catch(e){}tmSet(TM.len);}else ask();};
+  /* reopening the app within ten minutes of "All done" does not get around the lock */
+  try{const td=+localStorage.getItem('tb_tdone')||0;if(TM.len&&td&&Date.now()-td<6e5){TM.done=true;TM.left=0;$('tdone').classList.remove('hide');}}catch(e){}
   let tl=Date.now();setInterval(()=>{const n=Date.now(),s=Math.min(2,(n-tl)/1000);tl=n;if(!document.hidden)tmTick(s*(window.__tmWarp||1));},500);
   setTimeout(tmShow,0);})();
 function frame(now){

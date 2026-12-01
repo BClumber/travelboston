@@ -111,7 +111,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9}
 #tbig,#tbig2,#tbig3{background:rgba(255,255,255,.68);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.65);box-shadow:0 10px 30px rgba(0,0,0,.26)}
 #msg{background:rgba(24,30,58,.56);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.2)}
-#stars,#snext,#anext,#adash{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4)}
+#stars,#snext,#anext{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4)}
 .card{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
 @media (orientation:landscape){#tbig3{top:auto;bottom:14px;max-width:calc(100% - 310px)}#tbig3 b{white-space:normal}}
 #offl{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:8;padding:6px 14px;border-radius:16px;background:rgba(20,26,54,.72);color:#fff;font-size:14px;font-weight:600;pointer-events:none;transition:opacity .6s}
@@ -143,6 +143,17 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 #vopts button{min-height:46px;border-radius:14px;border:3px solid #1d2440;background:#fff;font:inherit;font-weight:800;font-size:16px;color:#1d2440;text-align:left;padding:4px 12px;touch-action:manipulation}
 #vopts button small{display:block;font-weight:600;font-size:12px;color:#667}#vopts button.on{background:#35c46a;color:#fff;border-color:#1f8f49}#vopts button.on small{color:#eafff1}
 #vclose{flex:none;margin-top:10px;height:44px;border-radius:22px;border:0;background:#e8ebf3;font:inherit;font-weight:800;font-size:16px}
+/* ---- fixes from the full test ---- */
+/* home buttons: compact icon pills in one row top-right on a sideways phone, never over the cards or title */
+@media (orientation:landscape) and (max-height:430px){#mrow{flex-direction:row!important;align-items:center!important;gap:6px!important}#mrow .l{display:none}#lset,#vset,#tset{padding:0 11px!important;font-size:16px!important}}
+@media (orientation:portrait){#lset,#vset,#tset{min-height:46px;font-size:16px;padding:0 14px}#mrow{gap:8px}#menu{overflow-y:auto}}
+#vpanel.empty p{display:block!important}
+/* Fast Train captions: the same slim strip as the Car Ride, under the route strip */
+#tbig2{top:66px!important;gap:8px;padding:5px 16px 5px 10px;border-radius:22px;max-width:calc(100% - 300px);box-shadow:0 4px 12px #0004}
+#tbig2 span{font-size:28px!important}#tbig2 b{font-size:clamp(15px,2.6vw,21px)!important;line-height:1.1}#tbig2 .num{width:32px;height:32px;font-size:22px;line-height:32px}
+@media (orientation:portrait){#tbig2{top:214px!important;max-width:calc(100% - 24px)}#tbig{top:192px!important}#smap,#amap{width:74vw!important}#tmap{top:142px!important}}
+#msg{width:max-content;max-width:min(calc(100% - 150px),560px)}@media (orientation:portrait){#msg{max-width:calc(100% - 28px)}}
+@media (orientation:landscape) and (max-height:430px){#auto{top:165px;padding:6px 14px}}
 /* play timer */
 #tpanel{position:fixed;inset:0;z-index:13;background:#0d1b44cc;display:flex;align-items:center;justify-content:center;padding:12px}
 #tpanel>div{background:#fff;border-radius:22px;padding:14px 18px;max-width:440px;text-align:center;box-shadow:0 12px 40px #0006}
@@ -183,8 +194,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
     <button class="card u" data-m="tunnel"><span class="e">🚐</span><div><b>Car Ride</b><span>Buckle up! Stoughton to Boston</span></div></button>
     <button class="card m" data-m="model"><span class="e">🚂</span><div><b>Model Trains</b><span>Draw your own track</span></div></button>
   </div>
-  <div id="mrow"><button id="lset" aria-label="Lesson">📚 Lesson</button><button id="vset" aria-label="Voice">🗣️ Voice</button><button id="tset" aria-label="Play timer">⏱️ Play timer: Off</button></div>
-  <div id="turn">📱 Turn the phone sideways for a bigger view</div><div id="ver">v25</div>
+  <div id="mrow"><button id="lset" aria-label="Lesson">📚 Lesson</button><button id="vset" aria-label="Voice">🗣️<span class="l"> Voice</span></button><button id="tset" aria-label="Play timer">⏱️ Play timer: Off</button></div>
+  <div id="turn">📱 Turn the phone sideways for a bigger view</div><div id="ver">v26</div>
 </div>
 
 <div id="hud" class="hide">
