@@ -16,8 +16,10 @@ const blabel=new THREE.Sprite(new THREE.SpriteMaterial({fog:false,depthWrite:fal
 snd.boom=()=>{puff(.9,1.3,110);puff(.6,.8,480);tone(64,.9,'sawtooth',.26);};
 function hitCheck(){if(F.onG)return 0;const hh=hillH(F.x,F.z);if(hh>3&&F.alt<hh+1.5)return 'hill';
   for(let i=0;i<BLD.length;i++){const b=BLD[i],dx=F.x-b[0],dz=F.z-b[1];if(dx*dx+dz*dz>8100||F.alt>b[5])continue;const c=Math.cos(b[4]),sn=Math.sin(b[4]),lx=dx*c-dz*sn,lz=dx*sn+dz*c;if(Math.abs(lx)<b[2]+3&&Math.abs(lz)<b[3]+3)return 'building';}return 0;}
-function crash(why){if(F.crashT>0||F.done)return;F.crashT=3.4;F.v=0;F.vy=0;PL.visible=false;snd.boom();BOOM.forEach(p=>{p.position.set(F.x+rnd(-4,4),F.alt+2+rnd(0,4),F.z+rnd(-4,4));p.userData.life=1.4+rnd(0,1.6);p.userData.v.set(rnd(-10,10),rnd(5,18),rnd(-10,10));p.scale.setScalar(rnd(2,5));});
-  msg({hill:'💥 Hit the hillside!',building:'💥 Hit a building!',water:'💦 Down in the water!',hard:'💥 Too hard! Crash landing!',field:'💥 Crashed off the runway!'}[why]+' Back up we go…',3600);say('Oh no! Let us try that again.');}
+/* No crashes: nothing explodes and the plane never disappears. If it touches a hill, a building, the water
+   or lands off the runway, it is gently lifted back into the air on course and the flight carries on. */
+function crash(why){const t=performance.now();if(F.done||(F.safeT||0)>t)return;F.safeT=t+2500;respawn();PL.visible=true;try{snd.chime();}catch(e){}
+  msg({hill:'⛰️ Too close to the hill.',building:'🏢 Too close to the building.',water:'💦 Splash! Too low over the water.',hard:'⬆️ Bump!',field:'🛬 That was not the runway.'}[why]+' Up we go!',3200);say('Whoops! Up we go.');}
 function respawn(){const S=ACS[F.type],heli=!!S.heli,n=F.wps.length;if(F.wi>=n&&!heli){F.wi=F.wps.findIndex(w=>w.gate);F.wps.forEach((w,i)=>{if(w.gate)RINGS[i].g.visible=true;});}
   const W=F.wps[Math.min(F.wi,n-1)],pv=F.wi?F.wps[Math.min(F.wi,n)-1]:{x:F.sx,z:F.sz},dx=W.x-pv.x,dz=W.z-pv.z,l=Math.hypot(dx,dz)||1,bk=Math.min(l*.8,650);
   F.x=W.x-dx/l*bk;F.z=W.z-dz/l*bk;F.yaw=Math.atan2(dx,dz);F.alt=Math.max(heli?70:150,W.y,hillH(F.x,F.z)+90);F.v=heli?20:S.vmax*.7;F.vy=0;F.pitch=0;F.roll=0;F.onG=false;F.flew=true;F.brake=false;F.gear=0;F.call={rot:1,v1:1,gu:1};PL.visible=true;levF.set(heli?.5:.7);cam.position.set(F.x-Math.sin(F.yaw)*60,F.alt+20,F.z-Math.cos(F.yaw)*60);}
@@ -99,7 +101,7 @@ function updFly(dt){
     if(F.auto&&joy.id===null&&!F.onG&&!F.done){jx=clamp(-dh*1.5,-1,1);jy=dist<40?0:clamp(dist/200,.15,.9)*(Math.abs(dh)>1?.3:1);}
     const vt=F.onG?0:(jy>=0?jy:jy*.35)*S.vmax;F.v+=clamp(vt-F.v,-S.acc*dt,S.acc*dt);if(F.onG)F.v*=.9;
     if(!F.onG)F.yaw+=-jx*1.15*dt;F.pitch+=(-F.v/S.vmax*.24-F.pitch)*Math.min(1,dt*3);F.roll+=(jx*.3*Math.min(1,Math.abs(F.v)/20)-F.roll)*Math.min(1,dt*3);
-    if(F.onG&&!wasG){if(!isLand(F.x,F.z))crash('water');else if(F.vyPrev<-7.5)crash('hard');else if(landing&&dist<75&&F.flew&&!F.done)flyDone(A,heli);else puff(.2,.2,600);}
+    if(F.onG&&!wasG){if(!isLand(F.x,F.z))crash('water');else if(landing&&dist<75&&F.flew&&!F.done)flyDone(A,heli);else puff(.2,.2,600);}
     F.chop+=dt*F.rpm;if(F.chop>.105){F.chop=0;if(F.rpm>.2)puff(.1*F.rpm,.07,170);}engine(.03+F.rpm*.1,500,.04*F.rpm,60+F.rpm*50);
   }else{
     const air=!F.onG,nearApp=landing||(W&&W.gate);let vt=thr*S.vmax;if(nearApp&&air)vt=Math.min(vt,S.vr*1.32);if(F.brake||F.done)vt=0;
@@ -118,7 +120,7 @@ function updFly(dt){
       if(landing&&F.vy<0)[[500,'Five hundred'],[100,'One hundred'],[50,'Fifty'],[30,'Thirty'],[10,'Ten']].forEach(c=>{if(F.alt*3.3<c[0])callout('a'+c[0],c[1]);});
       if(F.alt<=0){F.alt=0;
         const okAp=Math.hypot(F.x-A.x,F.z-A.z)<760||Math.hypot(F.x-1100,F.z+600)<900;
-        if(!isLand(F.x,F.z))crash('water');else if(F.vy<-11||Math.abs(F.roll)>.4)crash('hard');else if(!okAp)crash('field');
+        if(!isLand(F.x,F.z))crash('water');else if(!okAp)crash('field');
         else{F.onG=true;F.vy=0;puff(.3,.22,900);SMOKE.forEach((p,i)=>{p.position.set(F.x+rnd(-3,3),1,F.z+rnd(-3,3));p.userData.life=1+i*.08;p.scale.setScalar(1.5);});
           if(landing&&Math.hypot(F.x-A.x,F.z-A.z)<760&&F.flew){F.brake=true;levF.set(0);msg('🛬 Touchdown! Braking…',4000);say('Touchdown');}}}
       if(landing&&T.s>L.len*.78&&F.alt>14){F.wi=F.wps.findIndex(w=>w.gate);F.wps.forEach((w,i)=>{if(w.gate)RINGS[i].g.visible=true;});F.call={rot:1,v1:1,gu:1};msg('🔁 Going around for another try!',4500);say('Going around');}
