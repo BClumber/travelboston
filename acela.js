@@ -134,7 +134,8 @@ function buildAcela(){
 
 const levA=Lever($('levA'));
 $('ahorn').onclick=()=>{audioInit();[311,370,466].forEach(f=>tone(f,1.3,'sawtooth',.09));};
-function aBig(e,w,ms){const b=$('tbig2');b.innerHTML='<span>'+e+'</span><b>'+w+'</b>';b.style.opacity=1;clearTimeout(AC_.bt);AC_.bt=setTimeout(()=>{b.style.opacity=0;},ms||3400);}
+const aBig=capQueue(aBigNow,1600,8);
+function aBigNow(e,w,ms){const b=$('tbig2');b.innerHTML='<span>'+e+'</span><b>'+w+'</b>';b.style.opacity=1;clearTimeout(AC_.bt);AC_.bt=setTimeout(()=>{b.style.opacity=0;},ms||3400);}
 function aMap(){const m=$('amap'),f=d=>((d-AST[0].d)/(AEND-AST[0].d)*100);m.style.setProperty('--c','#0f7fa8');m.innerHTML='<i class="ln"></i>'+APASS.map(q=>'<i class="dot sm" data-d="'+q[1]+'" style="left:'+f(q[1])+'%"></i>').join('')+AST.map(s=>'<i class="dot" data-d="'+s.d+'" style="left:'+f(s.d)+'%"></i>').join('')+'<i class="me">🚄</i>';}
 function aReset(){aMap();AC_.d=AST[0].d;AC_.v=0;AC_.next=1;AC_.dwell=0;AC_.done=false;AC_.said={};AC_.view='out';levA.set(0);$('anext').textContent='Next: '+AST[1].n;$('aspd').textContent='0';AC_.ai.forEach((a,i)=>a.d=1200+i*1900);cam.position.copy(aP(20,-20,10));}
 const _av=new THREE.Vector3();

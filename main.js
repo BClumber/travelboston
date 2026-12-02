@@ -3,7 +3,7 @@
    mode switching + loop
    ===================================================================== */
 let mode='menu';
-function setMode(m){if(m!==mode&&typeof camDip==='function')camDip();mode=m;if(typeof tmShow==='function')setTimeout(tmShow,0);LBL.forEach(sp=>sp.visible=m==='fly'||(m==='train'&&!sp.userData.rail));$('keys').classList.toggle('hide',m!=='fly'&&m!=='train');$('kFly').classList.toggle('hide',m!=='fly');$('kTrain').classList.toggle('hide',m!=='train');cam.up.set(0,1,0);$('menu').classList.toggle('hide',m!=='menu');$('hud').classList.toggle('hide',m==='menu');
+function setMode(m){if(cam.view&&cam.view.enabled)cam.clearViewOffset();try{msg.flush();}catch(e){}if(m!==mode&&typeof camDip==='function')camDip();mode=m;if(typeof tmShow==='function')setTimeout(tmShow,0);LBL.forEach(sp=>sp.visible=m==='fly'||(m==='train'&&!sp.userData.rail));$('keys').classList.toggle('hide',m!=='fly'&&m!=='train');$('kFly').classList.toggle('hide',m!=='fly');$('kTrain').classList.toggle('hide',m!=='train');cam.up.set(0,1,0);$('menu').classList.toggle('hide',m!=='menu');$('hud').classList.toggle('hide',m==='menu');
   $('hTrain').classList.toggle('hide',m!=='train');$('hFly').classList.toggle('hide',m!=='fly');$('hModel').classList.toggle('hide',m!=='model');$('hTun').classList.toggle('hide',m!=='tunnel');$('hAc').classList.toggle('hide',m!=='acela');$('hSub').classList.toggle('hide',m!=='subway');$('again').classList.add('hide');
   flyShow(m==='fly');$('pick').classList.add('hide');
   cam.near=(m==='model'||m==='tunnel'||m==='subway')?.3:1;cam.updateProjectionMatrix();

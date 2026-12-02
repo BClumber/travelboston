@@ -56,7 +56,7 @@ function updTrain(dt){
     if(last)target=Math.min(target,Math.sqrt(Math.max(0,2*2.6*(rem-1))));else if(rem<130&&rem>-50)target=Math.min(target,11);
     if(Math.abs(rem)<75&&TR.v<.35&&TR.dwell<=0&&(levT.v<.08||last)){
       addStar(1);snd.ding();TR.next++;
-      if(last){TR.done=true;levT.set(0);addStar(2);msg('🎉 You made it to '+ns.name+'!',8000);say(ns.name+'! Last stop. Great driving!');snd.fanfare();confetti();$('again').classList.remove('hide');}
+      if(last){TR.done=true;levT.set(0);addStar(2);msg('🎉 You made it to '+ns.name+'!',8000);say(ns.name+'! Last stop. Great driving!');snd.fanfare();confetti();$('again').classList.remove('hide');const id=TR.fid=(TR.fid||0)+1;setTimeout(()=>{if(mode==='train'&&TR.done&&TR.fid===id){$('again').classList.add('hide');setMode('menu');}},9500);}
       else{TR.dwell=4;msg('⭐ '+ns.name+'! Doors open',3500);say('This is '+ns.name);}
     }else if(rem<-90&&!last){TR.next++;}
   }

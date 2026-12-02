@@ -48,7 +48,7 @@ function buildRoute(dest,heli){
   else{const L=A.land;[[1500,235],[950,150],[480,76]].forEach(a=>add(L.tx-L.ux*a[0],a[1],L.tz-L.uz*a[0],'the runway',true));}
   return W;
 }
-function setFlyView(v){F.view=v;F.lyaw=0;F.lpitch=0;cam.near=v==='cockpit'?.12:1;cam.updateProjectionMatrix();Object.values(craft).forEach(c=>{c.userData.ck.visible=v==='cockpit'&&c===PL;});}
+function setFlyView(v){document.body.classList.toggle('ckpt',v==='cockpit');F.view=v;F.lyaw=0;F.lpitch=0;cam.near=v==='cockpit'?.12:1;cam.updateProjectionMatrix();Object.values(craft).forEach(c=>{c.userData.ck.visible=v==='cockpit'&&c===PL;});}
 function flyShow(on){beacon.visible=blabel.visible=on&&F.phase!=='pick';Object.values(craft).forEach(c=>c.visible=on&&c===PL);if(!on){RINGS.forEach(r=>r.g.visible=false);world.fog.density=LOOK.fog;}else world.fog.density=LOOK.fog*.72;}
 function openPicker(){F.phase='pick';beacon.visible=blabel.visible=false;$('pick').classList.remove('hide');$('hFly').classList.add('hide');$('again').classList.add('hide');RINGS.forEach(r=>r.g.visible=false);Object.values(craft).forEach(c=>c.visible=false);setFlyView('chase');$('msg').style.opacity=0;}
 function startFlight(){
@@ -59,7 +59,7 @@ function startFlight(){
   Object.assign(F,{x:st.x,z:st.z,sx:st.x,sz:st.z,yaw:st.yaw,alt:0,v:0,vy:0,pitch:0,roll:0,onG:true,gear:1,gt:1,wi:0,phase:'fly',done:false,flew:false,brake:false,call:{},rpm:0});
   F.wps=buildRoute(F.dest,heli);RINGS.forEach((r,i)=>{const w=F.wps[i];r.g.visible=!!w;if(w){r.g.position.set(w.x,w.y,w.z);r.g.scale.setScalar(w.gate?.72:1);}});
   {const A=APT[F.dest],bx=heli?A.pad[0]:A.land.tx+A.land.ux*A.land.len/2,bz=heli?A.pad[1]:A.land.tz+A.land.uz*A.land.len/2;beacon.position.set(bx,700,bz);beacon.visible=true;blabel.material.map=signTex(A.name.toUpperCase()+' ✈','#0b3d1e','#5dff8a');blabel.material.needsUpdate=true;blabel.scale.set(420,105,1);blabel.position.set(bx,520,bz);blabel.visible=true;F.crashT=0;}
-  levF.set(0);$('pick').classList.add('hide');$('hFly').classList.remove('hide');$('gear').classList.toggle('hide',heli);setFlyView('chase');
+  levF.set(0);{const kb=$('levF').querySelector('.knob');if(kb)kb.textContent=heli?'🚁':'✈️';}$('pick').classList.add('hide');$('hFly').classList.remove('hide');$('gear').classList.toggle('hide',heli);setFlyView('chase');
   cam.position.set(F.x-Math.sin(F.yaw)*90,26,F.z-Math.cos(F.yaw)*90);
   msg(heli?'Push the lever up to lift off! 🚁':'Push the lever up for take-off! 🛫',6000);say(heli?'Helicopter ready. Push the lever up to lift off.':'Cleared for take off, runway two two right. Push the lever all the way up.');
 }
@@ -119,7 +119,7 @@ function updFly(dt){
       if(F.alt>14&&F.vy>1)callout('gu','Positive rate. Gear up.');
       if(landing&&F.vy<0)[[500,'Five hundred'],[100,'One hundred'],[50,'Fifty'],[30,'Thirty'],[10,'Ten']].forEach(c=>{if(F.alt*3.3<c[0])callout('a'+c[0],c[1]);});
       if(F.alt<=0){F.alt=0;
-        const okAp=Math.hypot(F.x-A.x,F.z-A.z)<760||Math.hypot(F.x-1100,F.z+600)<900;
+        const okAp=(Math.hypot(F.x-A.x,F.z-A.z)<760&&(heli||onRunway(F.x,F.z,70)))||Math.hypot(F.x-1100,F.z+600)<900;
         if(!isLand(F.x,F.z))crash('water');else if(!okAp)crash('field');
         else{F.onG=true;F.vy=0;puff(.3,.22,900);SMOKE.forEach((p,i)=>{p.position.set(F.x+rnd(-3,3),1,F.z+rnd(-3,3));p.userData.life=1+i*.08;p.scale.setScalar(1.5);});
           if(landing&&Math.hypot(F.x-A.x,F.z-A.z)<760&&F.flew){F.brake=true;levF.set(0);msg('🛬 Touchdown! Braking…',4000);say('Touchdown');}}}

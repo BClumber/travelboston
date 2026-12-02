@@ -61,7 +61,8 @@ function runwayTex(nA,nB,len){return cvs(128,2048,(g,w,h)=>{const k=h/len;g.fill
   end(false,nA);end(true,nB);});}
 function rwT(a,b,l){const t=runwayTex(a,b,l);t.flipY=false;t.needsUpdate=true;return t;}
 const lampG=new THREE.SphereGeometry(1,8,6);
-function runway(x1,z1,x2,z2,wid,nA,nB){
+const RWYS=[];function onRunway(x,z,pad){for(const r of RWYS){const dx=r[2]-r[0],dz=r[3]-r[1],l2=dx*dx+dz*dz,k=clamp(((x-r[0])*dx+(z-r[1])*dz)/l2,0,1);if(Math.hypot(x-r[0]-dx*k,z-r[1]-dz*k)<r[4]/2+(pad||0))return true;}return false;}
+function runway(x1,z1,x2,z2,wid,nA,nB){RWYS.push([x1,z1,x2,z2,wid]);
   const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz),psi=Math.atan2(dx,dz),ux=dx/len,uz=dz/len,m=new THREE.Mesh(new THREE.PlaneGeometry(wid,len),flat('#ffffff',2,{map:rwT(nA,nB,len)}));
   m.rotation.x=-Math.PI/2;m.rotation.z=psi+Math.PI;m.position.set((x1+x2)/2,.1,(z1+z2)/2);world.add(m);
   const pts=[];for(let s=0;s<=len;s+=30)[-1,1].forEach(k=>pts.push([x1+ux*s-uz*k*(wid/2+1.5),z1+uz*s+ux*k*(wid/2+1.5)]));

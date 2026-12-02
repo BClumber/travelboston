@@ -51,7 +51,8 @@ const TLESS=[
 const TCOUNT=[560,582,604,626,648],TFANS=[866,894,922];
 const TCOLS=[['#d9362b','Red'],['#f2c21b','Yellow'],['#2d7fe0','Blue'],['#35b45a','Green'],['#f08a1c','Orange'],['#f4f5f7','White'],['#8a4fc7','Purple'],['#22252b','Black']];
 
-function tBig(e,w,ms){const b=$('tbig');b.innerHTML='<span>'+e+'</span><b>'+w+'</b>';b.classList.remove('hide');b.style.opacity=1;clearTimeout(TU.bt);TU.bt=setTimeout(()=>{b.style.opacity=0;},ms||3200);}
+const tBig=capQueue(tBigNow,1900);
+function tBigNow(e,w,ms){const b=$('tbig');b.innerHTML='<span>'+e+'</span><b>'+w+'</b>';b.classList.remove('hide');b.style.opacity=1;clearTimeout(TU.bt);TU.bt=setTimeout(()=>{b.style.opacity=0;},ms||3200);}
 function tNeed(id){if(TU.need)$(TU.need).classList.remove('pulse');TU.need=id;TU.needT=0;if(id)$(id).classList.add('pulse');}
 function tPraise(){addStar(1);snd.ding();tBig('⭐','Great job!',1800);}
 
@@ -290,14 +291,14 @@ function updTunnel(dt){
   tun.scene.background.copy(C(HAZE));
   /* traffic in the other lane */
   tun.traf.forEach(t=>{t.d+=t.v*dt;if(t.d>TEND+200)t.d=T0-120;if(t.d<TU.d-320)t.d=TU.d+420+Math.random()*200;const q=uP(t.d,-2.2,0);t.g.position.copy(q);t.g.rotation.set(0,0,0);t.g.rotation.y=tYaw(t.d);t.g.rotateX(-Math.atan2(tY(t.d+2)-tY(t.d-2),4));t.g.userData.wheels.forEach(w=>w.rotation.x=t.d/.36);t.g.userData.lens.forEach(m=>m.material.color.setHex(tIn(t.d)>.3?0xfff6c8:0x8a8f98));
-    TU.colT-=dt/tun.traf.length;if(Math.abs(t.d-TU.d)<5&&TU.colT<=0&&TU.v>3&&!TU.need&&!TU.xray&&!TU.done){TU.colT=13;tBig('<i style="display:inline-block;width:58px;height:58px;border-radius:50%;border:5px solid #fff;background:'+TCOLS[t.ci][0]+'"></i>',TCOLS[t.ci][1]+' car',2600);say('A '+TCOLS[t.ci][1].toLowerCase()+' car.');}});
+    TU.colT-=dt/tun.traf.length;if(Math.abs(t.d-TU.d)<5&&TU.colT<=0&&TU.v>3&&!TU.need&&!TU.xray&&!TU.done&&!(TLESS[TU.lesson]&&TLESS[TU.lesson].d-TU.d<TU.v*3.2)&&performance.now()-(TU.lesT||0)>3000){TU.colT=13;tBig('<i style="display:inline-block;width:58px;height:58px;border-radius:50%;border:5px solid #fff;background:'+TCOLS[t.ci][0]+'"></i>',TCOLS[t.ci][1]+' car',2600);say('A '+TCOLS[t.ci][1].toLowerCase()+' car.');}});
   tun.fans.forEach(f=>f.rotation.z+=dt*14);
   tun.boats.forEach(b=>{b.o+=b.v*dt;if(b.o>110)b.o=-60;if(b.o<-60)b.o=110;const q=uP(b.d,b.o,0);b.g.position.set(q.x,-.5+Math.sin(performance.now()/900+b.d)*.15,q.z);b.g.rotation.y=tYaw(b.d)+(b.v>0?-Math.PI/2:Math.PI/2);});
   if(TU.xray)tun.fish.forEach(f=>{f.d+=f.v*dt;if(f.d>WB-50)f.v=-Math.abs(f.v);if(f.d<WA+50)f.v=Math.abs(f.v);const q=uP(f.d,f.o,0);f.sp.position.set(q.x,tTop(f.d)+.8+f.y*.9+Math.sin(performance.now()/700+f.ph)*.4,q.z);f.sp.position.y=Math.min(f.sp.position.y,-1.6);});
   { const t=performance.now()/1000%26,f=tun.flyer,q=uP(1250+t*42,-150+t*5,0);f.position.set(q.x,8+Math.max(0,t-6)*9,q.z);f.rotation.set(-Math.min(.22,Math.max(0,t-6)*.05),tYaw(1600),0);}
   /* lessons */
   if(!TU.done){
-    while(TU.lesson<TLESS.length&&TU.d>=TLESS[TU.lesson].d){const l=TLESS[TU.lesson++];if(l.need==='tlight'&&TU.lights){tBig('💡','Lights on!',2400);say('It is dark inside. Good thing our lights are on.');continue;}tBig(l.e,l.w,l.need?6000:3400);say(l.s);if(l.need)tNeed(l.need);}
+    while(TU.lesson<TLESS.length&&TU.d>=TLESS[TU.lesson].d){const l=TLESS[TU.lesT=performance.now(),TU.lesson++];if(l.need==='tlight'&&TU.lights){tBig('💡','Lights on!',2400);say('It is dark inside. Good thing our lights are on.');continue;}tBig(l.e,l.w,l.need?6000:3400);say(l.s);if(l.need)tNeed(l.need);}
     TCOUNT.forEach((d,i)=>{if(TU.d>=d-9&&!TU.seen['c'+i]){TU.seen['c'+i]=1;tBig('<i class="num">'+(i+1)+'</i>',['One','Two','Three','Four','Five'][i]+(i===4?'! Five green arrows':''),1500);say(['One','Two','Three','Four','Five green arrows!'][i]);tone(520+i*80,.18,'sine',.16);}});
     TFANS.forEach((d,i)=>{if(TU.d>=d-12&&!TU.seen['f'+i]){TU.seen['f'+i]=1;tBig('🌀',['One fan','Two fans','Three fans'][i],1700);say(i===2?'Three fans. Fans blow fresh air. Whoosh!':['One fan','Two fans'][i]);puff(.12,.9,500);}});
     if(TU.d>=536&&!TU.seen.cn){TU.seen.cn=1;tBig('🔢','Count the green arrows',2200);say('Let\'s count the green arrows.');}
@@ -311,9 +312,9 @@ function updTunnel(dt){
   engine(.03+TU.v*.004,260+TU.v*34,.022+TU.v*.0012,52+TU.v*4.2);
   /* cameras */
   const xr=TU.xray;tun.left.visible=!xr;tun.xr.visible=xr;tun.nearTop.visible=!xr;
-  if(xr){const dist=Math.min(74,35*Math.max(1,(innerHeight/innerWidth)*1.6)),c=uP(TU.d+2,-dist,0),dep=clamp(-tY(TU.d)/24,0,1);_tv.set(c.x,tY(TU.d)+4,c.z);cam.position.lerp(_tv,1-Math.exp(-dt*3));const q=uP(TU.d+2,2.3,0);cam.lookAt(q.x,tY(TU.d)+TH/2+12.5*dep,q.z);}
+  if(xr){const wide=innerWidth>innerHeight,dist=wide?50:Math.min(74,35*Math.max(1,(innerHeight/innerWidth)*1.6)),c=uP(TU.d+2,-dist,0),dep=clamp(-tY(TU.d)/24,0,1);_tv.set(c.x,tY(TU.d)+(wide?9:4),c.z);cam.position.lerp(_tv,1-Math.exp(-dt*3));const q=uP(TU.d+2,2.3,0);cam.lookAt(q.x,tY(TU.d)+TH/2+(wide?3.5:12.5)*dep,q.z);}
   V.visible=xr||TU.view!=='drive'||!!V.userData.van;if(V.userData.van){const U=V.userData,st=!xr&&TU.view==='seat';U.kid.visible=!st;U.straps.visible=!st;U.kid.userData.head.rotation.y=.65+Math.sin(performance.now()/1000*.9)*.3;tun.kid.visible=false;}
   if(!xr&&TU.view==='seat'&&V.userData.van)tSeatCam(V,dt);
   else if(!xr&&TU.view==='drive'){const e=V.userData.eye;_tv.set(e[0],e[1],e[2]).applyQuaternion(V.quaternion).add(V.position);cam.position.copy(_tv);const t=uP(TU.d+26,1.6,1.4);cam.lookAt(t);}
-  else if(!xr){const back=V.userData.len*.5+7.5,c=uP(TU.d-back,1.2,Math.min(4.3,2.6+V.userData.len*.14));cam.position.lerp(c,1-Math.exp(-dt*5));const t=uP(TU.d+10,2.0,1.4);cam.lookAt(t);}
+  else if(!xr){const van=!!V.userData.van,back=van?4.6:V.userData.len*.5+7.5,c=uP(TU.d-back,van?2.3+4.4:1.2,van?2.5:Math.min(4.3,2.6+V.userData.len*.14));cam.position.lerp(c,1-Math.exp(-dt*5));const t=van?uP(TU.d+3.5,2.0,1.5):uP(TU.d+10,2.0,1.4);cam.lookAt(t);}
 }

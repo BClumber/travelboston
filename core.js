@@ -215,7 +215,10 @@ function say(t,force){try{if((muted&&!force)||!window.speechSynthesis)return;if(
 let stars=0;try{stars=+(localStorage.getItem('btp-stars')||0)||0;}catch(e){}
 function addStar(n){stars+=n||1;$('sc').textContent=stars;try{localStorage.setItem('btp-stars',stars);}catch(e){}}
 $('sc').textContent=stars;
-let msgT=0;function msg(t,ms){const m=$('msg');m.textContent=t;m.style.opacity=1;clearTimeout(msgT);msgT=setTimeout(()=>m.style.opacity=0,ms||3500);}
+/* A caption stays up at least `hold` ms. One that arrives sooner waits its turn (up to 3 waiting) instead of wiping the one being read. */
+function capQueue(show,hold,max){max=max||3;const S={until:0,q:[],t:0};const run=()=>{S.t=0;const n=S.q.shift();if(!n)return;S.until=performance.now()+hold;show.apply(null,n);if(S.q.length)S.t=setTimeout(run,hold);};
+  const f=function(){const a=[].slice.call(arguments),now=performance.now();if(now>=S.until&&!S.q.length){S.until=now+hold;show.apply(null,a);}else{if(S.q.length>=max)S.q.shift();S.q.push(a);if(!S.t)S.t=setTimeout(run,Math.max(0,S.until-now));}};f.flush=()=>{S.q.length=0;S.until=0;clearTimeout(S.t);S.t=0;};return f;}
+let msgT=0;const msgNow=function(t,ms){const m=$('msg');m.textContent=t;m.style.opacity=1;clearTimeout(msgT);msgT=setTimeout(()=>m.style.opacity=0,ms||3500);},msg=capQueue(msgNow,1700);
 function confetti(){const e=['⭐','🎉','🎈','🚆','✈️','💜','🌟'];for(let i=0;i<34;i++){const s=document.createElement('span');s.className='cf';s.textContent=e[i%e.length];s.style.left=Math.random()*96+'%';s.style.animationDelay=Math.random()*.9+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3800);}}
 function Lever(el){const o={v:0},k=el.querySelector('.knob');
   o.set=v=>{o.v=clamp(v,0,1);k.style.bottom=o.v*(el.clientHeight-68)+'px';};

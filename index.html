@@ -154,6 +154,10 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 @media (orientation:portrait){#tbig2{top:214px!important;max-width:calc(100% - 24px)}#tbig{top:192px!important}#smap,#amap{width:74vw!important}#tmap{top:142px!important}}
 #msg{width:max-content;max-width:min(calc(100% - 150px),560px)}@media (orientation:portrait){#msg{max-width:calc(100% - 28px)}}
 @media (orientation:landscape) and (max-height:430px){#auto{top:165px;padding:6px 14px}}
+/* ---- second round of fixes ---- */
+@media (orientation:landscape) and (max-height:430px){#msg{max-width:calc(100% - 320px);font-size:17px;padding:6px 16px}#again{top:66%;padding:10px 26px;font-size:24px}#keys{left:auto;right:210px;top:auto;bottom:6px}}
+@media (orientation:portrait){#dash{transform:translateX(calc(-50% - 16px))}}
+.ckpt #joy,.ckpt #levF{opacity:.55}
 /* play timer */
 #tpanel{position:fixed;inset:0;z-index:13;background:#0d1b44cc;display:flex;align-items:center;justify-content:center;padding:12px}
 #tpanel>div{background:#fff;border-radius:22px;padding:14px 18px;max-width:440px;text-align:center;box-shadow:0 12px 40px #0006}
@@ -195,7 +199,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
     <button class="card m" data-m="model"><span class="e">🚂</span><div><b>Model Trains</b><span>Draw your own track</span></div></button>
   </div>
   <div id="mrow"><button id="lset" aria-label="Lesson">📚 Lesson</button><button id="vset" aria-label="Voice">🗣️<span class="l"> Voice</span></button><button id="tset" aria-label="Play timer">⏱️ Play timer: Off</button></div>
-  <div id="turn">📱 Turn the phone sideways for a bigger view</div><div id="ver">v26</div>
+  <div id="turn">📱 Turn the phone sideways for a bigger view</div><div id="ver">v27</div>
 </div>
 
 <div id="hud" class="hide">
@@ -317,6 +321,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
       <button id="mtrain" aria-label="Change train">🚂</button>
       <button id="mwh" aria-label="Whistle">📯</button>
       <button id="msmoke" class="on" aria-label="Smoke">💨</button>
+      <button id="mnight" aria-label="Night">🌙</button>
       <button id="mwild" aria-label="Wild mode">🤪</button>
       <button id="mclr" aria-label="Clear scenery">🧹</button>
       <input id="mspd" type="range" min="0" max="1" step="0.01" value="0.45" aria-label="Speed">
