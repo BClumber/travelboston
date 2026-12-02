@@ -38,7 +38,7 @@ const LGEN={
     const n=1+lr(5),w=lshuf([1,2,3,4,5,6,7].filter(x=>x!==n+1));return lq('What comes after '+n+'?','What number comes after '+LNUM[n]+'?',''+(n+1),[''+w[0],''+w[1]],'Yes! '+LNUM[n+1]+' comes after '+LNUM[n]+'.');},
   read(){const t=lr(3),x=lpick(LWORDS),ot=lshuf(LWORDS.filter(y=>y[0]!==x[0])),ol=lshuf([...new Set(LWORDS.map(y=>y[0]))].filter(c=>c!==x[0]));
     if(t===0)return lq('Find the letter '+x[0],'Find the letter '+x[0]+'.',x[0],[ol[0],ol[1]],'Yes! That is '+x[0]+'. '+x[0]+' is for '+x[2]+'.');
-    if(t===1)return lq(x[0]+' is for...',x[0]+' is for... which one?',x[1],[ot[0][1],ot[1][1]],'Yes! '+x[0]+' is for '+x[2]+'.','<b class="big">'+x[0]+'</b>');
+    if(t===1)return lq(x[0]+' is for...',x[0]+' is for... which one?',x[1],[ot[0][1],ot[1][1]],'Yes! '+x[0]+' is for '+x[2]+'.','<b class="bigl">'+x[0]+'</b>');
     return lq('What letter does it start with?',x[2]+'. What letter does '+x[2]+' start with?',x[0],[ol[0],ol[1]],'Yes! '+x[2]+' starts with '+x[0]+'.',x[1]);},
   shape(){const t=lr(3),x=lpick(LSH),ot=lshuf(LSH.filter(y=>y!==x&&!((x[0]==='pyr'&&y[0]==='cone')||(x[0]==='cone'&&y[0]==='pyr')))),c=lshuf(LCOL.slice());
     if(t===0)return lq('Find the '+x[1],'Find the '+x[1]+'.',shapeSVG(x[0],c[0]),[shapeSVG(ot[0][0],c[1]),shapeSVG(ot[1][0],c[2])],'Yes! '+x[3]);
