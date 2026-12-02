@@ -87,7 +87,8 @@ function otBuild(){
   s.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;}});
   /* the walk: every stopping place inside the train, from the engine to the last car */
   const walk=[];cars.forEach((c,ci)=>(c.stops||[]).forEach(st=>walk.push({ci,st})));
-  oldt={scene:s,hemi,sun,lamp,sky,dome:goldDome(s),world,cars,fr,puffs,walk,pi:0};
+  const tagM=[];s.traverse(o=>{if(o.isSprite&&o.renderOrder===5&&o.material.depthTest===false)tagM.push(o.material);});
+  oldt={tagM,scene:s,hemi,sun,lamp,sky,dome:goldDome(s),world,cars,fr,puffs,walk,pi:0};
   OT.ai=fr.map((L,i)=>({L,d:2600+i*3300,v:[20,34][i]||24,len:L.reduce((a,c)=>a+c.len,0)}));
 }
 /* put a row of cars on the track: front of the first car at distance d, heading dir (+1 west, -1 east) on track offset o */
@@ -107,11 +108,12 @@ function otWalkTo(i,quiet){const W=oldt.walk;i=clamp(i,0,W.length-1);const was=W
   /* between the engine, the tender and the first car there is no aisle: cut there instead of gliding through the coal */
   if(was&&was.ci!==q.ci&&Math.min(was.ci,q.ci)<2){OT.wp=null;if(typeof camDip==='function')camDip();}
   if(!was||was.ci!==q.ci){tone(180,.12,'square',.05);tone(140,.16,'square',.05,.14);}else tone(520,.07,'sine',.06);
-  otBig(q.st.e||c.e,q.st.t||c.name,3800);say(q.st.say||c.name);}
+  /* show this stop's words right away: fast taps must not leave old captions waiting in line */
+  otBig.flush();otBigNow(q.st.e||c.e,q.st.t||c.name,4200);say(q.st.say||c.name);}
 function otWalk(on){OT.walk=on;if(on){OT.wp=null;const start=oldt.walk.findIndex(q=>oldt.cars[q.ci].id==='coach');otWalkTo(OT.said.walked?OT.wi:Math.max(0,start),true);OT.said.walked=1;const q=oldt.walk[OT.wi],c=oldt.cars[q.ci];otBig('🚶','Walk through the train!',2600);otBig(q.st.e||c.e,q.st.t||c.name,3600);say('Let us walk through the train. Tap the arrows. '+(q.st.say||''));}
   else{otBig('🎥','Outside view',2000);OT.view='out';}otWalkUI();if(typeof camBlend==='function')camBlend();}
-$('owalk').onclick=()=>otWalk(!OT.walk);$('oprev').onclick=()=>{if(OT.wi>0)otWalkTo(OT.wi-1);};$('onxt').onclick=()=>{if(OT.wi<oldt.walk.length-1)otWalkTo(OT.wi+1);};
-function otNextView(){if(OT.walk){otWalk(false);return;}OT.view={out:'cab',cab:'nose',nose:'side',side:'out'}[OT.view];OT.yaw=0;OT.pitch=0;msg({out:'🎥 Outside view',cab:"🚂 The engineer leans out of the cab. Drag to look around",nose:'📷 Front of the engine',side:'💺 Window seat. Drag to look around'}[OT.view],2600);}
+$('owalk').onclick=()=>{if(window.__quizOpen||OT.done)return;otWalk(!OT.walk);};$('oprev').onclick=()=>{if(window.__quizOpen||OT.done)return;if(OT.wi>0)otWalkTo(OT.wi-1);};$('onxt').onclick=()=>{if(window.__quizOpen||OT.done)return;if(OT.wi<oldt.walk.length-1)otWalkTo(OT.wi+1);};
+function otNextView(){if(window.__quizOpen)return;if(OT.walk){otWalk(false);return;}OT.view={out:'cab',cab:'nose',nose:'side',side:'out'}[OT.view];OT.yaw=0;OT.pitch=0;msg({out:'🎥 Outside view',cab:"🚂 The engineer leans out of the cab. Drag to look around",nose:'📷 Front of the engine',side:'💺 Window seat. Drag to look around'}[OT.view],2600);}
 /* drag to look around when inside */
 (function(){let id=null,lx=0,ly=0;canvas.addEventListener('pointerdown',e=>{if(mode!=='steam'||(!OT.walk&&OT.view==='out'))return;id=e.pointerId;lx=e.clientX;ly=e.clientY;});
   addEventListener('pointermove',e=>{if(e.pointerId!==id)return;OT.yaw=clamp(OT.yaw-(e.clientX-lx)*.006,-2.6,2.6);OT.pitch=clamp(OT.pitch-(e.clientY-ly)*.004,-.6,.6);lx=e.clientX;ly=e.clientY;});
@@ -150,6 +152,8 @@ function otUpd(dt){
   {const N=OTST[A.next];if(N&&!A.done&&A.dwell<=0&&N.d-A.d<420&&N.d-A.d>60&&!A.said['s'+A.next]){A.said['s'+A.next]=1;otBig('🚉','Coming up: '+N.n,3200);if(!A.walk)say('Coming up, '+N.n+'.');}}
   if(!A.said.go&&A.v>3){A.said.go=1;otBig('🚂','Chuff, chuff! Off we go!',3200);}
   if(!A.said.wk&&A.d>470&&!A.walk){A.said.wk=1;otBig('🚶','Tap 🚶 to walk through the train',5200);say('Tap the walking button to walk through the train.');}
+  /* place-name labels float in front of everything outside; from inside the train they must stay behind the walls */
+  {const ins=A.walk||A.view==='side'||A.view==='cab';if(ins!==T.tagIn){T.tagIn=ins;for(let i=0;i<T.tagM.length;i++)T.tagM[i].depthTest=ins;}}
   /* cameras */
   if(A.walk){const q=T.walk[A.wi],c=T.cars[q.ci];otW(c,q.st.p,_op);otW(c,q.st.look||[q.st.p[0]-4,q.st.p[1],q.st.p[2]],_ol);
     /* keep the eye as an offset from the engine, so walking stays smooth while the train moves */
