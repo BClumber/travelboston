@@ -11,7 +11,8 @@
 <meta name="apple-mobile-web-app-title" content="Travel Boston">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<style>@font-face{font-family:"Baloo 2";font-weight:600;font-display:swap;src:url(baloo-600.woff2) format("woff2")}@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(baloo-800.woff2) format("woff2")}</style>
+<style>@font-face{font-family:"Baloo 2";font-weight:600;font-display:swap;src:url(baloo-600.woff2) format("woff2")}@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(baloo-800.woff2) format("woff2")}
+</style>
 <style>
 #keys{position:fixed;left:10px;top:216px;z-index:6;display:none;font-size:13px;line-height:1.5;font-weight:600;font-family:system-ui,sans-serif}
 @media (pointer:fine){#keys{display:block}}body.kb #keys{display:block}
@@ -81,25 +82,25 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 @media (orientation:portrait) and (max-width:600px){#turn{display:block}}
 #thorn{left:14px;bottom:22px;background:#ffd23f}#tlight{left:110px;bottom:22px;background:#dfe3e8}#tlight.on{background:#fff27a;box-shadow:0 0 0 6px #fff9,0 0 26px 10px #ffe95a}#txray{left:206px;bottom:22px;background:#9fd8ff}#txray.on{background:#39b6ff;box-shadow:0 0 0 6px #fff9,0 6px 0 #0004}
 #tveh{position:fixed;top:76px;left:10px;display:flex;gap:8px;z-index:5}#tveh button{width:52px;height:52px;border-radius:16px;background:#ffffffcc;font-size:28px;box-shadow:0 4px 0 #0003}#tveh button.on{background:#fff;box-shadow:0 0 0 4px #17a36b,0 4px 0 #0003}
-#tbig,#tbig2,#tbig3{position:fixed;top:150px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:10px 26px 10px 18px;border-radius:30px;background:#fffffff2;box-shadow:0 8px 24px #0005;z-index:4;pointer-events:none;transition:opacity .5s;white-space:nowrap;max-width:calc(100% - 20px)}
-#tbig span,#tbig2 span,#tbig3 span{font-size:clamp(46px,11vw,72px);line-height:1}#tbig b,#tbig2 b,#tbig3 b{font-size:clamp(24px,6vw,40px);font-weight:800;color:#1d2440;white-space:normal;line-height:1.05}
+#tbig,:is(#tbig2,#tbig4),#tbig3{position:fixed;top:150px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:10px 26px 10px 18px;border-radius:30px;background:#fffffff2;box-shadow:0 8px 24px #0005;z-index:4;pointer-events:none;transition:opacity .5s;white-space:nowrap;max-width:calc(100% - 20px)}
+#tbig span,:is(#tbig2,#tbig4) span,#tbig3 span{font-size:clamp(46px,11vw,72px);line-height:1}#tbig b,:is(#tbig2,#tbig4) b,#tbig3 b{font-size:clamp(24px,6vw,40px);font-weight:800;color:#1d2440;white-space:normal;line-height:1.05}
 #tbig .num,#tbig3 .num{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;border-radius:50%;background:#ffd23f;color:#1d2440;font-style:normal;font-weight:800}
 .pulse{animation:pulse .8s ease-in-out infinite}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22);box-shadow:0 0 0 10px #ffffffaa,0 0 30px 14px #ffe95a}}
-@media (orientation:portrait){#thorn,#tlight,#txray{width:70px;height:70px;font-size:34px}#thorn{left:10px}#tlight{left:88px}#txray{left:166px}#tbig,#tbig2,#tbig3{top:260px}}
-@media (orientation:landscape) and (max-height:430px){#tbig{top:134px;padding:6px 20px 6px 14px}#tbig span,#tbig2 span,#tbig3 span{font-size:44px}#tbig b{font-size:26px}}
-#ahorn{left:14px;bottom:22px;background:#ffd23f}
-#adash{position:fixed;left:50%;bottom:0;transform:translateX(-50%);background:#232a3dee;color:#fff;border-radius:26px 26px 0 0;padding:4px 26px 6px;text-align:center;border:4px solid #4b556e;border-bottom:0;z-index:3}
-#adash b{font-size:40px;line-height:1;display:block;color:#ffe45e;min-width:84px}#adash span{font-size:13px;letter-spacing:2px}
-#anext{position:fixed;top:76px;left:10px;z-index:4;padding:6px 14px;border-radius:16px;background:#ffffffee;font-weight:800;font-size:16px;box-shadow:0 3px 0 #0003}
+@media (orientation:portrait){#thorn,#tlight,#txray{width:70px;height:70px;font-size:34px}#thorn{left:10px}#tlight{left:88px}#txray{left:166px}#tbig,:is(#tbig2,#tbig4),#tbig3{top:260px}}
+@media (orientation:landscape) and (max-height:430px){#tbig{top:134px;padding:6px 20px 6px 14px}#tbig span,:is(#tbig2,#tbig4) span,#tbig3 span{font-size:44px}#tbig b{font-size:26px}}
+:is(#ahorn,#ohorn){left:14px;bottom:22px;background:#ffd23f}
+:is(#adash,#odash){position:fixed;left:50%;bottom:0;transform:translateX(-50%);background:#232a3dee;color:#fff;border-radius:26px 26px 0 0;padding:4px 26px 6px;text-align:center;border:4px solid #4b556e;border-bottom:0;z-index:3}
+:is(#adash,#odash) b{font-size:40px;line-height:1;display:block;color:#ffe45e;min-width:84px}:is(#adash,#odash) span{font-size:13px;letter-spacing:2px}
+:is(#anext,#onext){position:fixed;top:76px;left:10px;z-index:4;padding:6px 14px;border-radius:16px;background:#ffffffee;font-weight:800;font-size:16px;box-shadow:0 3px 0 #0003}
 #shorn{left:14px;bottom:22px;background:#ffd23f}
 #sline{position:fixed;top:76px;left:10px;z-index:4;padding:6px 14px;border-radius:16px;color:#fff;font-weight:800;font-size:16px;box-shadow:0 3px 0 #0003}
 #snext{position:fixed;top:116px;left:10px;z-index:4;padding:5px 13px;border-radius:16px;background:#ffffffee;font-weight:800;font-size:16px;border:3px solid #da291c;max-width:60vw}
-#smap,#amap,#tmap{position:fixed;top:22px;left:50%;transform:translateX(-50%);width:min(40vw,400px);height:30px;z-index:4;--c:#da291c}
-#smap .ln,#amap .ln,#tmap .ln{position:absolute;left:0;right:0;top:11px;height:8px;border-radius:4px;background:var(--c);box-shadow:0 0 0 3px #fff}
-#smap .dot,#amap .dot,#tmap .dot{position:absolute;top:5px;width:14px;height:14px;margin-left:-10px;border-radius:50%;background:#fff;border:3px solid var(--c)}#smap .dot.on,#amap .dot.on,#tmap .dot.on{background:var(--c);border-color:#fff}
-#smap .me,#amap .me,#tmap .me{position:absolute;top:-9px;margin-left:-17px;font-style:normal;font-size:26px;line-height:34px;width:34px;height:34px;text-align:center;background:#fff;border-radius:50%;box-shadow:0 2px 0 #0004;transition:left .3s linear}
-@media (orientation:portrait){#smap,#amap{top:166px;width:74vw}#tmap{top:128px!important;width:58vw!important}}
-#amap{width:min(46vw,460px)}#amap .dot.sm{top:9px;width:6px;height:6px;margin-left:-5px;border-width:2px}
+#smap,:is(#amap,#omap),#tmap{position:fixed;top:22px;left:50%;transform:translateX(-50%);width:min(40vw,400px);height:30px;z-index:4;--c:#da291c}
+#smap .ln,:is(#amap,#omap) .ln,#tmap .ln{position:absolute;left:0;right:0;top:11px;height:8px;border-radius:4px;background:var(--c);box-shadow:0 0 0 3px #fff}
+#smap .dot,:is(#amap,#omap) .dot,#tmap .dot{position:absolute;top:5px;width:14px;height:14px;margin-left:-10px;border-radius:50%;background:#fff;border:3px solid var(--c)}#smap .dot.on,:is(#amap,#omap) .dot.on,#tmap .dot.on{background:var(--c);border-color:#fff}
+#smap .me,:is(#amap,#omap) .me,#tmap .me{position:absolute;top:-9px;margin-left:-17px;font-style:normal;font-size:26px;line-height:34px;width:34px;height:34px;text-align:center;background:#fff;border-radius:50%;box-shadow:0 2px 0 #0004;transition:left .3s linear}
+@media (orientation:portrait){#smap,:is(#amap,#omap){top:166px;width:74vw}#tmap{top:128px!important;width:58vw!important}}
+:is(#amap,#omap){width:min(46vw,460px)}:is(#amap,#omap) .dot.sm{top:9px;width:6px;height:6px;margin-left:-5px;border-width:2px}
 #spick{position:fixed;inset:0;z-index:6;background:#0d1b44cc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 #spick h2{margin:0;color:#fff;font-size:clamp(28px,6vw,44px)}#spick div{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;max-width:560px}
 #spick button{width:clamp(110px,22vw,150px);height:clamp(110px,22vw,150px);border-radius:50%;border:8px solid #fff;color:#fff;font:inherit;font-weight:800;font-size:clamp(22px,4.4vw,30px);box-shadow:0 8px 0 #0005}
@@ -109,9 +110,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 #grain{position:fixed;left:-25%;top:-25%;width:150%;height:150%;pointer-events:none;z-index:1;opacity:.055;mix-blend-mode:overlay;animation:grn .6s steps(5) infinite}
 @keyframes grn{0%{transform:translate(0,0)}20%{transform:translate(-6%,4%)}40%{transform:translate(5%,-7%)}60%{transform:translate(-3%,-4%)}80%{transform:translate(7%,6%)}100%{transform:translate(0,0)}}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9}
-#tbig,#tbig2,#tbig3{background:rgba(255,255,255,.68);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.65);box-shadow:0 10px 30px rgba(0,0,0,.26)}
+#tbig,:is(#tbig2,#tbig4),#tbig3{background:rgba(255,255,255,.68);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.65);box-shadow:0 10px 30px rgba(0,0,0,.26)}
 #msg{background:rgba(24,30,58,.56);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.2)}
-#stars,#snext,#anext{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4)}
+#stars,#snext,:is(#anext,#onext){background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4)}
 .card{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
 @media (orientation:landscape){#tbig3{top:auto;bottom:14px;max-width:calc(100% - 310px)}#tbig3 b{white-space:normal}}
 #offl{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:8;padding:6px 14px;border-radius:16px;background:rgba(20,26,54,.72);color:#fff;font-size:14px;font-weight:600;pointer-events:none;transition:opacity .6s}
@@ -149,9 +150,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 @media (orientation:portrait){#lset,#vset,#tset{min-height:46px;font-size:16px;padding:0 14px}#mrow{gap:8px}#menu{overflow-y:auto}}
 #vpanel.empty p{display:block!important}
 /* Fast Train captions: the same slim strip as the Car Ride, under the route strip */
-#tbig2{top:66px!important;gap:8px;padding:5px 16px 5px 10px;border-radius:22px;max-width:calc(100% - 300px);box-shadow:0 4px 12px #0004}
-#tbig2 span{font-size:28px!important}#tbig2 b{font-size:clamp(15px,2.6vw,21px)!important;line-height:1.1}#tbig2 .num{width:32px;height:32px;font-size:22px;line-height:32px}
-@media (orientation:portrait){#tbig2{top:214px!important;max-width:calc(100% - 24px)}#tbig{top:192px!important}#smap,#amap{width:74vw!important}#tmap{top:142px!important}}
+:is(#tbig2,#tbig4){top:66px!important;gap:8px;padding:5px 16px 5px 10px;border-radius:22px;max-width:calc(100% - 300px);box-shadow:0 4px 12px #0004}
+:is(#tbig2,#tbig4) span{font-size:28px!important}:is(#tbig2,#tbig4) b{font-size:clamp(15px,2.6vw,21px)!important;line-height:1.1}:is(#tbig2,#tbig4) .num{width:32px;height:32px;font-size:22px;line-height:32px}
+@media (orientation:portrait){:is(#tbig2,#tbig4){top:214px!important;max-width:calc(100% - 24px)}#tbig{top:192px!important}#smap,:is(#amap,#omap){width:74vw!important}#tmap{top:142px!important}}
 #msg{width:max-content;max-width:min(calc(100% - 150px),560px)}@media (orientation:portrait){#msg{max-width:calc(100% - 28px)}}
 @media (orientation:landscape) and (max-height:430px){#auto{top:165px;padding:6px 14px}}
 /* ---- second round of fixes ---- */
@@ -177,6 +178,15 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 #tdone span{font-size:clamp(60px,18vh,120px);line-height:1}#tdone h2{margin:0;font-size:clamp(36px,9vw,64px)}#tdone p{margin:0 0 18px;font-size:clamp(22px,5vw,34px);font-weight:800}
 #tmore{border:2px solid #fff6;background:#ffffff18;color:#fffc;font:inherit;font-weight:700;font-size:15px;padding:10px 18px;border-radius:20px}
 #tmore i{position:absolute;left:0;top:0;bottom:0;width:0;background:#ffffff40}#tmore.h i{width:100%;transition:width 3s linear}
+
+/* Old-Time Train */
+.card.o{border-bottom:8px solid #7a4a22}
+#obell{left:108px;bottom:22px;background:#ffe9a8}#owalk{left:14px;bottom:118px;background:#bfe6ff}
+#oprev,#onxt{bottom:22px;width:96px;height:96px;font-size:48px;background:#fff;left:50%}#oprev{margin-left:-110px}#onxt{margin-left:14px}
+#ocar{position:fixed;top:112px;left:50%;transform:translateX(-50%);z-index:4;padding:6px 16px;border-radius:16px;background:rgba(255,255,255,.9);font-weight:800;font-size:18px;box-shadow:0 3px 0 #0003;white-space:nowrap}
+#hOt.walk #odash,#hOt.walk #ohorn,#hOt.walk #obell{display:none}#hOt.walk #owalk{bottom:22px}
+@media (orientation:landscape) and (max-height:430px){#obell{left:92px;width:70px;height:70px;font-size:32px}#ohorn{width:70px;height:70px;font-size:32px}#owalk{bottom:102px;width:70px;height:70px;font-size:32px}#oprev,#onxt{width:78px;height:78px;font-size:38px;bottom:10px}#oprev{margin-left:-90px}#onxt{margin-left:12px}#ocar{top:104px;font-size:15px;padding:4px 12px}#hOt.walk #owalk{bottom:14px}}
+@media (orientation:portrait){#ocar{top:262px}#oprev,#onxt{bottom:120px}}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="tmr" class="hide">⏳ <b>5</b></div><div id="tbar" class="hide"><i></i></div>
@@ -194,12 +204,13 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
     <button class="card t" data-m="train"><span class="e">🚆</span><div><b>Drive the Train</b><span>To Stoughton or Providence</span></div></button>
     <button class="card f" data-m="fly"><span class="e">✈️</span><div><b>Fly the Plane</b><span>Take off from Logan Airport</span></div></button>
     <button class="card a" data-m="acela"><span class="e">🚄</span><div><b>Fast Train</b><span>Acela: Boston to Washington, D.C.</span></div></button>
+    <button class="card o" data-m="steam"><span class="e">🚂</span><div><b>Old-Time Train</b><span>Steam train to Cleveland. Walk through the cars!</span></div></button>
     <button class="card s" data-m="subway"><span class="e">🚇</span><div><b>Subway</b><span>Red, Orange, Blue or Green Line</span></div></button>
     <button class="card u" data-m="tunnel"><span class="e">🚐</span><div><b>Car Ride</b><span>Buckle up! Stoughton to Boston</span></div></button>
     <button class="card m" data-m="model"><span class="e">🚂</span><div><b>Model Trains</b><span>Draw your own track</span></div></button>
   </div>
   <div id="mrow"><button id="lset" aria-label="Lesson">📚 Lesson</button><button id="vset" aria-label="Voice">🗣️<span class="l"> Voice</span></button><button id="tset" aria-label="Play timer">⏱️ Play timer: Off</button></div>
-  <div id="turn">📱 Turn the phone sideways for a bigger view</div><div id="ver">v27</div>
+  <div id="turn">📱 Turn the phone sideways for a bigger view</div><div id="ver">v28</div>
 </div>
 
 <div id="hud" class="hide">
@@ -274,6 +285,19 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
     <div id="tbig2" style="opacity:0"></div>
     <div class="lever" id="levA"><i class="a">🐇</i><i class="b">🛑</i><div class="knob">🚄</div></div>
   </div>
+  <div id="hOt" class="hide">
+    <button class="big" id="ohorn" aria-label="Whistle">📯</button>
+    <button class="big" id="obell" aria-label="Bell">🔔</button>
+    <button class="big" id="owalk" aria-label="Walk through the train">🚶</button>
+    <button class="big hide" id="oprev" aria-label="Walk toward the engine">⬅️</button>
+    <button class="big hide" id="onxt" aria-label="Walk toward the back">➡️</button>
+    <div id="ocar" class="hide"></div>
+    <div id="odash"><b id="ospd">0</b><span>MPH</span></div>
+    <div id="onext" class="pill">Next: Worcester</div>
+    <div id="omap"></div>
+    <div id="tbig4" style="opacity:0"></div>
+    <div class="lever" id="levO"><i class="a">🐇</i><i class="b">🛑</i><div class="knob">🚂</div></div>
+  </div>
   <div id="hSub" class="hide">
     <button class="big" id="shorn" aria-label="Horn">📯</button>
     <div id="sline" class="pill">Red Line</div>
@@ -342,6 +366,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 <script src="tunnel.js"></script>
 <script src="acela.js"></script>
 <script src="subway.js"></script>
+<script src="steam.js"></script>
+<script src="steam_world.js"></script>
+<script src="steam_cars.js"></script>
 <script src="main.js"></script>
 <script src="learn.js"></script>
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>{const sw=navigator.serviceWorker;
