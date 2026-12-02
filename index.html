@@ -187,6 +187,11 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 #hOt.walk #odash,#hOt.walk #ohorn,#hOt.walk #obell{display:none}#hOt.walk #owalk{bottom:22px}
 @media (orientation:landscape) and (max-height:430px){#obell{left:92px;width:70px;height:70px;font-size:32px}#ohorn{width:70px;height:70px;font-size:32px}#owalk{bottom:102px;width:70px;height:70px;font-size:32px}#oprev,#onxt{width:78px;height:78px;font-size:38px;bottom:10px}#oprev{margin-left:-90px}#onxt{margin-left:12px}#ocar{top:104px;font-size:15px;padding:4px 12px}#hOt.walk #owalk{bottom:14px}}
 @media (orientation:portrait){#ocar{top:262px}#oprev,#onxt{bottom:120px}#oprev{margin-left:-152px}#onxt{margin-left:-48px}#obell{left:14px;bottom:118px}#owalk{bottom:214px}#hOt.walk #owalk{bottom:22px}}
+/* home screen with seven cards: centre when there is room, scroll from the top when there is not */
+#menu{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch}#menu>:first-child{margin-top:auto}#menu>:last-child{margin-bottom:auto}
+@media (orientation:portrait){#menu{gap:10px;padding:12px}#cards{gap:9px}.card{min-height:70px;padding-top:6px;padding-bottom:6px}.card .e{font-size:38px}.card b{font-size:20px}}
+@media (orientation:landscape) and (max-height:430px){#menu{gap:8px;padding:8px 12px 12px}#cards{gap:8px}.card{min-height:78px;padding:6px}.card .e{font-size:30px}.card b{font-size:17px}.card span{font-size:11px;line-height:1.15}#menu h1{font-size:28px;margin:0}}
+#load{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:#0d1b44cc;color:#fff;font-size:26px;font-weight:800;text-align:center;padding:20px}#load.on{display:flex}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="tmr" class="hide">⏳ <b>5</b></div><div id="tbar" class="hide"><i></i></div>
@@ -204,7 +209,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
     <button class="card t" data-m="train"><span class="e">🚆</span><div><b>Drive the Train</b><span>To Stoughton or Providence</span></div></button>
     <button class="card f" data-m="fly"><span class="e">✈️</span><div><b>Fly the Plane</b><span>Take off from Logan Airport</span></div></button>
     <button class="card a" data-m="acela"><span class="e">🚄</span><div><b>Fast Train</b><span>Acela: Boston to Washington, D.C.</span></div></button>
-    <button class="card o" data-m="steam"><span class="e">🚂</span><div><b>Old-Time Train</b><span>Steam train to Cleveland. Walk through the cars!</span></div></button>
+    <button class="card o" data-m="steam"><span class="e">🚂</span><div><b>Old-Time Train</b><span>Steam train to Cleveland</span></div></button>
     <button class="card s" data-m="subway"><span class="e">🚇</span><div><b>Subway</b><span>Red, Orange, Blue or Green Line</span></div></button>
     <button class="card u" data-m="tunnel"><span class="e">🚐</span><div><b>Car Ride</b><span>Buckle up! Stoughton to Boston</span></div></button>
     <button class="card m" data-m="model"><span class="e">🚂</span><div><b>Model Trains</b><span>Draw your own track</span></div></button>
@@ -285,6 +290,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
     <div id="tbig2" style="opacity:0"></div>
     <div class="lever" id="levA"><i class="a">🐇</i><i class="b">🛑</i><div class="knob">🚄</div></div>
   </div>
+  <div id="load">🚂 Getting the train ready…</div>
   <div id="hOt" class="hide">
     <button class="big" id="ohorn" aria-label="Whistle">📯</button>
     <button class="big" id="obell" aria-label="Bell">🔔</button>

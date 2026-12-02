@@ -19,7 +19,7 @@ function setMode(m){if(cam.view&&cam.view.enabled)cam.clearViewOffset();try{msg.
 }
 /* phones: go full screen and turn the game sideways, even when the phone or the app showing it will not rotate */
 /* No browser full-screen call: it pops a "site is now full screen" notice on phones. The home-screen app is already full screen. */
-document.querySelectorAll('.card').forEach(b=>b.onclick=()=>{audioInit();setMode(b.dataset.m);});
+document.querySelectorAll('.card').forEach(b=>b.onclick=()=>{audioInit();const m=b.dataset.m;/* the old-time train takes a few seconds to build the first time: say so, then build */if(m==='steam'&&!oldt){$('load').classList.add('on');setTimeout(()=>{try{setMode(m);}finally{$('load').classList.remove('on');}},80);}else setMode(m);});
 ['orientationchange','fullscreenchange'].forEach(ev=>addEventListener(ev,()=>{resize();setTimeout(resize,250);setTimeout(resize,800);}));if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',()=>{setTimeout(resize,250);});if(window.visualViewport)visualViewport.addEventListener('resize',()=>resize());
 $('home').onclick=()=>setMode('menu');
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊';if(master)master.gain.value=muted?0:.8;if(muted)try{speechSynthesis.cancel();}catch(e){}};
