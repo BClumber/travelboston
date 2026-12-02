@@ -1,7 +1,7 @@
 /* Travel Boston offline cache.
    Everything the game needs is saved on the device the first time it opens.
    With a signal it fetches fresh files (so updates show up); with no signal, or a slow one, it plays from the saved copy. */
-const C='travelboston-v31';
+const C='travelboston-v31b';
 const FILES=['./','index.html','three.min.js','core.js','world.js','aircraft.js','places.js','region.js','life.js','train.js','fly.js','model.js','tunnel.js','acela.js','subway.js','theatre.js','steam.js','steam_world.js','steam_cars.js','main.js','learn.js','vox/index.js',
  'manifest.webmanifest','baloo-600.woff2','baloo-800.woff2','icon-180.png','icon-192.png','icon-512.png','icon-maskable.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(FILES.map(f=>fetch(f,{cache:'reload'}).then(r=>{if(!r.ok)throw 0;return c.put(f,r);})))));});
@@ -10,7 +10,7 @@ const saved=req=>caches.match(req,{ignoreSearch:true}).then(m=>m||(req.mode==='n
 /* Recorded voice lines (vox/*.mp3, ~600 small files) are not in the install list, so installing stays quick and safe.
    Each is saved the first time it plays, and the game also saves them all quietly in the background (rvWarm in core.js).
    A saved line plays straight from the device (no waiting on a slow signal); a new release clears them with the old cache. */
-const voxMp3=u=>/\/vox\/[0-9a-f]+\.mp3$/.test(u.pathname);
+const voxMp3=u=>/\/vox\/([0-9a-f]+\.mp3|pack\d+\.bin)$/.test(u.pathname);
 self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||new URL(q.url).origin!==location.origin)return;
   if(voxMp3(new URL(q.url))){e.respondWith(caches.match(q,{ignoreSearch:true}).then(m=>m||fetch(q).then(r=>{if(r&&r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(q,cp));}return r;})));return;}
   e.respondWith(new Promise(done=>{let fin=false;const use=r=>{if(!fin&&r){fin=true;done(r);}};

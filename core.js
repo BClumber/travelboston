@@ -225,8 +225,12 @@ function rvHave(){return !!(window.RVOX&&typeof RVOX==='object'&&Object.keys(RVO
 function rvSet(phone){RV.phone=!!phone;try{localStorage.setItem('tb_rvoice',phone?'phone':'rec');}catch(e){}}
 function rvStop(){RV.seq++;if(RV.src){try{RV.src.stop();}catch(e){}RV.src=null;}}
 /* fetch + decode, keeping the last 40 lines decoded */
+/* recordings live in a few bundle files (vox/packN.bin); each line is a slice of one bundle */
+const RVPK=new Map();
+function rvPack(p){let q=RVPK.get(p);if(!q){q=fetch('vox/'+p).then(r=>{if(!r.ok)throw new Error('vox '+r.status);return r.arrayBuffer();});q.catch(()=>RVPK.delete(p));RVPK.set(p,q);}return q;}
+function rvBytes(f){const e=Object.values(RVOX).find(x=>x.f===f);if(e&&e.p)return rvPack(e.p).then(ab=>ab.slice(e.o,e.o+e.l));return fetch('vox/'+f).then(r=>{if(!r.ok)throw new Error('vox '+r.status);return r.arrayBuffer();});}
 function rvGet(f){let p=RV.buf.get(f);if(p){RV.buf.delete(f);RV.buf.set(f,p);return p;}
-  p=fetch('vox/'+f).then(r=>{if(!r.ok)throw new Error('vox '+r.status);return r.arrayBuffer();})
+  p=rvBytes(f)
     .then(ab=>new Promise((res,rej)=>{const q=AC.decodeAudioData(ab,res,rej);if(q&&q.then)q.then(res,rej);}));
   p.catch(()=>RV.buf.delete(f));RV.buf.set(f,p);if(RV.buf.size>40)RV.buf.delete(RV.buf.keys().next().value);return p;}
 /* a new line cuts off the one playing (as speechSynthesis.cancel() did), so stopping speech anywhere stops a recording too */
@@ -251,7 +255,7 @@ addEventListener('load',()=>{if(!window.speechSynthesis&&typeof setMode==='funct
 /* offline: once the game is installed (service worker running) and the signal is not on data saver, quietly save every
    recording, one at a time, so the voice works with no signal. Each one is also saved the first time it plays. */
 function rvWarm(){try{const sw=navigator.serviceWorker,c=navigator.connection;if(!rvHave()||!window.caches||!sw||!sw.controller)return;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;
-  const fs=[...new Set(Object.values(RVOX).map(e=>e.f))];let i=0;
+  const fs=[...new Set(Object.values(RVOX).map(e=>e.p||e.f))];let i=0;
   const next=()=>{if(i>=fs.length)return;const f='vox/'+fs[i++];caches.match(f,{ignoreSearch:true}).then(m=>m?next():fetch(f).then(r=>{if(r.ok)setTimeout(next,120);},()=>{}));};next();}catch(e){}}
 
 /* ---------- UI bits ---------- */
