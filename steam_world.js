@@ -83,7 +83,7 @@ function otBuildWorld(s){
   const lakeFrom=9350,shore=d=>262-216*(ss(9790,9900,d)*(1-ss(10640,10760,d))+ss(11140,11260,d)*(1-ss(11840,11940,d)));
   /* The caption fires 90 before a sight. The outside camera rides ahead of the engine and looks back, so a sight comes into view as the
      engine passes it: each sight is built a little early (more for far-off ones) so it is on screen while its caption is up. */
-  const sightD=q=>q[0]-(q[1]===0?0:q[1]>0?30+Math.max(0,q[1]-20)*.42:45);
+  const sightD=q=>q[0]-(q[1]===0?0:q[1]>0?30-Math.max(0,q[1]-20)*.5:45);
   const NIA=sightD(OTSIGHT.filter(q=>q[2]==='niagara')[0]),flatK=(d,o)=>o>0?1-ss(NIA-260,NIA-180,d)*(1-ss(NIA+180,NIA+260,d)):1;
   const gy=(d,o)=>{if(d>TUN[0]&&d<TUN[1])return tunH(d,o);const A=ampAt(d),e=Math.abs(o)-120;return hillB(d,o)+(e>0&&A>0?flatK(d,o)*A*Math.pow(e/780,.8)*(.3+1.4*nzB(d,o)):0);};
   const zcol={city:'#8b877f',town:'#6a9647',woods:'#4b7836',farm:'#7ea348',hills:'#4f7a3c',tunnel:'#4f7a3c',canal:'#5f8f42',lake:'#6a9647',mill:'#6b635c'},fieldC=['#d9b84a','#7fae45','#4f8a3a','#8a6a45','#b7c95a','#6aa04a'];
