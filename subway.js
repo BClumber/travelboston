@@ -146,12 +146,11 @@ function updSubway(dt){
   let vt=A.done?0:levS.v*(L.tram?26:33);
   if(!A.done){const rem=S-A.d;if(A.dwell<=0)vt=Math.min(vt,Math.sqrt(Math.max(0,2*3.2*(rem-.3)))+.5);
     if(A.dwell<=0&&(rem<1&&A.v<1&&levS.v>.02||rem<=.3)){A.v=0;A.d=Math.min(A.d,S);const nm=L.stops[A.next][0];
-      if(A.next===n-1){A.done=true;levS.set(0);addStar(3);sBig('🎉','Yay! Last stop!',7400);say('Yay! '+nm+'. Last stop. Great driving!');snd.fanfare();confetti();const id=++A.fid;setTimeout(()=>{if(mode==='subway'&&A.done)confetti();},1800);/* the secret: the Orange and Green lines run through the Theater District, so the last stop hides a golden ticket to the show */
-        const secret=typeof nutEnter==='function'&&/Orange|Green/.test(sub.L.name);
-        if(secret)setTimeout(()=>{if(mode==='subway'&&A.done&&A.fid===id){$('sticket').classList.remove('hide');sBig('🎟️','A secret golden ticket! Tap it!',9000);say('Look! A secret golden ticket. Tap it to go to the theater.');snd.chime();}},3600);
-        setTimeout(()=>{if(mode==='subway'&&A.done&&A.fid===id){$('sticket').classList.add('hide');setMode('menu');}},secret?19000:7500);}
-      else{A.dwell=5.5;addStar(1);snd.chime();sBig('<i class="num">'+(A.next+1)+'</i>',nm,4600);say(nm+'. Stop number '+(A.next+1)+'. Doors open.');}}}
-  if(A.dwell>0){A.dwell-=dt;vt=0;if(A.dwell<=0){A.depT=performance.now();A.next++;const nm=L.stops[A.next][0],lf=n-A.next;$('snext').textContent='Next: '+nm;say('Doors closing. Next stop, '+nm+'. '+(lf===1?'One more stop to go.':lf+' more stops to go.'));sBig('🚪','Next stop: '+nm,3400);}}
+      if(A.next===n-1){A.done=true;levS.set(0);addStar(3);sBig('🎉','Yay! Last stop!',7400);say('Yay! '+nm+'. Last stop. Great driving!');snd.fanfare();confetti();const id=++A.fid;setTimeout(()=>{if(mode==='subway'&&A.done)confetti();},1800);setTimeout(()=>{if(mode==='subway'&&A.done&&A.fid===id)setMode('menu');},7500);}
+      else{A.dwell=5.5;addStar(1);snd.chime();sBig('<i class="num">'+(A.next+1)+'</i>',nm,4600);say(nm+'. Stop number '+(A.next+1)+'. Doors open.');
+        /* the secret: Boylston (Green Line) and Chinatown (Orange Line) are the stops for Boston's Theater District, so a golden ticket waits there */
+        if(typeof nutEnter==='function'&&(nm==='Boylston'||nm==='Chinatown')){A.dwell=14;const id=A.fid;setTimeout(()=>{if(mode==='subway'&&A.fid===id&&A.dwell>0){$('sticket').classList.remove('hide');sBig('🎟️','The Theater District! A golden ticket!',8000);say('This is the Theater District. Look! A secret golden ticket. Tap it to go see a show.');}},2600);}}}}
+  if(A.dwell>0){A.dwell-=dt;vt=0;if(A.dwell<=0){$('sticket').classList.add('hide');A.depT=performance.now();A.next++;const nm=L.stops[A.next][0],lf=n-A.next;$('snext').textContent='Next: '+nm;say('Doors closing. Next stop, '+nm+'. '+(lf===1?'One more stop to go.':lf+' more stops to go.'));sBig('🚪','Next stop: '+nm,3400);}}
   A.v+=clamp(vt-A.v,-7*dt,2.4*dt);if(A.v<.02&&vt===0)A.v=0;const d0=A.d;A.d+=A.v*dt;
   sub.mine.place(sbP,A.d,1,.62);
   sub.od-=17*dt;if(sub.od<A.d-260)sub.od=A.d+700+Math.random()*500;if(sub.od>sbStop(n-1)+40)sub.od=sbStop(n-1)+40;sub.oth.place((d,o)=>sbP(d,STB),sub.od,-1,.62);

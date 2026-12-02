@@ -70,7 +70,7 @@ setInterval(()=>{if(document.hidden)return;if(QZ.open&&!QZ.lock&&(mode==='menu'|
 /* ---------- voice picker: lists the device's English voices, best first ---------- */
 (function(){const P=$('vpanel'),O=$('vopts');if(!P)return;
   const draw=()=>{voxLoad();const L=VOX.list.slice(0,14),cur=VOX.pick&&VOX.pick.voiceURI;
-    P.classList.toggle('empty',!L.length);if(!L.length){O.innerHTML='';$('vnote').textContent=window.speechSynthesis?'This device did not list any voices yet. Close this, wait a moment and try again.':'This device has no built-in speech.';return;}
+    P.classList.toggle('empty',!L.length);if(!L.length){O.innerHTML='';if(window.speechSynthesis)$('vnote').textContent='This device did not list any voices yet. Close this, wait a moment and try again.';else $('vnote').innerHTML='The voice cannot talk inside this app window. Open the game in Chrome to hear it.<br><a class="vopen" href="https://bclumber.github.io/travelboston/" target="_blank" rel="noopener">Open in Chrome</a>';return;}
     $('vnote').textContent='Tap a voice to hear it. The one you tap last is saved. Better voices can be downloaded in the phone\'s own speech settings.';
     O.innerHTML='<button data-u=""'+(VOX.saved?'':' class="on"')+'>⭐ Best one (automatic)<small>'+L[0].v.name+'</small></button>'+L.map((q,i)=>'<button data-u="'+q.v.voiceURI.replace(/"/g,'&quot;')+'"'+(VOX.saved&&q.v.voiceURI===cur?' class="on"':'')+'>'+q.v.name+'<small>'+q.v.lang+(/premium|enhanced|natural|neural|siri/i.test(q.v.name)?' · higher quality':'')+'</small></button>').join('');};
   $('vset').onclick=()=>{audioInit();draw();P.classList.remove('hide');};$('vclose').onclick=()=>P.classList.add('hide');

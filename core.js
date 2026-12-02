@@ -263,3 +263,6 @@ function batchStatic(root,dyn,cell){
     g.setIndex(b.n>65535?new THREE.Uint32BufferAttribute(b.I,1):new THREE.Uint16BufferAttribute(b.I,1));g.computeBoundingSphere();g.computeBoundingBox();const m=new THREE.Mesh(g,b.m);m.castShadow=b.cast;m.receiveShadow=b.recv;m.matrixAutoUpdate=false;m.userData.batched=true;root.add(m);});
   return {merged:kill.length,into:B.size};
 }
+
+/* inside some app windows (like the Claude app's viewer) there is no speech at all: offer the real site, where the phone's voice works */
+if(!window.speechSynthesis){const e=document.getElementById('novox');if(e)e.classList.add('on');}
