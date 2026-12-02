@@ -156,13 +156,13 @@ function otcLoco(){
   otcCy(.035,.035,.42,G('#d6eeff'),.5,3.2,-5.6,g,6);otcCy(.038,.038,.2,G('#2b7bd6'),.5,3.09,-5.6,g,6);[2.98,3.42].forEach(y=>otcCy(.05,.05,.04,Me(BRS),.5,y,-5.6,g,6));
   box(.015,.015,1.5,I('#d8c48a'),-.9,4.18,-6.2,g);box(.015,.25,.015,I('#d8c48a'),-.9,4.06,-5.85,g);otcSp(.04,I('#c5221f'),-.9,3.93,-5.85,g,0,0,0,6,5);
   const en=otcMan(g,-1.08,CF,-6.45,0,{sit:.63,shirt:'#4a6fa8',pants:'#3a5a8f',hat:'stripe',hair:'#6b5a48',aR:[-1.1,-.3,0],aL:[-.9,-.5,0],glove:'#c9a36a'});box(.33,.09,.29,I('#c5221f'),0,en.userData.hip+.585,0,en);otcRb(.17,.17,.02,I('#c5221f'),0,en.userData.hip+.5,.135,en,0,0,PI/4);
-  const fm=otcMan(g,.82,CF,-6.55,-.75,{shirt:'#7a4a2e',pants:'#3b4252',hat:'cap',hatC:'#3b3b3f',aR:[-.9,-.4,0],aL:[-.7,-.6,0],glove:'#8a6b45'});otcRb(.04,.04,1.15,I('#8a6a45'),-.03,.98,.5,fm,.22,0,0);box(.26,.03,.32,I('#9a9da3'),-.03,.86,1.12,fm);[[-.06,.92,1.1],[.03,.93,1.18],[-.02,.95,1.05]].forEach(q=>{const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.06,0),I('#0c0c0e'));m.position.set(q[0],q[1],q[2]);fm.add(m);});
+  const fm=otcMan(g,.82,CF,-6.55,-.75,{shirt:'#7a4a2e',pants:'#3b4252',hat:'cap',hatC:'#3b3b3f',aR:[-.9,-.4,0],aL:[-.7,-.6,0],glove:'#8a6b45'});otcRb(.04,.04,1.15,I('#8a6a45'),-.03,.98,.5,fm,.22,0,0);box(.34,.03,.4,I('#b4b8bf'),-.03,.86,1.12,fm);[[-.1,.95,1.04],[.06,.95,1.06],[-.02,.96,1.2],[-.11,.94,1.24],[.07,.94,1.25],[-.02,1.05,1.12]].forEach(q=>{const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.085,0),I('#0c0c0e'));m.position.set(q[0],q[1],q[2]);fm.add(m);});
   otcFin(g);let ba=0;
   return {id:'loco',name:'Steam engine',e:'🚂',g,len:16,stack:[0,4.9,5.7],eye:[-1.2,3.45,-5.45],
     stops:[{p:[0,3.15,-7.95],look:[0,2.8,-5.6],e:'🔥',t:'The hot fire',say:'The fire is hot and orange. Fire heats the water. Hot water makes steam. Steam pushes the wheels!'},
       {p:[0,3.3,-6.9],look:[0,3.72,-5.6],e:'⏲️',t:'Three round gauges',say:'Count the round gauges. One, two, three. The needle shows how strong the steam is.'},
-      {p:[.1,3.25,-5.85],look:[-1.1,3.15,-6.5],e:'🧑‍✈️',t:'The engineer drives',say:'The engineer drives the train. He has a striped cap and a red bandana.'},
-      {p:[-.35,3.15,-5.9],look:[.85,2.95,-6.6],e:'⛏️',t:'The fireman shovels coal',say:'The fireman shovels black coal into the fire. Scoop, scoop, scoop!'}],
+      {p:[.25,3.3,-5.85],look:[-1.1,3.4,-6.5],e:'🧑‍✈️',t:'The engineer drives',say:'The engineer drives the train. He has a striped cap and a red bandana.'},
+      {p:[-.5,3.5,-8.3],look:[.3,2.9,-6],e:'⛏️',t:'The fireman shovels coal',say:'The fireman shovels black coal into the fire. Scoop, scoop, scoop!'}],
     upd(dt,t,v,d){const th=d/R;for(let i=0;i<3;i++)ax[i].rotation.x=th;
       for(let i=0;i<2;i++){const q=rods[i],a=th+(q.s<0?PI/2:0),py=-CR*Math.sin(a),pz=CR*Math.cos(a);q.sr.position.y=AY+py;q.sr.position.z=-.55+pz;q.mr.position.y=AY+py;q.mr.position.z=-.55+pz;q.mr.rotation.x=Math.asin(py/LM);q.ch.position.z=-.55+pz+Math.sqrt(LM*LM-py*py);}
       ba+=((v>.3&&v<11?1:0)-ba)*Math.min(1,dt*1.5);bell.rotation.x=Math.sin(t*5.2)*.55*ba;
@@ -177,13 +177,13 @@ function otcTender(){const g=new THREE.Group(),X=otcX,I=otcI,K='#121316',K2='#25
   box(2.74,1.3,.04,I('#2a2c30'),0,2.6,2.92,g);box(1,.6,.05,I('#08080a'),0,2.22,2.94,g);[2.62,2.82,3.02].forEach(y=>box(1.1,.16,.05,I('#5b4630'),0,y,2.95,g));
   for(let i=0;i<7;i++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.1+otcR()*.06,0),I('#0c0c0e'));m.position.set((otcR()-.5)*.8,1.98+(i<3?.12:0),3+otcR()*.25);g.add(m);}
   otcTxt(g,'COAL',.8,.24,'#ffffff',0,3.02,2.99,0,{bg:'#5b4630'});
-  box(.72,1,.3,I('#2f3b4a'),.95,2.45,3.08,g);otcTxt(g,'WATER',.62,.2,'#ffffff',.95,2.78,3.235,0,{bg:'#1d5fae'});{const t=new THREE.Mesh(new THREE.TorusGeometry(.12,.025,5,12),I('#2b7bd6'));t.position.set(.95,2.4,3.26);g.add(t);box(.04,.04,.06,I('#9a9da3'),.95,2.4,3.25,g);}
-  otcCy(.17,.13,.3,I('#8d9299'),-.95,2.08,3.35,g,10);otcCy(.15,.15,.02,I('#2b7bd6'),-.95,2.22,3.35,g,10);
+  box(.78,1.3,.3,I('#2f3b4a'),.98,2.6,3.08,g);otcTxt(g,'WATER',.66,.22,'#ffffff',.98,3.06,3.235,0,{bg:'#1d5fae'});box(.62,.56,.02,I('#aeb4bd'),.98,2.62,3.235,g);box(.54,.48,.02,otcG('#2b8be0'),.98,2.62,3.245,g);[[2.74,-.06],[2.6,.07],[2.46,-.04]].forEach(q=>box(.3,.035,.02,otcG('#a9dcff'),.98+q[1],q[0],3.25,g));{const t=new THREE.Mesh(new THREE.TorusGeometry(.09,.022,5,12),I('#d42a22'));t.position.set(.98,2.2,3.27);g.add(t);box(.04,.04,.1,I('#9a9da3'),.98,2.2,3.26,g);box(.05,.05,.2,I('#9a9da3'),.98,2.12,3.32,g);}
+  otcCy(.19,.15,.3,I('#aeb4bd'),.98,2.08,3.5,g,10);otcCy(.17,.17,.02,otcG('#2b8be0'),.98,2.225,3.5,g,10);
   box(1.6,.05,.95,I('#55575c'),0,1.9,4.6,g);
   otcCy(.42,.42,.14,X(K2),0,3.3,-2.9,g,12);box(.3,.05,.05,X('#8d9299'),0,3.4,-2.9,g);otcCy(.1,.1,.1,otcG('#ff3b2f'),-1.1,2.9,-4.22,g,8,'z');
   otcTruck(g,2.5,.45,1.7);otcTruck(g,-2.5,.45,1.7);box(.24,.24,.7,X(K2),0,.8,-4.3,g);box(.24,.24,.5,X(K2),0,.8,4.3,g);
   otcFin(g);
-  return {id:'tender',name:'Coal tender',e:'🪨',g,len:9,stops:[{p:[0,3.15,4.55],look:[.1,2.95,2.9],e:'🪨',t:'Coal and water',say:'Black coal for the fire. Blue water to make steam. The engine is hungry and thirsty!'}],upd(){}};}
+  return {id:'tender',name:'Coal tender',e:'🪨',g,len:9,stops:[{p:[.4,3.5,5.2],look:[.5,3.1,2.95],e:'🪨',t:'Coal and water',say:'Black coal for the fire. Blue water to make steam. The engine is hungry and thirsty!'}],upd(){}};}
 /* ================= the mail car ================= */
 function otcTrunk(g,x,y,z,w,h,d,c){const I=otcI;box(w,h,d,I(c),x,y+h/2,z,g);box(w+.02,.03,d+.02,I('#2a2420'),x,y+h*.68,z,g);[-.3,.3].forEach(q=>box(w+.03,h+.02,.06,I('#5a4024'),x,y+h/2,z+q*d,g));[-1,1].forEach(a=>[-1,1].forEach(b=>[0,1].forEach(c2=>box(.07,.07,.07,otcMe('#d0a548'),x+a*w/2,y+c2*h,z+b*d/2,g))));}
 function otcCase(g,x,y,z,w,h,d,c,ry){const q=otcGr(g,x,y,z,ry||0);box(w,h,d,otcI(c),0,h/2,0,q);box(w+.01,.02,d+.01,otcI('#3a2a1c'),0,h*.5,0,q);box(.16,.03,.05,otcI('#3a2a1c'),0,h+.03,0,q);[-.3,.3].forEach(a=>box(.04,.06,d+.02,otcMe('#d0a548'),a*w,h*.5,0,q));return q;}
@@ -201,7 +201,7 @@ function otcMail(){const F=OTC.FY,I=otcI,X=otcX,Me=otcMe,PI=Math.PI,W1='#8a6a45'
   box(.55,.05,5.4,I(W1),1.1,F+.6,6.3,g);[3.7,6.3,8.9].forEach(z=>box(.5,.6,.06,I(W2),1.1,F+.3,z,g));
   [[8.6,.5,.4,.5,'#b8894f'],[7.8,.4,.3,.6,'#c79a5e'],[7.0,.5,.5,.45,'#a97a42'],[6.1,.45,.25,.7,'#c79a5e'],[5.2,.5,.42,.5,'#b8894f'],[4.3,.4,.34,.4,'#d3ab72']].forEach(q=>{box(q[1],q[2],q[3],I(q[4]),1.1,F+.625+q[2]/2,q[0],g);box(q[1]+.01,q[2]+.01,.025,I('#f3ead2'),1.1,F+.625+q[2]/2,q[0],g);box(.025,q[2]+.01,q[3]+.01,I('#f3ead2'),1.1,F+.625+q[2]/2,q[0],g);});
   /* three mail sacks by the door */
-  [[1.02,2.35,0],[1.02,1.55,.3],[.55,1.95,-.2]].forEach(q=>{otcSp(.34,I('#b7a67f'),q[0],F+.4,q[1],g,1,1.2,1);cyl(.07,.13,.2,I('#a3926b'),q[0],F+.86,q[1],g,8);box(.2,.03,.03,I('#6d5236'),q[0],F+.83,q[1],g);otcTxt(g,'U.S. MAIL',.44,.15,'#1b2a5c',q[0]-.345,F+.42,q[1],-PI/2,{bg:'#e9dfc0',sans:1});});
+  [-.9,0,.9].forEach(x=>{const z=1;otcSp(.38,I('#7f8894'),x,F+.46,z,g,1,1.2,1,8,6);cyl(.08,.16,.22,I('#6c747f'),x,F+.98,z,g,8);box(.26,.045,.045,I('#d42a22'),x,F+.93,z,g);cyl(.386,.386,.22,I('#1d4fae'),x,F+.48,z,g,10);otcTxt(g,'MAIL',.46,.17,'#ffffff',x,F+.48,z+.392,0,{bg:'#1d4fae',sans:1});});
   /* trunks, suitcases and a red bicycle */
   otcTrunk(g,-1,F,-3.6,.7,.62,1,'#7a4f2a');otcCase(g,-1,F+.64,-3.6,.5,.2,.7,'#2f6b8f');otcTrunk(g,1,F,-4.3,.7,.7,1.1,'#2f6b4a');otcTrunk(g,1,F,-5.7,.7,.55,1,'#27408b');otcCase(g,1,F+.57,-5.7,.5,.22,.74,'#b8452b');
   otcCase(g,1.05,F,-7.4,.6,.24,.9,'#8a5a2a');otcCase(g,1.05,F+.25,-7.4,.55,.2,.8,'#c7a22a');otcCase(g,1.05,F+.46,-7.4,.45,.18,.66,'#7a2d46');otcTrunk(g,-1,F,-9.2,.7,.6,1,'#5a3a22');box(.6,.5,.6,I('#c9a36a'),.98,F+.25,-9.3,g);
@@ -211,7 +211,7 @@ function otcMail(){const F=OTC.FY,I=otcI,X=otcX,Me=otcMe,PI=Math.PI,W1='#8a6a45'
   otcFin(g);
   return {id:'mail',name:'Mail car',e:'✉️',g,len:22,upd(){},stops:[
     {p:[.5,2.5,8.9],look:[-1.1,2.45,6.5],e:'✉️',t:'Sorting the letters',say:'The mail clerk sorts the letters. Each letter goes in a little square box.'},
-    {p:[-.6,2.5,3.6],look:[1.05,1.75,1.5],e:'📬',t:'Three mail bags',say:'Count the mail bags. One, two, three. The hook on the door grabs a bag as the train rushes by.'},
+    {p:[0,2.5,3.7],look:[.3,1.9,.6],e:'📬',t:'Three mail bags',say:'Count the mail bags. One, two, three. The hook on the door grabs a bag as the train rushes by.'},
     {p:[.3,2.5,-2.9],look:[-.95,1.8,-6],e:'🚲',t:'Trunks and a red bicycle',say:'Big trunks and small suitcases. And a red bicycle with two round wheels.'}]};}
 /* ================= the circus car ================= */
 const otcM4=new THREE.Matrix4();
@@ -225,7 +225,7 @@ function otcCircus(){const F=OTC.FY,I=otcI,X=otcX,G=otcG,PI=Math.PI,RD='#c5221f'
     const PC=[RD,GD,BL,'#2f9e5a',WH];for(let i=0;i<40;i++){const m=cyl(.13,0,.24,I(PC[i%5]),s*1.36,3.16,10.1-i*.52,g,3);m.scale.x=.12;}});
   for(let i=0;i<16;i++)box(.09,.02,.09,G('#ffe45c'),(otcR()-.5)*2.4,3.695,10-i*1.3+otcR()*.6,g);
   /* ringmaster, calliope and drums */
-  const rm=otcMan(g,.3,F,8.2,-.63,{shirt:RD,pants:WH,shoe:'#111111',hat:'top',hair:'#2a1a12',btn:GD,wave:'R',aL:[-.2,-.5,.1]});box(.15,.03,.02,I('#2a1a12'),0,rm.userData.hy-.035,.15,rm);box(.44,.36,.05,I(RD),0,rm.userData.hip-.16,-.11,rm);otcCy(.015,.015,.9,I(GD),.33,.5,.2,rm,5);
+  const rm=otcMan(g,-.85,F,8.3,.46,{shirt:RD,pants:WH,shoe:'#111111',hat:'top',hair:'#2a1a12',btn:GD,wave:'L',aR:[-.2,-.5,.1]});box(.15,.03,.02,I('#2a1a12'),0,rm.userData.hy-.035,.15,rm);box(.44,.36,.05,I(RD),0,rm.userData.hip-.16,-.11,rm);otcCy(.015,.015,.9,I(GD),-.33,.5,.2,rm,5);
   box(.7,.9,1.3,I(RD),1.02,F+.45,8.2,g);box(.72,.08,1.32,I(GD),1.02,F+.9,8.2,g);box(.72,.08,1.32,I(GD),1.02,F+.08,8.2,g);box(.1,.04,1.1,I(WH),.63,F+.7,8.2,g);for(let i=0;i<8;i++)otcCy(.045,.045,.3+i*.085,I(GD),1.1,F+.94+(.3+i*.085)/2,7.68+i*.15,g,8);
   otcCy(.38,.38,.3,I(RD),1.05,F+.4,9.85,g,14,'x');otcCy(.36,.36,.32,I(WH),1.05,F+.4,9.85,g,14,'x');otcCy(.39,.39,.04,I(GD),.92,F+.4,9.85,g,14,'x');otcCy(.39,.39,.04,I(GD),1.18,F+.4,9.85,g,14,'x');
   otcCy(.2,.2,.14,I(BL),.55,F+.62,9.95,g,12);otcCy(.19,.19,.15,I(WH),.55,F+.62,9.95,g,12);otcCy(.02,.02,.56,I('#9a9da3'),.55,F+.28,9.95,g,5);otcRb(.02,.02,.3,I('#c9a36a'),.5,F+.72,9.9,g,.2,.5,0);otcRb(.02,.02,.3,I('#c9a36a'),.62,F+.72,9.92,g,.2,-.4,0);
@@ -242,7 +242,7 @@ function otcCircus(){const F=OTC.FY,I=otcI,X=otcX,G=otcG,PI=Math.PI,RD='#c5221f'
   [[.34,1.55,.3],[.35,1.35,-.1],[.33,1.6,-.35],[-.34,1.5,.2],[-.35,1.4,-.3],[-.33,1.62,.5],[0,1.86,0],[.1,1.84,-.4]].forEach(q=>otcSp(.1,BRN,q[0],q[1],q[2],gi,q[0]?.3:1,q[0]?1:.3,1,6,5));
   const nk=otcGr(gi,0,1.72,.42,0,true);otcCy(.12,.17,2.1,YL,0,1.05,0,nk,8);box(.03,1.9,.06,BRN,0,1.05,-.15,nk);[[.13,.4],[-.14,.75],[.12,1.1],[-.12,1.45],[.11,1.75]].forEach(q=>otcSp(.08,BRN,q[0],q[1],.02,nk,.3,1,1,6,5));
   otcSp(.17,YL,0,2.2,.14,nk,.9,.9,1.9);otcSp(.1,I('#f6dfa8'),0,2.16,.42,nk,1,.8,1);[1,-1].forEach(s=>{otcCy(.02,.02,.16,BRN,s*.07,2.4,.04,nk,5);otcSp(.035,BRN,s*.07,2.49,.04,nk,0,0,0,6,5);otcSp(.07,YL,s*.18,2.27,-.02,nk,1.4,.6,.4,6,5);otcSp(.032,I('#111111'),s*.135,2.24,.2,nk,0,0,0,6,5);});
-  nk.rotation.x=.12;box(.56,.02,.56,I('#0b1026'),.68,3.694,2.6,g);[[0,.33],[0,-.33]].forEach(q=>box(.72,.1,.06,X(GD),.68,4.2,2.68+q[1],g));[.33,-.33].forEach(q=>box(.06,.1,.72,X(GD),.68+q,4.2,2.68,g));otcRb(.66,.04,.66,X(RD),.2,4.42,2.68,g,0,0,1);
+  nk.rotation.x=.12;nk.rotation.order='YXZ';nk.scale.setScalar(.78);box(.56,.02,.56,I('#0b1026'),.68,3.694,2.6,g);[[0,.33],[0,-.33]].forEach(q=>box(.72,.1,.06,X(GD),.68,4.2,2.68+q[1],g));[.33,-.33].forEach(q=>box(.06,.1,.72,X(GD),.68+q,4.2,2.68,g));otcRb(.66,.04,.6,X(RD),.68,4.4,2.08,g,.7,0,0);
   /* lion in a gold cage */
   box(1.4,.2,2.8,I(RD),.7,F+.1,-.9,g);box(1.4,.14,2.8,I(RD),.7,F+2,-.9,g);box(1.44,.05,2.84,I(GD),.7,F+.22,-.9,g);box(1.44,.05,2.84,I(GD),.7,F+1.92,-.9,g);
   for(let z=-2.22;z<.5;z+=.24)box(.035,1.7,.035,I(GD),.03,F+1.07,z,g);[-2.28,.48].forEach(z=>{for(let x=.2;x<1.35;x+=.2)box(.035,1.7,.035,I(GD),x,F+1.07,z,g);});otcTxt(g,'LION',.9,.24,GD,-.005,F+2,-.9,-PI/2,{bg:RD});
@@ -266,20 +266,20 @@ function otcCircus(){const F=OTC.FY,I=otcI,X=otcX,G=otcG,PI=Math.PI,RD='#c5221f'
   const jg=otcMan(g,.35,F,-8.5,-.35,{shirt:'#7a3fb0',pants:'#1c1c1e',hair:'#2a1a12',btn:GD,aL:[-.35,-1.25,.4],aR:[-.35,-1.25,.4],bare:1});box(.46,.2,.27,I(GD),0,jg.userData.hip+.1,0,jg);
   const jb=otcGr(g,.35,F,-8.5,-.35,true),balls=new THREE.InstancedMesh(new THREE.SphereGeometry(.1,10,8),new THREE.MeshBasicMaterial(),3);[RD,'#ffd21f',BL].forEach((c,i)=>balls.setColorAt(i,C(c)));balls.frustumCulled=false;jb.add(balls);
   /* flags on the roof */
-  const flags=[6,-6].map((z,i)=>{otcCy(.03,.03,.7,X(GD),0,4.6,z,g,5);otcSp(.06,X(GD),0,4.97,z,g,0,0,0,6,5);const f=otcGr(g,0,4.75,z,0,true);box(.02,.3,.55,X(i?BL:GD),0,0,-.3,f);box(.022,.1,.55,X(RD),0,0,-.3,f);return f;});
+  const flags=[6,-6].map((z,i)=>{otcCy(.03,.03,.7,X(GD),0,4.6,z,g,5);otcSp(.06,X(GD),0,4.93,z,g,0,0,0,6,5);const f=otcGr(g,0,4.75,z,0,true);box(.02,.3,.55,X(i?BL:GD),0,0,-.3,f);box(.022,.1,.55,X(RD),0,0,-.3,f);return f;});
   otcFin(g);let nk0=0;
   return {id:'circus',name:'Circus car',e:'🎪',g,len:22,stops:[
-    {p:[-.45,2.5,10],look:[.5,2.4,7.2],e:'🎪',t:'Welcome to the circus!',say:'Welcome to the circus! The ringmaster has a red coat and a tall black hat. The elephant is big and gray. Its trunk swings.'},
+    {p:[.1,2.9,10.2],look:[.1,2.45,6.6],e:'🎪',t:'Welcome to the circus!',say:'Welcome to the circus! The ringmaster has a red coat and a tall black hat. The elephant is big and gray. Its trunk swings.'},
     {p:[-1.1,2.5,4.4],look:[.6,2.75,1.6],e:'🦒',t:'Tall giraffe, loud lion',say:'The giraffe is so tall! Its neck goes up through the roof. The lion is in the gold cage. Roar! That is loud.'},
-    {p:[-1,2.5,-2.2],look:[.72,2.2,-3.7],e:'🦭',t:'A seal with a ball',say:'The seal balances a round ball on its nose. The ball is red, yellow and blue.'},
-    {p:[-.95,2.5,-5],look:[.4,2.3,-7.8],e:'🤹',t:'Three juggling balls',say:'Count the juggling balls. One, two, three. Up and down they go! The clown waves hello.'}],
+    {p:[-1,2.5,-2.2],look:[.5,2.55,-3.7],e:'🦭',t:'A seal with a ball',say:'The seal balances a round ball on its nose. The ball is red, yellow and blue.'},
+    {p:[-.95,2.5,-5],look:[.4,2.75,-7.8],e:'🤹',t:'Three juggling balls',say:'Count the juggling balls. One, two, three. Up and down they go! The clown waves hello.'}],
     upd(dt,t,v,d){const a=Math.sin(t*1.3),b=Math.sin(t*1.1);
       t0.rotation.x=-.25+.15*a;t0.rotation.z=.35*b;t1.rotation.z=.3*Math.sin(t*1.1-.6);t1.rotation.x=.2*Math.sin(t*1.3-.5)-.1;t2.rotation.x=-.5-.4*Math.sin(t*1.3-1);t2.rotation.z=.25*Math.sin(t*1.1-1.2);
       ears[0].rotation.y=.25+.25*Math.sin(t*2.1);ears[1].rotation.y=-.25-.25*Math.sin(t*2.1+.4);
-      nk0+=((otcDk(d-10)||otcDk(d-62)?1:0)-nk0)*Math.min(1,dt*2.6);nk.rotation.x=.12+1.2*nk0+.04*Math.sin(t*.9);nk.rotation.z=.05*Math.sin(t*.7);
+      nk0+=((otcDk(d-10)||otcDk(d-62)?1:0)-nk0)*Math.min(1,dt*2.6);nk.rotation.x=.12+1.3*nk0+.04*Math.sin(t*.9)*(1-nk0);nk.rotation.y=.4*nk0;nk.rotation.z=.05*Math.sin(t*.7);
       tl.rotation.z=.7*Math.sin(t*2.4);tl.rotation.x=-.25;
       se.rotation.z=.07*Math.sin(t*2.2);se.position.y=F+.44+.015*Math.sin(t*4.4);bl.rotation.y=t*3;bl.rotation.z=.1*Math.sin(t*2.2+1);
-      rm.userData.arm.rotation.z=-(1.9+.35*Math.sin(t*2));rm.userData.arm.rotation.x=.3*Math.sin(t*1.4);cl.userData.arm.rotation.z=2.5+.4*Math.sin(t*6);
+      rm.userData.arm.rotation.z=2.7+.25*Math.sin(t*2);rm.userData.arm.rotation.x=.3*Math.sin(t*1.4);cl.userData.arm.rotation.z=2.5+.4*Math.sin(t*6);
       for(let i=0;i<3;i++){const u=(t*.9+i/3)%1;let x,y;if(u<.72){const s=u/.72;x=-.36+.72*s;y=1.2+3.1*s*(1-s);}else{const s=(u-.72)/.28;x=.36-.72*s;y=1.2-.08*Math.sin(PI*s);}otcM4.makeTranslation(x,y,.4);balls.setMatrixAt(i,otcM4);}balls.instanceMatrix.needsUpdate=true;
       const fa=.12+Math.min(1,v/6)*.3;flags[0].rotation.y=fa*Math.sin(t*7);flags[1].rotation.y=fa*Math.sin(t*7.6+1);}};}
 /* ================= the coach ================= */
@@ -303,8 +303,8 @@ function otcCoach(){const F=OTC.FY,I=otcI,Me=otcMe,PI=Math.PI,PL='#8a2d3a';
   otcFin(g);
   return {id:'coach',name:'Coach',e:'💺',g,len:22,seat:[-1.02,2.6,.62],upd(){},stops:[
     {p:[0,2.5,9.6],look:[0,2.3,2],e:'💺',t:'Rows of soft red seats',say:'The seats are red and soft. Look up! Suitcases ride on the rack.'},
-    {p:[-.2,2.5,7.6],look:[.9,2.05,6.3],e:'🚂',t:'A boy with a toy train',say:'The boy has a little red toy train. The lady has a round hat box on her lap.'},
-    {p:[-.2,2.5,-.4],look:[.55,2.25,-2.3],e:'🎫',t:'Tickets, please!',say:'The conductor wears a blue uniform. Click! He punches a hole in the ticket. The man reads the newspaper.'}]};}
+    {p:[-.2,2.5,7.6],look:[.9,2.12,6.3],e:'🚂',t:'A boy with a toy train',say:'The boy has a little red toy train. The lady has a round hat box on her lap.'},
+    {p:[-.2,2.5,-.4],look:[.55,2.6,-2.3],e:'🎫',t:'Tickets, please!',say:'The conductor wears a blue uniform. Click! He punches a hole in the ticket. The man reads the newspaper.'}]};}
 /* ================= the dining car ================= */
 function otcDiner(){const F=OTC.FY,I=otcI,G=otcG,Me=otcMe,PI=Math.PI,WD='#7a5a3a',SS='#c2c7cf',WH='#fdfdfd';
   const tz=[4.6,2.2,-.2,-2.6,-5,-7.4],wz=tz.map(z=>[z,1.6]).concat([[8.4,1.4]]);
@@ -335,25 +335,26 @@ function otcDiner(){const F=OTC.FY,I=otcI,G=otcG,Me=otcMe,PI=Math.PI,WD='#7a5a3a
   const wt=otcMan(g,.3,F,-3.75,-.12,{shirt:'#f8f6f0',pants:'#1c1c1e',hair:'#1c1c1e',skin:'#8d5e3f',tie:'#111111',btn:OTC.GOLD,aR:[-.6,-1.1,.05],aL:[-.6,-1.1,.05]});{const y=wt.userData.hip+.3,z=.5;cyl(.3,.3,.02,I('#aeb4bd'),0,y,z,wt,16);cyl(.1,.08,.06,I('#b3542a'),-.12,y+.04,z+.05,wt,8);cyl(.09,.09,.02,I(WH),.12,y+.02,z-.04,wt,8);otcSp(.05,I('#2f9e5a'),.12,y+.05,z-.04,wt,1,.6,1,6,5);cyl(.03,.03,.1,I('#9fd3e8'),0,y+.06,z-.16,wt,6);otcSp(.05,I('#e23d3d'),.02,y+.05,z+.16,wt,0,0,0,6,5);}
   otcFin(g);
   return {id:'diner',name:'Dining car',e:'🍽️',g,len:22,stops:[
-    {p:[-.3,2.5,9.9],look:[.9,2.45,8.2],e:'🧑‍🍳',t:'The cook is cooking',say:'The cook wears a tall white hat. The pots are hot. See the steam go up, up, up.'},
+    {p:[-.45,2.6,10.2],look:[.9,2.75,8.2],e:'🧑‍🍳',t:'The cook is cooking',say:'The cook wears a tall white hat. The pots are hot. See the steam go up, up, up.'},
     {p:[.25,2.5,9.9],look:[-1.02,2.2,8.6],e:'🥧',t:'Pie, cake and ice cream',say:'A brown pie. A pink cake. And cold, cold ice cream with a red cherry on top. Yum!'},
-    {p:[-.2,2.5,5.5],look:[.95,1.95,4.55],e:'🍽️',t:'Count the plates',say:'Count the plates on the table. One, two, three, four. Round white plates.'},
-    {p:[-.25,2.5,-1.3],look:[.3,2.4,-3.75],e:'🤵',t:'The waiter brings dinner',say:'The waiter wears a white jacket. He carries the food on a round tray. Thank you, waiter!'}],
+    {p:[-.3,2.8,4.9],look:[.95,2.1,4.6],e:'🍽️',t:'Count the plates',say:'Count the plates on the table. One, two, three, four. Round white plates.'},
+    {p:[-.25,2.5,-1.3],look:[.3,2.6,-3.75],e:'🤵',t:'The waiter brings dinner',say:'The waiter wears a white jacket. He carries the food on a round tray. Thank you, waiter!'}],
     upd(dt,t){for(let i=0;i<6;i++){const u=(t*.45+i*.37)%1,s=(.035+.07*u)*Math.min(1,(1-u)*3);otcM4.makeScale(s,s,s).setPosition(1.05+.04*Math.sin(t*2+i),F+1.25+u*.65,7.5+(i%3)*.8);steam.setMatrixAt(i,otcM4);}steam.instanceMatrix.needsUpdate=true;}};}
 /* ================= the sleeping car ================= */
 function otcSleeper(){const F=OTC.FY,I=otcI,G=otcG,Me=otcMe,PI=Math.PI,WD='#7a5a3a',WD2='#5a4030',CU='#2f5a48',BC=['#3a5fa0','#b3542a','#2f6b4a','#8a2d3a'];
   const wz=[];for(let i=0;i<8;i++)wz.push([8.5-i*2,1.1]);wz.push([-8.5,1]);
   const g=otcShell({name:'SLEEPING CAR',wins:{l:wz,r:wz},flC:'#2f4a5a',inC:'#ddd3bd',inLo:'#8a6a45',ceC:'#d6ceb8'});
   const closedLo={l:[6,7],r:[5,6]},closedUp={l:[1,4,7],r:[0,3,6]};
-  [1,-1].forEach(s=>{const sd=s>0?'l':'r';for(let i=0;i<=8;i++)box(.9,2.45,.06,I(WD),s*.95,F+1.225,9.5-i*2,g);box(.04,.04,16,Me('#d0a548'),s*.5,F+1.5,1.5,g);box(.04,.04,16,Me('#d0a548'),s*.5,F+2.4,1.5,g);
-    for(let i=0;i<8;i++){const z=8.5-i*2,c=BC[(i+(s>0?0:2))%4],c2=BC[(i+(s>0?1:3))%4],x=s*.95;
-      box(.86,.4,1.9,I(WD2),x,F+.2,z,g);box(.86,.14,1.9,I('#f4f1ea'),x,F+.47,z,g);box(.88,.08,1.2,I(c),x,F+.56,z-.3,g);box(.88,.085,.14,I('#ffffff'),x,F+.56,z+.36,g);box(.6,.12,.36,I('#ffffff'),x,F+.6,z+.7,g);
-      box(.86,.1,1.9,I(WD),x,F+1.55,z,g);box(.82,.1,1.86,I('#f4f1ea'),x,F+1.65,z,g);box(.84,.07,1.2,I(c2),x,F+1.72,z-.3,g);box(.56,.1,.34,I('#ffffff'),x,F+1.75,z+.7,g);box(.04,.2,1.94,I(WD),s*.52,F+1.6,z,g);box(.03,.24,.9,I(c2),s*.495,F+1.62,z-.3,g);
-      if(closedLo[sd].indexOf(i)>=0)box(.04,1.2,1.9,I(CU),s*.5,F+.9,z,g);else if(!(s>0&&i===2))[.78,-.78].forEach(q=>box(.06,1.2,.3,I(CU),s*.5,F+.9,z+q,g));
-      if(closedUp[sd].indexOf(i)>=0)box(.04,.66,1.9,I(CU),s*.5,F+2.07,z,g);else[.8,-.8].forEach(q=>box(.06,.66,.26,I(CU),s*.5,F+2.07,z+q,g));
+  [1,-1].forEach(s=>{const sd=s>0?'l':'r';for(let i=0;i<=8;i++)if(i||s>0)box(.9,2.45,.06,I(WD),s*.95,F+1.225,9.5-i*2,g);box(.04,.04,16,Me('#d0a548'),s*.5,F+1.5,1.5,g);box(.04,.04,16,Me('#d0a548'),s*.5,F+2.4,1.5,g);
+    for(let i=0;i<8;i++){const z=8.5-i*2,show=s<0&&!i,e=show?-1:1,c=show?'#2f7fe0':BC[(i+(s>0?0:2))%4],c2=show?'#f2c230':BC[(i+(s>0?1:3))%4],x=s*.95;
+      if(show){box(.62,.2,.42,I('#ffffff'),x,F+.66,z-.68,g);box(.6,.2,.4,I('#ffffff'),x,F+1.84,z-.68,g);box(.035,.34,1.2,I(c2),s*.49,F+1.58,z+.3,g);[.9,2.07].forEach(y=>box(.1,y<1?1.2:.66,.12,I(CU),s*.5,F+y,z-.89,g));}
+      box(.86,.4,1.9,I(WD2),x,F+.2,z,g);box(.86,.14,1.9,I('#f4f1ea'),x,F+.47,z,g);box(.88,.08,1.2,I(c),x,F+.56,z-.3*e,g);box(.88,.085,.14,I('#ffffff'),x,F+.56,z+.36*e,g);box(.6,.12,.36,I('#ffffff'),x,F+.6,z+.7*e,g);
+      box(.86,.1,1.9,I(WD),x,F+1.55,z,g);box(.82,.1,1.86,I('#f4f1ea'),x,F+1.65,z,g);box(.84,.07,1.2,I(c2),x,F+1.72,z-.3*e,g);box(.56,.1,.34,I('#ffffff'),x,F+1.75,z+.7*e,g);box(.04,.2,1.94,I(WD),s*.52,F+1.6,z,g);box(.03,.24,.9,I(c2),s*.495,F+1.62,z-.3*e,g);
+      if(show);else if(closedLo[sd].indexOf(i)>=0)box(.04,1.2,1.9,I(CU),s*.5,F+.9,z,g);else if(!(s>0&&i===2))[.78,-.78].forEach(q=>box(.06,1.2,.3,I(CU),s*.5,F+.9,z+q,g));
+      if(show);else if(closedUp[sd].indexOf(i)>=0)box(.04,.66,1.9,I(CU),s*.5,F+2.07,z,g);else[.8,-.8].forEach(q=>box(.06,.66,.26,I(CU),s*.5,F+2.07,z+q,g));
       box(.06,.1,.14,otcG('#ffe9a8'),s*1.34,F+1.3,z+.85,g);}});
   /* a ladder up to the top bunk */
-  {const z=6.5;[.2,-.2].forEach(q=>otcRb(.04,1.62,.04,I('#b9a05a'),-.44,F+.8,z+q,g,0,0,.07));for(let i=0;i<4;i++)box(.03,.03,.4,I('#b9a05a'),-.39-i*.028,F+.3+i*.37,z,g);}
+  {const z=7.98,LD=I('#e0261c');[.22,-.22].forEach(q=>otcRb(.06,1.7,.06,LD,-.42,F+.84,z+q,g,0,0,.09));for(let i=0;i<4;i++)box(.05,.05,.44,LD,-.37-i*.033,F+.3+i*.37,z,g);}
   /* a child asleep with a teddy bear */
   {const z=4.5,SK=I('#f0c9a4'),TB=I('#9a6a3a');otcSp(.13,SK,.98,F+.74,z+.66,g,0,0,0,10,7);otcSp(.14,I('#5a3a1c'),1.02,F+.76,z+.7,g,1,.9,1,8,6);[.04,-.04].forEach(q=>box(.012,.012,.05,I('#3a2a1c'),.86,F+.76,z+.66+q,g));
     otcSp(.24,I(BC[2]),.98,F+.6,z+.05,g,1,.45,2.2,8,6);otcRb(.09,.08,.3,I('#f4f1ea'),.76,F+.66,z+.42,g,0,.5,0);
@@ -361,16 +362,17 @@ function otcSleeper(){const F=OTC.FY,I=otcI,G=otcG,Me=otcMe,PI=Math.PI,WD='#7a5a
   {const z=2.5;otcSp(.15,I('#c99772'),-.98,F+.74,z+.66,g,0,0,0,10,7);otcSp(.155,I('#2a1a12'),-1.03,F+.76,z+.69,g,1,.9,1,8,6);otcSp(.3,I(BC[0]),-.98,F+.6,z-.05,g,1,.5,2.6,8,6);}
   /* the room at the end, shoes by the door, the sink and the porter */
   box(.06,2.45,3.9,I(WD),-.5,F+1.225,-8.5,g);box(.02,2,.76,I(WD2),-.465,F+1,-8.3,g);otcSp(.035,Me('#d0a548'),-.45,F+1,-8.02,g,0,0,0,6,5);otcTxt(g,'ROOM A',.5,.15,'#3a2a1c',-.452,F+1.72,-8.3,PI/2,{bg:'#e8c24a',sans:1});
-  [.08,-.08].forEach(q=>{box(.22,.07,.1,I('#151517'),-.3,F+.035,-8.25+q,g);box(.1,.1,.1,I('#151517'),-.24,F+.08,-8.25+q,g);});
-  box(.5,.06,1,I('#f4f1ea'),1.12,F+.85,-7.6,g);box(.46,.8,.96,I(WD),1.13,F+.42,-7.6,g);cyl(.17,.13,.08,I('#cfe0ee'),1.1,F+.87,-7.6,g,12);box(.03,.14,.03,Me('#c2c7cf'),1.3,F+.95,-7.6,g);box(.12,.03,.03,Me('#c2c7cf'),1.25,F+1.02,-7.6,g);
-  box(.02,.56,.66,I(WD2),1.375,F+1.5,-7.6,g);box(.02,.48,.58,otcG('#cfe6f2'),1.365,F+1.5,-7.6,g);box(.02,.4,.26,I('#ffffff'),1.37,F+1.2,-8.25,g);box(.022,.06,.26,I('#3a5fa0'),1.37,F+1.1,-8.25,g);
-  const po=otcMan(g,.8,F,-9.2,-.36,{shirt:'#f8f6f0',pants:'#1f2f55',hat:'cond',hatC:'#1f2f55',hair:'#1c1c1e',skin:'#8d5e3f',btn:OTC.GOLD,aL:[-.75,-.85,0],aR:[-.75,-.85,0]});{const y=po.userData.hip+.2;box(.5,.1,.36,I('#ffffff'),0,y,.42,po);box(.5,.1,.36,I(BC[0]),0,y+.1,.42,po);box(.42,.12,.3,I('#ffffff'),0,y+.21,.42,po);}
+  {const q=otcGr(g,-.02,F,-9),BR=I('#c8691c'),DK=I('#4a2a12');box(.84,.4,.72,I('#8a5a2a'),0,.2,0,q);box(.88,.04,.76,I('#5a4030'),0,.4,0,q);box(.78,.02,.66,I('#f4f1ea'),0,.43,0,q);
+    [-.21,.21].forEach(x=>{box(.27,.05,.6,DK,x,.465,0,q);box(.25,.13,.3,BR,x,.555,.14,q);otcSp(.125,BR,x,.55,.27,q,1,.55,.8,6,4);box(.25,.24,.26,BR,x,.61,-.16,q);box(.17,.02,.18,DK,x,.735,-.16,q);[.08,.2].forEach(d=>box(.13,.02,.04,I('#ffffff'),x,.625,d,q));box(.07,.02,.1,I('#f6c890'),x-.05,.622,.3,q);});}
+  box(.5,.06,1,I('#f4f1ea'),1.12,F+.85,-8.5,g);box(.46,.8,.96,I(WD),1.13,F+.42,-8.5,g);cyl(.17,.13,.08,I('#cfe0ee'),1.1,F+.87,-8.5,g,12);box(.03,.14,.03,Me('#c2c7cf'),1.3,F+.95,-8.5,g);box(.12,.03,.03,Me('#c2c7cf'),1.25,F+1.02,-8.5,g);
+  box(.02,.56,.66,I(WD2),1.375,F+1.5,-8.5,g);box(.02,.48,.58,otcG('#cfe6f2'),1.365,F+1.5,-8.5,g);box(.02,.4,.26,I('#ffffff'),1.37,F+1.2,-7.7,g);box(.022,.06,.26,I('#3a5fa0'),1.37,F+1.1,-7.7,g);
+  const po=otcMan(g,.7,F,-9.35,-.14,{shirt:'#f8f6f0',pants:'#1f2f55',hat:'cond',hatC:'#1f2f55',hair:'#1c1c1e',skin:'#8d5e3f',btn:OTC.GOLD,aL:[-.75,-.85,0],aR:[-.75,-.85,0]});{const y=po.userData.hip+.2;box(.5,.1,.36,I('#ffffff'),0,y,.42,po);box(.5,.1,.36,I(BC[0]),0,y+.1,.42,po);box(.42,.12,.3,I('#ffffff'),0,y+.21,.42,po);}
   for(let i=0;i<3;i++){box(.4,.03,.9,I(WD),1.17,F+.6+i*.5,-9.85,g);box(.34,.14,.36,I(i%2?BC[1]:'#ffffff'),1.17,F+.69+i*.5,-9.65,g);box(.34,.1,.36,I(i%2?'#ffffff':BC[2]),1.17,F+.67+i*.5,-10.05,g);}
   otcFin(g);
   return {id:'sleeper',name:'Sleeping car',e:'🛏️',g,len:22,upd(){},stops:[
-    {p:[0,2.5,8.7],look:[-.75,2.75,6],e:'🪜',t:'Beds up high, beds down low',say:'At night the seats turn into beds. Beds up high and beds down low. A ladder goes UP to the top bunk.'},
+    {p:[.4,3.4,10.2],look:[-.85,2.41,8.1],e:'🪜',t:'Beds up high, beds down low',say:'At night the seats turn into beds. Beds up high and beds down low. A ladder goes UP to the top bunk.'},
     {p:[-.3,2.5,4.6],look:[.95,1.9,4.85],e:'🤫',t:'Shh! Sleeping',say:'Shh. A little child is asleep with a teddy bear. Use your quiet voice.'},
-    {p:[-.15,2.5,-6.75],look:[.5,1.9,-8.6],e:'👞',t:'The porter and two shoes',say:'The porter makes the beds. Two shoes wait by the door to be shined. One, two. And a little sink to wash your hands.'}]};}
+    {p:[.35,2.4,-6.75],look:[.6,2.36,-9.2],e:'👞',t:'The porter and two shoes',say:'The porter makes the beds. Two shoes wait by the door to be shined. One, two. And a little sink to wash your hands.'}]};}
 /* ================= the observation car ================= */
 function otcObs(){const F=OTC.FY,I=otcI,X=otcX,G=otcG,Me=otcMe,PI=Math.PI,ZC=-8.6,y0=2.15,y1=3.15,col=OTC.GRN,inC='#e6dcc6',flC='#7a2d3a';
   const wz=[];for(let i=0;i<7;i++)wz.push([8.2-i*2.5,2]);

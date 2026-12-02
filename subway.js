@@ -136,7 +136,7 @@ function subView(v){if(!sub)return;SB.view=v;sub.cab.visible=v==='nose';sub.seat
 function subNextView(){if(SB.phase!=='run')return;const o=['nose','seat','out'],v=o[(o.indexOf(SB.view)+1)%3];subView(v);msg(v==='nose'?'🧑‍✈️ Driver seat':v==='seat'?'💺 Passenger seat. Drag to look around':'🎥 Outside view',2600);}
 function subMap(){const L=sub.L,n=L.stops.length,m=$('smap');m.style.setProperty('--c',L.col);m.innerHTML='<i class="ln"></i>'+L.stops.map((s,i)=>'<i class="dot" style="left:'+(i/(n-1)*100)+'%"></i>').join('')+'<i class="me">🚇</i>';}
 function subPick(){SB.phase='pick';subView('out');$('spick').classList.remove('hide');$('tbig3').style.opacity=0;if(!sub)buildSubway(SB.line);cam.position.copy(sbP(sbStop(0)-60,-7,3.4));cam.lookAt(sbP(sbStop(0),0,2.5));say('Which subway line? Red, orange, blue, or green?');}
-function subStart(li){$('spick').classList.add('hide');SB.line=li;buildSubway(li);const L=sub.L;SB.phase='run';SB.d=sbStop(0);SB.v=0;SB.next=1;SB.dwell=0;SB.done=false;SB.said={};SB.yaw=0;SB.pitch=0;subView('nose');subMap();levS.set(0);$('snext').textContent='Next: '+L.stops[1][0];$('snext').style.borderColor=L.col;$('sline').textContent=L.name;$('sline').style.background=L.col;
+function subStart(li){$('sticket').classList.add('hide');$('spick').classList.add('hide');SB.line=li;buildSubway(li);const L=sub.L;SB.phase='run';SB.d=sbStop(0);SB.v=0;SB.next=1;SB.dwell=0;SB.done=false;SB.said={};SB.yaw=0;SB.pitch=0;subView('nose');subMap();levS.set(0);$('snext').textContent='Next: '+L.stops[1][0];$('snext').style.borderColor=L.col;$('sline').textContent=L.name;$('sline').style.background=L.col;
   sBig('<i style="display:inline-block;width:58px;height:58px;border-radius:50%;border:5px solid #fff;background:'+L.col+'"></i>',L.name+'. Push the lever up!',6000);say('The '+L.name+'. '+L.word+'! This is '+L.stops[0][0]+'. Push the lever up to go.');}
 document.querySelectorAll('#spick button').forEach((b,i)=>b.onclick=()=>{audioInit();subStart(i);});
 function updSubway(dt){
@@ -146,7 +146,10 @@ function updSubway(dt){
   let vt=A.done?0:levS.v*(L.tram?26:33);
   if(!A.done){const rem=S-A.d;if(A.dwell<=0)vt=Math.min(vt,Math.sqrt(Math.max(0,2*3.2*(rem-.3)))+.5);
     if(A.dwell<=0&&(rem<1&&A.v<1&&levS.v>.02||rem<=.3)){A.v=0;A.d=Math.min(A.d,S);const nm=L.stops[A.next][0];
-      if(A.next===n-1){A.done=true;levS.set(0);addStar(3);sBig('🎉','Yay! Last stop!',7400);say('Yay! '+nm+'. Last stop. Great driving!');snd.fanfare();confetti();const id=++A.fid;setTimeout(()=>{if(mode==='subway'&&A.done)confetti();},1800);setTimeout(()=>{if(mode==='subway'&&A.done&&A.fid===id)setMode('menu');},7500);}
+      if(A.next===n-1){A.done=true;levS.set(0);addStar(3);sBig('🎉','Yay! Last stop!',7400);say('Yay! '+nm+'. Last stop. Great driving!');snd.fanfare();confetti();const id=++A.fid;setTimeout(()=>{if(mode==='subway'&&A.done)confetti();},1800);/* the secret: the Orange and Green lines run through the Theater District, so the last stop hides a golden ticket to the show */
+        const secret=typeof nutEnter==='function'&&/Orange|Green/.test(sub.L.name);
+        if(secret)setTimeout(()=>{if(mode==='subway'&&A.done&&A.fid===id){$('sticket').classList.remove('hide');sBig('🎟️','A secret golden ticket! Tap it!',9000);say('Look! A secret golden ticket. Tap it to go to the theater.');snd.chime();}},3600);
+        setTimeout(()=>{if(mode==='subway'&&A.done&&A.fid===id){$('sticket').classList.add('hide');setMode('menu');}},secret?19000:7500);}
       else{A.dwell=5.5;addStar(1);snd.chime();sBig('<i class="num">'+(A.next+1)+'</i>',nm,4600);say(nm+'. Stop number '+(A.next+1)+'. Doors open.');}}}
   if(A.dwell>0){A.dwell-=dt;vt=0;if(A.dwell<=0){A.depT=performance.now();A.next++;const nm=L.stops[A.next][0],lf=n-A.next;$('snext').textContent='Next: '+nm;say('Doors closing. Next stop, '+nm+'. '+(lf===1?'One more stop to go.':lf+' more stops to go.'));sBig('🚪','Next stop: '+nm,3400);}}
   A.v+=clamp(vt-A.v,-7*dt,2.4*dt);if(A.v<.02&&vt===0)A.v=0;const d0=A.d;A.d+=A.v*dt;
@@ -174,3 +177,5 @@ function subLight(d,dt){const k=sbDark(d),hall=sbKind(d+10)==='hall'?1:0;sub.hem
 (function(){let id=null,lx=0,ly=0;canvas.addEventListener('pointerdown',e=>{if(mode!=='subway'||SB.view==='out')return;id=e.pointerId;lx=e.clientX;ly=e.clientY;});
   addEventListener('pointermove',e=>{if(e.pointerId!==id)return;SB.yaw=clamp((SB.yaw||0)+(e.clientX-lx)*.006,-2.2,2.2);SB.pitch=clamp((SB.pitch||0)+(e.clientY-ly)*.004,-.6,.5);lx=e.clientX;ly=e.clientY;});
   addEventListener('pointerup',e=>{if(e.pointerId===id)id=null;});addEventListener('pointercancel',e=>{if(e.pointerId===id)id=null;});})();
+
+$('sticket').onclick=()=>{$('sticket').classList.add('hide');SB.fid++;audioInit();setMode('theatre');};

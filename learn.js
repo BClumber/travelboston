@@ -50,7 +50,7 @@ function lNext(){let id=LSUB[QZ.sub].id;if(id==='mix')id=lpick(['read','count','
 function lShowSub(){const s=LSUB[QZ.sub],b=$('lset');if(b)b.innerHTML='📚 '+s.e+'<span class="l"> '+s.n+'</span>';}
 function lSetSub(i,save){QZ.sub=(i+LSUB.length)%LSUB.length;if(save)try{localStorage.setItem('tb_lesson',QZ.sub);}catch(e){}lShowSub();}
 function lCanAsk(){if(mode==='menu'||LSUB[QZ.sub].id==='off')return false;if(typeof TM!=='undefined'&&TM.done)return false;
-  if(mode==='tunnel'&&(TU.phase==='intro'||TU.need||TU.xray||TU.done))return false;if(mode==='acela'&&(AC_.done||AC_.dwell>0))return false;if(mode==='steam'&&(OT.done||OT.dwell>0))return false;if(mode==='subway'&&(SB.phase!=='run'||SB.done||SB.dwell>0))return false;
+  if(mode==='tunnel'&&(TU.phase==='intro'||TU.need||TU.xray||TU.done))return false;if(mode==='acela'&&(AC_.done||AC_.dwell>0))return false;if(mode==='steam'&&(OT.done||OT.dwell>0))return false;if(mode==='theatre')return false;if(mode==='subway'&&(SB.phase!=='run'||SB.done||SB.dwell>0))return false;
   if(mode==='model')return false;if(mode==='fly'&&((typeof F!=='undefined'&&(F.done||F.landed))||!$('pick').classList.contains('hide')))return false;return true;}
 function lAsk(){const q=QZ.cur=lNext();QZ.open=true;window.__quizOpen=true;QZ.wrong=0;QZ.t=0;const el=$('quiz');
   el.innerHTML='<div class="qq">'+LSUB[QZ.sub===6?6:QZ.sub].e+' '+q.q+'</div>'+(q.show?'<div class="qs">'+q.show+'</div>':'')+'<div class="qa">'+q.opts.map((o,i)=>'<button data-i="'+i+'">'+o+'</button>').join('')+'</div>';
