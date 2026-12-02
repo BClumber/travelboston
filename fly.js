@@ -102,7 +102,7 @@ function updFly(dt){
     const vt=F.onG?0:(jy>=0?jy:jy*.35)*S.vmax;F.v+=clamp(vt-F.v,-S.acc*dt,S.acc*dt);if(F.onG)F.v*=.9;
     if(!F.onG)F.yaw+=-jx*1.15*dt;F.pitch+=(-F.v/S.vmax*.24-F.pitch)*Math.min(1,dt*3);F.roll+=(jx*.3*Math.min(1,Math.abs(F.v)/20)-F.roll)*Math.min(1,dt*3);
     if(F.onG&&!wasG){if(!isLand(F.x,F.z))crash('water');else if(landing&&dist<75&&F.flew&&!F.done)flyDone(A,heli);else puff(.2,.2,600);}
-    F.chop+=dt*F.rpm;if(F.chop>.105){F.chop=0;if(F.rpm>.2)puff(.1*F.rpm,.07,170);}engine(.03+F.rpm*.1,500,.04*F.rpm,60+F.rpm*50);
+    F.chop+=dt*F.rpm;if(F.chop>.105){F.chop=0;if(F.rpm>.2)puff(.045*F.rpm,.07,170);}engine((.03+F.rpm*.1)*.4,500,.04*F.rpm*.4,60+F.rpm*50);
   }else{
     const air=!F.onG,nearApp=landing||(W&&W.gate);let vt=thr*S.vmax;if(nearApp&&air)vt=Math.min(vt,S.vr*1.32);if(F.brake||F.done)vt=0;
     F.v+=clamp(vt-F.v,-(F.brake?S.acc*2.4:S.acc*(air?.45:.8))*dt,S.acc*dt);if(air&&nearApp&&F.v<S.vr*1.14)F.v=Math.min(S.vr*1.14,F.v+S.acc*1.6*dt);
@@ -127,7 +127,7 @@ function updFly(dt){
     }
     F.gt=(F.onG||(nearApp&&Math.hypot(L.tx-F.x,L.tz-F.z)<1900)||(F.alt<14&&!F.flew))?1:0;if(F.gt===1&&F.gear<.05&&air)callout('gd'+F.wi,'Gear down');F.gear+=clamp(F.gt-F.gear,-dt*.45,dt*.45);
     const gg=PL.userData.gear;gg.scale.y=Math.max(.02,F.gear);gg.visible=F.gear>.04;PL.userData.props.forEach(p=>p.rotation.z+=dt*(12+thr*45));
-    if(F.type==='prop')engine(.04+F.v/S.vmax*.12,700,.07+thr*.1,58+thr*70);else engine(.06+thr*.3+F.v/S.vmax*.1,500+thr*2600,.02+thr*.03,180+thr*420);
+    /* engine noise kept quiet under the voice: about a third of what it was */if(F.type==='prop')engine((.04+F.v/S.vmax*.12)*.4,700,(.07+thr*.1)*.4,58+thr*70);else engine((.06+thr*.3+F.v/S.vmax*.1)*.33,500+thr*1800,(.02+thr*.03)*.4,180+thr*420);
   }
   {const hc=hitCheck();if(hc){crash(hc);return;}if(F.onG&&!isLand(F.x,F.z)){crash('water');return;}
    /* a child who only pushes the lever gets a nudge */
