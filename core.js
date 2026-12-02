@@ -186,7 +186,11 @@ function makePlane(tail){
 
 /* ---------- sound ---------- */
 let AC=null,master,eng,noiseBuf,muted=false;
-function audioInit(){if(AC){if(AC.state==='suspended')AC.resume();return;}try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;return;}
+/* phones (iPhones especially) only allow speech once it has been started from a tap; the old-time train now starts a moment after the tap
+   and its walk buttons react on touch-down, so wake the voice up on the tap itself */
+function voxUnlock(){if(VOX.unl||!window.speechSynthesis)return;VOX.unl=1;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}catch(e){}}
+['touchend','click','keydown'].forEach(ev=>addEventListener(ev,()=>{voxUnlock();if(AC&&AC.state==='suspended')AC.resume();},true));
+function audioInit(){voxUnlock();if(AC){if(AC.state==='suspended')AC.resume();return;}try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;return;}
   master=AC.createGain();master.gain.value=muted?0:.8;master.connect(AC.destination);
   noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   const n=AC.createBufferSource();n.buffer=noiseBuf;n.loop=true;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=200;const g=AC.createGain();g.gain.value=0;n.connect(f);f.connect(g);g.connect(master);n.start();
