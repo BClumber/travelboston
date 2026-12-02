@@ -1,7 +1,7 @@
 /* Travel Boston offline cache.
    Everything the game needs is saved on the device the first time it opens.
    With a signal it fetches fresh files (so updates show up); with no signal, or a slow one, it plays from the saved copy. */
-const C='travelboston-v28';
+const C='travelboston-v28b';
 const FILES=['./','index.html','three.min.js','core.js','world.js','aircraft.js','places.js','region.js','life.js','train.js','fly.js','model.js','tunnel.js','acela.js','subway.js','theatre.js','steam.js','steam_world.js','steam_cars.js','main.js','learn.js',
  'manifest.webmanifest','baloo-600.woff2','baloo-800.woff2','icon-180.png','icon-192.png','icon-512.png','icon-maskable.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(FILES.map(f=>fetch(f,{cache:'reload'}).then(r=>{if(!r.ok)throw 0;return c.put(f,r);})))));});

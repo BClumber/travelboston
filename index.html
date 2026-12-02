@@ -197,6 +197,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 @media (orientation:landscape){#hOt.walk #ocar{top:auto;bottom:30px;left:98px;transform:none;font-size:14px;padding:4px 10px}}
 @media (orientation:portrait){#hOt.walk #tbig4{top:118px!important}#hOt.walk #ocar{top:auto;bottom:228px}}
 #sticket{position:fixed;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:6px solid #fff;background:radial-gradient(#fff3b0,#ffc928);font-size:84px;line-height:1;z-index:8;box-shadow:0 0 0 10px #ffd23f66,0 10px 30px #0008;animation:tick 1s ease-in-out infinite}@keyframes tick{50%{transform:scale(1.12) rotate(-6deg)}}
+#oprev,#onxt,#owalk{touch-action:none;z-index:9}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="tmr" class="hide">⏳ <b>5</b></div><div id="tbar" class="hide"><i></i></div>
@@ -220,7 +221,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
     <button class="card m" data-m="model"><span class="e">🚂</span><div><b>Model Trains</b><span>Draw your own track</span></div></button>
   </div>
   <div id="mrow"><button id="lset" aria-label="Lesson">📚 Lesson</button><button id="vset" aria-label="Voice">🗣️<span class="l"> Voice</span></button><button id="tset" aria-label="Play timer">⏱️ Play timer: Off</button></div>
-  <div id="turn">📱 Turn the phone sideways for a bigger view</div><div id="ver">v28</div>
+  <div id="turn">📱 Turn the phone sideways for a bigger view</div><div id="ver">v28b</div>
 </div>
 
 <div id="hud" class="hide">

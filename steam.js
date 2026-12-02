@@ -112,7 +112,9 @@ function otWalkTo(i,quiet){const W=oldt.walk;i=clamp(i,0,W.length-1);const was=W
   otBig.flush();otBigNow(q.st.e||c.e,q.st.t||c.name,4200);say(q.st.say||c.name);}
 function otWalk(on){OT.walk=on;if(on){OT.wp=null;const start=oldt.walk.findIndex(q=>oldt.cars[q.ci].id==='coach');otWalkTo(OT.said.walked?OT.wi:Math.max(0,start),true);OT.said.walked=1;const q=oldt.walk[OT.wi],c=oldt.cars[q.ci];otBig('🚶','Walk through the train!',2600);otBig(q.st.e||c.e,q.st.t||c.name,3600);say('Let us walk through the train. Tap the arrows. '+(q.st.say||''));}
   else{otBig('🎥','Outside view',2000);OT.view='out';}otWalkUI();if(typeof camBlend==='function')camBlend();}
-$('owalk').onclick=()=>{if(window.__quizOpen||OT.done)return;otWalk(!OT.walk);};$('oprev').onclick=()=>{if(window.__quizOpen||OT.done)return;if(OT.wi>0)otWalkTo(OT.wi-1);};$('onxt').onclick=()=>{if(window.__quizOpen||OT.done)return;if(OT.wi<oldt.walk.length-1)otWalkTo(OT.wi+1);};
+/* walk buttons act the moment a finger touches them (a tap that slides a little is still a tap), with click kept as a fallback */
+function otTap(id,fn){const el=$(id);let last=0;const go=e=>{const now=performance.now();if(now-last<350)return;last=now;if(e&&e.cancelable&&e.type!=='click')e.preventDefault();audioInit();if(window.__quizOpen||OT.done||!oldt)return;fn();};el.addEventListener('pointerdown',go);el.addEventListener('touchstart',go,{passive:false});el.addEventListener('click',go);}
+otTap('owalk',()=>otWalk(!OT.walk));otTap('oprev',()=>{if(OT.wi>0)otWalkTo(OT.wi-1);});otTap('onxt',()=>{if(OT.wi<oldt.walk.length-1)otWalkTo(OT.wi+1);});
 function otNextView(){if(window.__quizOpen)return;if(OT.walk){otWalk(false);return;}OT.view={out:'cab',cab:'nose',nose:'side',side:'out'}[OT.view];OT.yaw=0;OT.pitch=0;msg({out:'🎥 Outside view',cab:"🚂 The engineer leans out of the cab. Drag to look around",nose:'📷 Front of the engine',side:'💺 Window seat. Drag to look around'}[OT.view],2600);}
 /* drag to look around when inside */
 (function(){let id=null,lx=0,ly=0;canvas.addEventListener('pointerdown',e=>{if(mode!=='steam'||(!OT.walk&&OT.view==='out'))return;id=e.pointerId;lx=e.clientX;ly=e.clientY;});
