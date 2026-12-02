@@ -67,11 +67,17 @@ setInterval(()=>{if(document.hidden)return;if(QZ.open&&!QZ.lock&&(mode==='menu'|
   document.addEventListener('visibilitychange',()=>{if(document.hidden)QZ.hid=Date.now();else if(QZ.hid&&Date.now()-QZ.hid>18e5&&QZ.sub<6){lSetSub((QZ.sub+1)%6,true);}});
   const b=$('lset');if(b)b.onclick=()=>{lSetSub(QZ.sub+1,true);const s=LSUB[QZ.sub];say(s.id==='off'?'No questions.':'Today we learn '+s.n+'.');};})();
 
-/* ---------- voice picker: lists the device's English voices, best first ---------- */
+/* ---------- voice picker: the recorded voice (default) or one of the device's English voices, best first ---------- */
+const RVSAMP=['All aboard! The train to Boston is ready to go.','Hello! I am your teacher. Let us learn together.'];
 (function(){const P=$('vpanel'),O=$('vopts');if(!P)return;
-  const draw=()=>{voxLoad();const L=VOX.list.slice(0,14),cur=VOX.pick&&VOX.pick.voiceURI;
-    P.classList.toggle('empty',!L.length);if(!L.length){O.innerHTML='';if(window.speechSynthesis)$('vnote').textContent='This device did not list any voices yet. Close this, wait a moment and try again.';else $('vnote').innerHTML='The voice cannot talk inside this app window. Open the game in Chrome to hear it.<br><a class="vopen" href="https://bclumber.github.io/travelboston/" target="_blank" rel="noopener">Open in Chrome</a>';return;}
-    $('vnote').textContent='Tap a voice to hear it. The one you tap last is saved. Better voices can be downloaded in the phone\'s own speech settings.';
-    O.innerHTML='<button data-u=""'+(VOX.saved?'':' class="on"')+'>⭐ Best one (automatic)<small>'+L[0].v.name+'</small></button>'+L.map((q,i)=>'<button data-u="'+q.v.voiceURI.replace(/"/g,'&quot;')+'"'+(VOX.saved&&q.v.voiceURI===cur?' class="on"':'')+'>'+q.v.name+'<small>'+q.v.lang+(/premium|enhanced|natural|neural|siri/i.test(q.v.name)?' · higher quality':'')+'</small></button>').join('');};
-  $('vset').onclick=()=>{audioInit();draw();P.classList.remove('hide');};$('vclose').onclick=()=>P.classList.add('hide');
-  O.onclick=e=>{const b=e.target.closest('button');if(!b)return;voxSet(b.dataset.u);draw();say('All aboard! The train to Boston is ready to go.',true);};})();
+  const draw=()=>{voxLoad();const L=window.speechSynthesis?VOX.list.slice(0,14):[],cur=VOX.pick&&VOX.pick.voiceURI,rec=rvHave(),ph=RV.phone&&!!window.speechSynthesis;
+    P.classList.toggle('empty',!L.length);if(!L.length&&!rec){O.innerHTML='';if(window.speechSynthesis)$('vnote').textContent='This device did not list any voices yet. Close this, wait a moment and try again.';else $('vnote').innerHTML='The voice cannot talk inside this app window. Open the game in Chrome to hear it.<br><a class="vopen" href="https://bclumber.github.io/travelboston/" target="_blank" rel="noopener">Open in Chrome</a>';return;}
+    $('vnote').textContent=!L.length?'The recorded voice works everywhere. This window has no phone voices to pick from.':'The recorded voice works everywhere. Or tap one of the phone\'s own voices. The one you tap last is saved.';
+    O.innerHTML=(rec?'<button data-r="rec"'+(ph?'':' class="on"')+'>🎙️ Recorded voice: Conductor and Teacher<small>Natural voices made for this game</small></button>':'')+
+      (L.length?'<button data-u=""'+(ph&&!VOX.saved||!rec&&!VOX.saved?' class="on"':'')+'>⭐ '+(rec?'Phone voice: best one':'Best one (automatic)')+'<small>'+L[0].v.name+'</small></button>'+L.map((q,i)=>'<button data-u="'+q.v.voiceURI.replace(/"/g,'&quot;')+'"'+((ph||!rec)&&VOX.saved&&q.v.voiceURI===cur?' class="on"':'')+'>'+q.v.name+'<small>'+q.v.lang+(/premium|enhanced|natural|neural|siri/i.test(q.v.name)?' · higher quality':'')+'</small></button>').join(''):'');};
+  $('vset').onclick=()=>{audioInit();draw();P.classList.remove('hide');};$('vclose').onclick=()=>{P.classList.add('hide');clearTimeout(RV.st);};
+  O.onclick=e=>{const b=e.target.closest('button');if(!b)return;clearTimeout(RV.st);
+    if(b.dataset.r==='rec'){rvSet(false);draw();say(RVSAMP[0],true);const c=window.RVOX&&RVOX[rvKey(RVSAMP[0])];
+      /* then let the Teacher say hello too */
+      RV.st=setTimeout(()=>{if(!P.classList.contains('hide')&&!RV.phone)say(RVSAMP[1],true);},((c&&c.d)||3)*1000+400);}
+    else{rvSet(true);voxSet(b.dataset.u);draw();say(RVSAMP[0],true);}};})();

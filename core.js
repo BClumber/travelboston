@@ -213,7 +213,46 @@ function voxScore(v){const n=v.name||'',l=(v.lang||'').replace('_','-');if(!/^en
 function voxLoad(){try{const all=speechSynthesis.getVoices()||[];VOX.list=all.map(v=>({v,s:voxScore(v)})).filter(q=>q.s>=0).sort((a,b)=>b.s-a.s);VOX.pick=(VOX.saved&&VOX.list.find(q=>q.v.voiceURI===VOX.saved||q.v.name===VOX.saved)||VOX.list[0]||{}).v||null;}catch(e){}}
 if(window.speechSynthesis){voxLoad();try{speechSynthesis.addEventListener('voiceschanged',voxLoad);}catch(e){speechSynthesis.onvoiceschanged=voxLoad;}setTimeout(voxLoad,800);setTimeout(voxLoad,3000);}
 function voxSet(uri){VOX.saved=uri||'';try{localStorage.setItem('tb_voice',VOX.saved);}catch(e){}voxLoad();}
-function say(t,force){try{if((muted&&!force)||!window.speechSynthesis)return;if(!VOX.list.length)voxLoad();const u=new SpeechSynthesisUtterance(t);if(VOX.pick){u.voice=VOX.pick;u.lang=VOX.pick.lang;}else u.lang='en-US';u.rate=.9;u.pitch=1.02;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function rvTts(t){try{if(!window.speechSynthesis)return;if(!VOX.list.length)voxLoad();const u=new SpeechSynthesisUtterance(t);if(VOX.pick){u.voice=VOX.pick;u.lang=VOX.pick.lang;}else u.lang='en-US';u.rate=.9;u.pitch=1.02;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+/* ---------- recorded voice ----------
+   Every line the game says is pre-recorded with a natural voice (vox/<hash>.mp3; the list is vox/index.js = window.RVOX,
+   made by build_vox.py): a Conductor for the trains, plane and car, a Teacher for lessons, the show and the timer.
+   say() plays the recording through WebAudio, so it works even in app windows that have no speechSynthesis, and the mute
+   button silences it. A line with no recording, or the phone's own voice chosen in the Voice panel, uses speechSynthesis. */
+const RV={buf:new Map(),src:null,seq:0,phone:false,cancel:null,log:null};try{RV.phone=localStorage.getItem('tb_rvoice')==='phone';}catch(e){}
+function rvKey(t){t=String(t).replace(/\s+/g,' ').trim();let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193);}return ('0000000'+(h>>>0).toString(16)).slice(-8);}
+function rvHave(){return !!(window.RVOX&&typeof RVOX==='object'&&Object.keys(RVOX).length);}
+function rvSet(phone){RV.phone=!!phone;try{localStorage.setItem('tb_rvoice',phone?'phone':'rec');}catch(e){}}
+function rvStop(){RV.seq++;if(RV.src){try{RV.src.stop();}catch(e){}RV.src=null;}}
+/* fetch + decode, keeping the last 40 lines decoded */
+function rvGet(f){let p=RV.buf.get(f);if(p){RV.buf.delete(f);RV.buf.set(f,p);return p;}
+  p=fetch('vox/'+f).then(r=>{if(!r.ok)throw new Error('vox '+r.status);return r.arrayBuffer();})
+    .then(ab=>new Promise((res,rej)=>{const q=AC.decodeAudioData(ab,res,rej);if(q&&q.then)q.then(res,rej);}));
+  p.catch(()=>RV.buf.delete(f));RV.buf.set(f,p);if(RV.buf.size>40)RV.buf.delete(RV.buf.keys().next().value);return p;}
+/* a new line cuts off the one playing (as speechSynthesis.cancel() did), so stopping speech anywhere stops a recording too */
+if(window.speechSynthesis){try{const oc=speechSynthesis.cancel.bind(speechSynthesis);RV.cancel=oc;speechSynthesis.cancel=function(){rvStop();oc();};}catch(e){}}
+function say(t,force){try{if(muted&&!force)return;
+  const e=(RV.phone&&window.speechSynthesis)?null:(window.RVOX&&RVOX[rvKey(t)]);
+  if(e&&!AC)audioInit();
+  if(!e||!AC){rvStop();rvTts(t);if(RV.log)RV.log.push({t,tts:1});return;}
+  if(AC.state==='suspended')AC.resume();
+  rvStop();if(RV.cancel)try{RV.cancel();}catch(x){}
+  const id=RV.seq,L=RV.log&&{t,f:e.f};if(L)RV.log.push(L);
+  rvGet(e.f).then(b=>{if(L)L.dec=1;if(id!==RV.seq||(muted&&!force))return;const s=AC.createBufferSource();s.buffer=b;
+      /* a grown-up's voice test (force) is heard even with the game muted */
+      if(muted){const g=AC.createGain();g.gain.value=.8;s.connect(g);g.connect(AC.destination);}else s.connect(master);
+      s.onended=()=>{if(RV.src===s)RV.src=null;};RV.src=s;s.start();if(L){L.on=1;L.dur=b.duration;}})
+    .catch(err=>{if(L)L.err=String(err);if(id===RV.seq)rvTts(t);});
+}catch(x){}}
+/* no speechSynthesis to cancel: still stop a recording when going home or muting */
+addEventListener('load',()=>{if(!window.speechSynthesis&&typeof setMode==='function'){const o=setMode;setMode=function(m){if(m==='menu')rvStop();return o.apply(this,arguments);};}
+  const mb=document.getElementById('mute');if(mb)mb.addEventListener('click',()=>setTimeout(()=>{if(muted)rvStop();},0));
+  setTimeout(rvWarm,15000);});
+/* offline: once the game is installed (service worker running) and the signal is not on data saver, quietly save every
+   recording, one at a time, so the voice works with no signal. Each one is also saved the first time it plays. */
+function rvWarm(){try{const sw=navigator.serviceWorker,c=navigator.connection;if(!rvHave()||!window.caches||!sw||!sw.controller)return;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;
+  const fs=[...new Set(Object.values(RVOX).map(e=>e.f))];let i=0;
+  const next=()=>{if(i>=fs.length)return;const f='vox/'+fs[i++];caches.match(f,{ignoreSearch:true}).then(m=>m?next():fetch(f).then(r=>{if(r.ok)setTimeout(next,120);},()=>{}));};next();}catch(e){}}
 
 /* ---------- UI bits ---------- */
 let stars=0;try{stars=+(localStorage.getItem('btp-stars')||0)||0;}catch(e){}
@@ -265,4 +304,5 @@ function batchStatic(root,dyn,cell){
 }
 
 /* inside some app windows (like the Claude app's viewer) there is no speech at all: offer the real site, where the phone's voice works */
-if(!window.speechSynthesis){const e=document.getElementById('novox');if(e)e.classList.add('on');}
+/* (not needed when the recorded voice is here: recordings play in any window) */
+if(!window.speechSynthesis&&!rvHave()){const e=document.getElementById('novox');if(e)e.classList.add('on');}
