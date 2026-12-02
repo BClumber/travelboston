@@ -225,7 +225,7 @@ function rvHave(){return !!(window.RVOX&&typeof RVOX==='object'&&Object.keys(RVO
 function rvSet(phone){RV.phone=!!phone;try{localStorage.setItem('tb_rvoice',phone?'phone':'rec');}catch(e){}}
 function rvStop(){RV.seq++;if(RV.src){try{RV.src.stop();}catch(e){}RV.src=null;}}
 /* fetch + decode, keeping the last 40 lines decoded */
-/* recordings live in a few bundle files (vox/packN.bin); each line is a slice of one bundle */
+/* recordings live in a few bundle files (vox/packN.mp3); each line is a slice of one bundle */
 const RVPK=new Map();
 function rvPack(p){let q=RVPK.get(p);if(!q){q=fetch('vox/'+p).then(r=>{if(!r.ok)throw new Error('vox '+r.status);return r.arrayBuffer();});q.catch(()=>RVPK.delete(p));RVPK.set(p,q);}return q;}
 function rvBytes(f){const e=Object.values(RVOX).find(x=>x.f===f);if(e&&e.p)return rvPack(e.p).then(ab=>ab.slice(e.o,e.o+e.l));return fetch('vox/'+f).then(r=>{if(!r.ok)throw new Error('vox '+r.status);return r.arrayBuffer();});}
