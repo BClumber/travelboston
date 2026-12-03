@@ -5,7 +5,7 @@
    in/out, counting, colours, and what the things in a tunnel are for.
    ===================================================================== */
 let tun=null;
-const TU={d:0,v:0,view:'chase',xray:false,xrayT:0,lights:false,veh:0,done:false,lesson:0,wheel:0,seen:{},colT:0,fid:0,need:null,needT:0};
+const TU={d:0,v:0,view:'chase',xray:false,xrayT:0,lights:false,veh:0,done:false,lesson:0,wheel:0,seen:{},colT:0,fid:0,need:null,needT:0,sk:{},tk:null,tkT:0,sq:null,hint:0,leave:0,secLook:null};
 const TW=5.5,TH=6.2,CA=410,CB=1410,WA=540,WB=1290,TEND=1760,T0=-2300;
 /* the mapped drive, in order: home in Stoughton, the highway north, the Blue Hills, the river bridge, the bay, the tunnel, Boston */
 const TMAP=[[T0,'🏠'],[-1950,'🛣️'],[-1250,'⛰️'],[-830,'🌉'],[-480,'🌊'],[330,'🚇'],[TEND,'🏙️']];
@@ -227,21 +227,21 @@ function buildTunnel(){
   tun.kid=tKid(false);tun.kid.visible=false;s.add(tun.kid);
   {const L=[];for(let d=T0-120;d<262;d+=d<-1950||d>0?26:52)L.push([d,-8.2],[d+13,8.2]);for(let d=1548;d<TEND+240;d+=26)L.push([d,-8.2],[d+13,8.2]);const pm=M('#2f3440',{metalness:.7}),im=new THREE.InstancedMesh(new THREE.CylinderGeometry(.13,.17,7,6),pm,L.length),im2=new THREE.InstancedMesh(new THREE.BoxGeometry(2.2,.18,.5),new THREE.MeshBasicMaterial({color:0xfff3c4}),L.length),dm=new THREE.Object3D();
     L.forEach((l,i)=>{dm.rotation.set(0,0,0);dm.position.copy(uP(l[0],l[1],3.5));dm.updateMatrix();im.setMatrixAt(i,dm.matrix);dm.position.copy(uP(l[0],l[1]-Math.sign(l[1])*1.1,7));dm.updateMatrix();im2.setMatrixAt(i,dm.matrix);});im.frustumCulled=im2.frustumCulled=false;s.add(im,im2);}
-  {const tr=[];for(let i=0;i<70;i++){const d=Math.random()<.5?-120+Math.random()*520:1420+Math.random()*120,o=(Math.random()<.5?-1:1)*(12+Math.random()*120);if(d>250&&d<1420&&Math.abs(o)<16)continue;tr.push(uP(d,o,0));}
-    for(let i=0;i<420;i++){const wood=i<170,d=wood?-1880+Math.random()*440:T0-120+Math.random()*(T0*-1+60),sd=Math.random()<.5?-1:1,o=sd*(12+Math.random()*(wood?70:150));if(d>-905&&d<-755)continue;if(sd>0&&d>-705&&d<-245)continue;if(d<T0+300&&Math.abs(o)<60)continue;tr.push(uP(d,o,0));}
+  {const tr=[];for(let i=0;i<70;i++){const d=Math.random()<.5?-120+Math.random()*520:1420+Math.random()*120,o=(Math.random()<.5?-1:1)*(12+Math.random()*120);if(d>250&&d<1420&&Math.abs(o)<16)continue;if(tSecClear(d,o,4))continue;tr.push(uP(d,o,0));}
+    for(let i=0;i<420;i++){const wood=i<170,d=wood?-1880+Math.random()*440:T0-120+Math.random()*(T0*-1+60),sd=Math.random()<.5?-1:1,o=sd*(12+Math.random()*(wood?70:150));if(d>-905&&d<-755)continue;if(sd>0&&d>-705&&d<-245)continue;if(d<T0+300&&Math.abs(o)<60)continue;if(tSecClear(d,o,4))continue;tr.push(uP(d,o,0));}
     const tm=M('#3f7a3a',{roughness:1}),tk=M('#5b4630',{roughness:1}),a=new THREE.InstancedMesh(new THREE.SphereGeometry(2.6,7,5),tm,tr.length),b=new THREE.InstancedMesh(new THREE.CylinderGeometry(.3,.4,3,5),tk,tr.length),dm=new THREE.Object3D();tr.forEach((p,i)=>{const k=.8+Math.random()*.6;dm.scale.set(k,k*1.15,k);dm.position.set(p.x,4.2*k,p.z);dm.updateMatrix();a.setMatrixAt(i,dm.matrix);dm.scale.set(1,k,1);dm.position.set(p.x,1.5*k,p.z);dm.updateMatrix();b.setMatrixAt(i,dm.matrix);});a.frustumCulled=b.frustumCulled=false;s.add(a,b);}
   /* --- Boston side: the city rises as we come out of the tunnel --- */
-  for(let i=0;i<46;i++){const sd=i%2?1:-1,d=1556+i*11+Math.random()*6,o=sd*(22+Math.random()*90),h=24+Math.random()*90,w=14+Math.random()*12,p=uP(d,o,0),f=bt[i%bt.length],m=new THREE.Mesh(new THREE.BoxGeometry(w,h,w),[f,f,M('#3c4046'),M('#3c4046'),f,f]);m.position.set(p.x,h/2,p.z);m.rotation.y=tYaw(d);far.add(m);}
+  for(let i=0;i<46;i++){const sd=i%2?1:-1,d=1556+i*11+Math.random()*6,o=sd*(22+Math.random()*90),h=24+Math.random()*90,w=14+Math.random()*12,p=uP(d,o,0),f=bt[i%bt.length];if(tSecClear(d,o,w*.72+1))continue;const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,w),[f,f,M('#3c4046'),M('#3c4046'),f,f]);m.position.set(p.x,h/2,p.z);m.rotation.y=tYaw(d);far.add(m);}
   {tun.planes=[];const fl=ACS.liner.make();if(fl.userData.gear)fl.userData.gear.visible=false;s.add(fl);tun.flyer=fl;}
   /* --- vehicles --- */
   tun.veh=[tVan('#2d7fe0'),tCar('','bus'),tCar('','fire')];tun.veh.forEach((v,i)=>{v.visible=i===0;s.add(v);});
   TCOLS.forEach((c,i)=>{const g=tCar(c[0],'car');g.userData.wheels.forEach(w=>{});s.add(g);tun.traf.push({g,d:140+i*190+Math.random()*60,v:13+((i*7)%5)*1.6,ci:i});});
-  tun.lights={hemi,sun,lamp,head,ht};tun.left=left;tun.xr=xr;tun.nearTop=nearTop;tun.far=far;
+  tSecBuild(s);tun.lights={hemi,sun,lamp,head,ht};tun.left=left;tun.xr=xr;tun.nearTop=nearTop;tun.far=far;
   s.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;}});
 }
 
 function tSetVeh(i){if(TU.phase==='intro'&&i!==0)return;TU.veh=i;tun.veh.forEach((v,k)=>v.visible=k===i);document.querySelectorAll('#tveh button').forEach((b,k)=>b.classList.toggle('on',k===i));}
-function tReset(){tMap();TU.veh=0;TU.d=T0;TU.v=0;TU.done=false;TU.lesson=0;TU.seen={};TU.xray=false;TU.xrayT=0;TU.lights=false;TU.view='seat';TU.phase='intro';TU.it=0;TU.is=-1;TU.yaw=0;TU.pitch=0;TU.colT=4;levU.set(0);tNeed(null);$('tbig').style.opacity=0;$('tlight').classList.remove('on');$('txray').classList.remove('on');tSetVeh(TU.veh);
+function tReset(){tMap();TU.veh=0;TU.d=T0;TU.v=0;TU.done=false;TU.lesson=0;TU.seen={};TU.xray=false;TU.xrayT=0;TU.lights=false;TU.view='seat';TU.phase='intro';TU.it=0;TU.is=-1;TU.yaw=0;TU.pitch=0;TU.colT=4;TU.fid++;TU.sk={};TU.tk=null;TU.sq=null;TU.hint=0;TU.leave=0;TU.tkExt=0;TU.secLook=null;$('tsec').classList.add('hide');if(tun.sec)tun.sec.forEach(x=>{x.sp[0].visible=x.sp[1].visible=false;});levU.set(0);tNeed(null);$('tbig').style.opacity=0;$('tlight').classList.remove('on');$('txray').classList.remove('on');tSetVeh(TU.veh);
   tun.traf.forEach((t,i)=>{t.d=T0+140+i*190;});cam.position.copy(uP(T0,2,6));}
 function tMap(){const m=$('tmap'),f=d=>((d-T0)/(TEND-T0)*100);m.style.setProperty('--c','#5b606b');m.innerHTML='<i class="ln"></i>'+TMAP.map(q=>'<i class="dot" data-d="'+q[0]+'" style="left:'+f(q[0])+'%"></i><i class="lb" style="left:'+f(q[0])+'%">'+q[1]+'</i>').join('')+'<i class="me">🚐</i>';}
 /* the getting-in story: walk out, climb in alone, sit in the car seat, buckle, happy, go */
@@ -264,7 +264,7 @@ function tIntro(dt){const V=tun.veh[0],U=V.userData,K=tun.kid,t=(TU.it+=dt);if(l
   const L=tun.lights;L.hemi.intensity=GOLD.h;L.sun.intensity=GOLD.s;L.lamp.intensity=0;L.head.intensity=0;tun.left.visible=true;tun.xr.visible=false;tun.nearTop.visible=true;
   tun.traf.forEach(tr=>{tr.d+=tr.v*dt;if(tr.d>T0+600)tr.d=T0-120;const q=uP(tr.d,-2.2,0);tr.g.position.copy(q);tr.g.rotation.set(0,tYaw(tr.d),0);});engine(.02,200,0,40);}
 function tSeatCam(V,dt){V.updateMatrixWorld();const U=V.userData,t=performance.now()/1000;cam.position.copy(V.localToWorld(U.seatEye.clone()));cam.quaternion.copy(V.quaternion).multiply(QYs).multiply(_q.setFromEuler(_e.set(.03+(TU.pitch||0),(TU.sy=tSeatYaw(dt))+.26*Math.sin(t*.22)+(TU.yaw||0),0,'YXZ')));U.kid.visible=false;U.straps.visible=false;}
-function tSeatYaw(dt){const cur=isFinite(TU.sy)?TU.sy:-2.1,want=(TU.d>300&&TU.d<1500)?-3.1416:(TU.d>-1500&&TU.d<-950)?-4.18:-2.1;return cur+(want-cur)*Math.min(1,(dt||.016)*1.2);}
+function tSeatYaw(dt){const cur=isFinite(TU.sy)?TU.sy:-2.1,sw=TU.secW,want=isFinite(sw)?sw:(TU.d>300&&TU.d<1500)?-3.1416:(TU.d>-1500&&TU.d<-950)?-4.18:-2.1;return cur+(want-cur)*Math.min(1,(dt||.016)*1.2);}
 function tNextView(){if(TU.phase==='intro')return;const van=TU.veh===0,o=van?['seat','chase','drive']:['chase','drive'];TU.view=o[(o.indexOf(TU.view)+1)%o.length];TU.yaw=0;TU.pitch=0;if(TU.xray)tXray(false);msg(TU.view==='seat'?'💺 My car seat. Drag to look around':TU.view==='drive'?"🧑 Driver's seat":'🎥 Outside view',2600);}
 (function(){let id=null,lx=0,ly=0;canvas.addEventListener('pointerdown',e=>{if(mode!=='tunnel'||TU.view!=='seat')return;id=e.pointerId;lx=e.clientX;ly=e.clientY;});addEventListener('pointermove',e=>{if(e.pointerId!==id)return;TU.yaw=clamp((TU.yaw||0)+(e.clientX-lx)*.006,-2,2.6);TU.pitch=clamp((TU.pitch||0)+(e.clientY-ly)*.004,-.5,.5);lx=e.clientX;ly=e.clientY;});['pointerup','pointercancel'].forEach(k=>addEventListener(k,e=>{if(e.pointerId===id)id=null;}));})();
 function tXray(on,auto){if(on&&(TU.phase==='intro'||TU.d<300||TU.d>1500)){if(TU.phase!=='intro')msg('👀 The see-through view works inside the tunnel',2800);return;}TU.xray=on;TU.xrayT=on?13:0;$('txray').classList.toggle('on',on);if(on){say('The tunnel is under the water. Boats float on top. Fish swim in the water. We drive under them all.');tBig('👀','Look! Under the water',4200);}}
@@ -280,7 +280,7 @@ function updTunnel(dt){
   const L=tun.lights,V=tun.veh[TU.veh],k=tIn(TU.d);
   if(keys.ArrowUp||keys.w)levU.set(levU.v+dt*.7);if(keys.ArrowDown||keys.s)levU.set(levU.v-dt*.9);
   /* speed: gentle, with a slow-down for each thing to look at */
-  const hw=TU.d>-1950&&TU.d<60,vmax=TU.done?0:(TU.xray?7:TU.need?9:hw?27:17),vt=levU.v*vmax;TU.v+=clamp(vt-TU.v,-16*dt,6*dt);if(TU.v<.05&&vt===0)TU.v=0;TU.d+=TU.v*dt;TU.wheel+=TU.v*dt;
+  const hw=TU.d>-1950&&TU.d<60,sc=!TU.done&&tun.sec&&tun.sec.some(tSecLive),vmax=TU.done||TU.leave?0:Math.min(TU.xray?7:TU.need?9:hw?27:17,sc?(hw?18:11):99),vt=levU.v*vmax;TU.v+=clamp(vt-TU.v,-16*dt,6*dt);if(TU.v<.05&&vt===0)TU.v=0;TU.d+=TU.v*dt;TU.wheel+=TU.v*dt;
   const p=uP(TU.d,2.3,0),yaw=tYaw(TU.d),pitch=Math.atan2(tY(TU.d+2)-tY(TU.d-2),4);
   V.position.copy(p);V.rotation.set(0,0,0);V.rotation.y=yaw;V.rotateX(-pitch);V.userData.wheels.forEach(w=>w.rotation.x=TU.wheel/(.4));
   if(V.userData.beac){const f=(performance.now()/160|0)%2;V.userData.beac[0].visible=!!f;V.userData.beac[1].visible=!f;}
@@ -291,7 +291,7 @@ function updTunnel(dt){
   tun.scene.background.copy(C(HAZE));
   /* traffic in the other lane */
   tun.traf.forEach(t=>{t.d+=t.v*dt;if(t.d>TEND+200)t.d=T0-120;if(t.d<TU.d-320)t.d=TU.d+420+Math.random()*200;const q=uP(t.d,-2.2,0);t.g.position.copy(q);t.g.rotation.set(0,0,0);t.g.rotation.y=tYaw(t.d);t.g.rotateX(-Math.atan2(tY(t.d+2)-tY(t.d-2),4));t.g.userData.wheels.forEach(w=>w.rotation.x=t.d/.36);t.g.userData.lens.forEach(m=>m.material.color.setHex(tIn(t.d)>.3?0xfff6c8:0x8a8f98));
-    TU.colT-=dt/tun.traf.length;if(Math.abs(t.d-TU.d)<5&&TU.colT<=0&&TU.v>3&&!TU.need&&!TU.xray&&!TU.done&&!(TLESS[TU.lesson]&&TLESS[TU.lesson].d-TU.d<TU.v*3.2)&&performance.now()-(TU.lesT||0)>3000){TU.colT=13;tBig('<i style="display:inline-block;width:58px;height:58px;border-radius:50%;border:5px solid #fff;background:'+TCOLS[t.ci][0]+'"></i>',TCOLS[t.ci][1]+' car',2600);say('A '+TCOLS[t.ci][1].toLowerCase()+' car.');}});
+    TU.colT-=dt/tun.traf.length;if(Math.abs(t.d-TU.d)<5&&TU.colT<=0&&TU.v>3&&!TU.need&&!TU.tk&&!TU.secLook&&!TU.xray&&!TU.done&&!(TLESS[TU.lesson]&&TLESS[TU.lesson].d-TU.d<TU.v*3.2)&&performance.now()-(TU.lesT||0)>3000){TU.colT=13;tBig('<i style="display:inline-block;width:58px;height:58px;border-radius:50%;border:5px solid #fff;background:'+TCOLS[t.ci][0]+'"></i>',TCOLS[t.ci][1]+' car',2600);say('A '+TCOLS[t.ci][1].toLowerCase()+' car.');}});
   tun.fans.forEach(f=>f.rotation.z+=dt*14);
   tun.boats.forEach(b=>{b.o+=b.v*dt;if(b.o>110)b.o=-60;if(b.o<-60)b.o=110;const q=uP(b.d,b.o,0);b.g.position.set(q.x,-.5+Math.sin(performance.now()/900+b.d)*.15,q.z);b.g.rotation.y=tYaw(b.d)+(b.v>0?-Math.PI/2:Math.PI/2);});
   if(TU.xray)tun.fish.forEach(f=>{f.d+=f.v*dt;if(f.d>WB-50)f.v=-Math.abs(f.v);if(f.d<WA+50)f.v=Math.abs(f.v);const q=uP(f.d,f.o,0);f.sp.position.set(q.x,tTop(f.d)+.8+f.y*.9+Math.sin(performance.now()/700+f.ph)*.4,q.z);f.sp.position.y=Math.min(f.sp.position.y,-1.6);});
@@ -308,6 +308,7 @@ function updTunnel(dt){
     if(TU.d>=TEND){TU.done=true;TU.v=0;levU.set(0);tNeed(null);if(TU.xray)tXray(false);addStar(3);tBig('🎉','Yay! We made it to Boston!',7400);say('Yay! We are in Boston. You stayed in your seat the whole way, with no crying. Great riding!');snd.fanfare();confetti();
       const id=++TU.fid;setTimeout(()=>{if(mode==='tunnel'&&TU.done)confetti();},1800);setTimeout(()=>{if(mode==='tunnel'&&TU.done&&TU.fid===id)setMode('menu');},7500);}
   }
+  tSecUpd(dt);TU.secW=tSecYaw(V);
   {const m=$('tmap'),me=m.lastChild;if(me){me.style.left=(clamp((TU.d-T0)/(TEND-T0),0,1)*100)+'%';const ds=m.querySelectorAll('.dot');for(let i=0;i<ds.length;i++)ds[i].classList.toggle('on',TU.d>=+ds[i].dataset.d-2);}}
   engine(.03+TU.v*.004,260+TU.v*34,.022+TU.v*.0012,52+TU.v*4.2);
   /* cameras */
@@ -318,3 +319,141 @@ function updTunnel(dt){
   else if(!xr&&TU.view==='drive'){const e=V.userData.eye;_tv.set(e[0],e[1],e[2]).applyQuaternion(V.quaternion).add(V.position);cam.position.copy(_tv);const t=uP(TU.d+26,1.6,1.4);cam.lookAt(t);}
   else if(!xr){const van=!!V.userData.van,back=van?4.6:V.userData.len*.5+7.5,c=uP(TU.d-back,van?2.3+4.4:1.2,van?2.5:Math.min(4.3,2.6+V.userData.len*.14));cam.position.lerp(c,1-Math.exp(-dt*5));const t=van?uP(TU.d+3.5,2.0,1.5):uP(TU.d+10,2.0,1.4);cam.lookAt(t);}
 }
+
+/* ---------- secret tickets hidden along the drive ----------
+   Each secret outing waits at its real place, half hidden in the scenery: a highway sign to Foxboro (soccer at
+   Gillette Stadium), the light towers and big green wall of Fenway Park (baseball), a theatre marquee in the
+   Theater District (the Nutcracker), a climbing-gym window in the old brick North End, and the big arena next to
+   the white bridge (rock concert). While we pass one it sparkles; tap the sparkle for a golden ticket, tap the
+   ticket to go. Ignore it and the drive just carries on.
+   d,o: where it stands (o>0 is the right). a..b: the stretch of road where it sparkles and can be tapped.
+   f: ground it covers, kept clear of random trees and buildings. Every spoken line is here, word for word. */
+const TSECHINT='Look! Something is sparkling! Can you tap it?';
+const TSEC=[
+  {k:'soccer', d:-1630,o:11,  a:-1735,b:-1545,f:[-1637,-1623,5,17],   mode:'soccer',  fn:'scEnter', e:'⚽',w:'A secret soccer ticket!',
+   s:'Look! The sign says Foxboro. That is where Gillette Stadium is. A secret ticket to the soccer game! Tap it to go!'},
+  {k:'fenway', d:-60,  o:-72, a:-210, b:40,   f:[-110,-10,-112,-46],     mode:'ballgame',fn:'bbEnter', e:'⚾',w:'A secret baseball ticket!',
+   s:'Look! The tall lights and the big green wall. That is Fenway Park! A secret ticket to the baseball game! Tap it to go!'},
+  {k:'theatre',d:1608, o:24,  a:1556, b:1650, f:[1594,1622,12,34],     mode:'theatre', fn:'nutEnter',e:'🩰',w:'A secret theatre ticket!',
+   s:'The Theater District! See the bright lights? A secret ticket to the Nutcracker show! Tap it to go!'},
+  {k:'climb',  d:1662, o:26,  a:1622, b:1712, f:[1640,1684,18,34],     mode:'climb',   fn:'clEnter', e:'🧗',w:'A secret climbing ticket!',
+   s:'The North End! Look in the big window. It is a climbing gym! A secret ticket to go climbing! Tap it to go!'},
+  {k:'concert',d:1702, o:-78, a:1668, b:1e9,  f:[1660,1775,-110,-8],   mode:'concert', fn:'rkEnter', e:'🎸',w:'A secret concert ticket!',
+   s:'Look! The big arena, TD Garden, right next to the bridge. A secret ticket to a rock concert! Tap it to go!'}];
+const tSecClear=(d,o,r)=>TSEC.some(q=>d>q.f[0]-r&&d<q.f[1]+r&&o>q.f[2]-r&&o<q.f[3]+r);
+const tSecOk=q=>typeof window[q.fn]==='function';
+(function(){const st=document.createElement('style');st.textContent='#tsec{position:fixed;left:50%;top:56%;width:136px;height:136px;margin:-68px 0 0 -68px;border-radius:50%;border:6px solid #fff;background:radial-gradient(#fff3b0,#ffc928);font-size:44px;line-height:1;z-index:8;box-shadow:0 0 0 10px #ffd23f66,0 10px 30px #0008;animation:tick 1s ease-in-out infinite;display:flex;align-items:center;justify-content:center;padding:0;letter-spacing:-4px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#tsec.hide{display:none}@media (orientation:portrait){#tsec{top:62%}}';
+  document.head.appendChild(st);const b=document.createElement('button');b.id='tsec';b.className='hide';b.setAttribute('aria-label','Secret golden ticket');b.textContent='🎟️';($('hTun')||document.body).appendChild(b);b.onclick=()=>tSecGo();})();
+
+function tSecBuild(s){
+  const grp=(d,o)=>{const G=new THREE.Group();G.position.copy(uP(d,o,0));G.rotation.y=tYaw(d);s.add(G);return G;},
+    pl=(w,h,mat,x,y,z,ry,G)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(x,y,z);m.rotation.y=ry;G.add(m);return m;},
+    B=t=>new THREE.MeshBasicMaterial({map:t}),S=(t,o)=>new THREE.MeshStandardMaterial(Object.assign({map:t,roughness:.85,envMapIntensity:.4},o||{})),
+    brick=(c,w,h,col,k)=>{c.fillStyle=shade(col,.62);c.fillRect(0,0,w,h);for(let y=0,r=0;y<h;y+=k,r++)for(let x=(r%2?-k:0);x<w;x+=k*2){c.fillStyle=shade(col,.8+Math.random()*.38);c.fillRect(x+1,y+1,k*2-2,k-2);}},
+    win=(c,x,y,w,h,fr,lit)=>{c.fillStyle=fr;c.fillRect(x-3,y-3,w+6,h+6);const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,lit?'#ffe0a0':'#7f9cb5');g.addColorStop(1,lit?'#e0a050':'#24323f');c.fillStyle=g;c.fillRect(x,y,w,h);c.fillStyle=fr;c.fillRect(x+w/2-1.5,y,3,h);c.fillRect(x,y+h*.45,w,3);};
+  const out=[];
+  /* 1. soccer: a green highway sign to Foxboro, with a soccer ball on it */
+  {const q=TSEC[0],G=grp(q.d,q.o),pm=M('#8a8f98',{metalness:.7,roughness:.4});[-3,3].forEach(x=>cyl(.16,.18,7.1,pm,x,3.55,0,G,8));box(7.5,.14,.14,pm,0,3.5,0,G);
+    box(7.6,3.6,.16,M('#14643a',{roughness:.6}),0,5.2,0,G);
+    const t=cvs(768,368,(c,w,h)=>{c.fillStyle='#17703f';c.fillRect(0,0,w,h);c.strokeStyle='#fff';c.lineWidth=12;rr(c,12,12,w-24,h-24,26);c.stroke();
+      c.fillStyle='#fff';c.beginPath();c.arc(w*.17,h*.42,78,0,7);c.fill();c.font='140px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('⚽',w*.17,h*.42+8);
+      c.fillStyle='#fff';c.textAlign='left';let f=128;c.font='800 '+f+'px Arial';while(c.measureText('FOXBORO').width>w*.62&&f>40){f-=4;c.font='800 '+f+'px Arial';}c.fillText('FOXBORO',w*.32,h*.36);f=60;c.font='700 '+f+'px Arial';while(c.measureText('Gillette Stadium').width>w*.6&&f>20){f-=2;c.font='700 '+f+'px Arial';}c.fillText('Gillette Stadium',w*.33,h*.68);
+      c.font='800 90px Arial';c.textAlign='center';c.fillText('↗',w*.17,h*.82);});
+    pl(7.4,3.42,B(t),0,5.2,-.13,Math.PI,G);pl(7.4,3.42,B(t),0,5.2,.13,0,G);
+    out.push({G,a:[2.4,5.45,-.7],b:[-2.4,5.45,.7],n:[0,0,-1]});}
+  /* 2. Fenway Park: brick stands, the big green wall, and the tall light towers peeking over the trees */
+  {const q=TSEC[1],G=grp(q.d,q.o);G.scale.x=-1;/* on the left: built mirrored, so the green wall still faces the road */
+    const bt=cvs(512,256,(c,w,h)=>{brick(c,w,h,'#8a4a36',8);c.fillStyle='rgba(0,0,0,.25)';c.fillRect(0,0,w,14);for(let x=18;x<w;x+=64){c.fillStyle='#2a2522';c.beginPath();c.moveTo(x,h*.55);c.lineTo(x,h*.32);c.arc(x+16,h*.32,16,Math.PI,0);c.lineTo(x+32,h*.55);c.fill();c.fillStyle='#d9cdb4';c.fillRect(x-3,h*.55,38,5);}
+      c.fillStyle='#2d5a3a';for(let x=6;x<w;x+=128)c.fillRect(x,h*.72,56,h*.28);});rep(bt,3,1);
+    box(44,14,80,S(bt),-5,7,0,G);
+    const gt=cvs(512,256,(c,w,h)=>{c.fillStyle='#2f6b45';c.fillRect(0,0,w,h);c.strokeStyle='rgba(0,0,0,.18)';c.lineWidth=2;for(let x=0;x<w;x+=32){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke();}for(let y=0;y<h;y+=42){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();}
+      c.fillStyle='rgba(255,255,255,.06)';for(let i=0;i<40;i++)c.fillRect(Math.random()*w,Math.random()*h,20,3);c.fillStyle='#1d4a2e';c.fillRect(0,0,w,10);});
+    box(2.6,18,62,S(gt,{roughness:.7}),18.5,9,0,G);
+    const T=[[18.5,-20],[18.5,20],[-8,-44],[-8,44],[-30,-24],[-30,24]],pm=M('#9aa0a8',{metalness:.7,roughness:.4}),poles=new THREE.InstancedMesh(new THREE.CylinderGeometry(.45,.6,1,8),pm,T.length),
+      lt=cvs(128,96,(c,w,h)=>{c.fillStyle='#3a3f46';c.fillRect(0,0,w,h);for(let y=0;y<4;y++)for(let x=0;x<6;x++){c.fillStyle='#fffbe6';c.beginPath();c.arc(11+x*21,12+y*24,8,0,7);c.fill();}}),
+      heads=new THREE.InstancedMesh(new THREE.BoxGeometry(7,4.6,.8),B(lt),T.length),dm=new THREE.Object3D();
+    T.forEach((p,i)=>{const y0=p[0]>10?18:0,top=34;dm.rotation.set(0,0,0);dm.scale.set(1,top-y0,1);dm.position.set(p[0],(top+y0)/2,p[1]);dm.updateMatrix();poles.setMatrixAt(i,dm.matrix);
+      dm.scale.set(1,1,1);dm.position.set(p[0],top+2.2,p[1]);dm.rotation.set(-.25,Math.atan2(-5-p[0],-p[1]),0,'YXZ');dm.updateMatrix();heads.setMatrixAt(i,dm.matrix);});
+    G.add(poles,heads);out.push({G,a:[20.3,19.6,-20],n:[-1,0,0]});}
+  /* 3. the Theater District: a stone theatre with a glowing marquee and a tall blade sign */
+  {const q=TSEC[2],G=grp(q.d,q.o),sw=cvs(256,256,(c,w,h)=>{c.fillStyle='#cdbfa6';c.fillRect(0,0,w,h);for(let y=0;y<h;y+=16){c.fillStyle='rgba(0,0,0,.08)';c.fillRect(0,y,w,2);for(let x=(y/16%2)*24;x<w;x+=48)c.fillRect(x,y,2,16);}c.fillStyle='rgba(0,0,0,.05)';for(let i=0;i<300;i++)c.fillRect(Math.random()*w,Math.random()*h,3,3);});rep(sw,2,2);box(16,16,22,S(sw,{roughness:.9}),0,8,0,G);box(16.6,1,22.6,M('#b9a98c',{roughness:.8}),0,15.7,0,G);
+    const ft=cvs(512,384,(c,w,h)=>{c.fillStyle='#d8ccb6';c.fillRect(0,0,w,h);c.fillStyle='rgba(0,0,0,.07)';for(let y=0;y<h;y+=16)c.fillRect(0,y,w,2);
+      c.fillStyle='#b9a98c';c.fillRect(0,0,w,22);c.fillRect(0,h*.62,w,10);
+      for(let i=0;i<5;i++){const x=34+i*96;c.fillStyle='#8d7d62';c.fillRect(x-5,58,62,124);c.fillStyle='#2a3440';c.fillRect(x,82,52,98);c.beginPath();c.arc(x+26,82,26,Math.PI,0);c.fill();c.fillStyle='#d8b470';c.fillRect(x+4,110,44,66);c.fillStyle='#8d7d62';c.fillRect(x+24,82,4,98);}
+      c.fillStyle='#3a2a20';c.fillRect(40,h*.72,w-80,h*.28);for(let i=0;i<6;i++){const x=56+i*72;c.fillStyle='#c79a3c';c.fillRect(x,h*.76,52,h*.24);c.fillStyle='#4a2a1a';c.fillRect(x+6,h*.79,18,h*.21);c.fillRect(x+28,h*.79,18,h*.21);}});
+    pl(22,16,S(ft),8.04,8,0,Math.PI/2,G);
+    const mm=M('#2a2730',{roughness:.5,metalness:.3});box(3.6,2.5,15.2,mm,9.8,5.5,0,G);box(3.7,.18,15.3,M('#c9a13c',{metalness:.7,roughness:.35}),9.8,6.83,0,G);
+    const mt=cvs(1024,144,(c,w,h)=>{c.fillStyle='#0d0b12';c.fillRect(0,0,w,h);c.fillStyle='#fff6d0';c.font='800 92px Georgia,serif';c.textAlign='center';c.textBaseline='middle';c.fillText('THE NUTCRACKER',w*.47,h/2+4);c.font='80px sans-serif';c.fillText('🩰',w*.93,h/2+6);});
+    pl(14.4,1.9,B(mt),11.63,5.45,0,Math.PI/2,G);
+    const bl=[[],[]];for(let i=0;i<=30;i++){const z=-7.2+i*.48;bl[i%2].push([11.7,6.55,z],[11.7,4.35,z]);}
+    tun.bulbs=bl.map(L=>{const im=new THREE.InstancedMesh(new THREE.SphereGeometry(.12,6,4),new THREE.MeshBasicMaterial({color:0xfff2b0}),L.length),dm=new THREE.Object3D();L.forEach((p,i)=>{dm.position.set(p[0],p[1],p[2]);dm.updateMatrix();im.setMatrixAt(i,dm.matrix);});G.add(im);return im;});
+    const bt=cvs(160,512,(c,w,h)=>{c.fillStyle='#b3261f';c.fillRect(0,0,w,h);c.strokeStyle='#ffd23f';c.lineWidth=8;c.strokeRect(8,8,w-16,h-16);c.fillStyle='#fff6d0';c.font='800 62px Georgia,serif';c.textAlign='center';c.textBaseline='middle';'THEATRE'.split('').forEach((ch,i)=>c.fillText(ch,w/2,44+i*68));});
+    box(2.5,7.6,.34,M('#7a1a16'),9.5,11.8,9.6,G);pl(2.7,7.9,B(bt),9.5,11.8,9.6-.2,Math.PI,G);pl(2.7,7.9,B(bt),9.5,11.8,9.6+.2,0,G);
+    out.push({G,a:[12.4,6.6,-5.5],n:[1,0,0]});}
+  /* 4. the North End: old brick row houses with flat roofs; one big upstairs window shows a climbing wall */
+  {const q=TSEC[3],G=grp(q.d,q.o),H=[[-14.6,13.5,'#8a4430'],[0,15.6,'#9a5a3c'],[14.6,12.6,'#7a3a2c']];
+    H.forEach((hq,k)=>{const z=hq[0],h=hq[1],col=hq[2];box(12,h,14.2,M(shade(col,.85),{roughness:.95}),0,h/2,z,G);
+      const ft=cvs(256,Math.round(256*h/14.2),(c,w,hh)=>{brick(c,w,hh,col,6);const fl=hh/h,gy=hh-4.2*fl;c.fillStyle='#2c2a2e';c.fillRect(0,gy,w,hh-gy);c.fillStyle='#e9e4da';c.fillRect(0,gy-6,w,6);
+        c.fillStyle=k===1?'#1f6f8f':'#7a1f1f';c.beginPath();c.moveTo(14,gy+4);c.lineTo(w-14,gy+4);c.lineTo(w-6,gy+26);c.lineTo(6,gy+26);c.fill();c.fillStyle='#e9d9a8';c.fillRect(30,gy+34,70,hh-gy-34);c.fillStyle='#4a2c1c';c.fillRect(150,gy+30,40,hh-gy-30);
+        const rows=Math.floor((h-4.6)/3.2);for(let r=0;r<rows;r++){const y=gy-14-(r+1)*3.2*fl+10;if(k===1&&(r===1||r===2))continue;[0,1,2].forEach(i=>win(c,24+i*80,y,46,3.2*fl*.62,'#e9e4da',Math.random()<.2));}
+        if(k===1){const y0=gy-14-3*3.2*fl+10,y1=gy-14-1*3.2*fl+10+3.2*fl*.62,x0=22,x1=w-22;c.fillStyle='#e9e4da';c.fillRect(x0-5,y0-5,x1-x0+10,y1-y0+10);c.fillStyle='#8fb3c9';c.fillRect(x0,y0,x1-x0,y1-y0);
+          c.fillStyle='#5e7f99';for(let i=0;i<5;i++){c.beginPath();c.moveTo(x0+i*46,y0);c.lineTo(x0+i*46+30,y1);c.lineTo(x0+i*46+8,y1);c.lineTo(x0+i*46-22,y0);c.fill();}
+          const hc=['#ff3b30','#ffd23f','#34c759','#2d7fe0','#ff9500','#af52de'];for(let i=0;i<46;i++){c.fillStyle=hc[i%6];c.beginPath();c.arc(x0+8+Math.random()*(x1-x0-16),y0+8+Math.random()*(y1-y0-16),3+Math.random()*3,0,7);c.fill();}
+          const cx=x0+(x1-x0)*.62,cy=y0+(y1-y0)*.45;c.fillStyle='#e23d3d';c.fillRect(cx-5,cy-4,10,16);c.fillStyle='#f1c9a5';c.beginPath();c.arc(cx,cy-9,6,0,7);c.fill();c.strokeStyle='#f1c9a5';c.lineWidth=3;c.beginPath();c.moveTo(cx-4,cy);c.lineTo(cx-12,cy-12);c.moveTo(cx+4,cy);c.lineTo(cx+12,cy-14);c.moveTo(cx-3,cy+12);c.lineTo(cx-10,cy+22);c.moveTo(cx+3,cy+12);c.lineTo(cx+9,cy+20);c.stroke();
+          c.strokeStyle='#ffffffcc';c.lineWidth=4;c.strokeRect(x0,y0,x1-x0,y1-y0);c.fillStyle='#fff';c.font='800 22px Arial';c.textAlign='center';c.fillText('CLIMB',w/2,y0-10);}
+        c.strokeStyle='#1a1a1a';c.lineWidth=2;if(k!==1){c.strokeRect(w-96,24,80,gy-60);for(let y=24;y<gy-36;y+=3.2*fl){c.beginPath();c.moveTo(w-96,y);c.lineTo(w-16,y);c.stroke();}}});
+      pl(14.2,h,S(ft),6.04,h/2,z,Math.PI/2,G);box(1.3,.9,14.4,M('#5a4a3e',{roughness:.8}),6.2,h-.45,z,G);});
+    {const wt=M('#7a5a3a',{roughness:.95});cyl(1.6,1.6,2.6,wt,-2,16,-14.6,G,12);const cn=new THREE.Mesh(new THREE.ConeGeometry(1.75,1.3,12),wt);cn.position.set(-2,17.95,-14.6);G.add(cn);[-1,1].forEach(a=>cyl(.08,.08,1.3,M('#3a3a3a'),-2+a*1.1,14.1,-14.6,G,4));}
+    out.push({G,a:[6.6,12.3,-2.2],n:[1,0,0]});}
+  /* 5. the big arena next to the white bridge, with its glowing band and a sign out front */
+  {const q=TSEC[4],G=grp(q.d,q.o);
+    const at=cvs(512,256,(c,w,h)=>{c.fillStyle='#9aa0a6';c.fillRect(0,0,w,h);c.fillStyle='#d9dde0';c.fillRect(0,0,w,h*.16);
+      const g=c.createLinearGradient(0,h*.2,0,h*.5);g.addColorStop(0,'#3a2a7a');g.addColorStop(1,'#1d4fa8');c.fillStyle=g;c.fillRect(0,h*.2,w,h*.3);c.fillStyle='rgba(255,255,255,.55)';for(let x=0;x<w;x+=24)c.fillRect(x,h*.2,2,h*.3);
+      c.fillStyle='#24323f';c.fillRect(0,h*.68,w,h*.32);c.fillStyle='#ffd58a';for(let x=8;x<w;x+=32)c.fillRect(x,h*.74,20,h*.2);c.fillStyle='#7d848b';for(let x=0;x<w;x+=32)c.fillRect(x,h*.68,5,h*.32);});rep(at,5,1);
+    const body=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,40,1,true),S(at,{emissive:new THREE.Color(0xffffff),emissiveMap:at,emissiveIntensity:.18,side:THREE.DoubleSide}));body.scale.set(26,22,36);body.position.y=11;G.add(body);
+    const rf=new THREE.Mesh(new THREE.SphereGeometry(1,40,8,0,6.2832,0,1.1),M('#c4c8cc',{roughness:.6}));rf.scale.set(26.6/Math.sin(1.1),5,36.6/Math.sin(1.1));rf.position.y=22-5*Math.cos(1.1);G.add(rf);
+    const sm=M('#2a2d33',{roughness:.5,metalness:.4});[-6,6].forEach(z=>cyl(.3,.3,8.6,sm,-29,4.3,z,G,8));box(.5,3.6,16.6,sm,-29,10,0,G);
+    const st=cvs(1024,224,(c,w,h)=>{c.fillStyle='#111827';c.fillRect(0,0,w,h);c.strokeStyle='#ffd23f';c.lineWidth=8;c.strokeRect(8,8,w-16,h-16);c.fillStyle='#fff';c.font='800 104px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText('TD GARDEN',w*.46,h*.4);
+      c.fillStyle='#ffd23f';c.font='800 52px Arial';c.fillText('ROCK CONCERT TONIGHT',w*.46,h*.8);c.font='120px sans-serif';c.fillText('🎸',w*.9,h*.52);});
+    pl(16.4,3.45,B(st),-29.3,10,0,-Math.PI/2,G);
+    out.push({G,a:[-29.8,10.3,6.4],n:[-1,0,0]});}
+  /* the sparkles: a golden glint and a little twinkle on each secret */
+  const gt=cvs(128,128,(c,w,h)=>{const g=c.createRadialGradient(64,64,0,64,64,40);g.addColorStop(0,'rgba(255,255,240,1)');g.addColorStop(.35,'rgba(255,226,120,.85)');g.addColorStop(1,'rgba(255,200,40,0)');c.fillStyle=g;c.fillRect(0,0,w,h);
+    c.fillStyle='rgba(255,250,220,1)';c.strokeStyle='rgba(214,140,0,.9)';c.lineWidth=3;c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?13:62;c.lineTo(64+Math.cos(a)*r,64+Math.sin(a)*r);}c.closePath();c.stroke();c.fill();});
+  tun.sec=out.map((o,i)=>{o.G.updateMatrixWorld(true);const v=a=>o.G.localToWorld(new V3(a[0],a[1],a[2])),n=new V3(o.n[0],o.n[1],o.n[2]).applyQuaternion(o.G.quaternion);
+    const sp=[0,1].map(k=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:gt,transparent:true,depthWrite:false,depthTest:true}));m.renderOrder=6;m.frustumCulled=false;m.visible=false;s.add(m);return m;});
+    return {q:TSEC[i],G:o.G,pa:v(o.a),pb:o.b?v(o.b):null,n,sp,p:new V3()};});
+}
+/* is this secret sparkling now? (on our stretch of road, not used yet, and its game exists in this version) */
+function tSecLive(x){const q=x.q;return TU.phase==='run'&&!TU.leave&&!TU.xray&&!TU.sk[q.k]&&TU.d>=q.a&&TU.d<=q.b&&tSecOk(q);}
+function tSecUpd(dt){if(!tun.sec)return;const now=performance.now(),t=now/1000;let look=null,ld=1e9;
+  if(tun.bulbs){const f=(t*3|0)%2;tun.bulbs[0].material.color.setHex(f?0xfff2b0:0x8a6a2a);tun.bulbs[1].material.color.setHex(f?0x8a6a2a:0xfff2b0);}
+  tun.sec.forEach((x,i)=>{const on=tSecLive(x);x.sp[0].visible=x.sp[1].visible=on;if(!on)return;
+    /* the sparkle sits on the side of the thing we are looking from */
+    const back=x.pb&&_tv.copy(cam.position).sub(x.pa).dot(x.n)<0;x.p.copy(back?x.pb:x.pa).addScaledVector(x.n,back?-.05:.05);
+    const dist=cam.position.distanceTo(x.p),k=Math.max(2.8,dist*.15),p1=.8+.3*Math.sin(t*5.2+i),p2=.55+.45*Math.max(0,Math.sin(t*3.1+i*2));
+    x.sp[0].position.copy(x.p);x.sp[0].scale.setScalar(k*p1);x.sp[0].material.rotation=t*.7;
+    x.sp[1].position.copy(x.p).addScaledVector(cam.up,k*.38);x.sp[1].position.x+=k*.25;x.sp[1].scale.setScalar(k*.45*p2);x.sp[1].material.rotation=-t*1.3;
+    if(x.q.d<ld){ld=x.q.d;look=x;}});/* the first one still sparkling is the one to look at */
+  TU.secLook=look;
+  /* the first time on a ride, a gentle hint, in a gap between the lessons */
+  if(look&&!TU.hint&&!TU.tk&&!TU.need&&!TU.done&&TU.d>=look.q.d-20&&now-(TU.lesT||0)>3400&&!(TLESS[TU.lesson]&&TLESS[TU.lesson].d-TU.d<Math.max(30,TU.v*3.6))){TU.hint=1;TU.lesT=now;tBig('✨','Something is sparkling!',4200);say(TSECHINT);snd.chime&&snd.chime();}
+  /* the ticket line waits for a lesson to finish speaking */
+  if(TU.sq&&now>=TU.sq.at&&now-(TU.lesT||0)>2600){say(TU.sq.t);TU.sq=null;TU.lesT=now;}
+  /* at the end of the drive a ticket that is up gets its time to be tapped before going home */
+  if(TU.done&&TU.tk&&!TU.leave&&!TU.tkExt){TU.tkExt=1;const id=++TU.fid;setTimeout(()=>{if(mode==='tunnel'&&TU.done&&TU.fid===id)setMode('menu');},TU.tkT*1000+800);}
+  if(TU.tk&&!TU.leave){TU.tkT-=dt;if(TU.tkT<=0||(TU.d>TU.tk.b+30)){$('tsec').classList.add('hide');TU.tk=null;TU.sq=null;}}}
+/* the rear-facing car seat turns to look at a sparkling secret */
+function tSecYaw(V){const x=TU.secLook;if(!x||TU.view!=='seat')return NaN;V.updateMatrixWorld();_tw.copy(x.p);V.worldToLocal(_tw);const e=V.userData.seatEye;let a=Math.atan2(_tw.x-e.x,_tw.z-e.z);if(a>0)a-=Math.PI*2;return clamp(a,-4.5,-1.75);}
+function tSecTap(cx,cy){if(mode!=='tunnel'||!tun||!tun.sec||TU.phase!=='run'||TU.leave)return false;const R=Math.max(64,Math.min(innerWidth,innerHeight)*.17);let best=null,bd=R;
+  tun.sec.forEach(x=>{if(!tSecLive(x))return;_tv.copy(x.p).project(cam);if(_tv.z>1||_tv.z<-1)return;const sx=(_tv.x+1)/2*innerWidth,sy=(1-_tv.y)/2*innerHeight,dd=Math.hypot(sx-cx,sy-cy);if(dd<bd){bd=dd;best=x;}});
+  /* or a tap right on the building, sign or tower itself */
+  if(!best){const rc=tSecTap.rc||(tSecTap.rc=new THREE.Raycaster()),nv=new THREE.Vector2(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);rc.setFromCamera(nv,cam);let bh=1e9;
+    tun.sec.forEach(x=>{if(!tSecLive(x))return;const h=rc.intersectObject(x.G,true)[0];if(h&&h.distance<bh){bh=h.distance;best=x;}});}
+  if(!best)return false;const q=best.q,now=performance.now();audioInit();TU.sk[q.k]=1;TU.tk=q;TU.tkT=16;TU.tkAt=now;const b=$('tsec');b.textContent=q.e+'🎟️';b.classList.remove('hide');
+  snd.chime&&snd.chime();tone(1320,.12,'sine',.12,.1);tBig('🎟️',q.w,6000);TU.sq={t:q.s,at:now};
+  return true;}
+function tSecGo(){const q=TU.tk;if(!q||TU.leave||mode!=='tunnel')return;/* the same tap that found the sparkle must not also take the ticket */if(performance.now()-(TU.tkAt||0)<500)return;audioInit();$('tsec').classList.add('hide');TU.leave=1;TU.sq=null;const id=++TU.fid;
+  tNeed(null);if(TU.xray)tXray(false);levU.set(0);snd.ding();tBig.flush();$('tbig').style.opacity=0;
+  setTimeout(()=>{if(mode!=='tunnel'||TU.fid!==id)return;engine(0,200,0,40);setMode(q.mode);},700);}
+canvas.addEventListener('pointerdown',e=>{if(mode==='tunnel')tSecTap(e.clientX,e.clientY);});
