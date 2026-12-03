@@ -49,7 +49,7 @@ function buildRoute(dest,heli){
   return W;
 }
 function setFlyView(v){document.body.classList.toggle('ckpt',v==='cockpit');F.view=v;F.lyaw=0;F.lpitch=0;cam.near=v==='cockpit'?.12:1;cam.updateProjectionMatrix();Object.values(craft).forEach(c=>{c.userData.ck.visible=v==='cockpit'&&c===PL;});}
-function flyShow(on){beacon.visible=blabel.visible=on&&F.phase!=='pick';Object.values(craft).forEach(c=>c.visible=on&&c===PL);if(!on){RINGS.forEach(r=>r.g.visible=false);world.fog.density=LOOK.fog;}else world.fog.density=LOOK.fog*.72;}
+function flyShow(on){if(typeof fgStop==='function')fgStop(true);beacon.visible=blabel.visible=on&&F.phase!=='pick';Object.values(craft).forEach(c=>c.visible=on&&c===PL);if(!on){RINGS.forEach(r=>r.g.visible=false);world.fog.density=LOOK.fog;}else world.fog.density=LOOK.fog*.72;}
 function openPicker(){F.phase='pick';beacon.visible=blabel.visible=false;$('pick').classList.remove('hide');$('hFly').classList.add('hide');$('again').classList.add('hide');RINGS.forEach(r=>r.g.visible=false);Object.values(craft).forEach(c=>c.visible=false);setFlyView('chase');$('msg').style.opacity=0;}
 function startFlight(){
   const S=ACS[F.type],heli=!!S.heli;
@@ -80,6 +80,7 @@ function drawPanels(T,dist,ang,A){
   n.fillStyle='#fff';n.beginPath();n.moveTo(128,136);n.lineTo(138,160);n.lineTo(128,154);n.lineTo(118,160);n.closePath();n.fill();n.font='800 18px Arial';n.textAlign='center';n.fillStyle='#ff5cf0';n.fillText((T.name||A.name).toUpperCase().slice(0,22),128,24);n.fillStyle='#7dff9a';n.fillText((dist/300).toFixed(1)+' MI',128,48);u.nd.t.needsUpdate=true;
 }
 function updFly(dt){
+  if(typeof fgUpd==='function'&&fgUpd(dt))return;
   if(F.phase==='pick'){pickT+=dt;const a=pickT*.1;cam.position.set(820+Math.sin(a)*430,120,-700+Math.cos(a)*430);cam.lookAt(760,10,-640);sunFollow(760,0,-640,520);engine(0,200,0,40);return;}
   const S=ACS[F.type],A=APT[F.dest],heli=!!S.heli,L=A.land,now=performance.now();
   BOOM.forEach(p=>{const u=p.userData;if(u.life>0){u.life-=dt;p.position.addScaledVector(u.v,dt);u.v.y-=dt*4;u.v.multiplyScalar(1-dt*.8);p.scale.multiplyScalar(1+dt*1.1);const k=clamp(u.life/1.5,0,1);p.material.color.setRGB(.15+.85*k,.13+.45*k*k,.12);p.material.opacity=clamp(u.life,0,1)*.85;}else p.material.opacity=0;});
@@ -127,7 +128,7 @@ function updFly(dt){
     }
     F.gt=(F.onG||(nearApp&&Math.hypot(L.tx-F.x,L.tz-F.z)<1900)||(F.alt<14&&!F.flew))?1:0;if(F.gt===1&&F.gear<.05&&air)callout('gd'+F.wi,'Gear down');F.gear+=clamp(F.gt-F.gear,-dt*.45,dt*.45);
     const gg=PL.userData.gear;gg.scale.y=Math.max(.02,F.gear);gg.visible=F.gear>.04;PL.userData.props.forEach(p=>p.rotation.z+=dt*(12+thr*45));
-    /* engine noise kept quiet under the voice: about a third of what it was */if(F.type==='prop')engine((.04+F.v/S.vmax*.12)*.4,700,(.07+thr*.1)*.4,58+thr*70);else engine((.06+thr*.3+F.v/S.vmax*.1)*.33,500+thr*1800,(.02+thr*.03)*.4,180+thr*420);
+    /* engine noise kept quiet under the voice: about a third of what it was */if(F.type==='prop'||F.type==='bi')engine((.04+F.v/S.vmax*.12)*.4,700,(.07+thr*.1)*.4,58+thr*70);else engine((.06+thr*.3+F.v/S.vmax*.1)*.33,500+thr*1800,(.02+thr*.03)*.4,180+thr*420);
   }
   {const hc=hitCheck();if(hc){crash(hc);return;}if(F.onG&&!isLand(F.x,F.z)){crash('water');return;}
    /* a child who only pushes the lever gets a nudge */

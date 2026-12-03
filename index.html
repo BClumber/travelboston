@@ -211,6 +211,15 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 @media (orientation:portrait){#hOt.walk #tbig4{top:118px!important}#hOt.walk #ocar{top:auto;bottom:228px}}
 #sticket{position:fixed;left:50%;top:36%;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;border:6px solid #fff;background:radial-gradient(#fff3b0,#ffc928);font-size:72px;line-height:1;z-index:8;box-shadow:0 0 0 10px #ffd23f66,0 10px 30px #0008;animation:tick 1s ease-in-out infinite}@keyframes tick{50%{transform:scale(1.12) rotate(-6deg)}}
 #oprev,#onxt,#owalk{touch-action:none;z-index:9}
+/* Fast Train: walking through the cars (same layout as the Old-Time Train) */
+#awalk{left:14px;bottom:118px;background:#bfe6ff}
+#aprev,#anxt{bottom:22px;width:96px;height:96px;font-size:48px;background:#fff;left:50%}#aprev{margin-left:-110px}#anxt{margin-left:14px}
+#acar{position:fixed;top:112px;left:50%;transform:translateX(-50%);z-index:4;padding:6px 16px;border-radius:16px;background:rgba(255,255,255,.9);font-weight:800;font-size:18px;box-shadow:0 3px 0 #0003;white-space:nowrap}
+#hAc.walk #adash,#hAc.walk #ahorn,#hAc.walk #amap,#hAc.walk #anext{display:none}#hAc.walk #awalk{bottom:22px}#hAc.walk #tbig2{top:8px!important}
+@media (orientation:landscape) and (max-height:430px){#awalk{bottom:102px;width:70px;height:70px;font-size:32px}#aprev,#anxt{width:78px;height:78px;font-size:38px;bottom:10px}#aprev{margin-left:-90px}#anxt{margin-left:12px}#hAc.walk #awalk{bottom:14px}}
+@media (orientation:landscape){#hAc.walk #acar{top:auto;bottom:30px;left:98px;transform:none;font-size:14px;padding:4px 10px}}
+@media (orientation:portrait){#aprev,#anxt{bottom:120px}#aprev{margin-left:-152px}#anxt{margin-left:-48px}#awalk{bottom:214px}#hAc.walk #awalk{bottom:22px}#hAc.walk #tbig2{top:118px!important}#hAc.walk #acar{top:auto;bottom:228px}}
+#aprev,#anxt,#awalk{touch-action:none;z-index:9}
 .vopen{display:inline-block;margin-top:12px;padding:10px 20px;border-radius:999px;background:#1f7ae0;color:#fff;font-weight:800;text-decoration:none}
 #novox{display:none;margin:2px auto 0;padding:6px 14px;border-radius:999px;background:#fff3;color:#fff;font-weight:700;font-size:14px;text-decoration:none;text-align:center}#novox.on{display:inline-block}
 /* Boston Shows picker */
@@ -248,7 +257,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
   </div>
   <div id="mrow"><button id="lset" aria-label="Lesson">📚 Lesson</button><button id="vset" aria-label="Voice">🗣️<span class="l"> Voice</span></button><button id="sset" aria-label="Season">🍂<span class="l"> Season</span></button><button id="tset" aria-label="Play timer">⏱️ Play timer: Off</button></div>
   <a id="novox" href="https://bclumber.github.io/travelboston/" target="_blank" rel="noopener">🔈 No voice here. Tap to open in Chrome</a>
-<div id="turn">📱 Turn the phone sideways for a bigger view</div><div id="ver">v33</div>
+<div id="turn">📱 Turn the phone sideways for a bigger view</div><div id="ver">v34</div>
 </div>
 
 <div id="hud" class="hide">
@@ -317,6 +326,10 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
   </div>
   <div id="hAc" class="hide">
     <button class="big" id="ahorn" aria-label="Horn">📯</button>
+    <button class="big" id="awalk" aria-label="Walk through the train">🚶</button>
+    <button class="big hide" id="aprev" aria-label="Walk toward the front">⬅️</button>
+    <button class="big hide" id="anxt" aria-label="Walk toward the back">➡️</button>
+    <div id="acar" class="hide"></div>
     <div id="adash"><b id="aspd">0</b><span>MPH</span></div>
     <div id="anext" class="pill">Next: Providence</div>
     <div id="amap"></div>
@@ -409,9 +422,12 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 <script src="region.js"></script>
 <script src="train.js"></script>
 <script src="fly.js"></script>
+<script src="flygames.js"></script>
 <script src="model.js"></script>
 <script src="tunnel.js"></script>
 <script src="acela.js"></script>
+<script src="acela_cars.js"></script>
+<script src="acela_world.js"></script>
 <script src="subway.js"></script>
 <script src="theatre.js"></script>
 <script src="concert.js"></script>
