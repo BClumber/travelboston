@@ -31,6 +31,17 @@ const LSCI=[
   ['What falls from clouds?','🌧️',['🍎','⭐'],'Yes! Rain falls from clouds.'],['When do we see the moon?','🌙',['☀️','🌈'],'Yes! We see the moon at night.'],['Which one melts in the sun?','🍦',['🪨','🔑'],'Yes! Ice cream melts when it is warm.'],
   ['Which one is heavy?','🐘',['🪶','🎈'],'Yes! An elephant is very heavy.'],['What does a magnet pull?','🔑',['🍎','🧦'],'Yes! A magnet pulls metal, like a key.'],['Which one rolls?','⚽',['🧊','📦'],'Yes! A ball rolls because it is round.'],
   ['What makes a train go on the track?','🛤️',['🌊','☁️'],'Yes! Trains ride on rails.'],['Which one lives in water?','🐟',['🐶','🐦'],'Yes! Fish live in water.'],['What do we see after rain and sun?','🌈',['🌙','⭐'],'Yes! A rainbow.']];
+/* seasons (asked as part of Science and "A bit of everything"): question, right answer, wrong answers, praise, picture */
+const LSEAS=[
+  ['Which season has snow?','❄️',['☀️','🌷'],'Yes! Winter has snow. Brr!'],['When do the leaves fall down?','🍂',['❄️','🌷'],'Yes! In the fall, the leaves fall down.'],
+  ['What do we wear in winter?','🧥',['👙','🩳'],'Yes! A warm coat in winter.','❄️'],['What do we wear when it is hot?','👙',['🧥','🧣'],'Yes! A swimsuit when it is hot.','☀️'],
+  ['Which season is hot?','☀️',['❄️','🍂'],'Yes! Summer is hot and sunny.'],['When do the flowers grow?','🌷',['❄️','🍂'],'Yes! Flowers grow in the spring.'],
+  ['What can we make with snow?','⛄',['🍦','🌻'],'Yes! A snowman!'],['Which one do we see in the fall?','🎃',['⛄','🌷'],'Yes! Pumpkins in the fall.'],
+  ['What do we wear on our hands in the snow?','🧤',['🕶️','👙'],'Yes! Warm mittens.','❄️'],
+  ['What comes after winter?','🌷',['🍂','☀️'],'Yes! After winter comes spring.','❄️ ➡️ <b>?</b>'],['What comes after spring?','☀️',['❄️','🍂'],'Yes! After spring comes summer.','🌷 ➡️ <b>?</b>'],
+  ['What comes after summer?','🍂',['🌷','❄️'],'Yes! After summer comes fall.','☀️ ➡️ <b>?</b>'],['What comes after fall?','❄️',['☀️','🌷'],'Yes! After fall comes winter.','🍂 ➡️ <b>?</b>']];
+/* "what season is it?" matches the season the game is showing */
+const LSNOW={q:'Look outside. What season is it?',e:{spring:'🌷',summer:'☀️',fall:'🍂',winter:'❄️'},yes:{spring:'Yes! It is spring.',summer:'Yes! It is summer.',fall:'Yes! It is fall.',winter:'Yes! It is winter.'}};
 const LGEN={
   count(){const n=1+lr(6),e=lpick(LTHINGS),w=lshuf([1,2,3,4,5,6].filter(x=>x!==n));return lq('How many?','How many '+LNAMES[e]+'? Count them.',''+n,[''+w[0],''+w[1]],'Yes! '+LNUM[n]+'.',e.repeat(n));},
   math(){const t=lr(3);if(t===0){const a=1+lr(3),b=1+lr(2),e=lpick(LTHINGS),s=a+b,w=lshuf([1,2,3,4,5,6].filter(x=>x!==s));return lq(a+' and '+b+' more','We have '+LNUM[a]+'. '+LNUM[b]+' more '+(b===1?'comes':'come')+'. How many now?',''+s,[''+w[0],''+w[1]],'Yes! '+LNUM[a]+' and '+LNUM[b]+' make '+LNUM[s]+'.',e.repeat(a)+' <b>+</b> '+e.repeat(b));}
@@ -44,13 +55,15 @@ const LGEN={
     if(t===0)return lq('Find the '+x[1],'Find the '+x[1]+'.',shapeSVG(x[0],c[0]),[shapeSVG(ot[0][0],c[1]),shapeSVG(ot[1][0],c[2])],'Yes! '+x[3]);
     if(t===1)return lq('Which shape is it like?','Look at this. Which shape is it like?',shapeSVG(x[0],c[0]),[shapeSVG(ot[0][0],c[1]),shapeSVG(ot[1][0],c[2])],'Yes! '+x[3],x[2]);
     return lq('Which shape can roll?','Which shape can roll?',shapeSVG('sphere',c[0]),[shapeSVG('cube',c[1]),shapeSVG('pyr',c[2])],'Yes! A sphere rolls. It is round all over.');},
-  sci(){const x=lpick(LSCI);return lq(x[0],x[0],x[1],x[2],x[3]);},
+  sci(){if(lr(5)<2)return LGEN.seas();const x=lpick(LSCI);return lq(x[0],x[0],x[1],x[2],x[3]);},
+  seas(){if(typeof snSeason==='function'&&/^(train|fly|acela|steam|tunnel)$/.test(mode)&&lr(4)===0){const s=snSeason(),w=lshuf(['spring','summer','fall','winter'].filter(x=>x!==s));return lq(LSNOW.q,LSNOW.q,LSNOW.e[s],[LSNOW.e[w[0]],LSNOW.e[w[1]]],LSNOW.yes[s]);}
+    const x=lpick(LSEAS);return lq(x[0],x[0],x[1],x[2],x[3],x[4]);},
   pat(){const p=lshuf(['🔴','🔵','🟡','🟢','🚆','🚗','⭐']),a=p[0],b=p[1],t=lr(2);return t?lq('What comes next?','Look at the pattern. What comes next?',a,[b,p[2]],'Yes! The pattern goes on.',a+b+a+b+'<b>?</b>'):lq('What comes next?','Look at the pattern. What comes next?',b,[a,p[2]],'Yes! The pattern goes on.',a+a+b+a+a+'<b>?</b>');}};
-function lNext(){let id=LSUB[QZ.sub].id;if(id==='mix')id=lpick(['read','count','math','shape','sci','pat']);let q,k=0;do{q=LGEN[id]();}while(q.q+q.say===QZ.last&&++k<6);QZ.last=q.q+q.say;return q;}
+function lNext(){let id=LSUB[QZ.sub].id;if(id==='mix')id=lpick(['read','count','math','shape','sci','pat','seas']);let q,k=0;do{q=LGEN[id]();}while(q.q+q.say===QZ.last&&++k<6);QZ.last=q.q+q.say;return q;}
 function lShowSub(){const s=LSUB[QZ.sub],b=$('lset');if(b)b.innerHTML='📚 '+s.e+'<span class="l"> '+s.n+'</span>';}
 function lSetSub(i,save){QZ.sub=(i+LSUB.length)%LSUB.length;if(save)try{localStorage.setItem('tb_lesson',QZ.sub);}catch(e){}lShowSub();}
 function lCanAsk(){if(mode==='menu'||LSUB[QZ.sub].id==='off')return false;if(typeof TM!=='undefined'&&TM.done)return false;
-  if(mode==='tunnel'&&(TU.phase==='intro'||TU.need||TU.xray||TU.done))return false;if(mode==='acela'&&(AC_.done||AC_.dwell>0))return false;if(mode==='steam'&&(OT.done||OT.dwell>0))return false;if(mode==='theatre')return false;if(mode==='subway'&&(SB.phase!=='run'||SB.done||SB.dwell>0))return false;
+  if(mode==='tunnel'&&(TU.phase==='intro'||TU.need||TU.xray||TU.done))return false;if(mode==='acela'&&(AC_.done||AC_.dwell>0))return false;if(mode==='steam'&&(OT.done||OT.dwell>0))return false;if(mode==='theatre'||mode==='concert'||mode==='ballgame')return false;if(mode==='subway'&&(SB.phase!=='run'||SB.done||SB.dwell>0))return false;
   if(mode==='model')return false;if(mode==='fly'&&((typeof F!=='undefined'&&(F.done||F.landed))||!$('pick').classList.contains('hide')))return false;return true;}
 function lAsk(){const q=QZ.cur=lNext();QZ.open=true;window.__quizOpen=true;QZ.wrong=0;QZ.t=0;const el=$('quiz');
   el.innerHTML='<div class="qq">'+LSUB[QZ.sub===6?6:QZ.sub].e+' '+q.q+'</div>'+(q.show?'<div class="qs">'+q.show+'</div>':'')+'<div class="qa">'+q.opts.map((o,i)=>'<button data-i="'+i+'">'+o+'</button>').join('')+'</div>';

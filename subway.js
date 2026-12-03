@@ -149,7 +149,8 @@ function updSubway(dt){
       if(A.next===n-1){A.done=true;levS.set(0);addStar(3);sBig('🎉','Yay! Last stop!',7400);say('Yay! '+nm+'. Last stop. Great driving!');snd.fanfare();confetti();const id=++A.fid;setTimeout(()=>{if(mode==='subway'&&A.done)confetti();},1800);setTimeout(()=>{if(mode==='subway'&&A.done&&A.fid===id)setMode('menu');},7500);}
       else{A.dwell=5.5;addStar(1);snd.chime();sBig('<i class="num">'+(A.next+1)+'</i>',nm,4600);say(nm+'. Stop number '+(A.next+1)+'. Doors open.');
         /* the secret: Boylston (Green Line) and Chinatown (Orange Line) are the stops for Boston's Theater District, so a golden ticket waits there */
-        if(typeof nutEnter==='function'&&(nm==='Boylston'||nm==='Chinatown')){A.dwell=14;const id=A.fid;setTimeout(()=>{if(mode==='subway'&&A.fid===id&&A.dwell>0){$('sticket').classList.remove('hide');sBig('🎟️','The Theater District! A golden ticket!',8000);say('This is the Theater District. Look! A secret golden ticket. Tap it to go see a show.');}},2600);}}}}
+        const tk={Boylston:['theatre','nutEnter','This is the Theater District. Look! A secret golden ticket. Tap it to go see a show.','The Theater District! A golden ticket!'],Chinatown:['theatre','nutEnter','This is the Theater District. Look! A secret golden ticket. Tap it to go see a show.','The Theater District! A golden ticket!'],'North Station':['concert','rkEnter','North Station! The big arena is right upstairs. A secret ticket to a rock concert. Tap it!','A rock concert ticket!']}[nm];
+        if(tk&&typeof window[tk[1]]==='function'){A.tk=tk[0];A.dwell=14;const id=A.fid;setTimeout(()=>{if(mode==='subway'&&A.fid===id&&A.dwell>0){$('sticket').classList.remove('hide');sBig('🎟️',tk[3],8000);say(tk[2]);}},2600);}}}}
   if(A.dwell>0){A.dwell-=dt;vt=0;if(A.dwell<=0){$('sticket').classList.add('hide');A.depT=performance.now();A.next++;const nm=L.stops[A.next][0],lf=n-A.next;$('snext').textContent='Next: '+nm;say('Doors closing. Next stop, '+nm+'. '+(lf===1?'One more stop to go.':lf+' more stops to go.'));sBig('🚪','Next stop: '+nm,3400);}}
   A.v+=clamp(vt-A.v,-7*dt,2.4*dt);if(A.v<.02&&vt===0)A.v=0;const d0=A.d;A.d+=A.v*dt;
   sub.mine.place(sbP,A.d,1,.62);
@@ -177,4 +178,4 @@ function subLight(d,dt){const k=sbDark(d),hall=sbKind(d+10)==='hall'?1:0;sub.hem
   addEventListener('pointermove',e=>{if(e.pointerId!==id)return;SB.yaw=clamp((SB.yaw||0)+(e.clientX-lx)*.006,-2.2,2.2);SB.pitch=clamp((SB.pitch||0)+(e.clientY-ly)*.004,-.6,.5);lx=e.clientX;ly=e.clientY;});
   addEventListener('pointerup',e=>{if(e.pointerId===id)id=null;});addEventListener('pointercancel',e=>{if(e.pointerId===id)id=null;});})();
 
-$('sticket').onclick=()=>{$('sticket').classList.add('hide');SB.fid++;audioInit();setMode('theatre');};
+$('sticket').onclick=()=>{$('sticket').classList.add('hide');SB.fid++;audioInit();setMode(SB.tk||'theatre');};

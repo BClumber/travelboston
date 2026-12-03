@@ -3,8 +3,8 @@
    mode switching + loop
    ===================================================================== */
 let mode='menu';
-function setMode(m){if(typeof nutLeave==='function'&&mode==='theatre'&&m!=='theatre')nutLeave();if(cam.view&&cam.view.enabled)cam.clearViewOffset();try{msg.flush();}catch(e){}if(m!==mode&&typeof camDip==='function')camDip();mode=m;if(typeof tmShow==='function')setTimeout(tmShow,0);LBL.forEach(sp=>sp.visible=m==='fly'||(m==='train'&&!sp.userData.rail));$('keys').classList.toggle('hide',m!=='fly'&&m!=='train');$('kFly').classList.toggle('hide',m!=='fly');$('kTrain').classList.toggle('hide',m!=='train');cam.up.set(0,1,0);$('menu').classList.toggle('hide',m!=='menu');$('hud').classList.toggle('hide',m==='menu');
-  $('hTrain').classList.toggle('hide',m!=='train');$('hFly').classList.toggle('hide',m!=='fly');$('hModel').classList.toggle('hide',m!=='model');$('hTun').classList.toggle('hide',m!=='tunnel');$('hAc').classList.toggle('hide',m!=='acela');$('hSub').classList.toggle('hide',m!=='subway');if(m!=='subway')$('sticket').classList.add('hide');$('hOt').classList.toggle('hide',m!=='steam');$('again').classList.add('hide');
+function setMode(m){if(typeof nutLeave==='function'&&mode==='theatre'&&m!=='theatre')nutLeave();if(typeof rkLeave==='function'&&mode==='concert'&&m!=='concert')rkLeave();if(typeof bbLeave==='function'&&mode==='ballgame'&&m!=='ballgame')bbLeave();if(cam.view&&cam.view.enabled)cam.clearViewOffset();try{msg.flush();}catch(e){}if(m!==mode&&typeof camDip==='function')camDip();mode=m;if(typeof tmShow==='function')setTimeout(tmShow,0);LBL.forEach(sp=>sp.visible=m==='fly'||(m==='train'&&!sp.userData.rail));$('keys').classList.toggle('hide',m!=='fly'&&m!=='train');$('kFly').classList.toggle('hide',m!=='fly');$('kTrain').classList.toggle('hide',m!=='train');cam.up.set(0,1,0);$('menu').classList.toggle('hide',m!=='menu');$('hud').classList.toggle('hide',m==='menu');
+  $('hTrain').classList.toggle('hide',m!=='train');$('hFly').classList.toggle('hide',m!=='fly');$('hModel').classList.toggle('hide',m!=='model');$('hTun').classList.toggle('hide',m!=='tunnel');$('hAc').classList.toggle('hide',m!=='acela');$('hSub').classList.toggle('hide',m!=='subway');$('showpick').classList.add('hide');if(m!=='subway')$('sticket').classList.add('hide');$('hOt').classList.toggle('hide',m!=='steam');$('again').classList.add('hide');
   flyShow(m==='fly');$('pick').classList.add('hide');
   cam.near=(m==='model'||m==='tunnel'||m==='subway'||m==='steam')?.3:1;cam.updateProjectionMatrix();
   setView('cab');if(m!=='train'){hemi.intensity=HEMI_I;CAR.all.forEach(q=>q.envMapIntensity=1);}
@@ -14,13 +14,19 @@ function setMode(m){if(typeof nutLeave==='function'&&mode==='theatre'&&m!=='thea
   if(m==='tunnel'){if(!tun)buildTunnel();tReset();$('msg').style.opacity=0;}
   if(m==='acela'){if(!ace)buildAcela();aReset();$('msg').style.opacity=0;aBig('🚄','Push the lever up to go!',6000);say('All aboard! Push the lever up to go.');}
   if(m==='theatre'){$('msg').style.opacity=0;nutEnter();}
+  if(m==='concert'){$('msg').style.opacity=0;rkEnter();}
+  if(m==='ballgame'){$('msg').style.opacity=0;bbEnter();}
   if(m==='steam'){if(!oldt)otBuild();otReset();$('msg').style.opacity=0;otBig('🚂','Push the lever up to go!',6000);say('All aboard the old time train to Cleveland! Push the lever up to go.');}
   if(m==='subway'){$('msg').style.opacity=0;subPick();}
   if(m==='menu'){engine(0,200,0,40);try{speechSynthesis.cancel();}catch(e){}}
+  if(typeof snMode==='function')snMode(m);
 }
 /* phones: go full screen and turn the game sideways, even when the phone or the app showing it will not rotate */
 /* No browser full-screen call: it pops a "site is now full screen" notice on phones. The home-screen app is already full screen. */
-document.querySelectorAll('.card').forEach(b=>b.onclick=()=>{audioInit();const m=b.dataset.m;/* the old-time train takes a few seconds to build the first time: say so, then build */if(m==='steam'&&!oldt){$('load').classList.add('on');setTimeout(()=>{try{setMode(m);}finally{$('load').classList.remove('on');}},80);}else setMode(m);});
+/* Boston Shows: a picker of the three outings */
+document.querySelectorAll('#showpick [data-show]').forEach(b=>b.onclick=()=>{audioInit();const s=b.dataset.show,ok={theatre:'nutEnter',concert:'rkEnter',ballgame:'bbEnter'}[s];if(typeof window[ok]!=='function')return;$('showpick').classList.add('hide');setMode(s);});
+$('showx').onclick=()=>$('showpick').classList.add('hide');
+document.querySelectorAll('.card').forEach(b=>b.onclick=()=>{if(b.dataset.m==='shows'){audioInit();$('showpick').classList.remove('hide');return;}audioInit();const m=b.dataset.m;/* the old-time train takes a few seconds to build the first time: say so, then build */if((m==='steam'&&!oldt)||(m==='acela'&&!ace)){$('load').classList.add('on');setTimeout(()=>{try{setMode(m);}finally{$('load').classList.remove('on');}},80);}else setMode(m);});
 ['orientationchange','fullscreenchange'].forEach(ev=>addEventListener(ev,()=>{resize();setTimeout(resize,250);setTimeout(resize,800);}));if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',()=>{setTimeout(resize,250);});if(window.visualViewport)visualViewport.addEventListener('resize',()=>resize());
 $('home').onclick=()=>setMode('menu');
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊';if(master)master.gain.value=muted?0:.8;if(muted)try{speechSynthesis.cancel();}catch(e){}};
@@ -65,12 +71,13 @@ function tmTick(s){if(!TM.len||TM.done||!tmPlaying())return;const b=TM.left;TM.l
   setTimeout(tmShow,0);})();
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
-  for(let w=0;w<(window.__warp||1);w++){if(window.__quizOpen){}else if(mode==='train')updTrain(dt);else if(mode==='fly')updFly(dt);else if(mode==='model')updModel(dt);else if(mode==='tunnel')updTunnel(dt);else if(mode==='acela')updAcela(dt);else if(mode==='subway')updSubway(dt);else if(mode==='steam')otUpd(dt);else if(mode==='theatre')nutUpd(dt);}
+  for(let w=0;w<(window.__warp||1);w++){if(window.__quizOpen){}else if(mode==='train')updTrain(dt);else if(mode==='fly')updFly(dt);else if(mode==='model')updModel(dt);else if(mode==='tunnel')updTunnel(dt);else if(mode==='acela')updAcela(dt);else if(mode==='subway')updSubway(dt);else if(mode==='steam')otUpd(dt);else if(mode==='theatre')nutUpd(dt);else if(mode==='concert')rkUpd(dt);else if(mode==='ballgame')bbUpd(dt);}
   if(mode==='menu'){mt+=dt;const a=mt*.06+2.2;cam.position.set(-120+Math.sin(a)*520,170,-180+Math.cos(a)*520);cam.lookAt(-150,40,-260);trainIdle(dt);sunFollow(-200,0,-380,760);}
-  if(mode!=='model'&&mode!=='tunnel'&&mode!=='acela'&&mode!=='subway'&&mode!=='steam'&&mode!=='theatre'){updTraffic(dt);updLife(dt);}
+  if(mode!=='model'&&mode!=='tunnel'&&mode!=='acela'&&mode!=='subway'&&mode!=='steam'&&mode!=='theatre'&&mode!=='concert'&&mode!=='ballgame'){updTraffic(dt);updLife(dt);}
   camFilm(dt);
+  if(typeof snUpd==='function')snUpd(dt);
   if(window.__dbgCam){const q=window.__dbgCam;cam.position.set(q[0],q[1],q[2]);cam.lookAt(q[3],q[4],q[5]);}
-  if(mode==='model')renderer.render(model.scene,cam);else if(mode==='tunnel')renderer.render(tun.scene,cam);else if(mode==='acela')renderer.render(ace.scene,cam);else if(mode==='subway')renderer.render(sub.scene,cam);else if(mode==='steam')renderer.render(oldt.scene,cam);else if(mode==='theatre')renderer.render(nutScene(),cam);else{sky.position.copy(cam.position);sunSpr.position.copy(cam.position).addScaledVector(SD,10500);WU.uT.value+=dt;renderer.render(world,cam);}
+  if(mode==='model')renderer.render(model.scene,cam);else if(mode==='tunnel')renderer.render(tun.scene,cam);else if(mode==='acela')renderer.render(ace.scene,cam);else if(mode==='subway')renderer.render(sub.scene,cam);else if(mode==='steam')renderer.render(oldt.scene,cam);else if(mode==='theatre')renderer.render(nutScene(),cam);else if(mode==='concert')renderer.render(rkScene(),cam);else if(mode==='ballgame')renderer.render(bbScene(),cam);else{sky.position.copy(cam.position);sunSpr.position.copy(cam.position).addScaledVector(SD,10500);WU.uT.value+=dt;renderer.render(world,cam);}
   fAcc+=(now-lastRaw)/1000;lastRaw=now;if(++fN>=80){const fps=fN/fAcc;fAcc=0;fN=0;if(fps<24&&!window.__noAdapt&&qLevel<2){qLevel++;if(qLevel===1){PR=Math.min(PR,1.3);renderer.setPixelRatio(PR);resize();}else{sun.castShadow=false;if(model)model.scene.traverse(o=>{if(o.isDirectionalLight)o.castShadow=false;});}}}
   requestAnimationFrame(frame);
 }
