@@ -57,7 +57,7 @@ function updTrain(dt){
     if(Math.abs(rem)<75&&TR.v<.35&&TR.dwell<=0&&(levT.v<.08||last)){
       addStar(1);snd.ding();TR.next++;
       if(last){TR.done=true;levT.set(0);addStar(2);msg('🎉 You made it to '+ns.name+'!',8000);say(ns.name+'! Last stop. Great driving!');snd.fanfare();confetti();$('again').classList.remove('hide');const id=TR.fid=(TR.fid||0)+1;setTimeout(()=>{if(mode==='train'&&TR.done&&TR.fid===id){$('again').classList.add('hide');setMode('menu');}},9500);}
-      else{TR.dwell=4;msg('⭐ '+ns.name+'! Doors open',3500);say('This is '+ns.name);}
+      else{TR.dwell=4;msg('⭐ '+ns.name+'! Doors open',3500);say('This is '+ns.name);if(typeof scAtStation==='function')scAtStation(ns);/* the hidden soccer ticket (soccer.js) */}
     }else if(rem<-90&&!last){TR.next++;}
   }
   const LK=TR.prov?LMKP:LMK,L=LK[TR.lm];if(L&&TR.d>L[0]){TR.lm++;if(TR.d<L[0]+80&&!(ns&&ns.called&&ns.d+52-TR.d<300)){msg('👀 '+L[1],4500);say(L[2]);}}
