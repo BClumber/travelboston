@@ -497,7 +497,7 @@ function clGearFig(F,o){const G=DCG,R=F.o.R;F.gear={};
 function clBuildCast(W){const G=DCG,S=W.scene,cast=new THREE.Group();S.add(cast);W.cast=cast;const add=(o,g)=>{const F=dcFig(o);cast.add(F.g);dcRest(F.cur);dcCalib(F);dcRest(F.cur);F.mv='idle';F.mb=0;F.mt=-9;F.gy=0;clGearFig(F,g||{});return F;};
   W.K=add({kid:1,L:.46,T:.34,R:.165,A:.34,W:.155,lr:.06,ar:.044,fh:.05,fl:.14,skin:'#f1c9a5',top:'#f4f1e6',stripe:'#2f8f6a',sleeve:'long',leg:'#35506e',shoe:'#e9ecef',sole:'#c9ced6',hair:'#4a2f1b',hs:'tuft'},{shoe:'#ff8a1f',harn:'#8a4fd6',helm:'#e8463a'});
   W.A=add({L:.92,T:.54,R:.15,A:.6,W:.2,lr:.064,ar:.045,fh:.06,fl:.21,skin:'#e0ac85',top:'#5a6f8f',sleeve:'long',leg:'#2f3a4f',shoe:'#6a4a35',sole:'#2a2018',hair:'#3a2618'},{harn:'#2f7fe0',device:1});
-  W.C=add({L:.9,T:.52,R:.15,A:.6,W:.19,lr:.06,ar:.043,fh:.06,fl:.2,skin:'#8d5a3b',top:'#1f9a8a',sleeve:'tee',leg:'#2a2a33',shoe:'#ff8a1f',sole:'#2a2a2a',hair:'#1a1a1e',hs:'puff'},{});
+  W.C=add({L:.9,T:.52,R:.15,A:.6,W:.19,lr:.06,ar:.043,fh:.06,fl:.2,skin:'#f2cfb3',top:'#1f9a8a',sleeve:'tee',leg:'#2a2a33',shoe:'#ff8a1f',sole:'#2a2a2a',hair:'#7a4a26',hs:'bun'},{});
   W.O1=add({kid:1,L:.5,T:.36,R:.165,A:.36,W:.16,lr:.06,ar:.044,fh:.05,fl:.14,skin:'#c68a5f',top:'#ff9fd0',sleeve:'long',leg:'#3a3a5a',shoe:'#e9ecef',sole:'#c9ced6',hair:'#1a1a1e',hs:'bun'},{shoe:'#2f6fe0',harn:'#27b34a',helm:'#ffffff'});
   W.O2=add({kid:1,L:.52,T:.37,R:.165,A:.37,W:.16,lr:.06,ar:.044,fh:.05,fl:.14,skin:'#f6d7bd',top:'#ffd23f',sleeve:'tee',leg:'#2f4f3a',shoe:'#e9ecef',sole:'#c9ced6',hair:'#c9a24a',hs:'tuft'},{shoe:'#8a4fd6',harn:'#2f6fe0',helm:'#2f6fe0'});
   /* a water bottle for the child's right hand, and soft shadows under feet */
