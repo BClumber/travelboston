@@ -164,7 +164,7 @@ function updSubway(dt){
     if(L.marks)L.marks.forEach((q,i)=>{if(d0<q[0]&&A.d>=q[0]){sBig(q[1],q[2],4200);say(q[3]);}});}
   {const n1=n-1,f=clamp((A.d-SB0)/(n1*SSP),0,1),m=$('smap'),me=m.lastChild;if(me)me.style.left=(f*100)+'%';const ds=m.querySelectorAll('.dot');for(let i=0;i<ds.length;i++)ds[i].classList.toggle('on',A.d>=sbStop(i)-2);}
   subLight(A.d,dt);
-  engine(.03+A.v*.004,240+A.v*30,.02+A.v*.001,60+A.v*5);
+  if(A.going)engine(0,200,0,40);else engine(.03+A.v*.004,240+A.v*30,.02+A.v*.001,60+A.v*5);
   if(A.view==='nose'||A.view==='seat'){const cabv=A.view==='nose',c=cabv?sub.mine.cars[0]:sub.seat.parent,lk=L.look||-1,sway=Math.sin(performance.now()*.004)*.004*A.v/30;c.updateMatrixWorld();
     cam.position.copy(c.localToWorld(cabv?new V3(-.6,3.14+sway*3,9.4):new V3(-lk*.95,2.78+sway*4,1.1)));cam.quaternion.copy(c.quaternion).multiply(QYs).multiply(_q.setFromEuler(_e.set((cabv?-.03:.03)+(A.pitch||0),(cabv?0:lk*(.95+.2*Math.sin(performance.now()*.0004)))+(A.yaw||0),sway*2,'YXZ')));
     if(cabv){sub.cab.userData.lev.rotation.x=.5-levS.v*1.0;if((A.fr=(A.fr||0)+1)%8===0)sbDial(A.v,L.tram?26:33);}}
@@ -178,4 +178,8 @@ function subLight(d,dt){const k=sbDark(d),hall=sbKind(d+10)==='hall'?1:0;sub.hem
   addEventListener('pointermove',e=>{if(e.pointerId!==id)return;SB.yaw=clamp((SB.yaw||0)+(e.clientX-lx)*.006,-2.2,2.2);SB.pitch=clamp((SB.pitch||0)+(e.clientY-ly)*.004,-.6,.5);lx=e.clientX;ly=e.clientY;});
   addEventListener('pointerup',e=>{if(e.pointerId===id)id=null;});addEventListener('pointercancel',e=>{if(e.pointerId===id)id=null;});})();
 
-$('sticket').onclick=()=>{$('sticket').classList.add('hide');SB.fid++;audioInit();setMode(SB.tk||'theatre');};
+/* the secret ticket: fade the subway out to black first (motor hum and captions too), and only then build the outing,
+   so the build pause happens behind black instead of freezing the subway picture and cutting */
+$('sticket').onclick=()=>{if(SB.going)return;$('sticket').classList.add('hide');SB.fid++;audioInit();const to=SB.tk||'theatre';SB.going=1;
+  try{engine(0,200,0,40);}catch(e){}$('tbig3').style.opacity=0;const f=$('fade');f.style.transition='opacity .3s ease-in';f.style.opacity=1;
+  setTimeout(()=>{SB.going=0;if(mode==='subway')setMode(to);else if(f.style.opacity==='1'){f.style.transition='opacity .4s';f.style.opacity=0;}},340);};

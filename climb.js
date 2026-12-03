@@ -594,8 +594,9 @@ function clStreetHands(){/* the child and the grown-up hold hands while walking 
 function* clPhStreet(){const K=CL.F.K,A=CL.F.A,z=CLSTZ;clArea('street');CL.gear={shoes:0,harn:0,helm:0};clGearShow();CL.tied=0;
   clPlace(K,-21.2,z-.55,Math.PI/2);clPlace(A,-21.2,z+.1,Math.PI/2);[K,A].forEach(f=>clDo(f,'idle'));K.post=clStreetHands;A.post=null;CL.shot='hay';CL.camSnap=true;
   yield clW(.6);yield* clTalk('hay',.2);
-  clWalk(K,[[-21.2,z-.55],[5.2,z-.55],[5.7,z+2.2]],.95,0);clWalk(A,[[-21.2,z+.1],[4.6,z+.1],[5.0,z+2.15]],.95,0);CL.shot='street';
-  const said={};while(K.rt){const x=K.px;
+  clWalk(K,[[-21.2,z-.55],[5.2,z-.55],[5.7,z+2.2]],.95,0);clWalk(A,[[-21.2,z+.1],[4.6,z+.1],[5.0,z+2.15]],.95,0);
+  /* the kiosk shot holds while they walk up toward it; then a clean cut to behind them (a glide would fly through them) */
+  const said={};while(K.rt){const x=K.px;if(CL.shot==='hay'&&x>-18.8){CL.shot='street';CL.camSnap=true;}
     if(x>-17&&!said.n){said.n=1;clSay('north');}if(x>-10&&!said.s){said.s=1;clSay('shops');}if(x>-4&&!said.c){said.c=1;clSay('steeple');clChurch();CL.shot='steeple';}
     if(x>0&&!said.l){said.l=1;clSay('lights');CL.shot='street';}yield clW(.1);}
   CL.shot='door';K.post=null;clDo(K,'look');clDo(A,'idle');yield clW(.5);
@@ -719,8 +720,9 @@ function clRopes(){const W=CL.W,F=CL.F,K=F.K,R=W.rope,B=CL.belay;for(let i=0;i<5
 function clShot(P,L){const tl=innerWidth<innerHeight,tp=(a,b)=>tl?b:a,F=CL.F,K=F.K,kp=K.g.position;const z=CLSTZ;
   switch(CL.shot){
   case 'hay':P.set(-17.5,tp(1.9,2.4),z-2.0);L.set(-21.8,1.2,z-.6);break;
-  case 'street':P.set(kp.x-tp(3.6,5.2),tp(1.9,2.3),z-2.2);L.set(kp.x+4,1.5,z+.3);break;
-  case 'steeple':P.set(kp.x-tp(3.4,5),tp(1.6,2.0),z-2.0);L.set(kp.x+10,tp(5.5,6.5),z);break;
+  /* following behind on the street: never further back than x -20.4, or the camera sits on the Haymarket kiosk roof (x -24.3..-20.9) */
+  case 'street':P.set(Math.max(-20.4,kp.x-tp(3.6,5.2)),tp(1.9,2.3),z-2.2);L.set(kp.x+4,1.5,z+.3);break;
+  case 'steeple':P.set(Math.max(-20.4,kp.x-tp(3.4,5)),tp(1.6,2.0),z-2.0);L.set(kp.x+10,tp(5.5,6.5),z);break;
   case 'door':P.set(4.3,tp(1.55,1.9),z-1.3+tp(0,-.9));L.set(5.7,tp(2.05,2.5),z+3.7);break;
   case 'reveal':P.set(tp(4.5,2.4),tp(2.4,2.5),tp(12.6,9.8));L.set(tp(-2,-1.2),tp(3.4,3.0),0);break;
   case 'windows':P.set(3.5,tp(2.3,2.6),10.5);L.set(12,4.2,6.5);break;
@@ -766,7 +768,10 @@ function clEnter(){if(typeof dcFig!=='function')return;clBuild();clHud();CL.on=t
   try{if(AC&&eng)engine(0,200,0,40);}catch(e){}/* the subway's motor hum stops when we walk up into the street */
   CL.far0=cam.far;cam.near=.1;cam.far=600;cam.up.set(0,1,0);cam.updateProjectionMatrix();
   clPhase(0);clUpd(0);
-  if(!CL.compiled){CL.compiled=true;const W=CL.W,hid=[];W.scene.traverse(o=>{if(!o.visible){hid.push(o);o.visible=true;}});try{renderer.compile(W.scene,cam);}catch(e){}hid.forEach(o=>o.visible=false);}}
+  if(!CL.compiled){CL.compiled=true;const W=CL.W,hid=[];W.scene.traverse(o=>{if(!o.visible){hid.push(o);o.visible=true;}});try{renderer.compile(W.scene,cam);}catch(e){}
+    /* send every texture to the GPU now too (behind the fade), so the gym reveal later does not hitch on its first frame */
+    if(renderer.initTexture){const seen=new Set();W.scene.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];ms.forEach(m=>['map','emissiveMap','normalMap','roughnessMap','alphaMap'].forEach(k=>{const t=m[k];if(t&&t.isTexture&&!seen.has(t)){seen.add(t);try{renderer.initTexture(t);}catch(e){}}}));});}
+    hid.forEach(o=>o.visible=false);}}
 function clLeave(){CL.on=false;CL.id++;CL.gen=null;CL.w=null;CL.want=null;clearTimeout(CL.homeT);clCapOff();clBtns([]);const h=$('clHud');if(h)h.classList.add('hide');const cb=$('camb');if(cb&&!CL.camb)cb.classList.remove('hide');
   cam.far=CL.far0||14000;cam.updateProjectionMatrix();}
 window.clDbg={CL,CLH,CLSAY,clSkip,clTapKey,clPhase,
