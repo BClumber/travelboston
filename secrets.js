@@ -12,6 +12,7 @@
     ['⚽','Soccer at Gillette',   'scEnter',()=>setMode('soccer')],
     ['🧗','Climbing gym',         'clEnter',()=>setMode('climb')],
     ['⚾','Play baseball',        'pbEnter',()=>setMode('playball')],
+    ['🦖','Museum of Science',    'muEnter',()=>setMode('museum')],
     ['🩰','The Nutcracker',       'nutEnter',()=>setMode('theatre')],
     ['🤘','Rock concert',         'rkEnter',()=>setMode('concert')],
     ['🏟️','Baseball at Fenway',   'bbEnter',()=>setMode('ballgame')]

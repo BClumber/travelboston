@@ -373,7 +373,7 @@ function clBuild(){if(CL.built)return;CL.built=true;dcGeo();const G=DCG,S=new TH
     D.forEach((o,i)=>clFacade(c,(i%4)*512,((i/4)|0)*1024,512,1024,o));});
   {const P=[],N=[],U=[],B=[];const fac=(x0,x1,zf,sd,h,cell)=>{/* sd=+1 faces +z (south side), -1 faces -z (north side) */const cu=(cell%4)/4,cv=1-((cell/4)|0)/2,uL=cu,uR=cu+.25,vT=cv,vB=cv-.5;
       const xa=sd>0?x0:x1,xb=sd>0?x1:x0;const q=[[xa,0,zf,uL,vB],[xb,0,zf,uR,vB],[xb,h,zf,uR,vT],[xa,h,zf,uL,vT]];[0,1,2,0,2,3].forEach(i=>{P.push(q[i][0],q[i][1],q[i][2]);N.push(0,0,sd);U.push(q[i][3],q[i][4]);});
-      dcPut(B,G.box,CLBR[cell%4][0],(x0+x1)/2,h/2,zf-sd*4.05,x1-x0-.02,h,8);dcPut(B,G.box,'#d8cfbf',(x0+x1)/2,h+.12,zf-sd*.2,x1-x0+.1,.24,.5);};
+      /* the brick body sits 25 cm behind the painted front, so phones with a coarse depth buffer never see the two fight */dcPut(B,G.box,CLBR[cell%4][0],(x0+x1)/2,h/2,zf-sd*4.25,x1-x0-.02,h,8);dcPut(B,G.box,'#d8cfbf',(x0+x1)/2,h+.12,zf-sd*.2,x1-x0+.1,.24,.5);};
     /* south side (z0-3.7) and north side (z0+3.7); the gym is on the north side at x 2.4..9 */
     const SX=[[-26,-19.5,0,10],[-19.5,-13,6,11],[-13,-7,2,12.5],[-7,-1.5,4,10.5],[-1.5,4.5,6,12],[4.5,11,1,10]],NX=[[-26,-20,3,11],[-20,-14,1,10],[-14,-8,5,12],[-8,-2.4,6,10.5],[-2.4,2.4,0,11.5],[2.4,9,7,12.5],[9,15,2,10]];
     SX.forEach(q=>fac(q[0],q[1],z0-3.7,1,q[3],q[2]));NX.forEach(q=>fac(q[0],q[1],z0+3.7,-1,q[3],q[2]));
@@ -383,7 +383,7 @@ function clBuild(){if(CL.built)return;CL.built=true;dcGeo();const G=DCG,S=new TH
     [[-16.2,-1,'#c8463a'],[-10,-1,'#2f6a4a'],[-4.2,-1,'#d9a62a'],[1.5,-1,'#3a5a9a'],[-23,1,'#9a3a5a'],[-11,1,'#c8463a'],[-5.2,1,'#2f6a6a'],[0,1,'#d9a62a']].forEach(q=>{const zf=z0+q[1]*3.7,dir=-q[1];dcPut(B,G.box,q[2],q[0],2.95,zf+dir*.55,2.8,.06,1.1,dir*.35,0,0);});
     [[-16.2,-1],[-10,1],[-4.2,-1],[-5.2,1]].forEach(q=>{const zf=z0+q[1]*3.7,dir=-q[1];for(let f=0;f<3;f++){const y=4.6+f*2.6;dcPut(B,G.box,'#1d1f22',q[0],y,zf+dir*.45,2.4,.05,.9);dcPut(B,G.box,'#1d1f22',q[0],y+.5,zf+dir*.88,2.4,.04,.04);
         for(let k=-3;k<=3;k++)dcPut(B,G.box,'#1d1f22',q[0]+k*.38,y+.25,zf+dir*.88,.025,.5,.025);dcPut(B,G.box,'#1d1f22',q[0]+.8,y-1.3,zf+dir*.6,.04,2.6,.04,.25,0,0);}});
-    dcPut(B,G.box,'#1f2f4f',5.7,2.5,z0+3.7-.5,2.2,.07,1.0,-.2,0,0);
+    dcPut(B,G.box,'#1f2f4f',5.7,2.5,z0+3.7-.58,2.2,.07,1.0,-.2,0,0);
     /* the church at the end of the street: brick tower, belfry, white spire, a golden ball */
     const cx=32,cz=z0;dcPut(B,G.box,'#8c3d33',cx,8,cz,5,16,5);dcPut(B,G.box,'#e9e3d6',cx,16.3,cz,5.3,.6,5.3);dcPut(B,G.box,'#e9e3d6',cx,18,cz,4,3,4);dcPut(B,G.box,'#30343a',cx,18,cz,4.05,1.8,1.4);dcPut(B,G.box,'#30343a',cx,18,cz,1.4,1.8,4.05);
     dcPut(B,G.box,'#e9e3d6',cx,20.2,cz,3.2,1.4,3.2);dcPut(B,G.cyl,'#e9e3d6',cx,22.4,cz,1.3,3,1.3);dcPut(B,dcTp(0,1,8),'#e9e3d6',cx,27,cz,1.25,7,1.25);dcPut(B,G.sph,'#d8b04a',cx,30.6,cz,.3,.3,.3);
