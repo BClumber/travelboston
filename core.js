@@ -223,7 +223,12 @@ const RV={buf:new Map(),src:null,seq:0,phone:false,cancel:null,log:null,n:0,pend
 function rvKey(t){t=String(t).replace(/\s+/g,' ').trim();let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193);}return ('0000000'+(h>>>0).toString(16)).slice(-8);}
 function rvHave(){return !!(window.RVOX&&typeof RVOX==='object'&&Object.keys(RVOX).length);}
 function rvSet(phone){RV.phone=!!phone;try{localStorage.setItem('tb_rvoice',phone?'phone':'rec');}catch(e){}}
-function rvStop(){RV.seq++;if(RV.src){try{RV.src.stop();}catch(e){}RV.src=null;}}
+function rvStop(){RV.seq++;RV.q=[];if(RV.src){try{RV.src.stop();}catch(e){}RV.src=null;}}
+/* Dec 4 2026: with the slower teaching voice, lines no longer cut each other off. A line that arrives while another is
+   playing waits its turn (at most 3 waiting; a waiting line older than 12 s is dropped as out of date).
+   rvStop (leaving a ride, mute, menu) clears the queue. sayNow(t) still interrupts for urgent moments. */
+function rvNext(){if(!RV.q||!RV.q.length)return;const now=performance.now();while(RV.q.length){const it=RV.q.shift();if(now-it.at<12000){setTimeout(()=>say(it.t,it.f,1),280);return;}}}
+function sayNow(t){RV.q=[];RV.qbusy=0;say(t,false,1);}
 /* fetch + decode, keeping the last 40 lines decoded */
 /* recordings live in a few bundle files (vox/packN.mp3); each line is a slice of one bundle */
 const RVPK=new Map();
@@ -235,22 +240,23 @@ function rvGet(f){let p=RV.buf.get(f);if(p){RV.buf.delete(f);RV.buf.set(f,p);ret
   p.catch(()=>RV.buf.delete(f));RV.buf.set(f,p);if(RV.buf.size>40)RV.buf.delete(RV.buf.keys().next().value);return p;}
 /* a new line cuts off the one playing (as speechSynthesis.cancel() did), so stopping speech anywhere stops a recording too */
 if(window.speechSynthesis){try{const oc=speechSynthesis.cancel.bind(speechSynthesis);RV.cancel=oc;speechSynthesis.cancel=function(){rvStop();oc();};}catch(e){}}
-function say(t,force){try{if(muted&&!force)return;
+function say(t,force,fromQ){try{if(muted&&!force)return;
+  if(!fromQ&&!force&&(RV.src||RV.pend)){(RV.q=RV.q||[]).push({t,f:force,at:performance.now()});if(RV.q.length>3)RV.q.shift();return;}
   RV.n++;try{if(!SBK.own)sbHook(t);}catch(x){}   /* RV.n counts lines so a talk-back moment knows if something else spoke; sbHook: see "say it back" below */
   const e=(RV.phone&&window.speechSynthesis)?null:(window.RVOX&&RVOX[rvKey(t)]);
   if(e&&!AC)audioInit();
-  if(!e||!AC){rvStop();RV.pend=0;rvTts(t);if(RV.log)RV.log.push({t,tts:1});return;}
+  if(!e||!AC){{const q=RV.q;rvStop();RV.q=q;}RV.pend=0;rvTts(t);if(RV.log)RV.log.push({t,tts:1});return;}
   if(AC.state==='suspended')AC.resume();
-  rvStop();if(RV.cancel)try{RV.cancel();}catch(x){}
+  {const q=RV.q;rvStop();RV.q=q;}if(RV.cancel)try{RV.cancel();}catch(x){}
   const id=RV.seq,L=RV.log&&{t,f:e.f};if(L)RV.log.push(L);RV.pend=id+1;   /* RV.pend: a line is loading (not playing yet) */
   rvGet(e.f).then(b=>{if(L)L.dec=1;if(RV.pend===id+1)RV.pend=0;if(id!==RV.seq||(muted&&!force))return;const s=AC.createBufferSource();s.buffer=b;
       /* a grown-up's voice test (force) is heard even with the game muted */
       if(muted){const g=AC.createGain();g.gain.value=.8;s.connect(g);g.connect(AC.destination);}else s.connect(master);
-      s.onended=()=>{if(RV.src===s)RV.src=null;};RV.src=s;s.start();if(L){L.on=1;L.dur=b.duration;}})
+      s.onended=()=>{if(RV.src===s){RV.src=null;rvNext();}};RV.src=s;s.start();if(L){L.on=1;L.dur=b.duration;}})
     .catch(err=>{if(L)L.err=String(err);if(RV.pend===id+1)RV.pend=0;if(id===RV.seq)rvTts(t);});
 }catch(x){}}
 /* is anything being said right now (a recording loading or playing, or the phone's voice)? */
-function talking(){return !!(RV.src||RV.pend||(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending)));}
+function talking(){return !!(RV.src||RV.pend||(RV.q&&RV.q.length)||(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending)));}
 /* ---------- say it back: talk-back moments that help a 3-4 year old learn to talk ----------
    Speech therapists ask grown-ups to model a word, then WAIT (a few seconds, expectantly) so the child can try it,
    then answer warmly and add a little more ("train" -> "Yes! Train. A long train!"). sayBack(key) does that:
