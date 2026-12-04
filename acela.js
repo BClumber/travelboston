@@ -111,7 +111,7 @@ function buildAcela(){
   trees.forEach(t=>t.c=lc[(Math.random()*lc.length)|0]);pines.forEach(t=>t.c=pc[(Math.random()*pc.length)|0]);
   chunks(new THREE.IcosahedronGeometry(3.3,1),leaf,trees,true);chunks(new THREE.ConeGeometry(2.6,9,7),leaf2,pines,true);chunks(new THREE.CylinderGeometry(.32,.42,3.6,5),M('#5b4630',{roughness:1}),trunks);
   {const ht=cvs(128,128,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);for(let y=0;y<h;y+=8){c.fillStyle='rgba(0,0,0,.05)';c.fillRect(0,y,w,1);}c.fillStyle='#2c3a4a';[[.12,.16],[.42,.16],[.72,.16],[.12,.58],[.72,.58]].forEach(q=>{c.fillRect(w*q[0],h*q[1],w*.17,h*.24);});c.strokeStyle='#f4f4f0';c.lineWidth=3;[[.12,.16],[.42,.16],[.72,.16],[.12,.58],[.72,.58]].forEach(q=>c.strokeRect(w*q[0],h*q[1],w*.17,h*.24));c.fillStyle='#6b3a2a';c.fillRect(w*.43,h*.56,w*.15,h*.44);});
-    chunks(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0xffffff,map:ht,roughness:.85}),houses,true);}chunks(new THREE.ConeGeometry(1,1,4),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.9}),roofs,true);
+    chunks(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0xffffff,map:ht,roughness:.85}),houses,true);}window.XMACH=houses;/* xmas.js: lights and wreaths on these houses */chunks(new THREE.ConeGeometry(1,1,4),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.9}),roofs,true);
   /* --- labels --- */
   const tag=(txt,d,o,y,sc)=>{const t=cvs(640,128,(c,w,h)=>{c.fillStyle='#1d2440';rr(c,4,4,w-8,h-8,54);c.fill();c.fillStyle='#fff';c.font='800 66px Arial';c.textAlign='center';c.textBaseline='middle';let f=66;while(c.measureText(txt).width>w-50){f-=3;c.font='800 '+f+'px Arial';}c.fillText(txt,w/2,h/2+5);}),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,fog:false}));sp.scale.set(60*(sc||1),12*(sc||1),1);sp.position.copy(aP(d,o,y));sp.renderOrder=5;s.add(sp);return sp;};
   const place=(d,o,fn)=>{const g=new THREE.Group();g.position.copy(aP(d,o,0));g.rotation.y=aYaw(d);s.add(g);fn(g);return g;},white=M('#eef0f2',{roughness:.6}),col=(g,x,z,h,r)=>cyl(r||.7,r||.7,h,white,x,h/2,z,g,10);
@@ -196,6 +196,8 @@ function aReset(){aMap();AC_.dots=null;AC_.mq=-1;AC_.sp=-1;Object.assign(AC_,{lk
 /* ---- walking through the train ---- */
 function afxWalkUI(){const w=AC_.walk;$('hAc').classList.toggle('walk',w);$('awalk').textContent=w?'🚪':'🚶';$('acar').classList.toggle('hide',!w);['aprev','anxt'].forEach(i=>$(i).classList.toggle('hide',!w));if(w&&ace&&ace.walk.length){const q=ace.walk[AC_.wi],c=ace.cars[q.ci];$('acar').textContent=c.e+' '+c.name;$('aprev').style.opacity=AC_.wi>0?1:.35;$('anxt').style.opacity=AC_.wi<ace.walk.length-1?1:.35;}}
 function afxWalkTo(i,quiet){const W=ace.walk;i=clamp(i,0,W.length-1);const was=W[AC_.wi],q=W[i];AC_.wi=i;AC_.yaw=0;AC_.pitch=0;afxWalkUI();if(quiet)return;const c=ace.cars[q.ci];
+  /* a far step (another car, or round a counter or a wall) would glide the eye through the walls: cut there with a quick dip instead */
+  if(AC_.wp&&typeof walkBlocked==='function'){const R=aPv(AC_.d,0,0,_aR),a=AC_.wp.clone().add(R),b=afxW(c,q.st.p);if(walkBlocked(a,b,ace.cars.map(x=>x.g))){AC_.wp=null;if(typeof camDip==='function')camDip();}}
   if(!was||was.ci!==q.ci){tone(660,.08,'sine',.05);tone(880,.1,'sine',.05,.09);}else tone(520,.07,'sine',.06);
   /* this stop's words come right away: fast taps must not leave old lines waiting */
   afxNow(q.st.e||c.e,q.st.t||c.name,q.st.say||c.name);}

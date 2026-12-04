@@ -23,14 +23,14 @@ const SCL={
   foxsign:['🪧','FOXBORO','Look! The sign says Foxboro. We are almost there!'],
   arrive:['🚆','Foxboro! Everybody off!','Foxboro! Everybody off for the big game! Gillette Stadium is right here.'],
   light:['🗼','A lighthouse tower!','Look up high! A tall lighthouse tower, and a bridge.'],
-  hold:['🤝','Hold hands, stay close','So many people! We hold hands and stay close to our grown up.'],
+  hold:['🤝','Hold hands, stay close','So many people! We hold hands and stay close to Mom and Dad.'],
   scarf:['🧣','Tap to wave your scarf!','Here is a scarf for our team, the Lighthouses. It is navy blue and red! Tap to wave it.'],
   scarf2:['🙌','Wave, wave, wave!','Wave, wave, wave! Go Lighthouses!'],
   gate:['🎟️','Beep! In we go','Beep! Our tickets work. In we go!'],
   inside:['💚','So green!','Wow! Look at the big green field!'],
   rows:['🔎','Find row 3','Let us find our seats. Row three. Count the rows with me.'],
   r1:[SCN(1),'Row 1','One.'],r2:[SCN(2),'Row 2','Two.'],r3:[SCN(3),'Row 3. Our row!','Three! This is our row.'],
-  sit:['💺','Sit in your seat','Here are our seats. We sit down, right next to our grown up.'],
+  sit:['💺','Sit in your seat','Here are our seats. We sit down, right between Mom and Dad.'],
   out:['🏃','Here come the players!','Here come the players! Tap to clap, clap, clap!'],
   navy:['🔵','Lighthouses: navy and red','Our team, the Lighthouses, wears navy blue and red.'],
   green:['🟢','Seagulls: white and green','The other team, the Seagulls, wears white and green.'],
@@ -63,7 +63,7 @@ const SCL={
   half:['⏸️','Half time!','Tweet! Half time. The players take a rest.'],
   stretch:['🙆','Stretch up high!','Let us stretch. Arms up high! Reach for the sky!'],
   toes:['👇','Touch your toes','Now touch your toes. Down low!'],
-  snack:['🥨','Snack time!','Snack time! A pretzel. Yum, yum. We share with our grown up.'],
+  snack:['🥨','Snack time!','Snack time! A pretzel. Yum, yum. We share with Mom and Dad.'],
   second:['▶️','Second half!','The players are back. The second half begins!'],
   wave:['🌊','Start the wave!','Let us do the wave! Tap to start it!'],
   wave2:['🙌','Here it comes!','Here comes the wave, all the way around the stadium! Stand up, arms up!'],
@@ -338,7 +338,9 @@ function scOutside(S){const g=new THREE.Group();S.add(g);SCW.out=g;scGround(S,g)
     [-6,6].forEach(d=>{scPut(t,G.box,'#141820',cx+d,2.15,1.615,1.5,2.5,.02);});}
   const ft=cvs(512,128,(c,w,h)=>{c.fillStyle='#1d2d5c';c.fillRect(0,0,w,h);c.fillStyle='#ffffff';c.fillRect(6,6,w-12,4);c.fillRect(6,h-10,w-12,4);c.font='800 78px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText('FOXBORO',w/2,h/2+4,480);}),fm=new THREE.MeshBasicMaterial({map:ft});
   const sb=[];[-20,30].forEach(x=>{scPut(sb,G.cyl,'#5a6472',x-1.6,2.4,-144.6,.07,4.8,.07);scPut(sb,G.cyl,'#5a6472',x+1.6,2.4,-144.6,.07,4.8,.07);[0,Math.PI].forEach(ry=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(3.6,.9),fm);m.position.set(x,4.3,-144.6+(ry?-.04:.04));m.rotation.y=ry;g.add(m);});});scMesh(sb,null,g);
-  SCW.train=scMesh(t,null,g);SCW.train.position.set(0,0,-152.5);}
+  SCW.train=scMesh(t,null,g);SCW.train.position.set(0,0,-152.5);
+  /* the hidden movie theatre beside the walk to the stadium (movie.js) */
+  if(typeof mvCinemaBuild==='function')mvCinemaBuild(g);}
 
 /* =====================================================================
    THE CAST, THE BALL, AND THE LITTLE THINGS
@@ -352,8 +354,9 @@ function scCast(){for(let i=0;i<11;i++){const gk=i===0;
     SCX.L.push(scNewFig({team:'L',role:gk?'gk':'pl',shirt:gk?'#ffd23f':'#1d2d5c',shorts:gk?'#22252c':'#c8323a',trim:gk?'#22252c':'#c8323a',sock:gk?'#ffd23f':'#c8323a',long:gk,glove:gk?'#f2f2f2':null,skin:SCSKIN[i],hair:SCHAIR[i],bald:i===6}));
     SCX.S.push(scNewFig({team:'S',role:gk?'gk':'pl',shirt:gk?'#ff8a2a':'#f4f4f0',shorts:gk?'#22252c':'#2e8b57',trim:gk?'#22252c':'#2e8b57',sock:gk?'#ff8a2a':'#f4f4f0',long:gk,glove:gk?'#f2f2f2':null,skin:SCSKIN[(i+4)%11],hair:SCHAIR[(i+3)%11]}));}
   SCX.ref=scNewFig({role:'ref',shirt:'#22252c',shorts:'#22252c',trim:'#ffd23f',sock:'#22252c',skin:'#e0ac85',hair:'#1b1b1b'});
-  SCX.kid=scNewFig({kid:true,role:'kid',shirt:'#1d2d5c',shorts:'#4a6a9a',trim:'#c8323a',sock:'#f4f4f0',boot:'#c8323a',skin:'#f1c9a5',hair:'#7a4a26'});SCX.kid.r=.24;
-  SCX.ad=scNewFig({role:'ad',shirt:'#c8323a',shorts:'#3a4f75',trim:'#1d2d5c',long:true,pants:true,boot:'#e9e9e9',skin:'#e0ac85',hair:'#3a2a1e'});
+  SCX.kid=scNewFig({kid:true,role:'kid',shirt:'#1d2d5c',shorts:'#4a6a9a',trim:'#c8323a',sock:'#f4f4f0',boot:'#c8323a',skin:'#f1c9a5',hair:'#6a3f1f'});SCX.kid.r=.24;   /* our girl (pigtails: scHairUpd) */
+  SCX.ad=scNewFig({role:'ad',shirt:'#c8323a',shorts:'#3a4f75',trim:'#1d2d5c',long:true,pants:true,boot:'#e9e9e9',skin:'#e0ac85',hair:'#3a2a1e'});   /* Dad */
+  SCX.mom=scNewFig({role:'ad',shirt:'#1d2d5c',shorts:'#3b4e74',trim:'#c8323a',long:true,pants:true,boot:'#f4f4f0',skin:'#f1c9a5',hair:'#7a4a26'});   /* Mom (scMomUpd; ponytail: scHairUpd) */
   SCX.mas=scNewFig({role:'mas',hide:true,shirt:'#f4f4f0',shorts:'#c8323a',arm:'#f4f4f0',glove:'#c8323a',sock:'#f4f4f0',legC:'#c8323a',boot:'#c8323a',skin:'#f4f4f0'});SCX.mas.D.aP.position.x=.36;SCX.mas.D.aM.position.x=-.36;SCX.mas.r=.5;
   for(let i=0;i<4;i++)SCX.fans.push(scNewFig({role:'fan',shirt:i%2?'#c8323a':'#1d2d5c',shorts:'#3a4f75',trim:'#f4f4f0',pants:true,boot:'#30343c',skin:SCSKIN[i*2+1],hair:SCHAIR[i*2+1]}));
   SCX.L.forEach((F,i)=>{F.hx=SCFORM[i][0];F.hz=SCFORM[i][1];});SCX.S.forEach((F,i)=>{F.hx=-SCFORM[i][0];F.hz=-SCFORM[i][1];});}
@@ -544,7 +547,7 @@ function scFanPose(f,t,dt){const D=f.D,kid=f===SCX.kid,A=kid?SCS.kidA:SCS.adA,ta
   if(f.spd>.05&&k<.5)scGait(D,f.dist,f.spd);
   if(st>.35){scArmsUp(D,1,t*1.3+(kid?0:1));return;}
   /* hand in hand while walking */
-  if(SCX.kid.on&&SCX.ad.on&&!SCX.kid.fix&&!SCX.ad.fix&&Math.hypot(SCX.kid.x-SCX.ad.x,SCX.kid.z-SCX.ad.z)<1.35){const K=SCX.kid,G=SCX.ad,gx=(K.x+G.x)/2,gz=(K.z+G.z)/2,gy=Math.max(K.y,G.y)+.78;scIKW(D,kid?1:-1,gx,gy,gz,kid?.4:-.4,-.5,-.2);}
+  if(f!==SCX.mom&&SCX.kid.on&&SCX.ad.on&&!SCX.kid.fix&&!SCX.ad.fix&&Math.hypot(SCX.kid.x-SCX.ad.x,SCX.kid.z-SCX.ad.z)<1.35){const K=SCX.kid,G=SCX.ad,gx=(K.x+G.x)/2,gz=(K.z+G.z)/2,gy=Math.max(K.y,G.y)+.78;scIKW(D,kid?1:-1,gx,gy,gz,kid?.4:-.4,-.5,-.2);}
   if(A==='wave'&&kid){const w=tap?1:.45,s=Math.sin(t*(tap?11:6));scIK(D,-1,-.1+.26*s*w,SCD.T+.3+.25*w,.12,-.5,.3,0);return;}
   if(A==='clap'&&(tap||!kid||Math.sin(t*.9)>.2)){scClapPose(D,t+(kid?0:.3),1);return;}
   if(A==='hello'&&kid&&tap){D.aM.rotation.z=-2.6;D.aM.rotation.x=.35*Math.sin(t*9);D.eM.rotation.x=-.5;return;}
@@ -800,7 +803,25 @@ function scHlUpd(){if(!SCS.hl)return;SCW.hlM.opacity=.55+.35*Math.sin((SCS.t-SCS
 /* ---------- every frame ---------- */
 function scUpd(dt){if(!SCS.on||!SCS.built)return;SCS.t+=dt;
   scRun(dt);for(let i=SCS.bg.length-1;i>=0;i--){const f=SCS.bg[i];if(f&&f(dt)){const j=SCS.bg.indexOf(f);if(j>=0)SCS.bg.splice(j,1);}}
-  scAgents(dt);scPoseAll(dt);scBallUpd(dt);scFigWrite();scAttach(dt);scShadUpd();scNetUpd();scCrowdUpd(dt);scFwUpd();scHlUpd();scCam(dt);scScoreHud();}
+  scMomUpd();scAgents(dt);scPoseAll(dt);scBallUpd(dt);scFigWrite();scHairUpd();scAttach(dt);scShadUpd();scNetUpd();scCrowdUpd(dt);scFwUpd();scHlUpd();scCam(dt);scScoreHud();if(typeof mvScTick==='function')mvScTick(dt);}
+
+/* Mom: walks a step ahead of the child (Dad is beside her), goes into our row first and sits on the child's other side (seat past hers) */
+const SCMZ=SCKZ+.6;
+function scMomUpd(){const K=SCX.kid,A=SCX.ad,M=SCX.mom;if(!M)return;if(!K.on){M.on=false;M.ok0=false;return;}
+  if(!M.on||!M.ok0||Math.hypot(K.x-M.kx0,K.z-M.kz0)>3){/* the child was put somewhere new: Mom appears beside her, on the side away from Dad */let dx=K.x-A.x,dz=K.z-A.z;const d=Math.hypot(dx,dz);if(d<.2){dx=0;dz=1;}else{dx/=d;dz/=d;}
+    if(K.fix&&K.sit>.5)scSeat(M,SCMZ);else{scTele(M,K.x+dx*.75,K.z+dz*.75,K.yaw);M.yT=M.y=K.y;M.sit=0;M.sitT=0;M.fix=false;M.ag=true;}M.ok0=true;}
+  M.kx0=K.x;M.kz0=K.z;M.on=true;M.vmax=Math.max(K.vmax||1.2,1.2);
+  const toRow=Math.abs(K.tx+54.75)<.05&&Math.abs(K.tz-SCKZ)<.05;
+  if(toRow||(K.fix&&K.sit>.5)){if(!M.fix){if(Math.hypot(M.x+54.75,M.z-SCMZ)<.3)scSitAt(M,SCMZ);else scTo(M,-54.75,SCMZ);}return;}
+  if(M.fix){M.fix=false;M.ag=true;M.sitT=0;}
+  const hx=K.tx-K.x,hz=K.tz-K.z,h=Math.hypot(hx,hz);
+  if(h>.5)scTo(M,K.tx+hx/h*.2,K.tz+hz/h*.2);           /* lead the way to where we are going */
+  else{let dx=K.x-A.x,dz=K.z-A.z;const d=Math.hypot(dx,dz)||1;scTo(M,K.x+dx/d*.75,K.z+dz/d*.75);}   /* stopped: stand on the child's other side */
+  M.face=K.face;M.lx=K.lx;M.lz=K.lz;}
+/* hair the shared head shape cannot have: the child's pigtails with bows, Mom's ponytail */
+function scHairUpd(){if(!SCW.hair){dcGeo();const mk=o=>{const b=[];dcHairX(b,o,0,SCD.R,dcPut,DCG);const m=new THREE.Mesh(dcBake(b),new THREE.MeshLambertMaterial({vertexColors:true}));m.matrixAutoUpdate=false;m.frustumCulled=false;SCW.scene.add(m);return m;};
+    SCW.hair=[[SCX.kid,mk({hair:'#6a3f1f',hs:'pig',bow:'#ff4f9a'})],[SCX.mom,mk({hair:'#7a4a26',hs:'pony',bow:0,fringe:0})]];}
+  SCW.hair.forEach(q=>{const f=q[0],m=q[1];m.visible=!!(f&&f.on&&!f.hide);if(m.visible)m.matrix.copy(f.D.head.matrixWorld);});}
 
 /* ---------- enter / leave ---------- */
 function scEnter(){scBuild();SCS.on=true;SCS.id++;SCS.t=0;SCS.fin=false;SCS.sL=0;SCS.sS=0;SCS.stat='';SCS.hudK='?';SCS.sbK='';SCS.actK='?';scActSet(null);scCapOff();SCS.ch=SCS.chT=.15;SCS.chUntil=0;SCS.wvT=-99;SCS.wvN=0;SCS.fwT=-99;SCW.fwL=-9;
@@ -809,7 +830,7 @@ function scEnter(){scBuild();SCS.on=true;SCS.id++;SCS.t=0;SCS.fin=false;SCS.sL=0
   SCS.far0=cam.far;cam.near=.15;cam.far=1200;cam.up.set(0,1,0);cam.updateProjectionMatrix();if(AC)scBedOn();
   scGo(0,true);scUpd(0);
   if(!SCS.compiled){SCS.compiled=true;const hid=[];SCW.scene.traverse(o=>{if(!o.visible){hid.push(o);o.visible=true;}});try{renderer.compile(SCW.scene,cam);}catch(e){}hid.forEach(o=>o.visible=false);}}
-function scLeave(){SCS.on=false;SCS.id++;SCS.steps=null;SCS.bg.length=0;scCapOff();scActSet(null);const h=$('scHud');if(h)h.classList.add('hide');const cb=$('camb');if(cb&&!SCS.camb)cb.classList.remove('hide');scBedOff();cam.far=SCS.far0||14000;cam.updateProjectionMatrix();}
+function scLeave(){if(typeof mvScOff==='function')mvScOff();SCS.on=false;SCS.id++;SCS.steps=null;SCS.bg.length=0;scCapOff();scActSet(null);const h=$('scHud');if(h)h.classList.add('hide');const cb=$('camb');if(cb&&!SCS.camb)cb.classList.remove('hide');scBedOff();cam.far=SCS.far0||14000;cam.updateProjectionMatrix();}
 
 /* =====================================================================
    THE HIDDEN WAY IN: a golden soccer ticket at Mansfield on the Providence line (train.js calls this when the train stops)

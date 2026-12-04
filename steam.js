@@ -107,6 +107,8 @@ function otWalkUI(){const w=OT.walk;$('hOt').classList.toggle('walk',w);$('owalk
 function otWalkTo(i,quiet){const W=oldt.walk;i=clamp(i,0,W.length-1);const was=W[OT.wi],q=W[i];OT.wi=i;OT.yaw=0;OT.pitch=0;otWalkUI();if(quiet)return;const c=oldt.cars[q.ci];
   /* between the engine, the tender and the first car there is no aisle: cut there instead of gliding through the coal */
   if(was&&was.ci!==q.ci&&Math.min(was.ci,q.ci)<2){OT.wp=null;if(typeof camDip==='function')camDip();}
+  /* any other far step (round a wall, a counter or a partition) would glide the eye through it: cut the same way */
+  else if(OT.wp&&typeof walkBlocked==='function'){const a=OT.wp.clone().add(otP(OT.d,0,0)),b=otW(c,q.st.p);if(walkBlocked(a,b,oldt.cars.map(x=>x.g))){OT.wp=null;if(typeof camDip==='function')camDip();}}
   if(!was||was.ci!==q.ci){tone(180,.12,'square',.05);tone(140,.16,'square',.05,.14);}else tone(520,.07,'sine',.06);
   /* show this stop's words right away: fast taps must not leave old captions waiting in line */
   otBig.flush();otBigNow(q.st.e||c.e,q.st.t||c.name,4200);say(q.st.say||c.name);}

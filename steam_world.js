@@ -218,10 +218,11 @@ function otBuildWorld(s){
   const houseC=['#f1ede2','#e6d9a8','#b9c9d6','#b7c9a6','#e3c4b4','#d9d2c2','#c9b79c'],roofC=['#5a4a42','#6b3a30','#3f4650','#4a5a4a'],WIN='#2c3a4a',TRIM='#fbf9f2',BRK='#8f4a36';
   const win=(g,x,y,z,ry,w,h)=>{const q=sub(g,x,y,z,ry);bx(w||1,h||1.3,.1,WIN,0,0,.04,q);bx((w||1)+.26,(h||1.3)+.26,.1,TRIM,0,0,0,q);};
   /* a wooden house with a front porch; the front faces +z of its own group */
+  const XMH=[];   /* xmas.js: every house, so it can hang lights and a wreath on each */
   const house=(par,x,z,ry,o)=>{o=o||{};const g=sub(par,x,0,z,ry),w=o.w||rn(8,11),dp=o.d||rn(7,9),two=o.two!==undefined?o.two:R()<.45,h=two?5.8:3.2,c=o.c||pick(houseC),rc=o.roof||pick(roofC);
     bx(w+.3,.5,dp+.3,'#8a8278',0,.25,0,g);bx(w,h,dp,c,0,.5+h/2,0,g);const rf=gb(dp+1,two?2.6:2.2,w+1,rc,0,.5+h,0,g);rf.rotation.y=PI/2;bx(.9,2.4,.9,BRK,w*.28,.5+h+1.6,-dp*.15,g);
     const pw=w*.82;bx(pw,.3,2.4,'#b9b4a8',0,.55,dp/2+1.2,g);const pr=bx(pw+.5,.16,2.9,rc,0,3.25,dp/2+1.35,g);pr.rotation.x=.1;for(let i=0;i<4;i++)bx(.16,2.5,.16,TRIM,-pw/2+.15+i*(pw-.3)/3,1.95,dp/2+2.25,g);bx(pw,.1,.08,TRIM,0,1.5,dp/2+2.25,g);bx(1.8,.25,.7,'#9a9388',0,.3,dp/2+2.7,g);
-    bx(1,2.05,.1,o.door||'#6b3a2a',0,1.55,dp/2+.03,g);[-1,1].forEach(k=>{win(g,k*w*.3,2.2,dp/2,0);if(two)win(g,k*w*.3,4.9,dp/2,0);win(g,k*w/2,2.2,0,k*PI/2);if(two)win(g,k*w/2,4.9,0,k*PI/2);});if(two)win(g,0,4.9,dp/2,0);return g;};
+    XMH.push([g,w,dp,h,two]);bx(1,2.05,.1,o.door||'#6b3a2a',0,1.55,dp/2+.03,g);[-1,1].forEach(k=>{win(g,k*w*.3,2.2,dp/2,0);if(two)win(g,k*w*.3,4.9,dp/2,0);win(g,k*w/2,2.2,0,k*PI/2);if(two)win(g,k*w/2,4.9,0,k*PI/2);});if(two)win(g,0,4.9,dp/2,0);return g;};
   const shopN=['BAKERY','DRUGS','TOYS','BARBER','HARDWARE','SHOES','GROCER','BOOKS','HATS','ICE CREAM','FLOWERS','RADIO','CAFE','TAILOR','BANK','POST OFFICE','FIVE & DIME','MOVIES'],awnC=['#c5221f','#2f6b4a','#27405f','#c9a23a','#7a4a9a'];let shopI=0;
   /* a main-street shop; front faces +z */
   const shop=(par,x,z,ry,o)=>{o=o||{};const g=sub(par,x,0,z,ry),w=o.w||rn(8,10.5),h=o.h||rn(6.5,9.5),dp=11,c=o.c||pick(['#8f4a36','#a35a40','#b9a58a','#7d3f30','#c9b79c']),nm=o.n||shopN[shopI++%shopN.length],aw=pick(awnC);
@@ -410,16 +411,21 @@ function otBuildWorld(s){
       roadSeg(g,3.2,0,19,0,24,.07,over('#a8a294',0,2));},mid,0,PI);}
   /* --- three deer --- */
   {const d=SG.deer.d;clear.push([d-40,d+40,11.5,29.5]);place(d,17.5,g=>{deer(g,0,-4,2.2,1.6,true);deer(g,4,2,2.6,1.4);deer(g,-.6,6.4,1.9,.9);for(let i=0;i<10;i++)sp(.24,pick(['#f2e36a','#fbf7ee','#b79ad8']),rn(-4,8),.2,rn(-12,12),g);});bush(d-26,24,1.2);bush(d+28,22,1.1);}
+  /* winter only (seasons.js): trodden brown ground with straw and hay under the animals, so the white cows and the white horse
+     stand out from the snow and the counting still works. Own materials, kept out of the snow tint; under live, so never merged. */
+  const wPatch=(d,o,W,L,x0,bales)=>place(d,o,g=>{const w=sub(g,x0||0,0,0);w.userData.snOnly=['winter'];w.visible=false;const M2=c=>{const m=new THREE.MeshStandardMaterial({color:C(c),roughness:1});m.userData.snSkip=true;return m;},mu=M2('#7a5a3c'),st=M2('#b8934e'),hy=M2('#d9b45a');
+    const m=new THREE.Mesh(new THREE.BoxGeometry(W,.08,L),mu);m.position.y=.1;w.add(m);for(let i=0;i<10;i++){const p=new THREE.Mesh(new THREE.BoxGeometry(1+(i%3)*.5,.04,.8+(i%4)*.4),st);p.position.set(((i*37)%10/10-.5)*W*.8,.16,((i*53)%10/10-.5)*L*.8);p.rotation.y=i;w.add(p);}
+    (bales||[]).forEach(q=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(.8,.8,1.1,12),hy);b.rotation.z=PI/2;b.position.set(q[0],.8,q[1]);w.add(b);});},live);
   /* --- the big red barn and four cows --- */
   {const q=SG.barn,d=q.d+8;clear.push(q.o<0?[q.d-60,q.d+76,-100,-4]:[q.d-60,q.d+76,12.6,100]);place(d,q.o<0?-37.5:52,g=>{barn(g,0,0,0,{w:15,l:23,h:9});silo(g,-11.5,-5,15);haystack(g,11,-16);house(g,-4,32,PI/2,{two:true,c:'#f1ede2',roof:'#6b3a30'});},mid,0,q.o<0?0:PI);if(q.o<0){tree(d-26,-70,1.7);tree(d+50,-66,1.5);}
-    gaps.push([q.d-24,q.d+16]);place(q.d-4,q.o<0?-13.6:20.8,g=>{pen(g,q.o<0?-8.6:-7.6,-17,q.o<0?9:7.6,17,'white');[cow(g,-3,-10,.5),cow(g,4,-3,2.4),cow(g,-4.5,4,-1.2,true),cow(g,3.4,11.5,3.6)].forEach(c=>c.scale.setScalar(1.4));bx(1,.5,2.6,'#6b4a2c',7.6,.3,0,g);bx(.8,.1,2.4,'#3f8fb0',7.6,.52,0,g);for(let i=0;i<3;i++)bx(1,.45,.5,'#d9c06a',-7.4,.25+i*.02,-13+i*1.1,g);});}
+    gaps.push([q.d-24,q.d+16]);place(q.d-4,q.o<0?-13.6:20.8,g=>{pen(g,q.o<0?-8.6:-7.6,-17,q.o<0?9:7.6,17,'white');[cow(g,-3,-10,.5),cow(g,4,-3,2.4),cow(g,-4.5,4,-1.2,true),cow(g,3.4,11.5,3.6)].forEach(c=>c.scale.setScalar(1.4));bx(1,.5,2.6,'#6b4a2c',7.6,.3,0,g);bx(.8,.1,2.4,'#3f8fb0',7.6,.52,0,g);for(let i=0;i<3;i++)bx(1,.45,.5,'#d9c06a',-7.4,.25+i*.02,-13+i*1.1,g);});if(q.o<0)wPatch(q.d-4,-13.6,17,33,.2,[[-6,14]]);}
   /* --- the green tractor --- */
   {const q=SG.tractor;clear.push([q.d-60,q.d+110,13,29]);const g=dyn(q.d-16,20,g=>{g.scale.setScalar(1.4);const G1='#2f8a3a',Y='#f2c53a';bx(1.1,.9,2.6,G1,0,1.5,-.6,g);bx(1.3,.5,1.4,G1,0,1.2,1,g);bx(.9,.7,.5,'#22252b',0,1.5,-2,g);cy(.08,.08,1.3,'#22252b',.3,2.5,-1.2,g,6);bx(1.5,.1,1.2,G1,0,2.9,1,g);[-.7,.7].forEach(x=>bx(.08,1.3,.08,G1,x,2.25,1.5,g));
         [-1,1].forEach(k=>{cy(.95,.95,.5,TY,k*.95,.95,1,g,12).rotation.z=PI/2;cy(.5,.5,.54,Y,k*.95,.95,1,g,10).rotation.z=PI/2;cy(.5,.5,.3,TY,k*.7,.5,-1.6,g,10).rotation.z=PI/2;cy(.24,.24,.34,Y,k*.7,.5,-1.6,g,8).rotation.z=PI/2;bx(.5,.1,1.4,G1,k*.95,2,1,g);});
         fig(g,0,.9,0,{sit:1,shirt:'#2f4f8a',hat:'#c9a23a'}).position.y=1.25;bx(2.6,.1,.1,'#55504a',0,.5,3,g);[-1,-.3,.4,1.1].forEach(x=>bx(.1,.7,.5,'#8a8f98',x,.35,3.2,g));bx(.1,.1,1.6,'#55504a',0,.6,2.2,g);fuse(g);});
     let z=0;ani(q.d,(t,dt)=>{z=Math.min(70,z+1.7*dt);for(let i=0;i<g.children.length;i++){g.children[i].position.z=-z;g.children[i].position.y=Math.sin(t*9)*.03;}},320);anim[anim.length-1].on=v=>{if(!v)z=0;};}
   /* --- horses: two brown, one white --- */
-  {const q=SG.horses,d=q.d;clear.push([d-34,d+34,-40,-4]);gaps.push([d-27,d+27]);place(d,-14.6,g=>{pen(g,-9.6,-25,9.6,25,'white');bx(1,.5,2.6,'#6b4a2c',-8,.3,-22,g);haystack(g,-7,21,.6);});
+  {const q=SG.horses,d=q.d;clear.push([d-34,d+34,-40,-4]);gaps.push([d-27,d+27]);place(d,-14.6,g=>{pen(g,-9.6,-25,9.6,25,'white');bx(1,.5,2.6,'#6b4a2c',-8,.3,-22,g);haystack(g,-7,21,.6);});wPatch(d,-14.6,18.6,49,0);
     const hs=[];dyn(d,-14.6,g=>{['#7a4a2a','#f4f1e8','#8a5a34'].forEach((c,i)=>{const w=sub(g,0,0,0);horse(w,0,0,0,c,i===1?{mane:'#d9d2c2'}:0);fuse(w);w.scale.setScalar(1.3);hs.push(w);});});
     ani(d,t=>{for(let i=0;i<3;i++){const a=t*.55+i*.62,h=hs[i];h.position.set(5.6*Math.sin(a),Math.abs(Math.sin(t*7+i))*.28,-18*Math.cos(a));h.rotation.y=Math.atan2(-5.6*Math.cos(a),-18*Math.sin(a));h.rotation.x=Math.sin(t*7+i)*.07;}});}
   /* --- the covered bridge over a creek --- */
@@ -608,6 +614,7 @@ function otBuildWorld(s){
     B.forEach(b=>{if(!b.I.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(b.P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(b.N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(b.U,2));if(b.K.length)g.setAttribute('color',new THREE.Float32BufferAttribute(b.K,3));
       g.setIndex(b.n>65535?new THREE.Uint32BufferAttribute(b.I,1):new THREE.Uint16BufferAttribute(b.I,1));g.computeBoundingSphere();const m=new THREE.Mesh(g,b.m);m.matrixAutoUpdate=false;m.userData.batched=true;root.add(m);});
     root.children.forEach(m=>{if(!m.geometry.boundingSphere)m.geometry.computeBoundingSphere();const c=v.copy(m.geometry.boundingSphere.center).applyMatrix4(m.matrixWorld),r=m.geometry.boundingSphere.radius;cullAdd(m,-c.z-r,-c.z+r,far);});root.userData.dyn=true;};
+  s.updateMatrixWorld(true);window.XMOTH=XMH.map(q=>[q[0].matrixWorld.clone(),q[1],q[2],q[3],q[4]]);
   settle(det,400,1100);settle(mid,600,1600);settle(big,1200,4000);ptex.needsUpdate=true;
   /* ================= every frame ================= */
   let lastD=-1e9;

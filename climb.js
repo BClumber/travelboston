@@ -21,7 +21,7 @@ const CLN=n=>'<i class="num">'+n+'</i>';
 const CLHARN='<svg viewBox="0 0 40 40" width="1em" height="1em"><path d="M6 12h28v6H6z" fill="#8a4fd6"/><path d="M10 18c0 10 4 14 9 15M30 18c0 10-4 14-9 15" stroke="#8a4fd6" stroke-width="5" fill="none"/><rect x="16" y="10" width="8" height="10" rx="2" fill="#c9ced6" stroke="#555" stroke-width="1.5"/></svg>';
 const CLHELM='<svg viewBox="0 0 40 40" width="1em" height="1em"><path d="M5 26a15 15 0 0 1 30 0z" fill="#e8463a"/><path d="M4 26h32v4H4z" fill="#333"/><path d="M14 13l3 6M20 11v7M26 13l-3 6" stroke="#fff" stroke-width="2"/></svg>';
 const CLSAY={
-  hay:['🚇','Haymarket! Up the stairs','Haymarket! Up, up, up the stairs. Hold hands with your grown up.'],
+  hay:['🚇','Haymarket! Up the stairs','Haymarket! Up, up, up the stairs. Hold hands with Mom and Dad.'],
   north:['🧱','The North End','This is the North End. It is one of the oldest parts of Boston. Look, the street is made of bricks!'],
   shops:['🥐','Little shops','So many little shops. A bakery, a pizza shop, and flowers!'],
   steeple:['⛪','A church steeple','Look way up high. A tall church steeple! Ding, dong!'],
@@ -38,14 +38,14 @@ const CLSAY={
   helm:[CLHELM,'Tap the helmet!','Now the helmet. It keeps your head safe. Tap the helmet!'],
   helm2:['✅','Helmet on! Click!','Helmet on. Click! Now you look like a real climber!'],
   rules:['👂','Rule one: listen to the coach','Here are the safety rules. Number one: always listen to the coach.'],
-  rope:['🪢','The rope goes up to the top','The rope goes all the way up to the top, and back down to your grown up.'],
-  belay:['🤝','Your grown up holds the rope','Your grown up holds the rope. That is called belaying. If you let go, the rope holds you!'],
+  rope:['🪢','The rope goes up to the top','The rope goes all the way up to the top, and back down to Dad.'],
+  belay:['🤝','Dad holds the rope','Dad holds the rope. That is called belaying. If you let go, the rope holds you!'],
   knot:[CLN(8),'A figure eight knot','The rope ties to your harness with a figure eight knot. It looks like the number eight!'],
   check:['✅','Tap to check!','Let us check everything. Tap check!'],
   checked:['✅','Knot, buckle, helmet!','Knot, tied! Buckle, buckled! Helmet, on! We are ready.'],
   auto:['🧒','An auto belay','Look at that climber. She uses an auto belay. It holds the rope all by itself.'],
   three:['3️⃣','Three points on the wall','When you climb, keep three points on the wall. Two feet and one hand. Then reach with the other hand!'],
-  ready:['🗣️','Ready to climb? Climb on!','Say: ready to climb! And your grown up says: climb on!'],
+  ready:['🗣️','Ready to climb? Climb on!','Say: ready to climb! And Dad says: climb on!'],
   green:['🟢','Climb the GREEN holds','This is the green route. Climb only the green holds. Tap the next green hold!'],
   orange:['🟠','Climb the ORANGE holds','The orange route! Climb only the orange holds. Tap the next orange hold!'],
   purple:['🟣','Climb the PURPLE holds','The purple route! Climb only the purple holds. Tap the next purple hold!'],
@@ -87,7 +87,7 @@ const CLSAY={
   left:['⬅️','Reach to the left','Reach to the left!'],
   right:['➡️','Reach to the right','Reach to the right!'],
   pts:['3️⃣','One, two, three points','Look! Two feet and one hand on the wall. Three points!'],
-  high:['😮','So high!','Look how high you are! Your grown up is holding the rope. You are safe.'],
+  high:['😮','So high!','Look how high you are! Dad is holding the rope, and Mom is cheering. You are safe.'],
   bell:['🔔','Ring the bell!','You made it to the top! Ring the bell!'],
   rang:['🔔','Ding, ding!','Ding, ding, ding! You did it!'],
   sit:['🪑','Sit back in your harness','Now let go, and sit back in your harness, like sitting in a chair. Tap sit back!'],
@@ -495,16 +495,17 @@ function clGearFig(F,o){const G=DCG,R=F.o.R;F.gear={};
   if(o.helm){const b=[],hy=R*.95;dcPut(b,G.cap,o.helm,0,hy+R*.1,-R*.02,R*1.2,R*1.16,R*1.22,-.22,0,0);dcPut(b,G.box,'#ffffff',0,hy+R*1.08,-R*.1,R*.16,R*.08,R*.9,-.22,0,0);dcPut(b,G.tor,'#2a2a2a',0,hy-R*.05,-R*.12,R*.99,R*1.12,.35,-.45,0,0);
     F.gear.helm=[dcMesh(b,null,F.head)];}}
 function clBuildCast(W){const G=DCG,S=W.scene,cast=new THREE.Group();S.add(cast);W.cast=cast;const add=(o,g)=>{const F=dcFig(o);cast.add(F.g);dcRest(F.cur);dcCalib(F);dcRest(F.cur);F.mv='idle';F.mb=0;F.mt=-9;F.gy=0;clGearFig(F,g||{});return F;};
-  W.K=add({kid:1,L:.46,T:.34,R:.165,A:.34,W:.155,lr:.06,ar:.044,fh:.05,fl:.14,skin:'#f1c9a5',top:'#f4f1e6',stripe:'#2f8f6a',sleeve:'long',leg:'#35506e',shoe:'#e9ecef',sole:'#c9ced6',hair:'#4a2f1b',hs:'tuft'},{shoe:'#ff8a1f',harn:'#8a4fd6',helm:'#e8463a'});
-  W.A=add({L:.92,T:.54,R:.15,A:.6,W:.2,lr:.064,ar:.045,fh:.06,fl:.21,skin:'#e0ac85',top:'#5a6f8f',sleeve:'long',leg:'#2f3a4f',shoe:'#6a4a35',sole:'#2a2018',hair:'#3a2618'},{harn:'#2f7fe0',device:1});
+  W.K=add(Object.assign({},DCGIRL,{b:'',hip:'#5a4a9a'}),{shoe:'#ff8a1f',harn:'#8a4fd6',helm:'#e8463a'});
+  W.A=add({L:.92,T:.54,R:.15,A:.6,W:.2,lr:.064,ar:.045,fh:.06,fl:.21,skin:'#e0ac85',top:'#5a6f8f',sleeve:'long',leg:'#2f3a4f',shoe:'#6a4a35',sole:'#2a2018',hair:'#3a2618',beard:'#3a2618'},{harn:'#2f7fe0',device:1});   /* Dad belays */
+  W.M=add(DCMOM,{});   /* Mom: walks on the child's other side, cheers while Dad belays */
   W.C=add({L:.9,T:.52,R:.15,A:.6,W:.19,lr:.06,ar:.043,fh:.06,fl:.2,skin:'#f2cfb3',top:'#1f9a8a',sleeve:'tee',leg:'#2a2a33',shoe:'#ff8a1f',sole:'#2a2a2a',hair:'#7a4a26',hs:'bun'},{});
   W.O1=add({kid:1,L:.5,T:.36,R:.165,A:.36,W:.16,lr:.06,ar:.044,fh:.05,fl:.14,skin:'#c68a5f',top:'#ff9fd0',sleeve:'long',leg:'#3a3a5a',shoe:'#e9ecef',sole:'#c9ced6',hair:'#1a1a1e',hs:'bun'},{shoe:'#2f6fe0',harn:'#27b34a',helm:'#ffffff'});
   W.O2=add({kid:1,L:.52,T:.37,R:.165,A:.37,W:.16,lr:.06,ar:.044,fh:.05,fl:.14,skin:'#f6d7bd',top:'#ffd23f',sleeve:'tee',leg:'#2f4f3a',shoe:'#e9ecef',sole:'#c9ced6',hair:'#c9a24a',hs:'tuft'},{shoe:'#8a4fd6',harn:'#2f6fe0',helm:'#2f6fe0'});
   /* a water bottle for the child's right hand, and soft shadows under feet */
   {const b=[];dcPut(b,G.cyl,'#7fc4ff',0,0,0,.032,.13,.032);dcPut(b,G.cyl,'#2f6fe0',0,.075,0,.02,.03,.02);W.bottle=dcMesh(b,null,W.K.el[1]);W.bottle.position.set(0,-W.K.A2-.02,.03);W.bottle.rotation.x=-.4;W.bottle.visible=false;}
-  const bt=clBlobTex();W.blobs=[];[W.K,W.A,W.C,W.O1,W.O2].forEach(F=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:bt,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
+  const bt=clBlobTex();W.blobs=[];[W.K,W.A,W.M,W.C,W.O1,W.O2].forEach(F=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:bt,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
     m.rotation.x=-Math.PI/2;m.renderOrder=2;m.frustumCulled=false;S.add(m);F.blob=m;W.blobs.push(m);});
-  CL.F={K:W.K,A:W.A,C:W.C,O1:W.O1,O2:W.O2};
+  CL.F={K:W.K,A:W.A,M:W.M,C:W.C,O1:W.O1,O2:W.O2};
   for(const k in CL.F){const F=CL.F[k];F.L1=(F.L-F.fh)/2;F.A1=F.o.A*.5;F.A2=F.o.A*.46;}}
 function clGearShow(){const g=CL.gear,K=CL.F.K;CL.F.A.gear.harn.forEach(m=>m.visible=!!g.harn);K.gear.shoes.forEach(m=>m.visible=!!g.shoes);K.gear.harn.forEach(m=>m.visible=!!g.harn);K.gear.helm.forEach(m=>m.visible=!!g.helm);}
 
@@ -754,9 +755,17 @@ function clFx(){const W=CL.W;
   /* three points touching the wall (two feet and the hand that stays) */
   const C=CL.F.K.cm;W.p3.visible=CL.pts3>CL.t&&!!C;if(W.p3.visible){const a=W.p3.geometry.attributes.position.array,sv=C.H[0].v<C.H[1].v?0:1;let j=0;[C.P[0],C.P[1],C.H[sv]].forEach(l=>{clWP(C.w,l.u,l.v,l.o+.06,clV);a[j++]=clV.x;a[j++]=clV.y;a[j++]=clV.z;});W.p3.geometry.attributes.position.needsUpdate=true;W.p3M.opacity=.8+.2*Math.sin(CL.t*7);W.p3M.size=.15+.03*Math.sin(CL.t*7);}
   /* soft shadows under people standing on the floor */
-  [CL.F.K,CL.F.A,CL.F.C,CL.F.O1,CL.F.O2].forEach(F=>{const b=F.blob;if(!F.g.visible){b.visible=false;return;}F.hip.getWorldPosition(clV);const gy=F.cm?F.cm.w.fv:F.gy||0,h=clV.y-gy;b.visible=h<F.L*1.6;if(!b.visible)return;
+  [CL.F.K,CL.F.A,CL.F.M,CL.F.C,CL.F.O1,CL.F.O2].forEach(F=>{const b=F.blob;if(!F.g.visible){b.visible=false;return;}F.hip.getWorldPosition(clV);const gy=F.cm?F.cm.w.fv:F.gy||0,h=clV.y-gy;b.visible=h<F.L*1.6;if(!b.visible)return;
     b.position.set(clV.x,gy+.012,clV.z);const s=(F.L*.9)*(1+Math.max(0,h-F.L)*.6);b.scale.set(s,s,1);b.material.opacity=clamp(1.4-h/F.L*.6,0,1);});}
-function clPoseAll(dt){const F=CL.F;[F.K,F.A,F.C,F.O1,F.O2].forEach(f=>{if(!f.g.visible)return;if(f.cm)clClimbApply(f.cm);else clFloorApply(f,dt);if(f.post)f.post(f);clBlendApply(f);});}
+/* Mom: beside the child on the way in (mirroring Dad), and standing next to Dad cheering while he belays */
+const CLTW={place:(F,x,z,y)=>clPlace(F,x,z,y),walk:(F,P,face,dur)=>{clWalk(F,P,.9,face);F.rtD=dur;},act:(F,mv)=>clDo(F,mv),map:m=>m==='belay'||(m&&m.slice(0,5)==='point')?'look':m};
+function clMom(){const F=CL.F,K=F.K,A=F.A,M=F.M;if(!K.g.visible){M.g.visible=false;return;}
+  if(!K.cm&&A.mv!=='belay'){M.cheer=false;dcTwin(M,K,A,CLTW);M.post=null;return;}
+  M.g.visible=true;M.twR=null;const x=A.px-1.0,z=A.pz+.55,d=Math.hypot(x-M.px,z-M.pz),fy=Math.atan2(K.g.position.x-x,-z);
+  if(!M.cheer||d>4){M.cheer=true;if(d>.3){if(d>4)clPlace(M,x,z,fy);else clWalk(M,[[M.px,M.pz],[x,z]],.8,fy);}}M.post=null;
+  clDo(M,!K.cm?'look':Math.floor(CL.t/3.5)%3===2?'yay':'clap');}
+function clPoseAll(dt){const F=CL.F;clMom();[F.K,F.A,F.M,F.C,F.O1,F.O2].forEach(f=>{if(!f.g.visible)return;if(f.cm)clClimbApply(f.cm);else clFloorApply(f,dt);if(f.post)f.post(f);clBlendApply(f);});
+  if(F.K.post===clStreetHands&&!F.K.cm)dcTwinHands(F.K,F.M,clHandTo);}
 function clUpd(dt){if(!CL.on||!CL.built)return;CL.t+=dt;CL.dt=dt;clRun();
   clOthers();clPoseAll(dt);clRopes();clFx();clCam(dt);CL.W.glowM.opacity=.55+.15*Math.sin(CL.t*2.1);}
 function clScene(){if(!CL.built)clBuild();return CL.W.scene;}

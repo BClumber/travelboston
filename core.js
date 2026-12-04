@@ -219,7 +219,7 @@ function rvTts(t){try{if(!window.speechSynthesis)return;if(!VOX.list.length)voxL
    made by build_vox.py): a Conductor for the trains, plane and car, a Teacher for lessons, the show and the timer.
    say() plays the recording through WebAudio, so it works even in app windows that have no speechSynthesis, and the mute
    button silences it. A line with no recording, or the phone's own voice chosen in the Voice panel, uses speechSynthesis. */
-const RV={buf:new Map(),src:null,seq:0,phone:false,cancel:null,log:null};try{RV.phone=localStorage.getItem('tb_rvoice')==='phone';}catch(e){}
+const RV={buf:new Map(),src:null,seq:0,phone:false,cancel:null,log:null,n:0,pend:0};try{RV.phone=localStorage.getItem('tb_rvoice')==='phone';}catch(e){}
 function rvKey(t){t=String(t).replace(/\s+/g,' ').trim();let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193);}return ('0000000'+(h>>>0).toString(16)).slice(-8);}
 function rvHave(){return !!(window.RVOX&&typeof RVOX==='object'&&Object.keys(RVOX).length);}
 function rvSet(phone){RV.phone=!!phone;try{localStorage.setItem('tb_rvoice',phone?'phone':'rec');}catch(e){}}
@@ -236,18 +236,115 @@ function rvGet(f){let p=RV.buf.get(f);if(p){RV.buf.delete(f);RV.buf.set(f,p);ret
 /* a new line cuts off the one playing (as speechSynthesis.cancel() did), so stopping speech anywhere stops a recording too */
 if(window.speechSynthesis){try{const oc=speechSynthesis.cancel.bind(speechSynthesis);RV.cancel=oc;speechSynthesis.cancel=function(){rvStop();oc();};}catch(e){}}
 function say(t,force){try{if(muted&&!force)return;
+  RV.n++;try{if(!SBK.own)sbHook(t);}catch(x){}   /* RV.n counts lines so a talk-back moment knows if something else spoke; sbHook: see "say it back" below */
   const e=(RV.phone&&window.speechSynthesis)?null:(window.RVOX&&RVOX[rvKey(t)]);
   if(e&&!AC)audioInit();
-  if(!e||!AC){rvStop();rvTts(t);if(RV.log)RV.log.push({t,tts:1});return;}
+  if(!e||!AC){rvStop();RV.pend=0;rvTts(t);if(RV.log)RV.log.push({t,tts:1});return;}
   if(AC.state==='suspended')AC.resume();
   rvStop();if(RV.cancel)try{RV.cancel();}catch(x){}
-  const id=RV.seq,L=RV.log&&{t,f:e.f};if(L)RV.log.push(L);
-  rvGet(e.f).then(b=>{if(L)L.dec=1;if(id!==RV.seq||(muted&&!force))return;const s=AC.createBufferSource();s.buffer=b;
+  const id=RV.seq,L=RV.log&&{t,f:e.f};if(L)RV.log.push(L);RV.pend=id+1;   /* RV.pend: a line is loading (not playing yet) */
+  rvGet(e.f).then(b=>{if(L)L.dec=1;if(RV.pend===id+1)RV.pend=0;if(id!==RV.seq||(muted&&!force))return;const s=AC.createBufferSource();s.buffer=b;
       /* a grown-up's voice test (force) is heard even with the game muted */
       if(muted){const g=AC.createGain();g.gain.value=.8;s.connect(g);g.connect(AC.destination);}else s.connect(master);
       s.onended=()=>{if(RV.src===s)RV.src=null;};RV.src=s;s.start();if(L){L.on=1;L.dur=b.duration;}})
-    .catch(err=>{if(L)L.err=String(err);if(id===RV.seq)rvTts(t);});
+    .catch(err=>{if(L)L.err=String(err);if(RV.pend===id+1)RV.pend=0;if(id===RV.seq)rvTts(t);});
 }catch(x){}}
+/* is anything being said right now (a recording loading or playing, or the phone's voice)? */
+function talking(){return !!(RV.src||RV.pend||(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending)));}
+/* ---------- say it back: talk-back moments that help a 3-4 year old learn to talk ----------
+   Speech therapists ask grown-ups to model a word, then WAIT (a few seconds, expectantly) so the child can try it,
+   then answer warmly and add a little more ("train" -> "Yes! Train. A long train!"). sayBack(key) does that:
+   it waits until nothing else is talking, pauses the game (window.__quizOpen, like a lesson), says the model line
+   ("Can you say train? Train!"), shows the word big with an ear, waits ~4 s of quiet with the engine turned down,
+   then always praises (no microphone, never a fail). Tapping the bubble ends the wait early. Off switch: Voice panel.
+   Every line is a literal string here so /home/claude/tts/enum.js finds them ('sayback' block, teacher voice).
+   key: [picture, big word, model line, praise + expansion] */
+const SAYB={
+  /* rides (teacher joins the conductor) */
+  aboard:['🚂','All aboard!','Say it with me. All aboard!','Yes! All aboard! Here we go.'],
+  doors:['🚪','Doors open!','Can you say it? Doors open!','Yes! Doors open! In we go.'],
+  /* numbers */
+  one:['1️⃣','one','Can you say one? One!','Yes! One. Just one.'],two:['2️⃣','two','Can you say two? Two!','Yes! Two. One, two.'],
+  three:['3️⃣','three','Can you say three? Three!','Yes! Three. One, two, three.'],four:['4️⃣','four','Can you say four? Four!','Yes! Four. One, two, three, four.'],
+  five:['5️⃣','five','Can you say five? Five!','Yes! Five. Five fingers!'],six:['6️⃣','six','Can you say six? Six!','Yes! Six. Big six!'],
+  /* words (letters lesson, science, seasons) */
+  apple:['🍎','apple','Can you say apple? Apple!','Yes! Apple. A red apple!'],bus:['🚌','bus','Can you say bus? Bus!','Yes! Bus. A big bus!'],
+  car:['🚗','car','Can you say car? Car!','Yes! Car. A fast car!'],dog:['🐶','dog','Can you say dog? Dog!','Yes! Dog. Woof woof!'],
+  fish:['🐟','fish','Can you say fish? Fish!','Yes! Fish. Fish swim!'],house:['🏠','house','Can you say house? House!','Yes! House. My house!'],
+  moon:['🌙','moon','Can you say moon? Moon!','Yes! Moon. The moon at night!'],plane:['✈️','plane','Can you say plane? Plane!','Yes! Plane. The plane flies!'],
+  star:['⭐','star','Can you say star? Star!','Yes! Star. A bright star!'],train:['🚆','train','Can you say train? Train!','Yes! Train. A long train!'],
+  boat:['⛵','boat','Can you say boat? Boat!','Yes! Boat. The boat floats!'],rocket:['🚀','rocket','Can you say rocket? Rocket!','Yes! Rocket. Up, up, up!'],
+  key:['🔑','key','Can you say key? Key!','Yes! Key. A shiny key!'],lion:['🦁','lion','Can you say lion? Lion!','Yes! Lion. Roar!'],
+  sun:['☀️','sun','Can you say sun? Sun!','Yes! Sun. The hot sun!'],ice:['🧊','ice','Can you say ice? Ice!','Yes! Ice. Cold ice!'],
+  water:['💧','water','Can you say water? Water!','Yes! Water. Drink water!'],rain:['🌧️','rain','Can you say rain? Rain!','Yes! Rain. Drip, drop!'],
+  ball:['⚽','ball','Can you say ball? Ball!','Yes! Ball. The ball rolls!'],rainbow:['🌈','rainbow','Can you say rainbow? Rainbow!','Yes! Rainbow. A pretty rainbow!'],
+  elephant:['🐘','elephant','Can you say elephant? Elephant!','Yes! Elephant. A big elephant!'],
+  snow:['❄️','snow','Can you say snow? Snow!','Yes! Snow. Cold snow!'],coat:['🧥','coat','Can you say coat? Coat!','Yes! Coat. A warm coat!'],
+  flower:['🌷','flower','Can you say flower? Flower!','Yes! Flower. A pretty flower!'],snowman:['⛄','snowman','Can you say snowman? Snowman!','Yes! Snowman. A big snowman!'],
+  pumpkin:['🎃','pumpkin','Can you say pumpkin? Pumpkin!','Yes! Pumpkin. An orange pumpkin!'],
+  /* shapes */
+  cube:['🧊','cube','Can you say cube? Cube!','Yes! Cube. A block is a cube!'],sphere:['⚽','sphere','Can you say sphere? Sphere!','Yes! Sphere. Round like a ball!'],
+  cone:['🍦','cone','Can you say cone? Cone!','Yes! Cone. A pointy cone!'],cylinder:['🥫','cylinder','Can you say cylinder? Cylinder!','Yes! Cylinder. Like a can!'],
+  pyramid:['⛺','pyramid','Can you say pyramid? Pyramid!','Yes! Pyramid. A pointy top!'],
+  /* colours (patterns) */
+  red:['🔴','red','Can you say red? Red!','Yes! Red. A red ball!'],blue:['🔵','blue','Can you say blue? Blue!','Yes! Blue. Blue like the sky!'],
+  yellow:['🟡','yellow','Can you say yellow? Yellow!','Yes! Yellow. Yellow like the sun!'],green:['🟢','green','Can you say green? Green!','Yes! Green. Green like grass!']};
+const SBK={on:true,busy:false,own:false,last:0,lastK:{},wait:4000};try{SBK.on=localStorage.getItem('tb_sayback')!=='off';}catch(e){}
+function sbSet(on){SBK.on=!!on;try{localStorage.setItem('tb_sayback',on?'on':'off');}catch(e){}if(!on&&SBK.stop)SBK.stop();}
+/* ride moments: after these lines are spoken, invite the child to say them too. Sparing: one ride talk-back every 2 minutes at most,
+   the same one every 4 minutes at most. Looked at a moment later, so the game has finished setting up the stop (e.g. a secret ticket stop). */
+const SBHOOK=[[/^All aboard!/,'aboard',/^(train|acela|steam)$/],[/Doors open\.$/,'doors',/^(subway|acela)$/]];
+function sbHook(t){if(!SBK.on||SBK.busy)return;const h=SBHOOK.find(q=>q[0].test(t));if(!h||!h[2].test(mode))return;
+  const now=Date.now();if(now-SBK.last<12e4||now-(SBK.lastK[h[1]]||0)<24e4)return;
+  setTimeout(()=>{if(SBK.busy||window.__quizOpen||!h[2].test(mode))return;
+    if(mode==='subway'&&typeof SB!=='undefined'&&(SB.dwell>6||SB.done))return;   /* a secret-ticket stop has its own talking */
+    SBK.last=Date.now();SBK.lastK[h[1]]=SBK.last;sayBack(h[1]);},0);}
+let sbCss=0;
+function sbEl(){let el=document.getElementById('saybk');if(el)return el;
+  if(!sbCss){sbCss=1;const s=document.createElement('style');s.textContent=
+    '#saybk{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;z-index:12;pointer-events:none;transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .25s;'+
+    'background:#fff;border:5px solid #ffb300;border-radius:32px;box-shadow:0 12px 40px #0007;padding:10px 26px 14px;text-align:center;min-width:min(70vw,260px);max-width:92vw;font-family:inherit;color:#1d2440}'+
+    '#saybk.on{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}'+
+    '#saybk .sbe{font-size:56px;line-height:1.1}#saybk .sbw{font-size:clamp(40px,11vmin,76px);font-weight:800;line-height:1.05;letter-spacing:1px;word-break:break-word}'+
+    '#saybk .sbh{font-size:20px;font-weight:800;color:#5a6280;margin-top:2px}#saybk .sbd{margin-top:8px;display:flex;gap:10px;justify-content:center}'+
+    '#saybk .sbd i{width:16px;height:16px;border-radius:50%;background:#ffd54f;transition:background .3s}#saybk .sbd i.x{background:#e3e6ef}'+
+    '#saybk.lis .sbh{animation:sbp 1.1s ease-in-out infinite}#saybk.yes{border-color:#35c46a}#saybk.yes .sbh{color:#1f8f49}'+
+    '@keyframes sbp{50%{transform:scale(1.12)}}'+
+    '@media (orientation:landscape) and (max-height:430px){#saybk .sbe{font-size:40px}#saybk{padding:6px 22px 10px}}';
+    document.head.appendChild(s);}
+  el=document.createElement('div');el.id='saybk';el.setAttribute('role','status');el.innerHTML='<div class="sbe"></div><div class="sbw"></div><div class="sbh"></div><div class="sbd"><i></i><i></i><i></i><i></i></div>';
+  document.body.appendChild(el);return el;}
+/* returns a Promise that resolves when the moment is over (or skipped). opts.keepPause: the caller already paused the game (a lesson). */
+function sayBack(key,opts){opts=opts||{};const q=SAYB[key];
+  if(!q||!SBK.on||muted||SBK.busy||mode==='menu')return Promise.resolve(false);
+  SBK.busy=true;const m0=mode,el=sbEl(),pausedByMe=!opts.keepPause&&!window.__quizOpen;if(pausedByMe)window.__quizOpen=true;
+  let duck=null,done=false,tm=0,res;const P=new Promise(r=>res=r);
+  const gone=()=>done||mode!==m0||!SBK.on||muted;
+  const finish=ok=>{if(done)return;done=true;clearTimeout(tm);el.classList.remove('on','lis','yes');el.onclick=null;
+    if(duck&&AC&&eng){const t=AC.currentTime;eng.g.gain.setTargetAtTime(duck[0],t,.3);eng.og.gain.setTargetAtTime(duck[1],t,.3);}
+    if(pausedByMe&&window.__quizOpen&&!(typeof QZ!=='undefined'&&QZ.open))window.__quizOpen=false;SBK.busy=false;SBK.stop=null;res(ok);};
+  SBK.stop=()=>finish(false);
+  const speak=t=>{SBK.own=true;try{say(t);}finally{SBK.own=false;}return RV.n;};
+  /* wait until nothing else is talking (and has been quiet a moment); give up after 10 s */
+  const quiet=(then,limit)=>{let q0=0;const t0=Date.now();const tick=()=>{if(gone())return finish(false);
+      if(talking())q0=0;else if(!q0)q0=Date.now();
+      if(q0&&Date.now()-q0>=250)return then();if(Date.now()-t0>(limit||1e4))return finish(false);tm=setTimeout(tick,120);};tick();};
+  quiet(()=>{
+    el.querySelector('.sbe').textContent=q[0];el.querySelector('.sbw').textContent=q[1];el.querySelector('.sbh').textContent='👄 Say it!';
+    el.querySelectorAll('.sbd i').forEach(i=>i.classList.remove('x'));el.classList.remove('yes','lis');el.classList.add('on');
+    const n=speak(q[2]);
+    /* then the child's turn: engine down, ear up, dots count the wait down */
+    quiet(()=>{if(RV.n!==n)return finish(false);
+      if(AC&&eng){duck=[eng.g.gain.value,eng.og.gain.value];const t=AC.currentTime;eng.g.gain.setTargetAtTime(duck[0]*.25,t,.25);eng.og.gain.setTargetAtTime(duck[1]*.25,t,.25);}
+      el.classList.add('lis');el.querySelector('.sbh').textContent='👂 Your turn!';
+      const dots=[...el.querySelectorAll('.sbd i')],step=SBK.wait/dots.length,t0=Date.now();
+      const praise=()=>{if(gone())return finish(false);clearTimeout(tm);el.onclick=null;el.classList.remove('lis');el.classList.add('yes');el.querySelector('.sbh').textContent='⭐ Yes!';
+        dots.forEach(i=>i.classList.add('x'));try{snd.ding();}catch(e){}const n2=speak(q[3]);
+        quiet(()=>finish(RV.n===n2),9000);};
+      el.onclick=()=>praise();
+      const w=()=>{if(gone())return finish(false);if(RV.n!==n)return finish(false);const k=Math.floor((Date.now()-t0)/step);dots.forEach((i,j)=>i.classList.toggle('x',j<k));
+        if(Date.now()-t0>=SBK.wait)praise();else tm=setTimeout(w,100);};w();},12000);});
+  return P;}
 /* no speechSynthesis to cancel: still stop a recording when going home or muting */
 addEventListener('load',()=>{if(!window.speechSynthesis&&typeof setMode==='function'){const o=setMode;setMode=function(m){if(m==='menu')rvStop();return o.apply(this,arguments);};}
   const mb=document.getElementById('mute');if(mb)mb.addEventListener('click',()=>setTimeout(()=>{if(muted)rvStop();},0));

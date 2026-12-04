@@ -19,7 +19,7 @@ const RKSKIP=[25,41.6,62,77,110,140,174,208,229.8,251.5];
 const RKOX=600,RKSY=1.8,RKDY=2.25;              /* the street set lives at x+600; stage deck height; drum riser height */
 const RKA=30,RKB=13,RKCR=8;                     /* the arena floor (rink): half length, half width, corner radius */
 const RKRZ=15,RKRD=.85,RKRH=.42,RKKR=5;         /* lower bowl rows on the south side: row 1 front edge, depth, rise; our row */
-const RKKX=-12.2,RKGX=-11.65,RKKZ=RKRZ+(RKKR-1)*RKRD+.5,RKWZ=RKRZ+(RKKR-1)*RKRD+.26,RKKY=RKRH*RKKR;  /* our seats, seat centre z, the line we shuffle along, row tread height */
+const RKKX=-11.65,RKGX=-11.1,RKDX=-12.2,RKKZ=RKRZ+(RKKR-1)*RKRD+.5,RKWZ=RKRZ+(RKKR-1)*RKRD+.26,RKKY=RKRH*RKKR;  /* our seats, seat centre z, the line we shuffle along, row tread height */
 const RKHS=.7,RKVOL=[1,.6,.35,.18],RKBASE=.75;  /* hand-holding distance; music volume steps; music level under the voice */
 let rkW=null;
 const RKG={};   /* shared low-poly shapes and materials for the crowds */
@@ -250,7 +250,7 @@ function rkBuildBowl(g,W){const bp=[],bc=[],cp=[],cu=[],sp=[],su=[],rp=[],ph=[],
   return ph;}
 
 /* our corner of the bowl, built properly: stairs, seats, people (the rest of the bowl is painted) */
-function rkSeatXs(){const a=[];for(let x=-14.2;x>-21.1;x-=.55)a.push([x,-1]);for(let i=0;i<17;i++)a.push([RKKX+i*.55,i]);return a;}
+function rkSeatXs(){const a=[];for(let x=-14.2;x>-21.1;x-=.55)a.push([x,-1]);for(let i=0;i<17;i++)a.push([RKDX+i*.55,i]);return a;}
 function rkBuildNear(g,W,ph){const G=NUTG,L=[];
   for(let k=1;k<=14;k++){const z0=rkRowZ(k),z1=z0+RKRD,y=rkRowY(k);rkBox(L,k%2?'#23252f':'#262833',-21.3,-13.9,0,y,z0,z1);rkBox(L,k%2?'#23252f':'#262833',-12.5,-3,0,y,z0,z1);
     rkBox(L,'#2b2d38',-13.9,-12.5,0,y-.21,z0,z0+.425);rkBox(L,'#2b2d38',-13.9,-12.5,0,y,z0+.425,z1);rkBox(L,'#d9b23a',-13.88,-12.52,y-.215,y-.205,z0,z0+.06);rkBox(L,'#d9b23a',-13.88,-12.52,y-.005,y+.005,z0+.425,z0+.485);}
@@ -258,10 +258,10 @@ function rkBuildNear(g,W,ph){const G=NUTG,L=[];
   /* seats: one instanced arena chair (seat, back, two legs); empty ones next to ours fold up */
   const sb=[];rkBox(sb,'#3a3f52',-.23,.23,.41,.47,-.2,.22);nutPut(sb,G.box,'#3a3f52',0,.72,-.25,.46,.5,.05,-.12,0,0);rkBox(sb,'#22242c',-.27,-.23,0,.5,-.2,.2);rkBox(sb,'#22242c',.23,.27,0,.5,-.2,.2);
   const seats=[],ppl=[],r=nutRng(91),xs=rkSeatXs();
-  for(let k=1;k<=14;k++)xs.forEach(q=>{const x=q[0],i=q[1],y=rkRowY(k),z=rkRowZ(k)+.5;if(k===RKKR&&(i===0||i===1))return;seats.push([x,y,z]);if((k===RKKR+1||k===RKKR-1)&&(i===0||i===1))return;if(r()<.88)ppl.push({x:x+(r()-.5)*.04,y,z,s:.9+r()*.15,ph:r()*6.28,kid:r()<.1});});
+  for(let k=1;k<=14;k++)xs.forEach(q=>{const x=q[0],i=q[1],y=rkRowY(k),z=rkRowZ(k)+.5;if(k===RKKR&&i>=0&&i<=2)return;seats.push([x,y,z]);if((k===RKKR+1||k===RKKR-1)&&i>=0&&i<=2)return;if(r()<.88)ppl.push({x:x+(r()-.5)*.04,y,z,s:.9+r()*.15,ph:r()*6.28,kid:r()<.1});});
   const sm=new THREE.InstancedMesh(nutBake(sb),NUTG.lit,seats.length);seats.forEach((q,i)=>{rkDm.position.set(q[0],q[1],q[2]);rkDm.rotation.set(0,Math.PI,0);rkDm.scale.setScalar(1);rkDm.updateMatrix();sm.setMatrixAt(i,rkDm.matrix);});g.add(sm);
   /* our two seats, with seats that fold down when we sit */
-  W.ourSeats=[RKKX,RKGX].map(x=>{const s=new THREE.Group();s.position.set(x,RKKY,RKKZ);s.rotation.y=Math.PI;g.add(s);const b=[];nutPut(b,G.box,'#3a3f52',0,.72,-.25,.46,.5,.05,-.12,0,0);rkBox(b,'#22242c',-.27,-.23,0,.5,-.2,.2);rkBox(b,'#22242c',.23,.27,0,.5,-.2,.2);nutMesh(b,null,s);
+  W.ourSeats=[RKKX,RKGX,RKDX].map(x=>{const s=new THREE.Group();s.position.set(x,RKKY,RKKZ);s.rotation.y=Math.PI;g.add(s);const b=[];nutPut(b,G.box,'#3a3f52',0,.72,-.25,.46,.5,.05,-.12,0,0);rkBox(b,'#22242c',-.27,-.23,0,.5,-.2,.2);rkBox(b,'#22242c',.23,.27,0,.5,-.2,.2);nutMesh(b,null,s);
     const pv=new THREE.Group();pv.position.set(0,.44,-.2);s.add(pv);const pb=[];rkBox(pb,'#3a3f52',-.23,.23,-.03,.03,0,.42);nutMesh(pb,null,pv);return pv;});
   /* the people sitting: bodies (shirt colours) and heads (skin, with hair) */
   const bb=[],RG=RKG;nutPut(bb,RG.tap,'#ffffff',0,.31,0,.19,.6,.14);nutPut(bb,RG.sph,'#ffffff',0,.6,0,.22,.09,.14);[-1,1].forEach(k=>{nutPut(bb,RG.cyl,'#4a5068',k*.09,.06,.2,.07,.42,.07,Math.PI/2,0,0);nutPut(bb,RG.cyl,'#4a5068',k*.09,-.17,.4,.062,.44,.062);nutPut(bb,RG.cyl,'#ffffff',k*.22,.36,.1,.05,.46,.05,-.55,0,k*.12);});
@@ -388,19 +388,20 @@ const RKBP={sing:[-21.45,0],gtr:[-22.4,-3.6],bass:[-22.4,3.6],keys:[-25.75,-6.2]
 
 /* the child, the grown-up, the usher, the headphones, the glow stick */
 function rkBuildFolks(S,W){const G=NUTG,ps=new THREE.Group();S.add(ps);
-  W.kid=nutFig({L:.4,T:.32,R:.15,A:.3,W:.15,lr:.055,ar:.04,top:'#f4f1e6',stripe:'#2f8f6a',leg:'#35506e',shoe:'#e9ecef',hair:'#4a2f1b',hs:'tuft',smile:1,headSep:1});ps.add(W.kid.g);
+  W.kid=nutFig({L:.4,T:.32,R:.15,A:.3,W:.15,lr:.055,ar:.04,top:'#fff6fa',stripe:'#ff6fa8',b:'skirt',bot:'#7a5ad6',leg:'#3f4f8f',shoe:'#e9ecef',hair:'#6a3f1f',hs:'pig',bow:'#ff4f9a',smile:1,headSep:1});ps.add(W.kid.g);   /* our girl */
+  W.dad=nutFig({top:'#2f5a7a',b:'coat',bot:'#2f5a7a',leg:'#2a2a33',shoe:'#2a1e18',hair:'#4a2f1b',beard:'#4a2f1b',smile:1,headSep:1,cuff:'#ffd23f'});ps.add(W.dad.g);   /* Dad (Mom is W.grown) */
   W.grown=nutFig({top:'#6a4a8a',b:'coat',bot:'#6a4a8a',leg:'#2a2a3a',shoe:'#3a2a22',hair:'#3a2618',hs:'bun',smile:1,headSep:1,belt:'#4a2f6a',cuff:'#9fd8ff'});ps.add(W.grown.g);
   W.usher=nutFig({top:'#2f5fb5',leg:'#1d1d26',shoe:'#111111',hair:'#2a1c14',smile:1,headSep:1,skin:'#8d5a3b',btn:'#ffd23f',glove:'#8d5a3b'});ps.add(W.usher.g);
   /* big comfy headphones */
   const phones=(R,band,cup)=>{const b=[];nutPut(b,new THREE.TorusGeometry(1,.1,6,16,Math.PI),band,0,R*.05,0,R*1.16,R*1.16,R*1.16);[-1,1].forEach(k=>{nutPut(b,G.cyl,cup,k*R*1.06,0,0,R*.56,R*.36,R*.56,0,0,Math.PI/2);nutPut(b,G.cyl,'#ff9fc4',k*R*.9,0,0,R*.5,R*.1,R*.5,0,0,Math.PI/2);nutPut(b,G.sphL,band,k*R*1.22,0,0,R*.2,R*.2,R*.2);});return b;};
   W.kp=nutMesh(phones(W.kid.R,'#ffd23f','#39b6ff'),null,W.kid.head);W.kp.visible=false;
   W.kp2=nutMesh(phones(W.kid.R,'#ffd23f','#39b6ff'),null,ps);W.kp2.visible=false;
-  nutMesh(phones(W.grown.R,'#8a3aa8','#2fb5a8'),null,W.grown.head);
+  nutMesh(phones(W.grown.R,'#8a3aa8','#2fb5a8'),null,W.grown.head);nutMesh(phones(W.dad.R,'#2f5a7a','#ffd23f'),null,W.dad.head);
   /* the glow stick, in the child's hand */
   {const b=[];nutPut(b,G.cyl,'#ff6fd8',0,0,0,.016,.24,.016);W.glow=nutMesh(b,NUTG.glow,W.kid.aP);W.glow.position.set(0,-W.kid.A-.08,.04);W.glow.rotation.x=1.2;W.glow.visible=false;}
   /* the usher's flashlight */
   {const b=[];nutPut(b,G.cyl,'#222',0,0,0,.025,.16,.025);nutPut(b,G.sphL,'#fff6c0',0,-.085,0,.03,.02,.03);const m=nutMesh(b,null,W.usher.aP);m.position.set(0,-W.usher.A-.02,.05);m.rotation.x=1.3;}
-  W.folks=[W.kid,W.grown,W.usher];}
+  W.folks=[W.kid,W.grown,W.dad,W.usher];}
 
 /* the light show: beams with a soft gradient, real spotlights on the band, haze, phone lights, confetti */
 function rkBuildLights(S,W,ph){const g=W.arena;
@@ -481,15 +482,15 @@ const RKCUE=[
   [.6,'🏟️','The big arena','Here is the big arena, TD Garden. It sits right on top of North Station.'],
   [5.8,'🎸','A rock concert tonight!','Tonight there is a rock concert! Lots of people are going in.'],
   [9.8,'🎧','Tap the headphones!','Concerts are loud. Headphones keep our ears safe. Tap the headphones to put them on.'],
-  [19.2,'🤝','Hold hands','Hold hands with your grown up. Let us go in!'],
+  [19.2,'🤝','Hold hands','Hold hands with Mom and Dad. Let us go in!'],
   [25.6,'😮','A giant arena!','Wow! What a giant arena!'],
   [29.6,'📺','Big stage, giant screens','Look at the big stage, and the giant screens.'],
   [33.6,'🏒','Ice under the floor','Look at the floor. Under the cover there is ice, for hockey!'],
-  [38.2,'👫','Stay with your grown-up','Hold hands. We always stay with our grown up.'],
+  [38.2,'👫','Stay with Mom and Dad','Hold hands. We always stay with Mom and Dad.'],
   [41.7,'🪜','Up the stairs','Up the stairs. Count the rows with me.'],
   [43,'<i class="num">1</i>','Row 1','One.','row'],[44,'<i class="num">2</i>','Row 2','Two.','row'],[45,'<i class="num">3</i>','Row 3','Three.','row'],[46,'<i class="num">4</i>','Row 4','Four.','row'],[47,'<i class="num">5</i>','Row 5','Five!','row'],
   [49.6,'💺','Row 5. Our seats!','Row five. Here are our seats!','seats'],
-  [54.6,'🪑','Next to our grown-up','We sit in our seats, right next to our grown up.'],
+  [54.6,'🪑','Between Mom and Dad','We sit in our seats, right between Mom and Dad.'],
   [58.6,'💃','Dance in your spot','At a concert we can dance, right in our spot. No running around.'],
   [62.2,'💡','The lights go down','The lights go down. The show is starting!','cheer'],
   [65.6,'📱','Twinkly lights','Look! Everybody holds up a light. Twinkle, twinkle.'],
@@ -559,18 +560,21 @@ function rkKidSV(t){const W=rkW,R=W.kR,sA=W.kSA;if(t<42.3)return rkProfV(t,31.0,
 function rkOutS(t){return rkW.kR.L-rkProf(t,241.4,251.0,rkW.kR.L,1.0);}
 function rkHold(K,Gp,side){if(side>0){K.aP.rotation.set(0,0,2.1);Gp.aM.rotation.set(0,0,-.2);}else{K.aM.rotation.set(0,0,-2.1);Gp.aP.rotation.set(0,0,.2);}}
 const rkBl=(r,x,y,z,k)=>{r.x=rkL(r.x,x,k);r.y=rkL(r.y,y,k);r.z=rkL(r.z,z,k);};
-function rkFolks(t,sec){const W=rkW,K=W.kid,Gp=W.grown,U=W.usher,o=rkO;let kx,ky,kz,yw,gx,gy,gz,gyw,kD=0,gD=0,kSp=0,gSp=0,hold=0,kf=1,ks=0,gf=1,gs=0,sit=0,gsit=0,vis=true;
+function rkFolks(t,sec){const W=rkW,K=W.kid,Gp=W.grown,U=W.usher,Dd=W.dad,o=rkO,o2=rkO2;let kx,ky,kz,yw,gx,gy,gz,gyw,kD=0,gD=0,kSp=0,gSp=0,hold=0,kf=1,ks=0,gf=1,gs=0,sit=0,gsit=0,vis=true;
+  let dx=0,dy=0,dz=0,dyw=0,dD=0,dSp=0,df=1,ds=0,dhold=0,dsit=0,dvis=true;
   const pt=Math.min(RK.phones,18),pk=ss(pt,pt+.9,t);
   if(sec===0){const R0=W.oR0||(W.oR0=nutRoute([[-12,5.4],[-1.8,5.4]],0)),R1=W.oR1||(W.oR1=nutRoute([[-1.8,5.4],[0,3.6],[0,-1.4]],.8));
     if(t<19){const s=rkProf(t,.3,8.6,R0.L,1.0);nutRAt(R0,s,o);kD=s;kSp=rkProfV(t,.3,8.6,R0.L,1.0);}else{const s=rkProf(t,19.0,25.2,R1.L,1.0);nutRAt(R1,s,o);kD=R0.L+s;kSp=rkProfV(t,19.0,25.2,R1.L,1.0);}
-    kx=o.x;kz=o.z;gyw=Math.atan2(o.hx,o.hz);gx=kx+o.hz*RKHS;gz=kz-o.hx*RKHS;gD=kD;gSp=kSp;hold=1;
+    kx=o.x;kz=o.z;gyw=Math.atan2(o.hx,o.hz);gx=kx+o.hz*RKHS;gz=kz-o.hx*RKHS;gD=kD;gSp=kSp;hold=1;dx=kx-o.hz*RKHS+RKOX;dz=kz+o.hx*RKHS;dyw=gyw;dD=kD;dSp=kSp;dhold=1;
     /* the headphones moment: they turn to face each other */
-    const fc=rkFc(t);yw=rkYawL(gyw,Math.PI,fc);gyw=rkYawL(gyw,0,fc);if(fc>.01)hold=0;kx+=RKOX;gx+=RKOX;ky=gy=0;
+    const fc=rkFc(t);yw=rkYawL(gyw,Math.PI,fc);gyw=rkYawL(gyw,0,fc);if(fc>.01)hold=dhold=0;dyw=rkYawL(dyw,-Math.PI/2,fc);kx+=RKOX;gx+=RKOX;ky=gy=dy=0;
     const W0=W.out;const dk=ss(20.4,21.6,t);W0.doors[0].position.x=-.6-1.15*dk;W0.doors[1].position.x=.6+1.15*dk;}
   else{const R=W.kR;
     if(t<49.6||t>=241.3){const out=t>=241.3,s=out?rkOutS(t):rkKidS(t);nutRAt(R,s,o);kD=s;kSp=out?rkProfV(t,241.4,251.0,R.L,1.0):rkKidSV(t);let hx=o.hx,hz=o.hz;if(out){hx=-hx;hz=-hz;}
       kx=o.x;kz=o.z;yw=Math.atan2(hx,hz);const sd=out?-1:1;gx=kx+hz*RKHS*sd;gz=kz-hx*RKHS*sd;gyw=yw;gD=kD;gSp=kSp;hold=sd;
-      if(!out&&t<31)vis=false;if(out&&kx<-22.6&&t>250.6)vis=false;ky=rkGround(kx,kz);gy=rkGround(gx,gz);}
+      if(!out&&t<31)vis=false;if(out&&kx<-22.6&&t>250.6)vis=false;ky=rkGround(kx,kz);gy=rkGround(gx,gz);
+      /* Dad walks one step behind the child on the way in, and one step ahead on the way out (he has the aisle seat) */
+      {const s2=out?Math.max(0,s-.9):Math.max(0,s-.9);nutRAt(R,s2,o2);dx=o2.x;dz=o2.z;dyw=out?Math.atan2(-o2.hx,-o2.hz):Math.atan2(o2.hx,o2.hz);dD=s2;dSp=kSp;dy=rkGround(dx,dz);dvis=!(!out&&t<31)&&!(out&&dx<-22.6&&t>249.6);}}
     else if(t<54.4||t>=237.5){/* shuffling along row 5 to our seats, turning, and sitting (and the reverse to leave) */
       const back=t>=237.5,u=back?(54.4-(t-237.5)*(4.8/3.8)):t;
       const ge=ss(49.8,51.6,u),ke=ss(50.6,52.3,u),gt=ss(49.6,50.1,u),kt=ss(50.3,50.8,u),tf=ss(52.25,52.75,u);sit=ss(52.9,53.9,u);gsit=sit;
@@ -579,14 +583,20 @@ function rkFolks(t,sec){const W=rkW,K=W.kid,Gp=W.grown,U=W.usher,o=rkO;let kx,ky
       const side=back?-Math.PI/2:Math.PI/2,base=back?Math.PI:0;yw=rkYawL(rkYawL(base,side,kt),Math.PI,tf);gyw=rkYawL(rkYawL(base,side,gt),Math.PI,tf);kf=gf=1;ks=gs=0;
       /* lowering onto the seat: the hips never drop faster than the bending legs allow, so feet stay on the floor */
       const fy=(D,a,b,f)=>f-D.L+D.L/2*(Math.cos(a)+Math.cos(b-a)),kg=rkGround(kx,RKWZ),gg=rkGround(gx,RKWZ);ky=Math.max(rkL(kg,RKKY+.1,sit),fy(K,1.5*sit,1.25*sit,kg));gy=Math.max(rkL(gg,RKKY-.4,gsit),fy(Gp,1.5*gsit,1.5*gsit,gg));
-      W.ourSeats.forEach(pv=>pv.rotation.x=-1.45*(1-ss(52.4,52.9,u)));}
-    else{sit=gsit=1;kx=RKKX;kz=RKKZ;ky=RKKY+.1;gx=RKGX;gz=RKKZ;gy=RKKY-.4;yw=gyw=Math.PI;W.ourSeats.forEach(pv=>pv.rotation.x=0);}
+      W.ourSeats.forEach(pv=>pv.rotation.x=-1.45*(1-ss(52.4,52.9,u)));
+      {const R=W.kR,a=ss(50.0,51.1,u),de=ss(51.3,52.6,u),dt2=ss(51.1,51.5,u);nutRAt(R,R.L-.9,o2);const ax=o2.x,az=o2.z;dx=rkL(rkL(ax,-13.45,a),RKDX,de);dz=rkL(rkL(az,RKWZ,a),RKKZ,sit);dD=a*.9+de*1.25;dSp=nutDss(50.0,51.1,u)*.9+nutDss(51.3,52.6,u)*1.25;
+        dyw=rkYawL(rkYawL(back?Math.PI:0,back?-Math.PI/2:Math.PI/2,dt2),Math.PI,tf);if(back&&a<1)dyw=Math.PI;dsit=sit;const dg=rkGround(dx,dz<RKWZ-.05?dz:RKWZ);dy=Math.max(rkL(dg,RKKY-.4,dsit),fy(Dd,1.5*dsit,1.5*dsit,dg));}}
+    else{sit=gsit=1;kx=RKKX;kz=RKKZ;ky=RKKY+.1;gx=RKGX;gz=RKKZ;gy=RKKY-.4;yw=gyw=Math.PI;W.ourSeats.forEach(pv=>pv.rotation.x=0);dsit=1;dx=RKDX;dz=RKKZ;dy=RKKY-.4;dyw=Math.PI;}
     if(t<49.6||t>=241.3)W.ourSeats.forEach(pv=>pv.rotation.x=-1.45);}
   K.g.visible=Gp.g.visible=vis;
   const ka=clamp(kSp/.9,0,1),ga=clamp(gSp/.9,0,1);
   K.g.position.set(kx,ky,kz);K.g.rotation.set(0,yw,0);nutRest(K);const kph=nutWalk(K,kD,.5,.55*ka,kf,ks);
   Gp.g.position.set(gx,gy,gz);Gp.g.rotation.set(0,gyw,0);nutRest(Gp);const gph=nutWalk(Gp,gD,1.2,.35*ga,gf,gs);
   if(!hold){nutSwing(K,kph,.25*ka*kf);nutSwing(Gp,gph+Math.PI,.2*ga*gf);}else rkHold(K,Gp,hold);
+  {Dd.g.visible=vis&&dvis;const da=clamp(dSp/.9,0,1);Dd.g.position.set(dx,dy,dz);Dd.g.rotation.set(0,dyw,0);nutRest(Dd);const dph=nutWalk(Dd,dD,1.2,.35*da,df,ds);
+    if(dhold&&hold){K.aM.rotation.set(0,0,-2.1);Dd.aP.rotation.set(0,0,.2);}else nutSwing(Dd,dph,.2*da*df);
+    if(dsit>0){Dd.lP.rotation.x=Dd.lM.rotation.x=-1.5*dsit;Dd.kP.rotation.x=Dd.kM.rotation.x=1.5*dsit;Dd.lP.rotation.z=Dd.lM.rotation.z=0;nutArms(Dd,.1,.1,-.6*dsit);}
+    if(sec===0)Dd.head.rotation.y=-.6*rkFc(t);}
   if(sit>0){K.lP.rotation.x=K.lM.rotation.x=-1.5*sit;K.kP.rotation.x=K.kM.rotation.x=1.25*sit;K.lP.rotation.z=K.lM.rotation.z=0;}
   if(gsit>0){Gp.lP.rotation.x=Gp.lM.rotation.x=-1.5*gsit;Gp.kP.rotation.x=Gp.kM.rotation.x=1.5*gsit;Gp.lP.rotation.z=Gp.lM.rotation.z=0;nutArms(Gp,.1,.1,-.6*gsit);}
   /* headphones: the grown-up holds them out, then they go on (and stay on) */
@@ -595,16 +605,16 @@ function rkFolks(t,sec){const W=rkW,K=W.kid,Gp=W.grown,U=W.usher,o=rkO;let kx,ky
     if(W.kp2.visible){const fx=gx+Math.sin(gyw)*.42,fz=gz+Math.cos(gyw)*.42,hy=K.L+K.T+.05+K.R*.92;W.kp2.position.set(rkL(fx,kx,pk),rkL(1.05,ky+hy,pk)+Math.sin(Math.PI*pk)*.25,rkL(fz,kz,pk));W.kp2.rotation.set(0,yw,0);}
     if(rkFc(t)>.5){K.head.rotation.x=-.2*ss(9.6,10.4,t);}}
   /* in the seats: idle bopping to the beat, and what each tap does */
-  if(sit>=1&&gsit>=1){const sb=rkSongAt(t),bph=sb?(t-sb[0])*sb[2]/60:0,on=sb?1:0;K.head.rotation.x=on*Math.sin(bph*Math.PI*2)*.12;K.head.rotation.z=on*Math.sin(bph*Math.PI)*.08;Gp.head.rotation.x=on*Math.sin(bph*Math.PI*2+.6)*.07;K.torso.rotation.z=on*Math.sin(bph*Math.PI)*.06;
+  if(sit>=1&&gsit>=1){const sb=rkSongAt(t),bph=sb?(t-sb[0])*sb[2]/60:0,on=sb?1:0;K.head.rotation.x=on*Math.sin(bph*Math.PI*2)*.12;K.head.rotation.z=on*Math.sin(bph*Math.PI)*.08;Gp.head.rotation.x=on*Math.sin(bph*Math.PI*2+.6)*.07;Dd.head.rotation.x=on*Math.sin(bph*Math.PI*2+1.2)*.08;K.torso.rotation.z=on*Math.sin(bph*Math.PI)*.06;
     const st=t-RK.tapT,hot=st>=0&&st<1.5,k=RK.tapK,hk=hot?ss(0,.25,st)*(1-ss(1.2,1.5,st)):0;
     /* during the glow song the stick is out and waves slowly; a tap makes the wave big */
     const gw=ss(144,145,t)-ss(171,172,t);W.glow.visible=gw>.02;W.glow.scale.setScalar(Math.max(.02,gw));
-    if(gw>0){const sw=Math.sin(t*1.8)*.35*(1+(hot&&k==='g'?1.2*hk:0));rkBl(K.aP.rotation,-.4,0,1.6+sw,gw);rkBl(Gp.aP.rotation,-.3,0,.9+sw*.5,gw*.8);}
-    if(hk>0&&(k==='c'||k==='e')){const c=.32+Math.sin(st*14)*.22;rkBl(K.aP.rotation,-1.15,0,.1-c,hk);rkBl(K.aM.rotation,-1.15,0,-.1+c,hk);rkBl(Gp.aP.rotation,-1.1,0,.1-c,hk);rkBl(Gp.aM.rotation,-1.1,0,-.1+c,hk);}
-    if(hk>0&&k==='j'){const kk=Math.sin(st*12)*.5*hk,pu=Math.abs(Math.sin(st*7));K.kP.rotation.x=1.25+kk;K.kM.rotation.x=1.25-kk;rkBl(K.aP.rotation,-.3,0,2.2+pu*.4,hk);rkBl(K.aM.rotation,-.3,0,-2.2-pu*.4,hk);rkBl(Gp.aM.rotation,-.4,0,-1.6,hk*.7);K.g.position.y+=Math.abs(Math.sin(st*7))*.03*hk;}
+    if(gw>0){const sw=Math.sin(t*1.8)*.35*(1+(hot&&k==='g'?1.2*hk:0));rkBl(K.aP.rotation,-1.45,0,.55+sw*.6,gw);rkBl(Dd.aP.rotation,-.3,0,.9+sw*.5,gw*.8);rkBl(Gp.aP.rotation,-.3,0,.9+sw*.5,gw*.8);}
+    if(hk>0&&(k==='c'||k==='e')){const c=.32+Math.sin(st*14)*.22;rkBl(K.aP.rotation,-1.15,0,.1-c,hk);rkBl(K.aM.rotation,-1.15,0,-.1+c,hk);rkBl(Gp.aP.rotation,-1.1,0,.1-c,hk);rkBl(Gp.aM.rotation,-1.1,0,-.1+c,hk);rkBl(Dd.aP.rotation,-1.1,0,.1-c,hk);rkBl(Dd.aM.rotation,-1.1,0,-.1+c,hk);}
+    if(hk>0&&k==='j'){const kk=Math.sin(st*12)*.5*hk,pu=Math.abs(Math.sin(st*7));K.kP.rotation.x=1.25+kk;K.kM.rotation.x=1.25-kk;rkBl(K.aP.rotation,-.3,0,2.2+pu*.4,hk);rkBl(K.aM.rotation,-.3,0,-2.2-pu*.4,hk);rkBl(Gp.aM.rotation,-.4,0,-1.6,hk*.7);rkBl(Dd.aP.rotation,-.4,0,1.6,hk*.7);K.g.position.y+=Math.abs(Math.sin(st*7))*.03*hk;}
     if(hk>0&&k==='g'){Gp.head.rotation.y=.3*hk;}
     /* the goodbye wave as the band waves */
-    const wv=ss(226.5,227.2,t)-ss(229.6,230.2,t);if(wv>0){const w=Math.sin(t*6)*.2;rkBl(K.aM.rotation,-2.5,0,-(.45-w),wv);}
+    const wv=ss(226.5,227.2,t)-ss(229.6,230.2,t);if(wv>0){const w=Math.sin(t*6)*.2;rkBl(K.aM.rotation,-2.5,0,-(.45-w),wv);rkBl(Dd.aP.rotation,-2.4,0,.5+w,wv);}
     /* stand up to leave */}
   /* the usher at the foot of our aisle waves the flashlight towards the stairs */
   U.g.visible=sec===1;if(sec===1){rkSet(U,-11.5,0,14.35,-Math.PI/2+.35);const wk=ss(38,39,t)-ss(48,49,t);nutArms(U,.15,.15,-1.25*wk,0);U.aP.rotation.z=.15+.35*wk*(.5+.5*Math.sin(t*3));U.head.rotation.y=.35*wk;}

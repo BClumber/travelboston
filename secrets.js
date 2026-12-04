@@ -13,6 +13,12 @@
     ['🧗','Climbing gym',         'clEnter',()=>setMode('climb')],
     ['⚾','Play baseball',        'pbEnter',()=>setMode('playball')],
     ['🦖','Museum of Science',    'muEnter',()=>setMode('museum')],
+    ['🐠','Aquarium',             'aqEnter',()=>setMode('aquarium')],
+    ['🛝','Norwood playground & diner','nwoEnter',()=>setMode('norwood')],
+    ['🎬','Movie theatre',        'mvEnter',()=>setMode('movie')],
+    ['🦒','Franklin Park Zoo',    'zoEnter',()=>setMode('zoo')],
+    ['🦉','Blue Hills & Trailside','bhEnter',()=>setMode('bluehills')],
+    ['🏔️','Flight to Denver',    'dvEnter',()=>setMode('denver')],
     ['🩰','The Nutcracker',       'nutEnter',()=>setMode('theatre')],
     ['🤘','Rock concert',         'rkEnter',()=>setMode('concert')],
     ['🏟️','Baseball at Fenway',   'bbEnter',()=>setMode('ballgame')]

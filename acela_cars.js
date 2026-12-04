@@ -218,7 +218,7 @@ function afxCafe(){const F=AFX.F,I=afxI,G=afxG,PI=Math.PI,WD='#7a5236',TOP='#ece
   box(.56,2.3,1.2,I('#d9dde3'),-1.12,F+1.15,2.1,g);box(.02,1.7,1.0,I('#cfe7f5'),-.835,F+1.35,2.1,g);for(let i=0;i<4;i++)for(let j=0;j<5;j++)afxCy(.045,.045,.26,I(['#e23d3d','#35c46a','#ffd23f','#2b7bd6','#ff8c1a'][j]),-1.0,F+.75+i*.42,1.72+j*.19,g,8);
   box(.5,.7,.6,I('#3a3f48'),-1.14,F+1.35,-1.6,g);box(.3,.08,.3,I('#c9ced6'),-1.06,F+1.04,-1.6,g);afxCy(.05,.05,.12,I('#c9ced6'),-.95,F+1.5,-1.55,g,8);
   box(.56,.9,1.3,I('#c9ced6'),-1.12,F+.45,-1.2,g);
-  afxLab(g,1.6,.7,320,140,(c,w,h)=>{c.fillStyle='#1d2a40';c.fillRect(0,0,w,h);c.fillStyle='#ffd23f';c.font='800 54px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText('CAFE',w/2,46);c.fillStyle='#fff';c.font='800 30px Arial';c.fillText('SNACKS  DRINKS',w/2,104);},-1.385,3.05,-.3,PI/2,0,'cafesign');
+  afxLab(g,1.6,.7,320,140,(c,w,h)=>{c.fillStyle='#1d2a40';c.fillRect(0,0,w,h);c.fillStyle='#ffd23f';c.font='800 54px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText('CAFE',w/2,46);c.fillStyle='#fff';c.font='800 30px Arial';c.fillText('SNACKS  DRINKS',w/2,104);},-1.35,3.05,-.3,PI/2,0,'cafesign');   /* 3.5 cm off the wall (it sat exactly on the wall face and flickered on phones) */
   const at=afxMan(g,-1.13,F,-.3,PI/2,{shirt:'#2a6fc0',pants:'#2b3040',hair:'#1c1c1e',bun:1,skin:'#8d5e3f',vest:'#1d2a40',badge:'#ffd23f',aL:[-1.6,-.2,.25],aR:[-.5,-.6,0]});
   /* the glass case: a round cookie, a square sandwich, a triangle sandwich */
   {const z0=1.5;box(.5,.03,1.4,I('#c9ced6'),-.66,F+1.06,z0,g);const gc=new THREE.Mesh(new THREE.BoxGeometry(.5,.42,1.4),afxK('#ffffff','w'));gc.position.set(-.66,F+1.28,z0);g.add(gc);box(.52,.03,1.42,I('#c9ced6'),-.66,F+1.5,z0,g);

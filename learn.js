@@ -62,15 +62,27 @@ const LGEN={
 function lNext(){let id=LSUB[QZ.sub].id;if(id==='mix')id=lpick(['read','count','math','shape','sci','pat','seas']);let q,k=0;do{q=LGEN[id]();}while(q.q+q.say===QZ.last&&++k<6);QZ.last=q.q+q.say;return q;}
 function lShowSub(){const s=LSUB[QZ.sub],b=$('lset');if(b)b.innerHTML='📚 '+s.e+'<span class="l"> '+s.n+'</span>';}
 function lSetSub(i,save){QZ.sub=(i+LSUB.length)%LSUB.length;if(save)try{localStorage.setItem('tb_lesson',QZ.sub);}catch(e){}lShowSub();}
-function lCanAsk(){if(mode==='menu'||LSUB[QZ.sub].id==='off')return false;if(typeof TM!=='undefined'&&TM.done)return false;
-  if(mode==='tunnel'&&(TU.phase==='intro'||TU.need||TU.xray||TU.done))return false;if(mode==='acela'&&(AC_.done||AC_.dwell>0))return false;if(mode==='steam'&&(OT.done||OT.dwell>0))return false;if(mode==='theatre'||mode==='concert'||mode==='ballgame'||mode==='playball'||mode==='dance'||mode==='soccer'||mode==='climb'||mode==='museum')return false;if(mode==='subway'&&(SB.phase!=='run'||SB.done||SB.dwell>0))return false;
+function lCanAsk(){if(mode==='menu'||LSUB[QZ.sub].id==='off')return false;if(typeof SBK!=='undefined'&&SBK.busy)return false;if(typeof TM!=='undefined'&&TM.done)return false;
+  if(mode==='tunnel'&&(TU.phase==='intro'||TU.need||TU.xray||TU.done))return false;if(mode==='acela'&&(AC_.done||AC_.dwell>0))return false;if(mode==='steam'&&(OT.done||OT.dwell>0))return false;if(mode==='norwood'||mode==='theatre'||mode==='concert'||mode==='ballgame'||mode==='playball'||mode==='dance'||mode==='soccer'||mode==='climb'||mode==='museum'||mode==='aquarium'||mode==='movie'||mode==='zoo'||mode==='bluehills'||mode==='denver')return false;if(mode==='subway'&&(SB.phase!=='run'||SB.done||SB.dwell>0))return false;
   if(mode==='model')return false;if(mode==='fly'&&((typeof F!=='undefined'&&(F.done||F.landed))||!$('pick').classList.contains('hide')))return false;return true;}
 function lAsk(){const q=QZ.cur=lNext();QZ.open=true;window.__quizOpen=true;QZ.wrong=0;QZ.t=0;const el=$('quiz');
   el.innerHTML='<div class="qq">'+LSUB[QZ.sub===6?6:QZ.sub].e+' '+q.q+'</div>'+(q.show?'<div class="qs">'+q.show+'</div>':'')+'<div class="qa">'+q.opts.map((o,i)=>'<button data-i="'+i+'">'+o+'</button>').join('')+'</div>';
   el.classList.remove('hide');say(q.say);try{snd.chime();}catch(e){}}
+/* the word a right answer can be said back as (a key of SAYB in core.js), or '' */
+const LSBE={'🚆':'train','🚗':'car','✈️':'plane','⛵':'boat','🚌':'bus','⭐':'star','🍎':'apple','🐟':'fish','🐶':'dog','🏠':'house','🌙':'moon','🚀':'rocket','🔑':'key','🦁':'lion',
+  '☀️':'sun','🧊':'ice','💧':'water','🌧️':'rain','⚽':'ball','🌈':'rainbow','🐘':'elephant','❄️':'snow','🧥':'coat','🌷':'flower','⛄':'snowman','🎃':'pumpkin','🔴':'red','🔵':'blue','🟡':'yellow','🟢':'green'};
+function lSbKey(q){if(typeof SAYB==='undefined')return '';const r=String(q.opts[q.ans]);let k='';
+  if(/^\d+$/.test(r))k=LNUM[+r]||'';
+  else if(/^[A-Z]$/.test(r)){const m=/is for (\w+)\.$/.exec(q.yes)||/^Yes! (\w+) starts with/.exec(q.yes);k=m?m[1]:'';}
+  else if(r.indexOf('<svg')===0){const m=/\b(cube|sphere|cone|cylinder|pyramid)\b/.exec(q.yes);k=m?m[1]:'';}
+  else k=LSBE[r]||'';
+  return SAYB[k]?k:'';}
 function lClose(){QZ.open=false;window.__quizOpen=false;$('quiz').classList.add('hide');QZ.next=40+lr(20);QZ.t=0;}
 $('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!QZ.open||QZ.lock)return;const q=QZ.cur,i=+b.dataset.i;
-  if(i===q.ans){QZ.lock=true;b.classList.add('ok');say(q.yes);try{snd.ding();addStar(1);}catch(x){}QZ.n++;setTimeout(()=>{QZ.lock=false;lClose();},2600);}
+  if(i===q.ans){QZ.lock=true;b.classList.add('ok');say(q.yes);try{snd.ding();addStar(1);}catch(x){}QZ.n++;
+    /* every other right answer: invite the child to say the word out loud (sayBack in core.js waits for the praise to finish) */
+    const k=typeof sayBack==='function'?lSbKey(q):'',t0=Date.now(),shut=()=>setTimeout(()=>{QZ.lock=false;lClose();},Math.max(0,2600-(Date.now()-t0)));
+    if(k&&SBK.on&&!muted&&QZ.n%2===1&&k!==QZ.sbLast){QZ.sbLast=k;sayBack(k,{keepPause:true}).then(shut,shut);}else shut();}
   else{b.classList.add('no');QZ.wrong++;say(QZ.wrong>1?'Look for the one that is glowing.':'Not that one. Try again!');if(QZ.wrong>1){const r=$('quiz').querySelector('button[data-i="'+q.ans+'"]');if(r)r.classList.add('hint');}setTimeout(()=>b.classList.remove('no'),500);}});
 setInterval(()=>{if(document.hidden)return;if(QZ.open&&!QZ.lock&&(mode==='menu'||(typeof TM!=='undefined'&&TM.done))){lClose();return;}if(QZ.open){QZ.t+=.5;if(QZ.t>45&&!QZ.lock)lClose();return;}if(!lCanAsk()){return;}QZ.t+=.5*(window.__quizWarp||1);if(QZ.t>=QZ.next)lAsk();},500);
 /* a new subject each time the app is opened (or after it has been away for half an hour) */
@@ -88,7 +100,12 @@ const RVSAMP=['All aboard! The train to Boston is ready to go.','Hello! I am you
     $('vnote').textContent=!L.length?'The recorded voice works everywhere. This window has no phone voices to pick from.':'The recorded voice works everywhere. Or tap one of the phone\'s own voices. The one you tap last is saved.';
     O.innerHTML=(rec?'<button data-r="rec"'+(ph?'':' class="on"')+'>🎙️ Recorded voice: Conductor and Teacher<small>Natural voices made for this game</small></button>':'')+
       (L.length?'<button data-u=""'+(ph&&!VOX.saved||!rec&&!VOX.saved?' class="on"':'')+'>⭐ '+(rec?'Phone voice: best one':'Best one (automatic)')+'<small>'+L[0].v.name+'</small></button>'+L.map((q,i)=>'<button data-u="'+q.v.voiceURI.replace(/"/g,'&quot;')+'"'+((ph||!rec)&&VOX.saved&&q.v.voiceURI===cur?' class="on"':'')+'>'+q.v.name+'<small>'+q.v.lang+(/premium|enhanced|natural|neural|siri/i.test(q.v.name)?' · higher quality':'')+'</small></button>').join(''):'');};
-  $('vset').onclick=()=>{audioInit();draw();P.classList.remove('hide');};$('vclose').onclick=()=>{P.classList.add('hide');clearTimeout(RV.st);};
+  /* say-it-back on/off (talk-back pauses in lessons and rides; see sayBack in core.js) */
+  const sbb=document.createElement('button');sbb.id='sbtog';sbb.style.cssText='flex:none;margin-top:8px;min-height:46px;border-radius:14px;border:3px solid #1d2440;font:inherit;font-weight:800;font-size:16px;text-align:left;padding:4px 12px;touch-action:manipulation';
+  const sbDraw=()=>{const on=typeof SBK!=='undefined'&&SBK.on;sbb.innerHTML='🗣️ Say it back: '+(on?'ON':'OFF')+'<small style="display:block;font-weight:600;font-size:12px">Asks your child to say a word, then waits for them to try</small>';
+    sbb.style.background=on?'#35c46a':'#fff';sbb.style.color=on?'#fff':'#1d2440';sbb.style.borderColor=on?'#1f8f49':'#1d2440';};
+  sbb.onclick=()=>{if(typeof sbSet==='function')sbSet(!SBK.on);sbDraw();};if($('vclose'))$('vclose').before(sbb);
+  $('vset').onclick=()=>{audioInit();draw();sbDraw();P.classList.remove('hide');};$('vclose').onclick=()=>{P.classList.add('hide');clearTimeout(RV.st);};
   O.onclick=e=>{const b=e.target.closest('button');if(!b)return;clearTimeout(RV.st);
     if(b.dataset.r==='rec'){rvSet(false);draw();say(RVSAMP[0],true);const c=window.RVOX&&RVOX[rvKey(RVSAMP[0])];
       /* then let the Teacher say hello too */

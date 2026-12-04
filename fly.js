@@ -154,7 +154,7 @@ function updFly(dt){
   /* HUD */
   const ax=T.x-F.x,az=T.z-F.z,ang=Math.atan2(-(ax*fwd.z-az*fwd.x),ax*fwd.x+az*fwd.z);
   $('arrow').style.transform='rotate('+(-ang)+'rad)';$('arrow').style.opacity=F.done||F.view==='cockpit'?0:1;
-  if((F.fr++&3)===0){$('alt').textContent=Math.round(F.alt*3.3/10)*10+' ft · '+Math.round(F.v*1.9)+' kt';const gd=$('gear');gd.textContent=F.gear>.5?'GEAR ▼':'GEAR ▲';gd.style.background=F.gear>.5?'#35c46a':'#7a8194';
+  if((F.fr++&3)===0){flyAltTxt();const gd=$('gear');gd.textContent=F.gear>.5?'GEAR ▼':'GEAR ▲';gd.style.background=F.gear>.5?'#35c46a':'#7a8194';
     $('dist').textContent=A.name+' '+(Math.hypot((heli?A.pad[0]:L.tx)-F.x,(heli?A.pad[1]:L.tz)-F.z)/300).toFixed(1)+' mi';if(F.view==='cockpit')drawPanels(T,dist,ang,A);}
   sunFollow(F.x,0,F.z,F.alt<60?240:520);
 }
@@ -171,3 +171,5 @@ for(let i=0;i<=9;i++)keyTap[''+i]=flyKey(()=>levF.set(i===0?1:i/10));
 keyTap.c=keyTap.v=()=>{if(mode==='fly'&&F.phase!=='fly')return;if(mode==='fly'||mode==='train'||mode==='tunnel'||mode==='acela'||mode==='subway')$('camb').click();};keyTap.x=()=>{if(mode==='tunnel')$('txray').click();};keyTap.l=(o=>()=>{if(mode==='tunnel')$('tlight').click();else o();})(keyTap.l);
 keyTap.Enter=()=>{if(mode==='fly'&&F.phase==='pick')$('pGo').click();else if(!$('again').classList.contains('hide'))$('again').click();};
 keyTap.h=keyTap['?']=()=>{$('keys').classList.toggle('open');};
+/* the height and speed readout; also called during a biplane loop or roll (flygames.js), so it follows the real height */
+function flyAltTxt(){$('alt').textContent=Math.round(F.alt*3.3/10)*10+' ft · '+Math.round(F.v*1.9)+' kt';}

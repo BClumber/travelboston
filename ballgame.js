@@ -20,7 +20,7 @@ const BBBN=.85,BBBR=.36,BBB0=1.0,BBBROWS=12;                 /* box seats: 12 ro
 const BBWN0=10.2,BBWN1=12.6,BBWY=5.32;                       /* the cross-aisle walkway */
 const BBGN0=12.6,BBGD=.9,BBGY0=6.07,BBGR=.44,BBGROWS=18;     /* grandstand: 18 rows under the roof */
 const BBZ0=18;                                               /* the straight stretch behind home plate is at z = 18 + n */
-const BBKX=1.65,BBGX=1.1,BBSZ=32.9;                          /* our seats: grandstand row 3, seat 4 (and the grown-up in seat 3) */
+const BBKX=1.65,BBGX=1.1,BBDX=2.2,BBSZ=32.9;                 /* our seats: grandstand row 3, seat 4 (Mom in seat 3, Dad in seat 5) */
 const BBAX=-.85,BBPX=-3.1;                                   /* the aisle stairs, and the middle of the ramp tunnel (portal) */
 function bbGRowY(g){return BBGY0+(g-1)*BBGR;}
 function bbGRowZ(g){return BBZ0+BBGN0+(g-1)*BBGD;}           /* front edge z of grandstand row g on the straight stretch */
@@ -45,7 +45,7 @@ function bbRoute(pts,r){const X=[],Z=[],S=[];let px=pts[0][0],pz=pts[0][1];X.pus
 function bbRAt(R,s,o){s=clamp(s,0,R.L);let lo=0,hi=R.S.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(R.S[m]<=s)lo=m;else hi=m;}const f=(s-R.S[lo])/Math.max(1e-6,R.S[hi]-R.S[lo]);
   o.x=bbL(R.X[lo],R.X[hi],f);o.z=bbL(R.Z[lo],R.Z[hi],f);const dx=R.X[hi]-R.X[lo],dz=R.Z[hi]-R.Z[lo],d=Math.hypot(dx,dz)||1;o.hx=dx/d;o.hz=dz/d;return o;}
 function bbRNear(R,x,z){let b=0,bd=1e9;for(let i=0;i<R.X.length;i++){const d=Math.hypot(R.X[i]-x,R.Z[i]-z);if(d<bd){bd=d;b=i;}}return R.S[b];}
-const bbRo={x:0,z:0,hx:0,hz:1},bbRo2={x:0,z:0,hx:0,hz:1};
+const bbRo={x:0,z:0,hx:0,hz:1},bbRo2={x:0,z:0,hx:0,hz:1},bbRo3={x:0,z:0,hx:0,hz:1};
 const bbM4=new THREE.Matrix4(),bbQ=new THREE.Quaternion(),bbQ2=new THREE.Quaternion(),bbE=new THREE.Euler(),bbYn=new V3(0,-1,0),bbYp=new V3(0,1,0);
 const bbV=new V3(),bbV2=new V3(),bbV3=new V3(),bbV4=new V3(),bbV5=new V3(),bbV6=new V3(),bbV7=new V3(),bbV8=new V3(),bbV9=new V3();
 
@@ -74,6 +74,7 @@ function bbFig(o){bbGeo();const G=BBG,L=o.L||.92,T=o.T||.55,R=o.R||.13,A=o.A||.6
   const b=[],hy=T+.05+R*.92,hb=o.headSep?[]:b,ho=o.headSep?0:hy,top=o.top,pant=o.leg;
   bbPut(b,bbTap(.86,.72),top,0,T/2,0,W,T,W*.72);bbPut(b,G.sph,top,0,T-.02,0,W*.9,W*.42,W*.66);bbPut(b,G.sph,pant,0,.03,0,W*.78,W*.5,W*.62);bbPut(b,G.cyl,skin,0,T+.04,0,R*.34,.12,R*.34);
   if(o.belt)bbPut(b,G.cyl,o.belt,0,.08,0,W*.79,.05,W*.62);
+  if(o.skirt)bbPut(b,bbTap(.45,1,14),o.skirt,0,-L*.24+.03,0,W*1.9,L*.5,W*1.7);
   if(o.trim){bbPut(b,G.box,o.trim,0,T*.5,W*.715,.022,T*.94,.012);bbPut(b,G.tor,o.trim,0,T+.0,0,R*.36,R*.36,1.6,Math.PI/2,0,0);}
   if(o.num)bbPut(b,G.box,o.num,0,T*.55,-W*.72,W*.5,T*.42,.012);
   if(o.gear){bbPut(b,G.box,o.gear,0,T*.55,W*.66,W*1.25,T*.82,.07);}
@@ -88,7 +89,8 @@ function bbFig(o){bbGeo();const G=BBG,L=o.L||.92,T=o.T||.55,R=o.R||.13,A=o.A||.6
     if(o.smile)bbPut(hb,G.smile,'#a8443f',0,ho-R*.3,R*.9,R*.3,R*.3,R*.3,0,0,Math.PI);
     if(o.hair){bbPut(hb,G.cap,o.hair,0,ho+R*.03,-R*.02,R*1.05,R*1.1,R*1.07,-.42,0,0);
       if(o.hs==='pony'){bbPut(hb,G.sph,o.hair,0,ho+R*.3,-R*1.05,R*.32,R*.32,R*.32);bbPut(hb,G.sph,o.hair,0,ho-R*.35,-R*1.15,R*.26,R*.6,R*.26,.25,0,0);}
-      if(o.hs==='tuft')for(let i=0;i<5;i++)bbPut(hb,G.sphL,o.hair,(i-2)*R*.24,ho+R*.74-Math.abs(i-2)*R*.07,R*.6-Math.abs(i-2)*R*.1,R*.24,R*.13,R*.2);}
+      if(o.hs==='tuft')for(let i=0;i<5;i++)bbPut(hb,G.sphL,o.hair,(i-2)*R*.24,ho+R*.74-Math.abs(i-2)*R*.07,R*.6-Math.abs(i-2)*R*.1,R*.24,R*.13,R*.2);
+      if(o.hs!=='pony'||o.bow)dcHairX(hb,o,ho,R,bbPut,G);}
     if(o.cap){bbPut(hb,G.cap,o.cap,0,ho+R*.12,-R*.02,R*1.08,R*1.04,R*1.1,-.22,0,0);bbPut(hb,G.cyl,o.capB||o.cap,0,ho+R*.2,R*.88,R*.78,.018,R*.62,-.12,0,0);bbPut(hb,G.sphL,o.capB||o.cap,0,ho+R*1.12,-R*.15,R*.13,R*.08,R*.13);}
     if(o.helm){bbPut(hb,G.cap,o.helm,0,ho+R*.1,-R*.04,R*1.2,R*1.16,R*1.22,-.22,0,0);bbPut(hb,G.cyl,o.helm,0,ho+R*.18,R*.98,R*.6,.02,R*.36,-.14,0,0);bbPut(hb,G.sph,o.helm,R*.95,ho-R*.15,0,R*.3,R*.5,R*.5);}
     if(o.mask){bbPut(hb,G.cap,o.mask,0,ho+R*.08,-R*.03,R*1.16,R*1.12,R*1.18,-.22,0,0);for(let i=0;i<3;i++)bbPut(hb,G.box,'#2a2a30',0,ho-R*(.45-i*.3),R*1.06,R*1.2,.02,.02);bbPut(hb,G.box,'#2a2a30',0,ho-R*.1,R*1.07,.02,R*1.1,.02);}}
@@ -342,13 +344,13 @@ function bbBuildDugouts(L,g){const G=BBG,W=BBS.W;W.dug=[];[1,-1].forEach(sd=>{co
 function bbBuildSeats(g){const W=BBS.W,G=BBG,r=bbRng(42),empty=[],crowd=[];
   W.seats.forEach(s=>{if(s.k==='r')return;let occ=r()<(s.seg>=2&&s.seg<=7?.88:.8);
     const ours=s.seg===6&&s.row>0&&((s.row===3&&s.seat<=5)||(s.row===4&&s.seat<=6)||(s.row===5&&s.seat<=4)||((s.row===1||s.row===2)&&s.seat<=7)||(s.row===3&&s.seat===6));if(ours)occ=false;
-    if(s.seg===6&&s.row===3&&(s.seat===3||s.seat===4))return;
+    if(s.seg===6&&s.row===3&&(s.seat===3||s.seat===4||s.seat===5))return;
     (occ?crowd:empty).push(s);});
   /* empty seats, folded up */
   {const b=[];bbPut(b,G.box,'#2f6b45',0,.62,-.33,.48,.56,.07);bbPut(b,G.box,'#2f6b45',0,.6,-.25,.44,.4,.05);bbPut(b,G.box,'#2a2e2c',0,.2,-.3,.06,.4,.06);const sg=bbBake(b),m=new THREE.InstancedMesh(sg,BBG.lit,empty.length),dm=new THREE.Object3D();
     empty.forEach((s,i)=>{dm.position.set(s.x,s.y,s.z);dm.rotation.set(0,s.yaw,0);dm.updateMatrix();m.setMatrixAt(i,dm.matrix);});m.frustumCulled=false;g.add(m);}
   /* our two seats fold down when we sit */
-  W.pan=[BBKX,BBGX].map(x=>{const pv=new THREE.Group();pv.position.set(x,bbGRowY(3)+.42,BBSZ+.22);const b=[];bbPut(b,G.box,'#2f6b45',0,.0,-.2,.44,.05,.4);bbPut(b,G.box,'#2f6b45',0,.2,.12,.48,.56,.07);bbPut(b,G.box,'#2a2e2c',0,-.22,.1,.06,.44,.06);bbMesh(b,null,pv);g.add(pv);return pv;});
+  W.pan=[BBKX,BBGX,BBDX].map(x=>{const pv=new THREE.Group();pv.position.set(x,bbGRowY(3)+.42,BBSZ+.22);const b=[];bbPut(b,G.box,'#2f6b45',0,.0,-.2,.44,.05,.4);bbPut(b,G.box,'#2f6b45',0,.2,.12,.48,.56,.07);bbPut(b,G.box,'#2a2e2c',0,-.22,.1,.06,.44,.06);bbMesh(b,null,pv);g.add(pv);return pv;});
   /* people */
   const n=crowd.length,dm=new THREE.Object3D(),col=new THREE.Color(),shirts=['#d6262f','#d6262f','#d6262f','#f2f2f2','#f2f2f2','#2457b5','#3a3a44','#ffd23f','#8a8f9a','#b51f2a','#5a6b8a','#2e7d4f','#e77d2a'],skins=['#f1c9a5','#e0ac85','#c68a5f','#8d5a3b','#f6d7bd'],hairs=['#2a1c14','#4a2f1b','#8a5a2b','#c9a24a','#9a9aa2','#1a1a1e'];
   const bb=[];bbPut(bb,G.box,'#ffffff',0,.8,-.02,.42,.58,.26);bbPut(bb,G.box,'#5a5f78',0,.5,.12,.38,.13,.3);bbPut(bb,G.box,'#5a5f78',0,0,.12,.34,.9,.14);
@@ -429,9 +431,10 @@ function bbBuildCast(S){const W=BBS.W,ps=new THREE.Group();S.add(ps);W.cast=ps;
   W.ump=add({top:'#1d2440',sleeve:'#1d2440',arm:'#1d2440',leg:'#6a6f7a',shoe:'#111111',cap:'#1d2440',capB:'#1d2440',skin:'#e0ac85',gear:'#1d2440',smile:1});
   W.lucky=add({lob:1,L:.78,T:.62,W:.3,R:.3,A:.6,lr:.09,ar:.06,top:'#f4f1ea',sleeve:'#f4f1ea',arm:'#e3402e',leg:'#e3402e',shoe:'#e3402e',trim:'#c8202f',num:'#c8202f',headSep:1});
   W.pvend=add({top:'#ffd23f',leg:'#2a2a30',shoe:'#1d1d22',cap:'#c8202f',capB:'#c8202f',apron:'#c8202f',skin:'#c68a5f',smile:1});
-  W.kid=add({L:.4,T:.32,R:.15,A:.32,W:.15,lr:.055,ar:.04,top:'#ffd23f',leg:'#35506e',shoe:'#e9ecef',hair:'#4a2f1b',hs:'tuft',smile:1,headSep:1});
+  W.kid=add({L:.4,T:.32,R:.15,A:.32,W:.15,lr:.055,ar:.04,top:'#ffd23f',skirt:'#4a6a9a',leg:'#ff8ac0',shoe:'#e9ecef',hair:'#6a3f1f',hs:'pig',bow:'#ff4f9a',smile:1,headSep:1});   /* our girl */
   W.grown=add({top:'#c8202f',leg:'#3b4e74',shoe:'#3a2a22',hair:'#6a3e1f',hs:'pony',smile:1,headSep:1});
-  W.folk=[W.kid,W.grown];W.kid.g.visible=W.grown.g.visible=true;
+  W.dad=add({top:'#1d2440',leg:'#8a7a5a',shoe:'#3a2a22',hair:'#3a2618',beard:'#3a2618',cap:'#c8202f',capB:'#c8202f',smile:1,headSep:1});   /* Dad (Mom is W.grown) */
+  W.folk=[W.kid,W.grown,W.dad];W.kid.g.visible=W.grown.g.visible=W.dad.g.visible=true;
   const G=BBG,K=W.kid;
   /* the kid's red cap (on the head once given), the foam finger (right hand), and a glove (left hand) for catching */
   const capBag=(R)=>{const b=[];bbPut(b,G.cap,'#c8202f',0,R*.12,-R*.02,R*1.1,R*1.06,R*1.12,-.22,0,0);bbPut(b,G.cyl,'#c8202f',0,R*.2,R*.9,R*.8,.02,R*.64,-.12,0,0);bbPut(b,G.sphL,'#ffffff',0,R*1.15,-R*.15,R*.12,R*.08,R*.12);bbPut(b,G.box,'#ffffff',0,R*.55,R*.97,R*.3,R*.34,.01,-.5,0,0);return b;};
@@ -500,7 +503,7 @@ const BBPI={};BBPL.forEach(P=>BBPI[P.id]=P);
 const BBCUE=[
   [.6,'🏟️','Fenway Park!','Here we are at Fenway Park. It is an old ballpark, made of red bricks.'],
   [4.4,'🌭','Hot dogs! Peanuts!','Hot dogs! Peanuts! Get your peanuts here!'],
-  [8.0,'🤝','Hold hands, stay close','So many people! We hold hands, and stay close to our grown up.'],
+  [8.0,'🤝','Hold hands, stay close','So many people! We hold hands, and stay close to Mom and Dad.'],
   [11.4,'🧢','Tap the cap to put it on','Look, a red baseball cap! Tap the cap to put it on.'],
   [16.9,'😀','A red cap for our team!','There! A red cap, for our team, the Beacons.','cap'],
   [19.8,'👆','A big foam finger','And a big foam finger, to cheer for our team!'],
@@ -513,7 +516,7 @@ const BBCUE=[
   [42.0,'<i class="num">1</i>','Row 1','','now'],[43.2,'<i class="num">2</i>','Row 2','','now'],[44.4,'<i class="num">3</i>','Row 3. Our row!','','now'],
   [45.8,'','','Now count the seats. One. Two. Three. Four.'],
   [46.2,'<i class="num">1</i>','Seat 1','','now'],[47.1,'<i class="num">2</i>','Seat 2','','now'],[48.0,'<i class="num">3</i>','Seat 3','','now'],[48.9,'<i class="num">4</i>','Seat 4. We found it!','','now'],
-  [50.4,'💺','Sit in your seat','Here are our seats. We sit in our seat, and stay with our grown up.'],
+  [50.4,'💺','Sit in your seat','Here are our seats. We sit in our seat, right between Mom and Dad.'],
   [54.6,'🟩','The Green Monster','Look at that giant green wall. It is called the Green Monster. Do not worry, it is not a real monster. It is a wall!'],
   [60.8,'🔢','The scoreboard','That is the scoreboard. It shows numbers. Zero, and zero. Nobody has a run yet.'],
   [66.2,'💎','The bases make a diamond','Look from up high. The four bases make a diamond shape.'],
@@ -573,7 +576,7 @@ const BBCUE=[
   ['@hr3','<i class="num">3</i>','Third base','Three!'],
   ['@hrh','🏆','Home! The Beacons win!','Home! The Beacons win!','win'],
   ['@hrw','🙌','High fives! Good game!','Two to one! High fives! Good game, everybody!'],
-  [254.6,'🤝','Hold hands, time to go','Time to go home. Hold hands with your grown up.','m:walk'],
+  [254.6,'🤝','Hold hands, time to go','Time to go home. Hold hands with Mom and Dad.','m:walk'],
   [261.0,'👋','Bye bye, Fenway Park!','Bye bye, Fenway Park!']];
 /* the big button: [from, until, emoji, word, kind]. 'go' jumps the story to the moment it asks for; 'free' can be tapped again and again */
 const BBBTN=[[11.4,16.0,'🧢','Cap!','go'],[98.6,102.8,'⚾','Throw!','go'],[112.4,115.2,'⚾','Throw!','go'],[131.4,136.4,'👏','Clap!','free'],[136.6,140.6,'🏏','Swing!','go'],
@@ -598,7 +601,8 @@ function bbRoutes(){const W=BBS.W;W.bp=bbRoute([[-.75,-.45],[19.6,-19.25],[0,-38
   W.sR1=bbRoute([[16,4.6],[-4,4.6]],0);W.sR2=bbRoute([[-4,4.6],[-10,4.6],[-10,-3]],1.7);
   /* in the ballpark: up the ramp, along the walkway, up our aisle, along row 3 (and the reverse to go home) */
   const zr=BBZ0+BBGN0+2*BBGD+.22;W.rowZ=zr;
-  W.kR=bbRoute([[-2.715,42.5],[-2.715,29.6],[BBAX,29.6],[BBAX,zr],[BBKX,zr]],.55);
+  W.kR=bbRoute([[-2.715,42.5],[-2.715,29.6],[BBAX,29.6],[BBAX,zr],[BBKX,zr]],.55);W.dR=bbRoute([[-2.715,42.5],[-2.715,29.6],[BBAX,29.6],[BBAX,zr],[BBKX,zr],[BBDX,zr]],.55);
+  W.doR=bbRoute([[BBDX,zr],[BBKX,zr],[BBAX,zr],[BBAX,29.6],[-2.715,29.6],[-2.715,40]],.45);
   W.kRs=[bbRNear(W.kR,-2.715,29.6)-0.1];
   W.oR=bbRoute([[BBKX,zr],[BBAX,zr],[BBAX,29.6],[-2.715,29.6],[-2.715,38]],.55);
   W.vR=bbRoute([[-3.1,35],[-3.1,29.4],[BBGX,29.4]],.8);W.vR2=bbRoute([[BBGX,29.4],[-3.1,29.4],[-3.1,36]],.8);
@@ -841,13 +845,14 @@ function bbWin(t,L,r){let k=0;for(let i=0;i<L.length;i++){const a=L[i][0],b=L[i]
 const BBCHEER=[[109.2,111.6],[119.6,121.2],[125.5,127.4],[131.4,133.6],[142.3,146.6],[153.1,156.2],[195.1,197.6],[230.3,254.4]];
 const BBPOINT=[[54.9,58.6,-.03,.3,.3],[76.5,79.0,-.03,.32,.3],[79.7,85.9,-.26,.32,.28]];
 function bbStandK(t){return ss(87.2,88.2,t)-ss(93.6,94.6,t)+ss(210.0,211.0,t)-ss(221.4,222.4,t)+ss(233.6,234.6,t);}
-function bbFolks(t){const W=BBS.W,K=W.kid,G=W.grown,o=bbRo,o2=bbRo2;let hold=0;
-  K.g.visible=G.g.visible=true;
+function bbFolks(t){const W=BBS.W,K=W.kid,G=W.grown,Dd=W.dad,o=bbRo,o2=bbRo2;let hold=0;
+  K.g.visible=G.g.visible=Dd.g.visible=true;
   if(t<BBT.TU){/* ---- the street ---- */const x0=BBOX;let kx,kz,yw,sp,d;
     if(t<21.0){const R=W.sR1,e=bbTrap(t-.4,10.4,R.L,1.4);bbRAt(R,e,o);kx=o.x;kz=o.z;yw=Math.atan2(o.hx,o.hz);sp=bbTrapV(t-.4,10.4,R.L,1.4);d=e;}
     else{const R=W.sR2,e=bbTrap(t-21.0,6.2,R.L,1.4);bbRAt(R,e,o);kx=o.x;kz=o.z;yw=Math.atan2(o.hx,o.hz);sp=bbTrapV(t-21.0,6.2,R.L,1.4);d=W.sR1.L+e;}
     const gx=kx+o.hz*BBHS,gz=kz-o.hx*BBHS,tu=ss(10.4,11.4,t)-ss(20.6,21.4,t);hold=1;
     bbPlace(K,x0+kx,kz,yw-1.2*tu);K.g.position.y=0;bbGait(K,d,sp);bbPlace(G,x0+gx,gz,yw-.5*tu);G.g.position.y=0;bbGait(G,d,sp);
+    bbPlace(Dd,x0+kx-o.hz*BBHS,kz+o.hx*BBHS,yw-.6*tu);Dd.g.position.y=0;bbGait(Dd,d,sp);if(tu>0&&Dd.head)Dd.head.rotation.y=-.3*tu;
     /* reaching up for the foam finger */
     const rf=ss(18.8,19.6,t)-ss(20.6,21.2,t);if(rf>0)bbIK(K,-1,bbL(-.16,-.12,rf),bbL(.0,.45,rf),bbL(.05,.3,rf),-.6,-.2,0);
     K.head.rotation.x=-.25*tu;}
@@ -864,20 +869,24 @@ function bbFolks(t){const W=BBS.W,K=W.kid,G=W.grown,o=bbRo,o2=bbRo2;let hold=0;
     bbPlace(K,kx,kz,kyw);K.g.position.y=kfl;if(inRow>.5&&ks<.01)bbSide(K,sk,clamp(vk/.5,0,1));else bbGait(K,sk,vk);
     bbPlace(G,gx,gz,gyw);G.g.position.y=gfl;if(t>=40.6&&ss(W.gRow-.25,W.gRow+.25,sgd)>.5&&gs<.01)bbSide(G,sgd,clamp(vg/.5,0,1));else bbGait(G,sgd,vg);
     if(kSit>0){bbSit(K,kSit);K.g.position.y=bbL(kfl,bbGRowY(3)+.44-K.L+.02,kSit);}if(gSit>0){bbSit(G,gSit);G.g.position.y=bbL(gfl,bbGRowY(3)+.44-G.L+.02,gSit);}
-    if(t>=50)bbSeatedArms(t,K,G,kSit,gSit,st);
+    {const sd=Math.min(sk+.9,W.dR.L),vd=sk+.9<W.dR.L?vk:0,dIn=ss(W.sRow-.25,W.sRow+.25,sd);bbRAt(W.dR,sd,bbRo3);const dsI=ss(50.2,51.2,t),dSit=dsI*(1-st);W.pan[2].rotation.x=-1.45*(1-ss(49.9,50.3,t));
+      let dz=bbRo3.z;if(dsI>0)dz=bbL(W.rowZ,BBSZ+.02,dSit);const dfl=bbFloor(bbRo3.x,dz);bbPlace(Dd,bbRo3.x,dz,bbL(Math.atan2(bbRo3.hx,bbRo3.hz),Math.PI,dIn));Dd.g.position.y=dfl;
+      if(dIn>.5&&dsI<.01)bbSide(Dd,sd,clamp(vd/.5,0,1));else bbGait(Dd,sd,vd);if(dSit>0){bbSit(Dd,dSit);Dd.g.position.y=bbL(dfl,bbGRowY(3)+.44-Dd.L+.02,dSit);}
+      if(t>=50)bbSeatedArms(t,K,G,kSit,gSit,st,Dd);}
     /* look around: up at the chandelier of sky, at the ball when it flies */
     if(t>=27&&t<35.5)K.head.rotation.x=-.18;}
   else{/* ---- going home ---- */const sk=bbKeyS(W.koK,t),vk=bbKeyV(W.koK,t),sg2=bbKeyS(W.goK,t),vg=bbKeyV(W.goK,t);bbRAt(W.koR,sk,o);bbRAt(W.goR,sg2,o2);
     const rk=1-ss(W.koRow-.3,W.koRow+.2,sk),rg=1-ss(W.goRow-.3,W.goRow+.2,sg2);
     bbPlace(K,o.x,o.z,bbL(Math.atan2(o.hx,o.hz),Math.PI,rk));K.g.position.y=bbFloor(o.x,o.z);if(rk>.5)bbSide(K,sk,clamp(vk/.5,0,1));else bbGait(K,sk,vk);
     bbPlace(G,o2.x,o2.z,bbL(Math.atan2(o2.hx,o2.hz),Math.PI,rg));G.g.position.y=bbFloor(o2.x,o2.z);if(rg>.5)bbSide(G,sg2,clamp(vg/.5,0,1));else bbGait(G,sg2,vg);
+    {const sd=Math.max(0,sk+.55-.9),vd=sk>.35?vk:0,rd=1-ss(W.koRow+.55-.3,W.koRow+.55+.2,sd);bbRAt(W.doR,sd,bbRo3);bbPlace(Dd,bbRo3.x,bbRo3.z,bbL(Math.atan2(bbRo3.hx,bbRo3.hz),Math.PI,rd));Dd.g.position.y=bbFloor(bbRo3.x,bbRo3.z);if(rd>.5)bbSide(Dd,sd,clamp(vd/.5,0,1));else bbGait(Dd,sd,vd);}
     if(t>=262.2)hold=1;}
   /* holding hands: the grown-up is always on the kid's left, so it is the kid's left hand (aP) in her right (aM) */
   if(hold){G.aM.rotation.set(0,0,-.32);G.eM.rotation.set(-.1,0,0);G.g.updateMatrixWorld(true);bbHandW(G,-1,bbV9);bbIKW(K,1,bbV9.x,bbV9.y,bbV9.z,.6,-.3,-.3);}
   /* the cap and the foam finger */
   W.kcap.visible=t>=16.9;W.kfin.visible=t>=20.6;}
 /* in our seats: cheering, clapping, waving, pointing, standing, the stretch, peanuts, the glove */
-function bbSeatedArms(t,K,G,kSit,gSit,st){const W=BBS.W,P=BBPI;
+function bbSeatedArms(t,K,G,kSit,gSit,st,Dd){const W=BBS.W,P=BBPI;
   const cheer=bbWin(t,BBCHEER)+(t>=W.T['@p5h']&&t<W.T['@p5h']+3.2?1:0),clap=Math.max(bbWin(t,[[204.6,208.6],[W.T['@p5h']+3,W.T['@p5h']+6.6]]),ss(0,.15,t-BBS.clapT)-ss(1.1,1.4,t-BBS.clapT)),
     wave=Math.max(bbWin(t,[[169.8,181.2],[213.4,216.9]]),ss(0,.2,t-BBS.waveT)-ss(1.4,1.8,t-BBS.waveT)),toes=bbWin(t,[[217.2,220.5]],.5),wig=bbWin(t,[[220.8,222.3]]);
   /* the kid (shoulders at y .26, x +-.14) */
@@ -907,6 +916,8 @@ function bbSeatedArms(t,K,G,kSit,gSit,st){const W=BBS.W,P=BBPI;
   if(wave>0&&t>213&&t<217){glx=bbL(glx,.15,wave);gly=bbL(gly,1.0,wave);glz=bbL(glz,0,wave);grx=bbL(grx,-.15,wave);gry=bbL(gry,1.0,wave);grz=bbL(grz,0,wave);}
   if(toes>0){G.torso.rotation.x=1.0*toes;glx=bbL(glx,.12,toes);gly=bbL(gly,-.3,toes);glz=bbL(glz,.3,toes);grx=bbL(grx,-.12,toes);gry=bbL(gry,-.3,toes);grz=bbL(grz,.3,toes);}
   bbIK(G,1,glx,gly,glz,.6,-.4,-.2);
+  /* Dad does the same as Mom (no peanut bag) */
+  if(Dd){if(toes>0)Dd.torso.rotation.x=1.0*toes;if(wig>0)Dd.torso.rotation.z=Math.sin(t*10+2)*.1*wig;bbIK(Dd,1,glx,gly,glz,.6,-.4,-.2);bbIK(Dd,-1,grx,gry,grz,-.6,-.4,-.2);}
   const bag=bbWin(t,[[183.2,188.2]],.25);if(bag>0&&t<183.95){G.g.updateMatrixWorld(true);bbV9.copy(W.bag.position);G.torso.worldToLocal(bbV9);bbIK(G,-1,bbL(grx,bbV9.x,bag),bbL(gry,bbV9.y,bag),bbL(grz,bbV9.z,bag),-.6,-.4,0);}
   else if(bag>0)bbIK(G,-1,bbL(grx,-.24,bag),bbL(gry,.04,bag),bbL(grz,.36,bag),-.6,-.4,0);else bbIK(G,-1,grx,gry,grz,-.6,-.4,-.2);}
 

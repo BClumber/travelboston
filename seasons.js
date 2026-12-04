@@ -114,11 +114,13 @@ const SNSN=new WeakMap();
 /* ---------- sky, haze, water ripples ---------- */
 const SNSKY={spring:{top:'#3a72c0',mid:'#90bfe6',hor:'#f0e2c4',glow:'#ffc890',haze:['#e3e6d6',.35]},summer:null,
   fall:{top:'#2c5aa4',mid:'#86aed6',hor:'#f4cfa0',glow:'#ffaa5c',haze:['#ebc79c',.3]},winter:{top:'#7fa6d6',mid:'#c3d8ec',hor:'#f2f2ef',glow:'#ffe3c4',haze:['#eef0f2',.55]}};
-function snSky(S){const k=SNSKY[S];if(!k)return;['top','mid','hor','glow'].forEach(n=>{snKeep(skyU[n],'value');skyU[n].value.copy(C(k[n]));});if(S==='winter'){snKeep(WU.uN,'value');WU.uN.value=.008;}}
+function snSky(S){const k=SNSKY[S];if(!k)return;['top','mid','hor','glow'].forEach(n=>{snKeep(skyU[n],'value');skyU[n].value.copy(C(k[n]));});}
 function snHaze(c,S){const k=SNSKY[S];if(!k||!c||!c.isColor)return;c.lerp(C(k.haze[0]),k.haze[1]);}
 
 /* ---------- apply a season to one scene ---------- */
 function snApply(scene,S){const t0=performance.now();S=S||SNST.cur;snRestore();SNST.scene=scene;SNST.applied=S;SNST.vc=[];
+  /* Christmas in winter (xmas.js): show this scene's lights and wreaths, hide the others */
+  if(typeof xmApply==='function')try{xmApply(scene,S);}catch(e){console.warn('xmas',e);}
   if(!scene){snPtsTo(null);SNST.ms=performance.now()-t0;return;}
   snSky(S);if(scene===world)snTreeCards(S);
   const mats=new Map(),insts=[],vcols=[],pals=new Map(),hemis=[],skipM=new Set(),treeM=new Set(typeof TREEM!=='undefined'?TREEM.map(t=>t.m):[]);
@@ -136,7 +138,11 @@ function snApply(scene,S){const t0=performance.now();S=S||SNST.cur;snRestore();S
   walk(scene);
   /* 1. plain materials */
   mats.forEach((L,m)=>{if(skipM.has(m))return;const r=snMatInfo(m,L);if(!r.k)return;
-    if(r.k==='water'){if(S!=='winter')return;['color','roughness','metalness','envMapIntensity'].forEach(k=>snKeep(m,k));m.color.copy(C(r.sea?'#9ab6c8':'#d8e6ee'));m.roughness=r.sea?.3:.45;m.metalness=.05;m.envMapIntensity=.7;return;}
+    if(r.k==='water'){if(S!=='winter')return;
+      /* winter: rivers, harbors, canals and the sea do not freeze (boats still float on them): just colder, darker water.
+         Only small still ponds and lakes (one mesh each, nothing floats on them) turn to ice. */
+      if(r.pond){L.forEach(q=>{const o=q[0];snKeep(o,'material');o.material=snIce();});return;}
+      ['color','envMapIntensity'].forEach(k=>snKeep(m,k));m.color.copy(C(r.sea?'#1b3442':'#1d3846'));m.envMapIntensity=Math.min(m.envMapIntensity,1.2);return;}
     if((r.k==='roof')&&S!=='winter')return;
     const e=r.eff,h=snHSL(e[0],e[1],e[2]),o=snTx(r.k,S,h.h,h.s,h.l,r.q),a=r.avg;
     snKeep(m,'color');
@@ -156,14 +162,20 @@ function snApply(scene,S){const t0=performance.now();S=S||SNST.cur;snRestore();S
   if(st&&st!==model){if(st.sky&&st.sky.isColor){snKeep(st,'sky');snHaze(st.sky,S);}}
   if(st!==model){if(scene.fog&&scene.fog.color){snKeep(scene.fog,'color');snHaze(scene.fog.color,S);}if(scene.background&&scene.background.isColor&&!(scene.fog&&scene.background===scene.fog.color)){snKeep(scene,'background');scene.background=scene.background.clone();snHaze(scene.background,S);}}
   /* 6. props and particles */
-  snProps(scene,S);snPtsTo(scene);
+  snShow(scene,S);snProps(scene,S);snPtsTo(scene);
   SNST.ms=performance.now()-t0;}
+/* one ice material for frozen ponds: pale, a little shiny, no ripples */
+function snIce(){if(!snIce.m){snIce.m=new THREE.MeshStandardMaterial({color:C('#dbe8f0'),roughness:.35,metalness:.05,envMapIntensity:.8,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});snIce.m.userData.snSkip=true;}return snIce.m;}
+/* season-only things built by the worlds: userData.snOnly = ['winter'] shows an object only in those seasons (build it hidden),
+   userData.snHide = ['winter'] hides it in those seasons (a cow field's winter hay patch, summer-only props...) */
+function snShow(scene,S){scene.traverse(o=>{const u=o.userData;if(!u.snOnly&&!u.snHide)return;snKeep(o,'visible');if(u.snOnly)o.visible=u.snOnly.includes(S);else if(u.snHide.includes(S))o.visible=false;});}
 /* the mode object that owns a scene (its .sky drives the fog every frame) */
 function snState(s){const L=[typeof ace!=='undefined'&&ace,typeof oldt!=='undefined'&&oldt,typeof sub!=='undefined'&&sub,typeof tun!=='undefined'&&tun,typeof model!=='undefined'&&model];return L.find(o=>o&&o.scene===s)||null;}
 /* classify a material once: effective colour, kind, steady random */
 const SNMI=new WeakMap();
 function snMatInfo(m,L){let r=SNMI.get(m);if(r)return r;r={k:null};SNMI.set(m,r);
-  if(m.normalMap&&typeof waterN!=='undefined'&&m.normalMap===waterN){r.k='water';r.sea=L.some(q=>{const g=q[0].geometry;if(!g.boundingSphere)g.computeBoundingSphere();return g.boundingSphere.radius*Math.max(q[0].scale.x,q[0].scale.z)>2500;});return r;}
+  if(m.normalMap&&typeof waterN!=='undefined'&&m.normalMap===waterN){r.k='water';const rad=q=>{const g=q[0].geometry;if(!g.boundingSphere)g.computeBoundingSphere();return g.boundingSphere.radius*Math.max(q[0].scale.x,q[0].scale.y,q[0].scale.z);};
+    r.sea=L.some(q=>rad(q)>2500);r.pond=L.length===1&&!m.userData.snOpen&&rad(L[0])<420&&!L[0][0].userData.snOpen;return r;}
   if(m.emissiveMap||(m.emissive&&m.emissive.getHex()!==0&&m.emissiveIntensity>.05))return r;
   const a=m.map?snAvg(m.map):[1,1,1],c=m.color;r.avg=a;r.eff=[c.r*a[0],c.g*a[1],c.b*a[2]];const h=snHSL(r.eff[0],r.eff[1],r.eff[2]);
   const green=snIsGreen(h),roofish=h.l>.06&&h.l<.72;if(!green&&!roofish)return r;
@@ -303,13 +315,14 @@ function snUpd(dt){const now=performance.now();
     let f=SNST.vc.some(q=>q[0].attributes.color!==q[1]);if(mode==='model'&&model&&model.scen.children.length!==SNST.scenN){SNST.scenN=model.scen.children.length;f=true;}
     snCheck(f);snBtn();}
   snPtsUpd(dt);
-  if(!SNST.said&&SNOUT[mode]&&now>SNST.sayAt&&snReady()&&(!snBusy()||now>SNST.sayEnd)){SNST.said=true;say(SNSAY[SNST.cur].start);}}
+  if(!SNST.said&&SNOUT[mode]&&now>SNST.sayAt&&snReady()&&(!snBusy()||now>SNST.sayEnd)){SNST.said=true;say(SNST.cur==='winter'&&typeof xmOn==='function'&&xmOn()?XMSAY.start:SNSAY[SNST.cur].start);}
+  if(typeof xmUpd==='function')xmUpd(dt);}
 
 /* ---------- the home-screen button and picker ---------- */
 function snBtn(){const b=$('sset');if(!b)return;const S=SNST.cur,k=SNST.pick+S;if(b.dataset.k===k)return;b.dataset.k=k;b.innerHTML=SNE[S]+'<span class="l"> '+(SNST.pick==='auto'?'Season':SNN[S])+'</span>';}
 function snDraw(){const O=$('sopts');if(!O)return;const t=snToday();
   O.innerHTML=SNS.map(s=>'<button data-s="'+s+'"'+(SNST.pick===s?' class="on"':'')+'><i>'+SNE[s]+'</i>'+SNN[s]+'</button>').join('')+
-    '<button data-s="auto" class="today'+(SNST.pick==='auto'?' on':'')+'">📅 Today<small>'+SNE[t]+' '+SNN[t]+'</small></button>';}
+    '<button data-s="auto" class="today'+(SNST.pick==='auto'?' on':'')+'">📅 Today<small>'+SNE[t]+' '+SNN[t]+'</small></button>';if(typeof xmDraw==='function')xmDraw();}
 (function(){const b=$('sset'),P=$('spanel');if(!b||!P)return;snBtn();
   b.onclick=()=>{if(typeof audioInit==='function')audioInit();snDraw();P.classList.remove('hide');};
   $('sclose').onclick=()=>P.classList.add('hide');P.addEventListener('click',e=>{if(e.target===P)P.classList.add('hide');});

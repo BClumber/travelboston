@@ -680,6 +680,8 @@ function fgMvStep(dt){const m=FGL.mv,S=ACS[F.type];m.t+=dt;const fx=m.fx,fz=m.fz
   F.yaw=m.yaw;F.onG=false;F.pitch=pitch;F.roll=roll;
   const lx=m.lat?rx*m.lat:0,lz=m.lat?rz*m.lat:0;PL.visible=true;PL.position.set(F.x+lx,F.alt+S.gh,F.z+lz);PL.rotation.set(-pitch,F.yaw,roll);
   const u=PL.userData;for(let i=0;i<u.props.length;i++)u.props[i].rotation.z+=dt*45;engine(.05,800,.07,120);
+  /* the height readout follows the plane up and round the loop */
+  if((F.fr++&3)===0&&typeof flyAltTxt==='function')flyAltTxt();
   /* smoke from the tail */
   if(m.ph==='go'){FGL.emit-=dt;if(FGL.emit<=0){FGL.emit=.045;PL.updateMatrixWorld();FGV.d.set(0,0,-5.4).applyMatrix4(PL.matrixWorld);fgSmokeAdd(FGV.d.x,FGV.d.y,FGV.d.z);}}
   /* camera: off to the side of the loop so its whole shape shows, world-up so it never flips */
@@ -755,11 +757,14 @@ const FG_DRINK=[['🥛','A cup of milk!'],['🧃','Apple juice!'],['💧','Cold 
 .fgMenu button.pl{width:auto;padding:0 4vmin;font-size:6vmin;font-weight:800;background:#ffd23f;animation:fgPulse 1s ease-in-out infinite}
 .fgWaiter{position:absolute;right:-20%;top:34%;font-size:15vmin;line-height:1;transition:right 1.4s ease;z-index:2}
 .fgWalk{position:absolute;left:0;right:0;bottom:12%;height:10%;background:#c9b48a;border-radius:10px}
-@media (orientation:portrait){.fgAct{right:50%;margin-right:-11vmin;bottom:3%}.fgHub button{width:26vmin;height:26vmin}.fgMenu{flex-wrap:wrap;justify-content:center;width:92%}}`;
+/* playground: the big action button gets its own strip (right side in landscape, bottom in portrait), so it never covers the slide, seesaw, sandbox or dome */
+#fgAir.nw #fgScene.nwsc{right:calc(12px + 23vmin)}#fgAir.nw .nwsc .fgAct{right:calc(-21vmin - 4px);bottom:4%}
+@media (orientation:portrait){.fgAct{right:50%;margin-right:-11vmin;bottom:3%}.fgHub button{width:26vmin;height:26vmin}.fgMenu{flex-wrap:wrap;justify-content:center;width:92%}
+  #fgAir.nw #fgScene.nwsc{right:0;bottom:25vmin}#fgAir.nw .nwsc .fgAct{right:50%;bottom:-22vmin}}`;
   const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   const d=document.createElement('div');d.innerHTML='<div id="fgNw" class="hide"><button data-n="park"><span>🛝</span>Playground</button><button data-n="food"><span>🍔</span>Diner</button><button data-n="fly"><span>✈️</span>Fly again</button></div>';document.body.appendChild(d.firstChild);
   fgEl('fgNw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audioInit();const n=b.dataset.n;fgEl('fgNw').classList.add('hide');
-    if(n==='fly'){FG.nwOn=false;openPicker();}else fgStart(n);});})();
+    if(n==='fly'){FG.nwOn=false;openPicker();}else if(typeof nwoEnter==='function'){NWO.from='fly';NWO.next=n;setMode('norwood');}else fgStart(n);});})();
 /* watch for a landing at Norwood (called every frame from fgUpd) */
 function fgNwWatch(){if(F.done&&F.dest==='norwood'&&F.phase==='fly'&&!FG.on&&FG.nwFid!==F.fid){F.fid=(F.fid||0)+1;FG.nwFid=F.fid;FG.nwAt=performance.now()+3400;}
   if(FG.nwAt&&performance.now()>FG.nwAt){FG.nwAt=0;if(mode==='fly'&&F.done&&!FG.on)fgNwOffer(false);}}

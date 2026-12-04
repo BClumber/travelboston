@@ -38,13 +38,20 @@ function afxBuildWorld(s,h){
     [[.3,.65],[-.3,.65],[.3,-.65],[-.3,-.65]].forEach(q=>bx(.18,.8,.18,'#f4f2ec',q[0],.4,q[1],c));bx(.06,.6,.06,'#1b1b1b',0,1.0,-.92,c);bx(.3,.16,.3,'#f2a6b0',0,.72,.3,c);return c;};
   const horse=(g,x,z,ry,col,mane)=>{const c=sub(g,x,0,z,ry);c.scale.setScalar(2.6);bx(.62,.7,1.6,col,0,1.3,0,c);const n=bx(.34,.9,.4,col,0,1.85,.85,c);n.rotation.x=.55;bx(.3,.34,.7,col,0,2.15,1.25,c);bx(.08,.2,.08,col,.1,2.38,1.0,c);bx(.08,.2,.08,col,-.1,2.38,1.0,c);bx(.08,.7,.3,mane,0,1.95,.75,c).rotation.x=.55;
     [1,-1].forEach(s=>bx(.03,.06,.06,'#1b1b1b',s*.15,2.22,1.4,c));[[.2,.6],[-.2,.6],[.2,-.6],[-.2,-.6]].forEach(q=>bx(.14,.95,.14,col,q[0],.47,q[1],c));const t=bx(.12,.8,.12,mane,0,1.25,-.9,c);t.rotation.x=-.3;return c;};
+  /* winter only (seasons.js): a trodden, hay-strewn patch of brown ground under the animals, so white cows and a white horse
+     still stand out against the snow and the count stays easy. Its own materials, kept out of the snow tint. */
+  const WM=(c)=>{const m=new THREE.MeshStandardMaterial({color:C(c),roughness:1});m.userData.snSkip=true;return m;},wmud=WM('#7a5a3c'),wstraw=WM('#b8934e'),whay=WM('#d9b45a');
+  const winterPatch=(g,W,L,bales)=>{const w=sub(g,0,0,0,0);w.userData.dyn=true;w.userData.snOnly=['winter'];w.visible=false;
+    const m=new THREE.Mesh(new THREE.BoxGeometry(W,.08,L),wmud);m.position.y=.12;w.add(m);
+    for(let i=0;i<14;i++){const p=new THREE.Mesh(new THREE.BoxGeometry(1.6+(i%3),.04,1.2+(i%4)*.5),wstraw);p.position.set(((i*37)%10/10-.5)*W*.8,.18,((i*53)%10/10-.5)*L*.8);p.rotation.y=i;w.add(p);}
+    (bales||[]).forEach(q=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,1.5,14),whay);b.rotation.z=PI/2;b.position.set(q[0],1.1,q[1]);w.add(b);});return w;};
   const fence=(g,x0,z0,x1,z1,c)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(L/3)),ry=Math.atan2(x1-x0,z1-z0),f=sub(g,(x0+x1)/2,0,(z0+z1)/2,ry);for(let i=0;i<=n;i++)bx(.2,1.4,.2,c,0,.7,-L/2+i*L/n,f);[.6,1.15].forEach(y=>bx(.1,.14,L,c,0,y,0,f));};
   /* ---- Boston: a tall blue glass tower and a tall grey tower with an antenna ---- */
   place(430,-95,g=>{bx(26,150,12,'#5f8fc0',0,75,0,g,PX);bx(26.4,.6,12.4,'#3f6f9f',0,150,0,g);for(let y=12;y<150;y+=12)bx(26.2,.25,12.2,'#7fa8d0',0,y,0,g,PX);});
   place(520,110,g=>{bx(26,128,26,'#9aa0a8',0,64,0,g);for(let y=8;y<128;y+=6)bx(26.3,2.2,26.3,'#4a5662',0,y,0,g);bx(18,10,18,'#9aa0a8',0,133,0,g);cy(.5,1,26,'#c9ced6',0,151,0,g,6);});tag('Boston',470,0,180,1.2);
   /* ---- four cows in a field with a white fence ---- */
   place(2120,-44,g=>{const W=20,L=50;fence(g,-W,-L/2,W,-L/2,'#f4f4f0');fence(g,-W,L/2,W,L/2,'#f4f4f0');fence(g,-W,-L/2,-W,L/2,'#f4f4f0');fence(g,W,-L/2,W,L/2,'#f4f4f0');bx(2*W,.06,L,'#7fae45',0,.04,0,g);
-    cow(g,-10,-15,PI/2);cow(g,8,-6,-.4);cow(g,-6,8,PI);cow(g,10,17,PI/2+.3);bx(1.2,.6,3,'#6b4a2c',-14,.3,18,g);});
+    cow(g,-10,-15,PI/2);cow(g,8,-6,-.4);cow(g,-6,8,PI);cow(g,10,17,PI/2+.3);bx(1.2,.6,3,'#6b4a2c',-14,.3,18,g);winterPatch(g,2*W-1,L-1,[[15,-20],[-15,2]]);});
   /* ---- the harbor: a wooden dock and three sailboats ---- */
   place(3160,-46,g=>{bx(26,.4,3,'#8a6a45',13,.25,0,g);for(let x=2;x<=26;x+=4)[-1.4,1.4].forEach(z=>cy(.2,.2,3,'#5a4630',x,-1,z,g,5));
     sailboat(g,22,-14,1.3);sailboat(g,38,8,1.4,'#d4e6f4');sailboat(g,26,28,1.2,'#f4e2c8');});
@@ -79,7 +86,7 @@ function afxBuildWorld(s,h){
   /* ---- a big red barn, a field and two horses (one brown, one white) ---- */
   place(10060,-62,g=>{bx(16,9,22,'#b3261f',0,4.5,0,g);const r=gb(16.8,6,22.8,'#3f3a38',0,9,0,g);r.rotation.y=0;bx(6,6.4,.2,'#f4f4f0',-8.05,3.2,0,g).rotation.y=PI/2;bx(5.4,5.8,.24,'#8f1c16',-8.1,3.0,0,g).rotation.y=PI/2;[1,-1].forEach(sd=>{const xb=bx(.3,7.6,.3,'#f4f4f0',-8.2,3.1,0,g);xb.rotation.x=sd*.68;});bx(2,2,.2,'#f4f4f0',-8.06,7.8,0,g).rotation.y=PI/2;
     cy(3,3,15,'#9aa1ab',4,7.5,-16,g,14);sp(3,'#7d838d',4,15,-16,g);});
-  place(10010,-30,g=>{fence(g,-12,-22,12,-22,'#f4f4f0');fence(g,-12,22,12,22,'#f4f4f0');fence(g,12,-22,12,22,'#f4f4f0');fence(g,-12,-22,-12,22,'#f4f4f0');horse(g,-1,-9,.3,'#8a5a2a','#3a2414');horse(g,3,9,-2.4,'#f4f2ec','#d8d2c4');});
+  place(10010,-30,g=>{fence(g,-12,-22,12,-22,'#f4f4f0');fence(g,-12,22,12,22,'#f4f4f0');fence(g,12,-22,12,22,'#f4f4f0');fence(g,-12,-22,-12,22,'#f4f4f0');horse(g,-1,-9,.3,'#8a5a2a','#3a2414');horse(g,3,9,-2.4,'#f4f2ec','#d8d2c4');winterPatch(g,23,43,[[-8,18]]);});
   /* ---- Baltimore harbor: an old ship with three tall masts ---- */
   pond(13650,-120,80,.6);place(13640,-95,g=>{g.scale.setScalar(1.5);const hc='#3a2a1c';bx(5,3.6,30,hc,0,.8,0,g);const bw=cy(0,2.5,6,hc,0,.8,17.6,g,4);bw.rotation.x=PI/2;bw.scale.set(1,1,.7);bx(5.2,.4,30.2,'#c9a84a',0,2.4,0,g);bx(4.4,.2,29,'#a8844a',0,2.65,0,g);bx(5,2.4,6,hc,0,3.6,-12,g);
     for(let i=0;i<8;i++)bx(.1,.4,.4,'#f4f4f0',2.55,1.4,-12+i*3.4,g);

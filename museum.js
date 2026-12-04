@@ -20,7 +20,7 @@ const MU={on:false,built:false,id:0,t:0,dt:0,gen:null,w:null,wv:undefined,tapK:n
 const MUN=n=>'<i class="num">'+n+'</i>';
 const MUBALL='<svg viewBox="0 0 40 40" width="1em" height="1em"><path d="M3 9L31 17M37 23L9 31" stroke="#8a5a2b" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="11" cy="6.5" r="5" fill="#e8463a"/><circle cx="22" cy="10" r="5" fill="#ffd23f"/><circle cx="27" cy="25" r="5" fill="#2f6fe0"/></svg>';
 const MUSAY={
-  park:['🚋','Science Park!','Science Park! This is the stop for the Museum of Science. Hold hands with your grown up.'],
+  park:['🚋','Science Park!','Science Park! This is the stop for the Museum of Science. Hold hands with Mom and Dad.'],
   byetrain:['👋','Bye bye, train!','Bye bye, Green Line train! Ding ding!'],
   bridge:['🌉','The museum is on the river','The museum is built right on the river. It is like a bridge across the water!'],
   river:['⛵','The Charles River','Look! The Charles River. Can you see the sailboats?'],
@@ -34,7 +34,7 @@ const MUSAY={
   walk:['🚶','Walking feet','Walking feet. No running in the museum. Tap walking feet!'],
   quiet:['🤫','Inside voice','Use your inside voice. Shh. Nice and quiet. Tap inside voice!'],
   eyes:['👀','Look with your eyes','Look with your eyes. Some things are just for looking. Tap the eyes!'],
-  hand:['🤝','Hold hands','Stay close, and hold your grown up\'s hand. Tap hold hands!'],
+  hand:['🤝','Hold hands','Stay close, and hold Mom\'s and Dad\'s hands. Tap hold hands!'],
   good:['👍','Great listening!','Great listening! You know your museum manners.'],
   map:['🗺️','Where shall we go?','Here is the museum map. Where shall we go first? Tap a picture!'],
   map2:['🗺️','Where next?','Where shall we go next? Tap a picture!'],
@@ -47,13 +47,14 @@ const MUSAY={
   go_balls:[MUBALL,'To the ball machine!','Let us go see the ball machine! Walking feet.'],
   go_bfly:['🦋','To the butterflies!','Let us go to the butterfly garden! Walking feet.'],
   go_river:['⛵','To the big window!','Let us go look out the big window at the river! Walking feet.'],
+  go_robots:['🤖','To the robot show!','Let us go to the robot show! Walking feet.'],
   go_home:['🏠','Time to go home','OK! Time to go home. What a fun visit!'],
   help:['🤝','I will help','Let me help you!'],
   n1:[MUN(1),'One!','One!'],n2:[MUN(2),'Two!','Two!'],n3:[MUN(3),'Three!','Three!'],n4:[MUN(4),'Four!','Four!'],n5:[MUN(5),'Five!','Five!'],
   /* the dinosaur */
   d_wow:['🦖','A giant dinosaur!','Wow! A giant dinosaur! It is a tyrannosaurus.'],
   d_big:['🦖','Big or small?','Is the dinosaur big, or small? Tap one!'],
-  d_bigY:['🦖','BIG!','Yes! So big! Taller than your grown up. Taller than a bus!'],
+  d_bigY:['🦖','BIG!','Yes! So big! Taller than Dad. Taller than a bus!'],
   d_smallN:['🦖','Look again. BIG!','Hmm, look again. It is really, really BIG!'],
   d_long:['🦴','Long, long ago','Dinosaurs lived a long, long time ago. Before there were any people!'],
   d_toes:['🦶','Count its toes!','Let us count the toes on its big foot. Tap count!'],
@@ -137,6 +138,32 @@ const MUSAY={
   r_ding:['🚋','Ding ding!','Ding ding! Bye bye, train!'],
   r_boat:['🚤','A motor boat!','A motor boat! Vroom! Look at the waves behind it.'],
   r_bye:['👋','Bye, river!','Bye bye, river!'],
+  /* the Robot Roundup show */
+  rb_wow:['🤖','The Robot Roundup!','This is the Robot Roundup show! Let us sit on the bench and watch.'],
+  rb_hi:['👋','Hello, everybody!','Hello, everybody! Welcome to the Robot Roundup!'],
+  rb_what:['🔧','People build robots','A robot is a machine. People build robots, and tell them what to do. That is called programming.'],
+  rb_cart:['📦','A helper robot!','Here comes a helper robot! Beep, beep! It carries things for people.'],
+  rb_watch:['👀','Sensors are like eyes','It has sensors, like eyes. Watch! I will stand in its way.'],
+  rb_stopped:['🛑','It stopped!','It saw me, and it stopped! Robots are careful.'],
+  rb_arm:['🦾','A robot arm','This is a robot arm. It picks things up, just like your arm! Tap stack!'],
+  rb_tower:['🧱','A tower of three!','A tower of three blocks! The robot arm followed its instructions.'],
+  rb_dog:['🐕','The robot dog!','And now, here comes the robot dog!'],
+  rb_legs:['🦿','Count its legs!','Let us count its legs. Tap a leg!'],
+  rb_four:['🐕','Four legs!','Four legs, like a real dog. But this dog is a machine!'],
+  rb_seq:['👆','You tell it!','Now you give the robot dog instructions! First, tap walk.'],
+  rb_then:['🐕','Then sit','Then, tap sit.'],
+  rb_go:['▶️','Go, robot dog!','First walk, then sit. Go, robot dog!'],
+  rb_order:['✅','In order!','It did them in order! That is called programming.'],
+  rb_turn:['🔄','Turn around?','Can it turn around? Tap turn!'],
+  rb_round:['🔄','Round and round!','Round and round it goes!'],
+  rb_steps:['🪜','Climb the steps?','Can the robot dog climb the steps? Tap steps!'],
+  rb_up:['⬆️','Up and down!','Up, up, up, and down! It looks at each step with its sensors.'],
+  rb_dance:['🎵','Robot dance!','Now tap dance, for the robot dance!'],
+  rb_clap:['👏','Clap along!','Everybody clap along!'],
+  rb_yay:['🎉','What a dance!','What a dance! Yay, robot dog!'],
+  rb_help:['🦺','Robots help people','Robots help people. They carry heavy things, and go to places that are too dangerous for people.'],
+  rb_paw:['👋','Wave bye bye','Tap wave paw, so the robot dog can wave bye bye!'],
+  rb_bye:['👋','Bye bye, robots!','Thank you for coming to the Robot Roundup! Bye bye, robots!'],
   end:['🎉','What a great visit!','What a great visit to the Museum of Science! Bye bye, museum!']};
 /* the secret ticket at Science Park (spoken by the conductor; subway.js shows it) */
 const MUTKSAY='Science Park! The Museum of Science is right next to the station. A secret ticket to the museum. Tap it!';
@@ -146,12 +173,13 @@ const MUBTN={door:['🚪','Go in!'],stamp:['⭐','Stamp'],walk:['🚶','Walking 
   big:['🦖','Big'],small:['🐭','Small'],count:['👆','Count'],roar:['🦖','Roar!'],ears:['🙉','Cover ears'],zap:['⚡','Lightning!'],clap:['👏','Clap'],
   moon:['🌙','Moon'],star:['⭐','Star'],blast:['🚀','Blast off!'],egg:['🥚','Egg'],peep:['🐥','Peep!'],push:['🔴','Push!'],bell:['🔔','Ring!'],
   leaf:['🍃','Leaf'],chrys:['✨','Tap!'],orange:['<i class="dot" style="background:#ff8a1f"></i>','Orange'],blue:['<i class="dot" style="background:#2f7fe0"></i>','Blue'],
-  yellow:['<i class="dot" style="background:#ffd23f"></i>','Yellow'],boat:['⛵','Boat'],wave:['👋','Wave']};
+  yellow:['<i class="dot" style="background:#ffd23f"></i>','Yellow'],boat:['⛵','Boat'],wave:['👋','Wave'],
+  stack:['🧱','Stack'],dwalk:['🐾','Walk'],dturn:['🔄','Turn'],dsit:['🐕','Sit'],dpaw:['👋','Wave paw'],steps:['🪜','Steps'],ddance:['💃','Dance']};
 /* the exhibits on the map: key, picture, word */
-const MUEX=[['dino','🦖','Dinosaur'],['bolt','⚡','Lightning'],['stars','🌟','Star dome'],['chicks','🐣','Baby chicks'],['balls',MUBALL,'Ball machine'],['bfly','🦋','Butterflies'],['river','⛵','River view']];
+const MUEX=[['dino','🦖','Dinosaur'],['bolt','⚡','Lightning'],['stars','🌟','Star dome'],['chicks','🐣','Baby chicks'],['balls',MUBALL,'Ball machine'],['bfly','🦋','Butterflies'],['river','⛵','River view'],['robots','🤖','Robots']];
 const MUEXK=MUEX.map(e=>e[0]);
 /* where things are: the lobby, and each exhibit room far apart in the same scene (only one is shown at a time) */
-const MULX=200,MURC={dino:300,bolt:380,stars:460,chicks:540,balls:620,bfly:700,river:780};
+const MULX=200,MURC={dino:300,bolt:380,stars:460,chicks:540,balls:620,bfly:700,river:780,robots:860};
 const MUDX=i=>191+i*2.6667;            /* the lobby doorway of exhibit i (x); the doorways are painted on the back wall at z=-10 */
 const MUMAPZ=-2.6;                      /* where the child stands at the map */
 
@@ -275,7 +303,7 @@ function muBuild(){if(MU.built)return;MU.built=true;dcGeo();const S=new THREE.Sc
   W.p1=new THREE.PointLight(0xffe6c0,0,30,1.6);S.add(W.p1);W.p2=new THREE.PointLight(0xffe6c0,0,30,1.6);S.add(W.p2);
   W.sky=new THREE.Mesh(new THREE.SphereGeometry(470,24,14),new THREE.MeshBasicMaterial({map:muSkyTex(),side:THREE.BackSide,depthWrite:false,fog:false}));W.sky.renderOrder=-1;W.sky.frustumCulled=false;S.add(W.sky);
   W.skyline=muSkylineTex();W.wingT=muWingTex();W.dotT=muDotTex();
-  muBuildOut(W);muBuildLobby(W);muBuildDino(W);muBuildBolt(W);muBuildStars(W);muBuildChicks(W);muBuildBalls(W);muBuildBfly(W);muBuildRiver(W);
+  muBuildOut(W);muBuildLobby(W);muBuildDino(W);muBuildBolt(W);muBuildStars(W);muBuildChicks(W);muBuildBalls(W);muBuildBfly(W);muBuildRiver(W);muBuildRobots(W);
   muBuildCast(W);muBuildFx(W);
   for(const k in W.areas)W.areas[k].visible=false;}
 /* a ring of far shore and city standing on the water */
@@ -332,7 +360,7 @@ function muBuildOut(W){const g=W.areas.out=new THREE.Group();W.scene.add(g);cons
 
 /* ---------------- the lobby: tall windows over the river, the welcome desk, the planets, doorways to the exhibits ---------------- */
 function muBuildLobby(W){const g=W.areas.lobby=new THREE.Group();W.scene.add(g);const G=DCG,cx=MULX,w=26,d=20,h=11;
-  const back=muWallTex(w,h,'#efe9dd',(c,cw,ch,pp,ph)=>{for(let i=0;i<7;i++){const x=(MUDX(i)-(cx-w/2))*pp;muDoorPaint(c,x,cw,ch,ph,['#5a4a3a','#2a2f45','#1c2440','#6a5032','#3a5560','#3a5a32','#3a5a78'][i],'#b8ae9c');}
+  const back=muWallTex(w,h,'#efe9dd',(c,cw,ch,pp,ph)=>{for(let i=0;i<MUEX.length;i++){const x=(MUDX(i)-(cx-w/2))*pp;muDoorPaint(c,x,cw,ch,ph,['#5a4a3a','#2a2f45','#1c2440','#6a5032','#3a5560','#3a5a32','#3a5a78','#3a3550'][i],'#b8ae9c');}
     c.fillStyle='#d9cfbd';c.fillRect(0,ch-6.2*ph,cw,.25*ph);muMural(c,cw,ch,pp,ph);c.fillStyle='rgba(0,0,0,.06)';for(let x=0;x<cw;x+=pp*2.6667)c.fillRect(x,0,3,ch-6.2*ph);});
   const left=muWallTex(d,h,'#e9e2d4',(c,cw,ch,pp,ph)=>{c.fillStyle='#2a4d8f';c.fillRect(pp*6,ch-5.4*ph,pp*8,1.3*ph);c.fillStyle='#fff';c.font='900 '+(.8*ph|0)+'px "Baloo 2",Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('WELCOME',pp*10,ch-4.75*ph);
     c.fillStyle='rgba(255,210,63,.9)';for(let i=0;i<5;i++){c.beginPath();c.arc(pp*(6.5+i*1.75),ch-3.6*ph,.18*ph,0,7);c.fill();}});
@@ -354,7 +382,7 @@ function muBuildLobby(W){const g=W.areas.lobby=new THREE.Group();W.scene.add(g);
     W.planets=dcMesh(b,null,g);W.planets.position.set(cx+1,7.4,-.5);
     /* the sun glows a little */}
   /* the doorway signs (little boxes just off the wall) */
-  MUEX.forEach((e,i)=>{const t=muSignTex(e[2],['#7a5a3a','#2a2f6f','#1c2440','#b07a2a','#3a8a9a','#3a7a32','#2f6fe0'][i],'#fff');const s=new THREE.Mesh(new THREE.BoxGeometry(2.3,.58,.06),[muStd({color:C('#333')}),muStd({color:C('#333')}),muStd({color:C('#333')}),muStd({color:C('#333')}),muStd({map:t,roughness:.6}),muStd({color:C('#333')})]);s.position.set(MUDX(i),3.15,-9.9);g.add(s);});
+  MUEX.forEach((e,i)=>{const t=muSignTex(e[2],['#7a5a3a','#2a2f6f','#1c2440','#b07a2a','#3a8a9a','#3a7a32','#2f6fe0','#5a3a9a'][i],'#fff');const s=new THREE.Mesh(new THREE.BoxGeometry(2.3,.58,.06),[muStd({color:C('#333')}),muStd({color:C('#333')}),muStd({color:C('#333')}),muStd({color:C('#333')}),muStd({map:t,roughness:.6}),muStd({color:C('#333')})]);s.position.set(MUDX(i),3.15,-9.9);g.add(s);});
   W.lobbyR=R;}
 
 /* ---------------- the dinosaur hall ---------------- */
@@ -576,8 +604,9 @@ function muBuildRiver(W){const g=W.areas.river=new THREE.Group();W.scene.add(g);
    ===================================================================== */
 function muBuildCast(W){const S=W.scene,cast=new THREE.Group();S.add(cast);W.cast=cast;
   const add=o=>{const F=dcFig(o);cast.add(F.g);dcRest(F.cur);dcCalib(F);dcRest(F.cur);F.mv='idle';F.mb=0;F.mt=-9;F.gy=0;F.fy=0;F.ph=0;F.post=null;F.g.traverse(m=>m.frustumCulled=false);return F;};
-  const K=add({kid:1,L:.46,T:.34,R:.165,A:.34,W:.155,lr:.06,ar:.044,fh:.05,fl:.14,skin:'#f1c9a5',top:'#f4f1e6',stripe:'#2f8f6a',sleeve:'long',leg:'#35506e',shoe:'#e9ecef',sole:'#c9ced6',hair:'#4a2f1b',hs:'tuft'});
-  const A=add({L:.92,T:.54,R:.15,A:.6,W:.2,lr:.064,ar:.045,fh:.06,fl:.21,skin:'#e0ac85',top:'#5a6f8f',sleeve:'long',leg:'#2f3a4f',shoe:'#6a4a35',sole:'#2a2018',hair:'#3a2618'});
+  const K=add(DCGIRL);   /* our girl */
+  const A=add({L:.92,T:.54,R:.15,A:.6,W:.2,lr:.064,ar:.045,fh:.06,fl:.21,skin:'#e0ac85',top:'#5a6f8f',sleeve:'long',leg:'#2f3a4f',shoe:'#6a4a35',sole:'#2a2018',hair:'#3a2618',beard:'#3a2618'});   /* Dad */
+  const B=add(DCMOM);   /* Mom: on the child's other side (dcTwin) */
   const Sf=add({L:.9,T:.52,R:.15,A:.6,W:.19,lr:.06,ar:.043,fh:.06,fl:.2,skin:'#c68a5f',top:'#2a4d8f',sleeve:'tee',leg:'#2a2a33',shoe:'#333',sole:'#222',hair:'#1a1a1e',hs:'bun',bolt:'#ffd23f'});
   const V=[add({L:.88,T:.5,R:.15,A:.58,W:.19,lr:.06,ar:.043,fh:.06,fl:.2,skin:'#f2cfb3',top:'#c94f3a',sleeve:'long',leg:'#3a3a4a',shoe:'#e9ecef',sole:'#c9ced6',hair:'#c9a24a',hs:'bun'}),
     add({kid:1,L:.5,T:.36,R:.165,A:.36,W:.16,lr:.06,ar:.044,fh:.05,fl:.14,skin:'#f2cfb3',top:'#ffd23f',sleeve:'tee',leg:'#3a5a8a',shoe:'#ff5fa8',sole:'#c9ced6',hair:'#c9a24a',hs:'bun'}),
@@ -589,9 +618,9 @@ function muBuildCast(W){const S=W.scene,cast=new THREE.Group();S.add(cast);W.cas
   {const sh=new THREE.Shape();for(let k=0;k<10;k++){const a=k/10*6.2832+1.5708,r=k%2?.018:.045;k?sh.lineTo(Math.cos(a)*r,Math.sin(a)*r):sh.moveTo(Math.cos(a)*r,Math.sin(a)*r);}
     const st=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshBasicMaterial({color:0x2f6fe0,side:THREE.DoubleSide}));st.position.set(-K.o.ar*1.32,-K.A2-K.o.ar*.5,0);st.rotation.y=-Math.PI/2;K.el[1].add(st);st.visible=false;W.stampStar=st;
     const sb=[];dcPut(sb,DCG.cyl,'#e8463a',0,.05,0,.022,.08,.022);dcPut(sb,DCG.box,'#333',0,0,0,.06,.025,.05);W.stamper=dcMesh(sb,null,Sf.el[0]);W.stamper.position.set(0,-Sf.A2-Sf.o.ar*.5-.035,.02);W.stamper.visible=false;}
-  const bt=muBlobTex();[K,A,Sf].concat(V).forEach(F=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:bt,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,fog:false}));
+  const bt=muBlobTex();[K,A,B,Sf].concat(V).forEach(F=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:bt,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,fog:false}));
     m.rotation.x=-Math.PI/2;m.renderOrder=2;m.frustumCulled=false;S.add(m);F.blob=m;});
-  MU.F={K,A,S:Sf,V,all:[K,A,Sf].concat(V)};}
+  MU.F={K,A,B,S:Sf,V,all:[K,A,B,Sf].concat(V)};}
 const MUPOSE={
   look(o,b,F){DCPOSE.idle(o,b,F);o[DCHX]=-.42;o[DCTY]=.04;},
   lookup(o,b,F){DCPOSE.idle(o,b,F);o[DCHX]=-.75;o[DCTX]=-.08;},
@@ -652,14 +681,16 @@ const MUCROWD={
   chicks:{S:[538.5,-4.6,0,'lookdn'],V:[[543.9,-1.5,[542.6,-3.4],'lookdn'],[543.0,-1.45,[542.6,-3.4],'lookdn'],null,null,[534.9,-1.2,[534.4,-1.6],'idle']]},
   balls:{V:[[624.6,-1.6,[621,-4],'look'],[625.3,-1.3,[621,-4],'pointup'],null,null,[616.2,-1.2,[617,-4],'look']]},
   bfly:{V:[[704.6,-1.3,[704,-3],'lookup'],[705.4,-.9,[704,-3],'pointup'],[693.3,1.2,[692,-2],'look'],null,null]},
-  river:{V:[[785.6,-4.6,Math.PI,'look'],[786.4,-4.5,Math.PI,'pointw'],null,null,[774,-1.5,Math.PI,'sit']]}};
+  river:{V:[[785.6,-4.6,Math.PI,'look'],[786.4,-4.5,Math.PI,'pointw'],null,null,[774,-1.5,Math.PI,'sit']]},
+  robots:{S:[856.2,-3.9,[860,3],'idle',.5],V:[[856.4,2.0,Math.PI,'sit'],[857.2,2.0,Math.PI,'sit',.2,0],[863.0,3.4,Math.PI,'sit'],[862.2,3.4,Math.PI,'sit',.2,0],[865.4,2.0,Math.PI,'sit']]}};
 function muCrowd(a){const L=MUCROWD[a]||{},F=MU.F,set=(f,q)=>{const on=!!q;f.g.visible=on;f.blob.visible=on;if(!q)return;muPlace(f,q[0],q[1],muFace(q[0],q[1],q[2]),q[4]||0,q[5]);f.mv='';muDo(f,q[3]);f.snap=true;
     if(q[6]){f.patrol=q[6];f.pi=1;f.pw0=MU.t+2;}};
   set(F.S,L.S);F.V.forEach((f,i)=>set(f,L.V&&L.V[i]));}
 function muPatrol(f){if(!f.patrol||f.rt||MU.t<f.pw0)return;const P=f.patrol,a=P[1-f.pi],b=P[f.pi];muWalk(f,[[f.px,f.pz],b],.7,Math.atan2(b[0]-a[0],b[1]-a[1]));f.pi=1-f.pi;f.pw0=MU.t+f.rtD+2.5;}
-function muPoseAll(dt){const F=MU.F;for(let i=0;i<F.all.length;i++){const f=F.all[i];if(!f.g.visible)continue;if(f.patrol)muPatrol(f);muFloorApply(f,dt);}
+const muTW={place:(F,x,z,y)=>muPlace(F,x,z,y),walk:(F,P,face,dur)=>muWalk(F,P,0,face,dur),act:(F,mv)=>muDo(F,mv),map:m=>m&&m.slice(0,5)==='point'?'look':m,posts:[muEarsPost]};
+function muPoseAll(dt){const F=MU.F;dcTwin(F.B,F.K,F.A,muTW);for(let i=0;i<F.all.length;i++){const f=F.all[i];if(!f.g.visible)continue;if(f.patrol)muPatrol(f);muFloorApply(f,dt);}
   for(let i=0;i<F.all.length;i++){const f=F.all[i];if(f.g.visible&&f.post)f.post(f);}
-  if(MU.handsOn&&(F.K.rt||F.A.rt||MU.handsStill))muHands();
+  if(MU.handsOn&&(F.K.rt||F.A.rt||MU.handsStill)){muHands();dcTwinHands(F.K,F.B,muHandTo);}
   /* soft shadows under feet */
   for(let i=0;i<F.all.length;i++){const f=F.all[i],b=f.blob;if(!f.g.visible){b.visible=false;continue;}b.visible=true;f.hip.getWorldPosition(muV);b.position.set(muV.x,f.fy+.012,muV.z);const s=f.L*(f.mv&&f.mv.slice(0,3)==='sit'?1.2:.95);b.scale.set(s,s,1);}}
 
@@ -697,7 +728,7 @@ function muHud(){if($('muHud'))return;const st=document.createElement('style');s
   '.mub span{font-size:40px;line-height:1.05;display:flex}.mub .dot{display:inline-block;width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #0002}.mub.glow{background:linear-gradient(#fff6c8,#ffd23f);animation:muGlow 1s ease-in-out infinite}.mub.tap{animation:muTapA .3s ease-out}'+
   '@keyframes muGlow{50%{transform:scale(1.1);box-shadow:0 5px 0 #d9a514,0 0 26px 10px #ffe95a}}@keyframes muTapA{40%{transform:scale(.86)}}'+
   '#mubtns.side{left:auto;right:14px;transform:none;bottom:14px}#muskip{top:76px;right:10px;width:46px;height:46px;font-size:20px;opacity:.75;pointer-events:auto;border:0;padding:0}#mubtns.hide,#mumap.hide{display:none}'+
-  '#mumap{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,auto);gap:8px;padding:10px;border-radius:24px;background:rgba(255,248,230,.93);box-shadow:0 8px 24px #0006;pointer-events:auto}'+
+  '#mumap{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:grid;grid-template-columns:repeat(5,auto);gap:8px;padding:10px;border-radius:24px;background:rgba(255,248,230,.93);box-shadow:0 8px 24px #0006;pointer-events:auto}'+
   '#mumap .mub{width:104px;height:84px;position:relative;font-size:14px}#mumap .mub span{font-size:36px}#mumap .mub.seen::after{content:"\\2713";position:absolute;right:6px;top:4px;width:24px;height:24px;border-radius:50%;background:#35c46a;color:#fff;font-size:16px;line-height:24px}'+
   '#mumap .mub.home{background:#e9f0ff}#muflash{position:fixed;inset:0;background:#eef4ff;opacity:0;pointer-events:none;z-index:3}'+
   '@media (orientation:portrait){#mucap{top:78px;max-width:calc(100% - 24px)}#mubtns{bottom:24px}#muskip{top:140px}#mumap{grid-template-columns:repeat(3,auto);bottom:20px}}'+
@@ -741,7 +772,7 @@ function muNext(){const s=MU.seg;if(s==='arrive')return muSeg('lobby');if(s==='l
   if(s==='map'){if(!MU.choice||MU.choice==='home')return muSeg('bye');MU.ex=MU.choice;MU.choice=null;return muSeg('ex');}
   if(s==='ex'){if(!MU.visited[MU.ex]){MU.visited[MU.ex]=1;MU.nVis++;}MU.from=MU.ex;return muSeg(MU.nVis>=MUEX.length?'bye':'map');}
   MU.gen=null;}
-const MUXG={dino:muExDino,bolt:muExBolt,stars:muExStars,chicks:muExChicks,balls:muExBalls,bfly:muExBfly,river:muExRiver};
+const MUXG={dino:muExDino,bolt:muExBolt,stars:muExStars,chicks:muExChicks,balls:muExBalls,bfly:muExBfly,river:muExRiver,robots:muExRobots};
 function muSeg(s){MU.seg=s;MU.handsStill=false;MU.w=null;MU.wv=undefined;MU.tapK=null;muBtns([]);muMap(false);muHot();const F=MU.F;F.K.post=F.A.post=F.S.post=null;
   MU.gen=s==='arrive'?muPhArrive():s==='lobby'?muPhLobby():s==='map'?muPhMap():s==='ex'?MUXG[MU.ex]():muPhBye();}
 function muSkip(){if(!MU.on)return;if(MU.seg==='bye'){setMode('menu');return;}try{speechSynthesis.cancel();}catch(e){}muDip();MU.snapNext=true;MU.camSnap=true;muCapOff();
@@ -797,14 +828,15 @@ function muFinish(){if(MU.fin)return;MU.fin=true;const id=MU.id;muBtns([]);muMap
   setTimeout(()=>{if(MU.on&&MU.id===id&&mode==='museum')confetti();},1800);clearTimeout(MU.homeT);MU.homeT=setTimeout(()=>{if(MU.on&&MU.id===id&&mode==='museum')setMode('menu');},8500);}
 
 /* ---------- exhibits: coming in and going out ---------- */
-const MUPRE={dino:'d',bolt:'b',stars:'s',chicks:'c',balls:'m',bfly:'f',river:'r'};
+const MUPRE={dino:'d',bolt:'b',stars:'s',chicks:'c',balls:'m',bfly:'f',river:'r',robots:'rb'};
 const MURM={dino:{k:[[300.9,8.2],[302.1,2.4]],a:[[300.1,8.4],[301.1,2.9]],look:[299.5,-2.5]},
   bolt:{k:[[389.8,-1.9],[379.3,-1.55]],a:[[389.8,-1.1],[380.2,-1.0]],look:[380,-7.5]},
   stars:{k:[[469.2,.6],[459.2,.55],[459.2,1.32]],a:[[469.2,0],[460,0],[460,1.32]],look:Math.PI},
   chicks:{k:[[540.2,6.2],[538.6,-2.45]],a:[[541,6.3],[539.6,-2.1]],look:[538.5,-3.5]},
   balls:{k:[[620.2,7.2],[619.7,-1.0]],a:[[621,7.3],[621.1,-.4]],look:Math.PI},
   bfly:{k:[[700.2,7.2],[699.0,.45]],a:[[701,7.3],[700.1,1.25]],look:[697.7,-2.6]},
-  river:{k:[[780.2,5.2],[779.6,-4.7]],a:[[781,5.3],[780.5,-4.5]],look:Math.PI}};
+  river:{k:[[780.2,5.2],[779.6,-4.7]],a:[[781,5.3],[780.5,-4.5]],look:Math.PI},
+  robots:{k:[[850.9,.45],[859.55,.45],[859.55,2.0]],a:[[850.9,1.15],[860.45,1.15],[860.45,2.0]],look:Math.PI}};
 function muLookYaw(R,p){return Array.isArray(R.look)?Math.atan2(R.look[0]-p[0],R.look[1]-p[1]):R.look;}
 function* muComeIn(r){const F=MU.F,K=F.K,A=F.A,R=MURM[r];muArea(r);muDip();MU.camSnap=true;const sn=muSnap();MU.handsOn=true;
   const kL=R.k[R.k.length-1],aL=R.a[R.a.length-1],kf=muLookYaw(R,kL),af=muLookYaw(R,aL);
@@ -908,6 +940,278 @@ function* muExRiver(){const F=MU.F,K=F.K,A=F.A,W=MU.W;W.rbOn=[-9,-9,-9];W.rtT=-9
   MU.shot='r_view';yield* muGoOut('r_bye');}
 
 /* =====================================================================
+   THE ROBOT ROUNDUP (robots, x = 860): a little stage with rows of benches. A museum educator brings out a helper
+   robot (it carries blocks and stops when someone steps in its way: sensors), a robot arm (it stacks the blocks) and
+   the four-legged robot dog. The child gives the robot dog instructions with big buttons. Nothing has a brand or logo.
+   The robot dog walks for real: each foot is planted on the floor and stays there while the body moves over it, then
+   swings to the next spot (a walk for steps and turns, a trot to come on stage); the legs reach their feet with IK.
+   ===================================================================== */
+const MURBG={walk:{off:[.25,.75,0,.5],duty:.72,cyc:.9,lift:.075,v:.6},trot:{off:[0,.5,.5,0],duty:.55,cyc:.56,lift:.07,v:.9}};
+const MURBE=[863.2,863.5,863.8,865.2,865.5,865.8];   /* the edges of the steps (the step bridge runs along x at z = -5) */
+const MURBLEG=[1,0,3,2];                             /* counting order, left to right on screen (the dog faces us) */
+/* the floor under a point: the stage (0.5 m), and the step bridge on it: three steps up, a top, three steps down */
+function muRbGround(x,z){const D=MU.W.rdog;if(D&&D.lobby)return 0;let y=.5;if(Math.abs(z+5)<.55&&x>863.2&&x<865.8){const u=x-863.2;y+=u<.9?.1*Math.ceil(u/.3):u<1.7?.3:.1*Math.ceil((2.6-u)/.3);}return y;}
+/* never put a foot right on the edge of a step */
+function muRbFix(p){if(!MU.W.rdog.lobby&&Math.abs(p.z+5)<.62)for(let i=0;i<6;i++){const e=MURBE[i];if(Math.abs(p.x-e)<.07){p.x=p.x<e?e-.07:e+.07;break;}}p.y=muRbGround(p.x,p.z)+.04;return p;}
+function muRbBeep(n){if(muQuiet())return;tone(880,.08,'square',.04);tone(1320,.1,'square',.04,.1);if(n){tone(1175,.08,'square',.04,.24);tone(1760,.14,'square',.035,.34);}}
+function muRbBark(){if(muQuiet())return;tone(523,.07,'square',.04);tone(784,.09,'square',.04,.09);tone(659,.12,'square',.035,.2);}
+function muRbServo(){if(muQuiet())return;tone(180,.32,'sawtooth',.02);tone(270,.28,'sawtooth',.016,.04);}
+
+/* ---------- the robot dog (front is +z; its left is +x) ---------- */
+function muRbDogBuild(W){const G=DCG,Y='#f0c419',K='#1d1f23',Gr='#5d626b',D=W.rdog={root:new THREE.Group(),body:new THREE.Group(),legs:[],x:0,z:0,yaw:0,v:0,w:0,ph:0,gait:'walk',gaitW:'walk',path:null,pi:0,faceT:null,spin:0,spinDir:1,
+    sitE:-9,wavE:-9,danE:-9,sitK:0,wavK:0,danK:0,danT0:0,march:false,gF:.5,gB:.5,by:1,beat:-1,legT:[-9,-9,-9,-9],lobby:false,lobId:-1,lobT:0,shown:false};
+  D.root.add(D.body);
+  const b=[];dcPut(b,G.box,K,0,0,0,.21,.16,.78);
+  dcPut(b,G.box,Y,0,.085,.2,.3,.09,.37);dcPut(b,G.box,Y,0,.085,-.2,.3,.09,.37);dcPut(b,G.sph,Y,0,.07,.385,.15,.065,.07);dcPut(b,G.sph,Y,0,.07,-.385,.15,.065,.07);
+  dcPut(b,G.box,'#2a2d33',0,.145,-.02,.05,.04,.26);                 /* a handle on top */
+  dcPut(b,G.box,K,0,-.005,.44,.2,.12,.08);dcPut(b,G.box,K,0,-.01,-.43,.18,.11,.06);
+  /* the camera head: two pairs of round lenses, and little cameras on each side */
+  [-1,1].forEach(s=>{[.025,-.03].forEach(y=>{dcPut(b,G.sph,'#0b0d12',s*.055,y,.482,.024,.024,.012);dcPut(b,G.sph,'#8fc0ff',s*.055+.007,y+.007,.492,.006,.006,.004);});
+    dcPut(b,G.box,'#2a2d33',s*.112,-.02,.05,.012,.07,.16);dcPut(b,G.sph,'#0b0d12',s*.12,-.02,.08,.008,.018,.018);
+    [-1,1].forEach(z=>dcPut(b,G.cyl,Gr,s*.15,-.06,z*.33,.055,.07,.055,0,0,Math.PI/2));});
+  dcMesh(b,null,D.body);
+  [[1,1],[-1,1],[1,-1],[-1,-1]].forEach(q=>{/* LF, RF, LH, RH */
+    const L={H:new THREE.Vector3(q[0]*.17,-.06,q[1]*.33),abd:new THREE.Group(),th:new THREE.Group(),sh:new THREE.Group(),foot:new THREE.Vector3(),st:new THREE.Vector3(),tg:new THREE.Vector3(),sw:false,lp:0};
+    L.abd.position.copy(L.H);D.body.add(L.abd);L.abd.add(L.th);
+    const t=[];dcPut(t,G.sph,K,0,0,0,.055,.055,.055);dcPut(t,dcTp(.032,.042),K,0,-.15,0,1,.3,1);dcPut(t,G.box,Y,0,-.1,0,.1,.17,.11);dcPut(t,G.sph,Gr,0,-.3,0,.045,.045,.045);dcMesh(t,null,L.th);
+    L.sh.position.y=-.3;L.th.add(L.sh);const s=[];dcPut(s,dcTp(.032,.022),K,0,-.15,0,1,.3,1);dcPut(s,G.sph,'#2b2d31',0,-.32,0,.042,.04,.042);dcMesh(s,null,L.sh);
+    D.legs.push(L);});
+  D.root.traverse(o=>o.frustumCulled=false);W.areas.robots.add(D.root);}
+/* where a foot would rest under its hip, tau seconds from now */
+function muRbNeutral(D,L,tau,out){const yw=D.yaw+D.w*tau,c=Math.cos(yw),s=Math.sin(yw),px=D.x+Math.sin(D.yaw)*D.v*tau,pz=D.z+Math.cos(D.yaw)*D.v*tau,hx=L.H.x*1.08,hz=L.H.z;
+  out.x=px+c*hx+s*hz;out.z=pz-s*hx+c*hz;return muRbFix(out);}
+function muRbDogPlace(x,z,yaw){const D=MU.W.rdog,G2=MURBG[D.gaitW||'walk'];D.gait=D.gaitW||'walk';D.x=x;D.z=z;D.yaw=yaw;D.v=D.w=0;D.path=null;D.faceT=null;D.spin=0;D.sitE=D.wavE=D.danE=-9;D.sitK=D.wavK=D.danK=0;D.march=false;
+  D.ph=0;D.gF=D.gB=muRbGround(x,z);D.legT.fill(-9);D.legs.forEach((L,i)=>{muRbNeutral(D,L,0,L.foot);L.sw=false;L.lp=G2.off[i]%1;});}
+function muRbGo(pts,gait,face){const D=MU.W.rdog;D.path=pts;D.pi=0;if(gait)D.gaitW=gait;D.faceT=face==null?null:face;}
+function muRbBusy(){const D=MU.W.rdog;return !!D.path||D.faceT!=null||D.spin>0;}
+function muRbDogUpd(dt){const D=MU.W.rdog,t=MU.t;if(!D.root.visible||!D.root.parent||!D.root.parent.visible||dt<=0)return;
+  /* where to go: follow the path (turning on the spot first if it must face a new way), spin, or turn to face */
+  let vt=0,wt=0;const GT=MURBG[D.gait];
+  if(D.path){const p=D.path[D.pi],dx=p[0]-D.x,dz=p[1]-D.z,d=Math.hypot(dx,dz),last=D.pi===D.path.length-1;
+    if(d<(last?.04:.3)){if(last)D.path=null;else D.pi++;}
+    else{const e=muWrap(Math.atan2(dx,dz)-D.yaw);if(Math.abs(e)>.6&&D.v<.15)wt=Math.sign(e)*Math.min(1.1,Math.abs(e)*2.5);else{wt=clamp(e*2.8,-1.1,1.1);vt=GT.v*Math.min(1,d/.5+.15)*Math.max(0,Math.cos(e));}}}
+  if(!D.path){if(D.spin>0){wt=D.spinDir*Math.min(1.3,.35+D.spin*1.2);D.spin=Math.max(0,D.spin-Math.abs(D.w)*dt);}
+    else if(D.faceT!=null){const e=muWrap(D.faceT-D.yaw);if(Math.abs(e)<.03&&Math.abs(D.w)<.08)D.faceT=null;else wt=clamp(e*2.6,-1.1,1.1);}}
+  D.v+=(vt-D.v)*(1-Math.exp(-dt/.35));D.w+=(wt-D.w)*(1-Math.exp(-dt/.25));
+  D.yaw+=D.w*dt;D.x+=Math.sin(D.yaw)*D.v*dt;D.z+=Math.cos(D.yaw)*D.v*dt;
+  const kk=1-Math.exp(-dt/.35);D.sitK+=((t<D.sitE?1:0)-D.sitK)*kk;D.wavK+=((t<D.wavE?1:0)-D.wavK)*kk;D.danK+=((t<D.danE?1:0)-D.danK)*kk;D.march=t<D.danE;
+  /* the legs: a gait clock; each foot stays planted through its stance, then swings to where its hip will be */
+  const moving=Math.abs(D.v)>.03||Math.abs(D.w)>.06||D.march;let swing=false,off=false;
+  for(let i=0;i<4;i++){const L=D.legs[i];if(L.sw){swing=true;continue;}if(i===1&&D.wavK>.02)continue;muRbNeutral(D,L,0,muV);if(Math.hypot(muV.x-L.foot.x,muV.z-L.foot.z)>.035||Math.abs(muV.y-L.foot.y)>.02)off=true;}
+  if(!swing&&D.gaitW!==D.gait){D.gait=D.gaitW;const G3=MURBG[D.gait];for(let i=0;i<4;i++)D.legs[i].lp=(D.ph+G3.off[i])%1;}
+  const G2=MURBG[D.gait],Ts=G2.duty*G2.cyc,Tw=(1-G2.duty)*G2.cyc;
+  if(moving||swing||off)D.ph+=dt/G2.cyc;
+  for(let i=0;i<4;i++){const L=D.legs[i],p=(D.ph+G2.off[i])%1,lp=L.lp;L.lp=p;
+    if(L.sw){if(p<G2.duty||p<lp){L.sw=false;L.foot.copy(L.tg);}
+      else{const s=(p-G2.duty)/(1-G2.duty);muRbNeutral(D,L,(1-s)*Tw+Ts*.5,L.tg);const sh=ss(.12,.95,s),up=L.tg.y-L.st.y;
+        L.foot.x=muL(L.st.x,L.tg.x,sh);L.foot.z=muL(L.st.z,L.tg.z,sh);L.foot.y=(up>=0?muL(L.st.y,L.tg.y,ss(0,.55,s)):muL(L.st.y,L.tg.y,ss(.45,1,s)))+Math.sin(Math.PI*s)*(G2.lift+Math.abs(up)*.6);}}
+    else if(!(i===1&&D.wavK>.02)&&((lp<G2.duty&&p>=G2.duty)||(p<lp&&p>=G2.duty))){muRbNeutral(D,L,Tw+Ts*.5,muV);
+      if(moving||Math.hypot(muV.x-L.foot.x,muV.z-L.foot.z)>.035||Math.abs(muV.y-L.foot.y)>.02){L.sw=true;L.st.copy(L.foot);L.tg.copy(muV);}}}
+  /* the body: level with the floor under its hips; sitting, waving and dancing lean it */
+  const c=Math.cos(D.yaw),s=Math.sin(D.yaw),ke=1-Math.exp(-dt/.3);D.gF+=(muRbGround(D.x+s*.33,D.z+c*.33)-D.gF)*ke;D.gB+=(muRbGround(D.x-s*.33,D.z-c*.33)-D.gB)*ke;
+  let by=(D.gF+D.gB)/2+.58,pit=-Math.atan2(D.gF-D.gB,.66),rol=0,yo=0,ox=0,oz=0;
+  if(moving&&!D.march)by+=.008*Math.sin(D.ph*Math.PI*4);
+  const sk=ss(0,1,D.sitK),wk=ss(0,1,D.wavK);by-=.16*sk;pit-=.40*sk;oz-=.06*sk;ox+=.035*wk;oz-=.05*wk;by-=.03*wk;pit-=.14*wk;
+  if(D.danK>.001){const bt=(t-D.danT0)*2.2*Math.PI;by+=D.danK*(.035*Math.abs(Math.sin(bt))-.03);rol+=D.danK*.12*Math.sin(bt*.5);yo+=D.danK*.22*Math.sin(bt*.25);pit+=D.danK*.06*Math.sin(bt);}
+  D.by=by;D.root.position.set(D.x,0,D.z);D.root.rotation.y=D.yaw;D.body.position.set(ox,by,oz);D.body.rotation.set(pit,yo,rol,'YXZ');D.root.updateMatrixWorld(true);
+  /* each leg reaches its foot: hip out to the side, then thigh and shin (the knee bends backward) */
+  muM.copy(D.body.matrixWorld).invert();
+  for(let i=0;i<4;i++){const L=D.legs[i];muV.copy(L.foot);
+    const lu=t-D.legT[i];if(lu>=0&&lu<.7&&!L.sw)muV.y+=.07*Math.sin(Math.PI*lu/.7);
+    if(i===1&&D.wavK>.001){muV2.set(-.17,.07+.06*Math.sin(t*7),.55+.03*Math.cos(t*7));D.body.localToWorld(muV2);muV.lerp(muV2,wk);}
+    muV.applyMatrix4(muM).sub(L.H);
+    const phi=clamp(Math.atan2(muV.x,Math.max(.05,-muV.y)),-.6,.6);L.abd.rotation.z=phi;
+    const r=muV.x*Math.sin(phi)-muV.y*Math.cos(phi),dz=muV.z,Dd=clamp(Math.hypot(r,dz),.05,.615),a=Math.atan2(-dz,r);
+    const al=Math.acos(clamp((.09+Dd*Dd-.1024)/(.6*Dd),-1,1)),be=Math.acos(clamp((.09+.1024-Dd*Dd)/.192,-1,1));
+    L.th.rotation.x=a+al;L.sh.rotation.x=-(Math.PI-be);}
+  /* a little robot dance tune on the beat */
+  if(t<D.danE&&MU.area==='robots'){const bi=Math.floor((t-D.danT0)*2.2);if(bi!==D.beat){D.beat=bi;if(!muQuiet()){const n=[262,330,392,330,294,349,440,349][bi&7];tone(n,.16,'square',.03);tone(n/2,.22,'triangle',.07);if(bi&1)puff(.06,.05,4200);}}}}
+
+/* ---------- the helper robot: a box on wheels with a tray, a face screen and a spinning sensor (front is +z) ---------- */
+function muRbBotBuild(W,g){const G=DCG,B=W.rbot={g:new THREE.Group(),x:0,z:0,yaw:0,v:0,w:0,vmax:.6,path:null,pi:0,watch:false,stopped:false,roll:0,beepT:-9,lc:-1,hp:new THREE.Vector3(),blocks:[],wh:[]};
+  const b=[];dcPut(b,G.box,'#3a3f48',0,.14,0,.5,.12,.6);dcPut(b,G.box,'#eef0f2',0,.38,0,.48,.38,.56);dcPut(b,G.box,'#16181d',0,.4,.29,.36,.2,.04);
+  dcPut(b,G.box,'#cfd3d8',0,.58,0,.5,.04,.58);[-1,1].forEach(s=>{dcPut(b,G.box,'#b8bec6',s*.26,.62,0,.03,.06,.6);dcPut(b,G.box,'#b8bec6',0,.62,s*.3,.55,.06,.03);});
+  dcPut(b,G.cyl,'#3a3f48',0,.76,-.24,.022,.3,.022);dcMesh(b,null,B.g);
+  const p=[];dcPut(p,G.cyl,'#22252b',0,0,0,.07,.05,.07);dcPut(p,G.box,'#5fe0ff',.066,0,0,.012,.022,.03);B.puck=dcMesh(p,null,B.g);B.puck.position.set(0,.935,-.24);
+  const e=[];[-1,1].forEach(s=>dcPut(e,G.sph,'#62f0ff',s*.085,0,0,.05,.055,.012));B.eyes=dcMesh(e,DCG.glow,B.g);B.eyes.position.set(0,.41,.312);
+  B.lightM=new THREE.MeshBasicMaterial({color:0x35d46a});B.light=new THREE.Mesh(new THREE.BoxGeometry(.36,.03,.03),B.lightM);B.light.position.set(0,.235,.29);B.g.add(B.light);
+  [.2,-.2].forEach(z=>{const w=[];[-1,1].forEach(s=>{dcPut(w,G.cyl,'#1b1c1f',s*.27,0,0,.08,.05,.08,0,0,Math.PI/2);dcPut(w,G.box,'#a8aeb6',s*.3,0,0,.012,.13,.025);});const m=dcMesh(w,null,B.g);m.position.set(0,.08,z);B.wh.push(m);});
+  ['#e8463a','#ffd23f','#2f6fe0'].forEach(c=>{const q=[];dcPut(q,G.box,c,0,0,0,.1,.1,.1);B.blocks.push(dcMesh(q,null,B.g));});
+  B.g.traverse(o=>o.frustumCulled=false);g.add(B.g);}
+function muRbBotPlace(x,z,yaw){const B=MU.W.rbot;B.x=x;B.z=z;B.yaw=yaw;B.v=B.w=0;B.path=null;B.watch=false;B.stopped=false;B.vmax=.6;B.g.position.set(x,.5,z);B.g.rotation.y=yaw;}
+function muRbBotUpd(dt){const B=MU.W.rbot,t=MU.t;if(!B.g.visible)return;let vt=0,wt=0;B.stopped=false;
+  if(B.path){const p=B.path[B.pi],dx=p[0]-B.x,dz=p[1]-B.z,d=Math.hypot(dx,dz),last=B.pi===B.path.length-1;
+    if(d<(last?.03:.08)){if(last)B.path=null;else B.pi++;}
+    else{const e=muWrap(Math.atan2(dx,dz)-B.yaw);if(Math.abs(e)>.25)wt=Math.sign(e)*Math.min(2.0,Math.abs(e)*4+.3);else{wt=e*4;vt=B.vmax*Math.min(1,d/.35+.12);}
+      /* its sensors: someone standing just ahead makes it stop and wait */
+      if(B.watch){const S=MU.F.S,sx=S.px-B.x,sz=S.pz-B.z,ah=sx*Math.sin(B.yaw)+sz*Math.cos(B.yaw),lat=Math.abs(sx*Math.cos(B.yaw)-sz*Math.sin(B.yaw));if(ah>0&&ah<1.05&&lat<.55){vt=0;wt=0;B.stopped=true;}}}}
+  B.v+=(vt-B.v)*(1-Math.exp(-dt/(vt<B.v?.18:.4)));B.w+=(wt-B.w)*(1-Math.exp(-dt/.15));B.yaw+=B.w*dt;B.x+=Math.sin(B.yaw)*B.v*dt;B.z+=Math.cos(B.yaw)*B.v*dt;
+  B.g.position.set(B.x,.5+.003*Math.abs(Math.sin(t*11))*Math.min(1,B.v*3),B.z);B.g.rotation.y=B.yaw;B.roll+=B.v*dt/.08;B.wh[0].rotation.x=B.wh[1].rotation.x=B.roll;
+  B.puck.rotation.y+=dt*7;const bu=t-B.beepT;B.eyes.scale.y=bu>=0&&bu<1.2?(.4+.6*Math.abs(Math.cos(bu*9))):((t%3.3)<.13?.15:1);
+  const lc=B.stopped?1:bu>=0&&bu<1.2&&((bu*6)|0)%2?2:0;if(lc!==B.lc){B.lc=lc;B.lightM.color.setHex(lc===1?0xffb020:lc===2?0x5fe0ff:0x35d46a);}
+  B.hp.set(B.x,1.0,B.z);if(!B.path&&B.x>868.8)B.g.visible=false;}
+
+/* ---------- the robot arm on its table: turret, upper arm, forearm, a gripper that always points down ---------- */
+function muRbArmBuild(W,g){const G=DCG,R=W.rarm={base:new THREE.Vector3(858.3,1.22,-6.1),tip:new THREE.Vector3(),from:new THREE.Vector3(),pick:new THREE.Vector3(),drop:new THREE.Vector3(),hp:new THREE.Vector3(),task:false,t0:-9,i:0,open:1,blk:null,held:false};
+  R.tu=new THREE.Group();R.tu.position.copy(R.base);g.add(R.tu);
+  const t=[];dcPut(t,G.cyl,'#e8742a',0,.07,0,.085,.14,.085);dcPut(t,G.cyl,'#2f333a',0,.2,0,.065,.17,.065,0,0,Math.PI/2);dcMesh(t,null,R.tu);
+  R.up=new THREE.Group();R.up.position.y=.2;R.tu.add(R.up);const u=[];dcPut(u,G.box,'#e8742a',0,0,.25,.08,.09,.44);dcPut(u,G.cyl,'#2f333a',0,0,.5,.055,.13,.055,0,0,Math.PI/2);dcMesh(u,null,R.up);
+  R.fo=new THREE.Group();R.fo.position.z=.5;R.up.add(R.fo);const f=[];dcPut(f,G.box,'#f08a3c',0,0,.22,.065,.07,.4);dcPut(f,G.cyl,'#2f333a',0,0,.45,.042,.1,.042,0,0,Math.PI/2);dcMesh(f,null,R.fo);
+  R.wr=new THREE.Group();R.wr.position.z=.45;R.fo.add(R.wr);const w=[];dcPut(w,G.cyl,'#2f333a',0,-.03,0,.03,.06,.03);dcPut(w,G.box,'#3a3f48',0,-.075,0,.17,.04,.05);dcMesh(w,null,R.wr);
+  R.f=[1,-1].map(s=>{const q=[];dcPut(q,G.box,'#24272c',0,0,0,.018,.1,.04);const m=dcMesh(q,null,R.wr);m.position.set(s*.095,-.14,0);return m;});
+  R.tu.traverse(o=>o.frustumCulled=false);}
+function muRbArmIK(T){const R=MU.W.rarm,B=R.base,wx=T.x,wy=T.y+.14,wz=T.z;R.tu.rotation.y=Math.atan2(wx-B.x,wz-B.z);
+  const r=Math.hypot(wx-B.x,wz-B.z),h=wy-(B.y+.2),Dd=clamp(Math.hypot(r,h),.12,.93),ph=Math.atan2(h,r);
+  const al=Math.acos(clamp((.25+Dd*Dd-.2025)/(Dd),-1,1)),be=Math.acos(clamp((.25+.2025-Dd*Dd)/.45,-1,1)),el=ph+al;
+  R.up.rotation.x=-el;R.fo.rotation.x=Math.PI-be;R.wr.rotation.x=el-(Math.PI-be);
+  const o=.06+.035*R.open;R.f[0].position.x=o;R.f[1].position.x=-o;}
+/* swing round the base (not through it) from a to b */
+function muRbCyl(a,ao,b,bo,k,out){const B=MU.W.rarm.base,a1=Math.atan2(a.x-B.x,a.z-B.z),a2=Math.atan2(b.x-B.x,b.z-B.z),r1=Math.hypot(a.x-B.x,a.z-B.z),r2=Math.hypot(b.x-B.x,b.z-B.z),an=a1+muWrap(a2-a1)*k,r=muL(r1,r2,k);
+  return out.set(B.x+Math.sin(an)*r,muL(a.y+ao,b.y+bo,k)+Math.sin(k*Math.PI)*.06,B.z+Math.cos(an)*r);}
+function muRbPick(i){const W=MU.W,R=W.rarm;R.i=i;R.blk=W.rbot.blocks[i];R.blk.getWorldPosition(R.pick);R.drop.set(857.95,1.272+i*.102,-6.35);R.from.copy(R.tip);R.t0=MU.t;R.task=true;R.held=false;}
+function muRbArmUpd(dt){const R=MU.W.rarm,t=MU.t;if(!R.task)return;const u=(t-R.t0)/.8,P=R.pick,Q=R.drop,T=R.tip,up=.2;let open=1;
+  if(u<.7)muRbCyl(R.from,0,P,up,ss(0,.7,u),T);
+  else if(u<1.0)T.set(P.x,P.y+up*(1-ss(.7,1,u)),P.z);
+  else if(u<1.25){T.copy(P);open=1-ss(1,1.25,u);}
+  else if(u<1.55){T.set(P.x,P.y+up*ss(1.25,1.55,u),P.z);open=0;}
+  else if(u<2.35){muRbCyl(P,up,Q,up,ss(1.55,2.35,u),T);open=0;}
+  else if(u<2.7){T.set(Q.x,Q.y+up*(1-ss(2.35,2.7,u)),Q.z);open=0;}
+  else if(u<2.9){T.copy(Q);open=ss(2.7,2.9,u);}
+  else if(u<3.3)T.set(Q.x,Q.y+up*ss(2.9,3.3,u),Q.z);
+  else{R.task=false;T.set(Q.x,Q.y+up,Q.z);}
+  if(u>=1.25&&!R.held){R.held=true;MU.W.areas.robots.attach(R.blk);R.blk.rotation.set(0,0,0);}
+  if(R.held)R.blk.position.copy(u<2.75?T:Q);
+  R.open=open;muRbArmIK(T);}
+
+/* ---------- the room: stage, step bridge, wings, benches, stage lights ---------- */
+function muRbBackTex(){return muWallTex(20,9,'#1b2140',(c,cw,ch,pp,ph)=>{for(let x=0;x<cw;x+=pp*.5){c.fillStyle=((x/(pp*.5))|0)%2?'rgba(0,0,0,.2)':'rgba(255,255,255,.05)';c.fillRect(x,0,pp*.5,ch);}
+    const g=c.createLinearGradient(0,0,0,ch);g.addColorStop(0,'rgba(0,0,0,.5)');g.addColorStop(.6,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,cw,ch);
+    const sx=cw/2,sy=ch-5.4*ph,bw=9.6*pp,bh=1.7*ph;c.fillStyle='#10131f';c.fillRect(sx-bw/2,sy-bh/2,bw,bh);c.strokeStyle='#ffd23f';c.lineWidth=4;c.strokeRect(sx-bw/2+6,sy-bh/2+6,bw-12,bh-12);
+    c.fillStyle='#fff3c2';for(let i=0;i<=24;i++){const x=sx-bw/2+i*bw/24;[sy-bh/2+2,sy+bh/2-2].forEach(y=>{c.beginPath();c.arc(x,y,3.5,0,7);c.fill();});}
+    c.fillStyle='#ffd23f';c.font='900 '+(.95*ph|0)+'px "Baloo 2",Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('ROBOT ROUNDUP',sx,sy+3);
+    /* gears on both sides of the sign */
+    [[sx-bw/2-1.3*pp,sy,.8,'#3f8fd8'],[sx-bw/2-2.4*pp,sy+.7*ph,.5,'#e8742a'],[sx+bw/2+1.3*pp,sy,.8,'#3f8fd8'],[sx+bw/2+2.4*pp,sy-.7*ph,.5,'#27a35a']].forEach(q=>{const r=q[2]*ph;c.fillStyle=q[3];c.beginPath();
+      for(let k=0;k<24;k++){const a=k/24*6.2832,rr=k%2?r:r*1.22;c.lineTo(q[0]+Math.cos(a)*rr,q[1]+Math.sin(a)*rr);}c.fill();c.fillStyle='#1b2140';c.beginPath();c.arc(q[0],q[1],r*.35,0,7);c.fill();});},'#11131c');}
+function muRbSideTex(left){return muWallTex(20,9,'#262b3c',(c,cw,ch,pp,ph)=>{c.fillStyle='rgba(255,255,255,.035)';for(let x=0;x<cw;x+=pp*1.2)c.fillRect(x,0,pp*1.1,ch);
+    const poster=(z,draw)=>{const x=(left?10-z:z+10)*pp,y=ch-3.4*ph,w=1.6*pp,h=2.0*ph;c.fillStyle='#f4efe2';c.fillRect(x-w/2,y-h/2,w,h);c.fillStyle='#2a4d8f';c.fillRect(x-w/2,y-h/2,w,.3*ph);draw(x,y+.15*ph,ph);};
+    const bot=(x,y,s)=>{c.fillStyle='#9aa4b4';c.fillRect(x-.35*s,y-.2*s,.7*s,.6*s);c.fillRect(x-.25*s,y-.62*s,.5*s,.36*s);c.fillStyle='#62d0ff';c.beginPath();c.arc(x-.1*s,y-.45*s,.06*s,0,7);c.arc(x+.1*s,y-.45*s,.06*s,0,7);c.fill();
+      c.fillStyle='#e8463a';c.beginPath();c.arc(x,y-.72*s,.06*s,0,7);c.fill();c.fillStyle='#333';c.beginPath();c.arc(x-.25*s,y+.45*s,.1*s,0,7);c.arc(x+.25*s,y+.45*s,.1*s,0,7);c.fill();};
+    const rover=(x,y,s)=>{c.fillStyle='#c98a4a';c.fillRect(x-.7*s,y+.35*s,1.4*s,.25*s);c.fillStyle='#e8e4da';c.fillRect(x-.4*s,y-.05*s,.8*s,.3*s);c.fillStyle='#333';[-.45,0,.45].forEach(k=>{c.beginPath();c.arc(x+k*s,y+.32*s,.12*s,0,7);c.fill();});
+      c.fillStyle='#9aa4b4';c.fillRect(x+.2*s,y-.5*s,.06*s,.45*s);c.fillRect(x+.1*s,y-.55*s,.3*s,.1*s);};
+    const arm=(x,y,s)=>{c.strokeStyle='#e8742a';c.lineWidth=.12*s;c.lineCap='round';c.beginPath();c.moveTo(x-.3*s,y+.5*s);c.lineTo(x-.15*s,y-.2*s);c.lineTo(x+.35*s,y-.05*s);c.stroke();c.fillStyle='#333';c.fillRect(x-.5*s,y+.5*s,.4*s,.1*s);c.fillStyle='#2f6fe0';c.fillRect(x+.28*s,y+.3*s,.16*s,.16*s);};
+    if(left){muDoorPaint(c,(10-.45)*pp,cw,ch,ph,'#3a4058');poster(5,bot);poster(-1.2,rover);}else{poster(-1.2,arm);poster(4.5,bot);}});}
+function muRbStageTex(){return cvs(1024,512,(c,w,h)=>{const X=x=>(x-849.8)/20.4*w,Z=z=>(z+10.2)/7.2*h;c.fillStyle='#3b3530';c.fillRect(0,0,w,h);const r=muRng(61);
+  for(let z=-10.2;z<-3;z+=.15){const y=Z(z);c.fillStyle=['#423a33','#3a332d','#463e36'][(r()*3)|0];c.fillRect(0,y,w,Z(z+.15)-y-1);c.fillStyle='rgba(0,0,0,.35)';c.fillRect(0,Z(z+.15)-1,w,1);for(let k=0;k<5;k++)c.fillRect(r()*w,y,1,Z(z+.15)-y);}
+  muNoise(c,w,h,2500,.05,8);
+  [[855.5,-5.8],[860,-6.2],[864.5,-5.8]].forEach(q=>{c.save();c.translate(X(q[0]),Z(q[1]));c.scale(1,(h/7.2)/(w/20.4));const g=c.createRadialGradient(0,0,4,0,0,1.7*w/20.4);g.addColorStop(0,'rgba(255,236,196,.42)');g.addColorStop(.6,'rgba(255,226,170,.16)');g.addColorStop(1,'rgba(255,220,160,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,1.7*w/20.4,0,7);c.fill();c.restore();});
+  c.fillStyle='#ffd23f';c.fillRect(0,h-5,w,5);});}
+function muRbFrontTex(){return cvs(1024,32,(c,w,h)=>{c.fillStyle='#181b26';c.fillRect(0,0,w,h);c.fillStyle='#ffd23f';c.fillRect(0,0,w,3);c.fillStyle='rgba(255,240,200,.85)';for(let x=20;x<w;x+=50){c.beginPath();c.arc(x,h*.55,3,0,7);c.fill();}});}
+/* soft light beams from the stage lights (one mesh; brighter near the lamp) */
+function muRbBeams(g,list){const pos=[],uv=[];list.forEach(q=>{const a=muV4.set(q[0],q[1],q[2]),b=muV5.set(q[3],q[4],q[5]),L=a.distanceTo(b),cg=new THREE.CylinderGeometry(.14,q[6],L,20,1,true),c=cg.toNonIndexed();cg.dispose();
+    muQ.setFromUnitVectors(muV.set(0,1,0),muV2.copy(a).sub(b).normalize());muM.compose(muV3.copy(a).add(b).multiplyScalar(.5),muQ,muSc.set(1,1,1));c.applyMatrix4(muM);
+    const P=c.attributes.position.array,U=c.attributes.uv.array;for(let i=0;i<P.length;i++)pos.push(P[i]);for(let i=0;i<U.length;i++)uv.push(U[i]);c.dispose();});
+  const G2=new THREE.BufferGeometry();G2.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G2.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));G2.computeBoundingSphere();
+  const t=cvs(8,128,(c,w,h)=>{const gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(.45,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(255,255,255,.04)');c.fillStyle=gr;c.fillRect(0,0,w,h);});
+  const m=new THREE.Mesh(G2,new THREE.MeshBasicMaterial({map:t,color:0xffe6c0,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));m.renderOrder=15;g.add(m);return m;}
+function muBuildRobots(W){const g=W.areas.robots=new THREE.Group();W.scene.add(g);const G=DCG,cx=MURC.robots,w=20,d=20,h=9;
+  muRoom(g,cx,0,w,d,h,{floor:rep(muCarpetTex('#2b2f40','#23273a'),10,10),back:muRbBackTex(),left:muRbSideTex(true),right:muRbSideTex(false),front:muWallTex(w,h,'#262a38'),ceilC:'#14161d'});
+  muLights(g,cx,4.5,h,3,2,5,3,1.0,1.0);
+  /* the stage: only its top and front are drawn (its ends and back go into the walls) */
+  {const sg=new THREE.BoxGeometry(20.4,.5,7.2);sg.clearGroups();sg.addGroup(12,6,0);sg.addGroup(24,6,1);const m=new THREE.Mesh(sg,[muStd({map:muRbStageTex(),roughness:.6}),muStd({map:muRbFrontTex(),roughness:.8})]);m.position.set(cx,.25,-6.6);g.add(m);}
+  const b=[];
+  /* the step bridge (each step sinks into the one below, so no faces touch) */
+  [[2.6,.525,'#8a909a'],[2.0,.625,'#9aa0aa'],[1.4,.725,'#aab0ba']].forEach(q=>dcPut(b,G.box,q[2],864.5,q[1],-5,q[0],.15,1.1));
+  /* the wings (a flat each side, so robots can wait out of sight) */
+  [[868.95,-4.4],[851.05,-4.4],[868.95,-6.0],[851.05,-6.0]].forEach(q=>{dcPut(b,G.box,'#232838',q[0],2.1,q[1],2.1,3.2,.1);dcPut(b,G.box,'#ffd23f',q[0],3.72,q[1],2.1,.06,.14);});
+  /* the robot arm's table */
+  dcPut(b,G.box,'#5a6170',858.1,1.2,-6.3,.8,.04,.7);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(q=>dcPut(b,G.box,'#3a3f48',858.1+q[0]*.36,.84,-6.3+q[1]*.31,.04,.68,.04));dcPut(b,G.cyl,'#3a3f48',858.3,1.235,-6.1,.11,.03,.11);
+  /* benches: three rows, seat top at 0.45 m */
+  [2.0,3.4,4.8].forEach(z=>{dcPut(b,G.box,'#8a6440',cx,.41,z-.1,15.6,.08,.42);dcPut(b,G.box,'#7a5636',cx,.72,z+.2,15.6,.36,.05,-.12,0,0);
+    for(let x=cx-7.4;x<=cx+7.41;x+=2.6)dcPut(b,G.box,'#2a2a2e',x,.185,z-.05,.06,.37,.4);});
+  /* the light bar over the front of the stage, with its lamps */
+  dcPut(b,G.box,'#2a2a2e',cx,8.35,-1.5,17,.1,.1);[853,867].forEach(x=>dcPut(b,G.cyl,'#2a2a2e',x,8.68,-1.5,.02,.66,.02));
+  const L=[[855.5,-5.8],[860,-6.2],[864.5,-5.8]],gl=[];
+  L.forEach(q=>{const dx=0,dy=-(8.2-.5),dz=q[1]+1.5,n=Math.hypot(dy,dz),ax=Math.atan2(-dz,-dy);dcPut(b,G.cyl,'#1a1a1d',q[0],8.2,-1.5,.15,.32,.15,ax,0,0);dcPut(gl,G.cyl,'#fff2d0',q[0],8.2+dy/n*.165,-1.5+dz/n*.165,.125,.012,.125,ax,0,0);});
+  dcMesh(b,null,g);dcMesh(gl,DCG.glow,g);
+  W.rbBeam=muRbBeams(g,L.map(q=>{const dy=-(8.2-.5),dz=q[1]+1.5,n=Math.hypot(dy,dz);return [q[0],8.2+dy/n*.2,-1.5+dz/n*.2,q[0],.5,q[1],1.35];}));
+  W.rbLit=0;W.rbLitK=0;
+  muRbDogBuild(W);muRbBotBuild(W,g);muRbArmBuild(W,g);}
+/* lights up when the show starts; each frame: the robots */
+function muRbUpd(dt){const W=MU.W;W.rbLitK+=(W.rbLit-W.rbLitK)*(1-Math.exp(-dt/.8));const k=W.rbLitK;W.p1.intensity=muL(.5,2.3,k);W.hemi.intensity=muL(.5,.36,k);W.rbBeam.material.opacity=.14*k;
+  muRbBotUpd(dt);muRbArmUpd(dt);if(W.rdog.shown)muRbDogUpd(dt);}
+/* the robot dog trots across the lobby once, the first time the family comes in */
+function muRbLobby(dt){const W=MU.W,D=W.rdog;if(!D)return;
+  if(MU.seg!=='lobby'){if(D.lobby){D.lobby=false;D.root.visible=false;W.areas.robots.add(D.root);}return;}
+  if(D.lobId!==MU.id){D.lobId=MU.id;D.lobby=true;W.areas.lobby.add(D.root);D.root.visible=false;D.gaitW='trot';muRbDogPlace(MUDX(7),-9.5,0);D.lobT=MU.t+1.2;}
+  if(!D.lobby)return;
+  if(!D.root.visible&&MU.t>=D.lobT&&MU.t<D.lobT+1){D.root.visible=true;muRbGo([[MUDX(7)-.6,-7.0],[198,-6.6],[MUDX(1)+.3,-8.0],[MUDX(1),-9.35]],'trot');muRbBark();}
+  if(D.root.visible){muRbDogUpd(dt);if(!D.path){D.root.visible=false;D.lobby=false;W.areas.robots.add(D.root);}}}
+function muRbReset(){const W=MU.W,D=W.rdog,B=W.rbot,R=W.rarm;W.areas.robots.add(D.root);D.lobby=false;D.shown=false;D.root.visible=false;D.gaitW='trot';muRbDogPlace(850.6,-5.1,Math.PI/2);
+  B.g.visible=false;muRbBotPlace(869.5,-5.0,-Math.PI/2);B.beepT=-9;B.blocks.forEach((m,i)=>{B.g.add(m);m.position.set(.15,.65,-.15+i*.15);m.rotation.set(0,0,0);});
+  R.task=false;R.held=false;R.open=1;R.tip.set(858.15,1.62,-6.3);R.from.copy(R.tip);muRbArmIK(R.tip);W.rbLit=0;W.rbLitK=0;}
+/* the camera for each moment of the show */
+function muRbShot(s,P,L,tp){const W=MU.W,D=W.rdog,B=W.rbot,S=MU.F.S;
+  switch(s){
+  case 'rb_in':P.set(866.6,tp(2.0,2.3),tp(6.4,9.0));L.set(858.6,1.0,-1.2);break;
+  case 'rb_kid':P.set(859.8,tp(1.3,1.4),tp(-.5,-1.2));L.set(859.6,.95,2.2);break;
+  case 'rb_wide':P.set(860.3,tp(2.1,2.5),tp(5.8,9.6));L.set(860.2,tp(1.4,1.8),-5.2);break;
+  case 'rb_pres':P.set(tp(857.4,856.8),tp(1.6,1.75),tp(-.4,.9));L.set(S.px,1.45,S.pz);break;
+  case 'rb_bot':P.set(B.x+tp(.4,.3),tp(1.55,1.7),Math.max(B.z,-5)+tp(3.4,4.6));L.set(B.x,.95,B.z);break;
+  case 'rb_stop':{const mx=(B.x+S.px)/2;P.set(mx,tp(1.5,1.9),tp(.2,2.7));L.set(mx,tp(1.05,1.0),-3.7);break;}
+  case 'rb_arm':P.set(tp(859.8,859.3),tp(1.85,2.05),tp(-3.6,-2.4));L.set(858.5,1.3,-6.15);break;
+  case 'rb_dog':P.set(D.x+tp(.6,.35),tp(1.3,1.45),Math.max(D.z,-5.4)+tp(3.0,4.4));L.set(D.x,D.by-.15,D.z);break;
+  case 'rb_dogC':P.set(D.x+tp(.8,.5),tp(1.0,1.15),D.z+tp(1.9,2.8));L.set(D.x,D.by-.3,D.z);break;
+  case 'rb_steps':P.set(muL(864.5,D.x,.5),tp(1.5,1.65),tp(-1.2,.4));L.set(D.x,D.by-.15,-5.0);break;
+  default:P.set(860.3,2.1,5.8);L.set(860.2,1.4,-5.2);}}
+/* ---------- the show ---------- */
+const MURBF=.5;   /* when the robot dog faces us it turns a little toward the camera (a three-quarter view) */
+function* muExRobots(){const F=MU.F,K=F.K,A=F.A,S=F.S,W=MU.W,D=W.rdog,B=W.rbot,R=W.rarm;muRbReset();
+  yield* muComeIn('robots');yield muW(.3);yield* muTalk('rb_wow',.1);yield muWF(()=>!K.rt,14);
+  MU.handsOn=false;muDo(K,'sit');muDo(A,'sit');K.gyT=.2;MU.shot='rb_kid';yield muW(1.2);
+  W.rbLit=1;MU.shot='rb_pres';S.yawT=S.face=muFaceTo(S,860,2);muDo(S,'wave');yield* muTalk('rb_hi',.1);muDo(S,'idle');
+  /* while she talks, she walks into the robot's lane and the helper robot rolls out */
+  MU.shot='rb_wide';muWalk(S,[[S.px,S.pz],[862.3,-3.62]],.95,Math.PI/2);B.g.visible=true;B.path=[[866.8,-5.0],[866.6,-3.6],[865.6,-3.6]];B.pi=0;
+  yield* muTalk('rb_what',.1);
+  MU.shot='rb_bot';muRbBeep();yield* muTalk('rb_cart',.1);yield muWF(()=>!B.path&&!S.rt,8);
+  MU.shot='rb_stop';muDo(S,'pointup');B.path=[[859.2,-3.6],[859.2,-6.1]];B.pi=0;B.watch=true;yield* muTalk('rb_watch',.1);muDo(S,'idle');
+  yield muWF(()=>B.stopped,8);muRbBeep();yield muW(.4);muDo(S,'yay');muDo(K,'sitclap');yield* muTalk('rb_stopped',.1);muDo(S,'idle');muDo(K,'sit');
+  muWalk(S,[[S.px,S.pz],[862.5,-4.95]],.9,muFace(862.5,-4.95,[860,2]));yield muW(1.0);B.watch=false;
+  /* the robot arm stacks the blocks the helper robot brought */
+  yield muWF(()=>!B.path,10);B.beepT=MU.t;muRbBeep(1);
+  MU.shot='rb_arm';muWalk(S,[[S.px,S.pz],[860.4,-4.3],[856.6,-4.45]],1.0,muFace(856.6,-4.45,[858.1,-6.2]));B.blocks[0].getWorldPosition(R.hp);
+  yield* muAsk('rb_arm',['stack'],'stack',14,[['stack',R.hp,110]]);
+  for(let i=0;i<3;i++){muRbPick(i);muRbServo();yield muW(2.3);muPop();muSparkle(R.drop);muSay('n'+(i+1));yield muW(.45);}
+  muDo(S,'clap');muDo(K,'sitclap');yield* muTalk('rb_tower',.1);muDo(S,'idle');muDo(K,'sit');
+  /* the helper robot goes home behind the wings; the robot dog trots in from the other side */
+  B.path=[[859.2,-6.7],[869.1,-6.7]];B.pi=0;B.vmax=1.0;muRbBeep();
+  muWalk(S,[[S.px,S.pz],[855.2,-3.8],[853.6,-3.5]],1.0,muFace(853.6,-3.5,[859,1]));
+  D.shown=true;D.root.visible=true;D.gaitW='trot';muRbGo([[857.6,-5.0]],'trot',MURBF);MU.shot='rb_dog';muRbBark();muDo(K,'sitclap');yield* muTalk('rb_dog',.2);muDo(K,'sit');
+  yield muWF(()=>!muRbBusy(),12);D.gaitW='walk';
+  /* count its legs: each one lifts a little when it is counted */
+  MU.shot='rb_dogC';muSay('rb_legs');
+  for(let i=0;i<4;i++){const hot=[];for(let j=i;j<4;j++)hot.push(['count',D.legs[MURBLEG[j]].foot,80]);yield* muAsk(null,['count'],'count',i?8:12,hot);D.legT[MURBLEG[i]]=MU.t;muPop();muSparkle(D.legs[MURBLEG[i]].foot);yield* muTalk('n'+(i+1),.0);}
+  yield* muTalk('rb_four',.1);
+  /* a little program: first walk, then sit */
+  MU.shot='rb_dog';yield* muAsk('rb_seq',['dwalk'],'dwalk',14);muChime();yield* muAsk('rb_then',['dsit'],'dsit',10);muChime();
+  muSay('rb_go');muRbGo([[D.x<859.1?860.6:857.6,-5.0]],'walk',MURBF);yield muWF(()=>!muRbBusy(),12);D.sitE=MU.t+3.0;muRbServo();yield muW(1.0);
+  muDo(K,'sitclap');yield* muTalk('rb_order',.1);muDo(K,'sit');yield muWF(()=>MU.t>D.sitE+.5,4);
+  /* turn around */
+  yield* muAsk('rb_turn',['dturn'],'dturn',11);muChime();D.spin=6.2832;D.spinDir=1;muSay('rb_round');yield muWF(()=>D.spin<=0,9);D.faceT=MURBF;yield muWF(()=>!muRbBusy(),4);
+  /* up and over the steps */
+  yield* muAsk('rb_steps',['steps'],'steps',11);muChime();MU.shot='rb_steps';muRbGo([[861.9,-5.0],[867.2,-5.0]],'walk',MURBF);
+  yield muWF(()=>D.x>864.6,22);muSay('rb_up');yield muWF(()=>!muRbBusy(),12);
+  /* the robot dance: everybody claps */
+  MU.shot='rb_dog';yield* muAsk('rb_dance',['ddance'],'ddance',11);
+  D.danE=MU.t+7;D.danT0=MU.t;D.beat=-1;F.V.forEach(v=>{if(v.g.visible)muDo(v,'sitclap');});muDo(K,'sitclap');muDo(A,'sitclap');muDo(S,'clap');
+  if(!muQuiet()&&typeof dcApplause==='function'){try{dcApplause(30,.4);}catch(x){}}yield* muTalk('rb_clap',.1);yield muWF(()=>MU.t>D.danE,8);
+  F.V.forEach(v=>{if(v.g.visible)muDo(v,'sit');});muDo(K,'sit');muDo(A,'sit');muDo(S,'idle');yield* muTalk('rb_yay',.1);
+  MU.shot='rb_wide';muDo(S,'pointw');yield* muTalk('rb_help',.2);muDo(S,'idle');
+  /* bye bye: the robot dog waves its paw */
+  MU.shot='rb_dog';yield* muAsk('rb_paw',['dpaw'],'dpaw',10);D.wavE=MU.t+3.6;muRbBark();muDo(S,'wave');muDo(K,'sitclap');yield* muTalk('rb_bye',.3);muDo(S,'idle');
+  muDo(K,'idle');muDo(A,'idle');K.gyT=0;yield muW(.8);
+  yield* muGoOut(null);}
+
+/* =====================================================================
    EVERY FRAME: each place's moving things, the camera, the lights
    ===================================================================== */
 /* lights for each place: background, hemisphere [strength, sky, ground], sun [strength, x,y,z, target x,y,z], two lamps [x,y,z, strength, colour, reach], far haze */
@@ -919,7 +1223,8 @@ const MULIT={out:{bg:'#9cc2ea',hemi:[.95,'#dfeaff','#8a8070'],sun:[1.45,-80,60,7
   chicks:{bg:'#f3e2c0',hemi:[.8,'#fff4e0','#9a8060'],sun:[.8,544,10,8,540,0,-3],p1:[538.5,1.7,-3.5,1.4,'#ff9a50',4],p2:[540,5,1,.6,'#fff0d8',20]},
   balls:{bg:'#f4efe2',hemi:[.62,'#fffaf0','#9a9080'],sun:[.7,626,12,10,620,0,-4],p1:[620,6,0,.5,'#fff4e0',25],p2:null},
   bfly:{bg:'#dff0e6',hemi:[1.0,'#f4fff0','#6a8050'],sun:[1.2,704,16,6,700,0,0],p1:[700,6,0,.5,'#fff8e0',25],p2:null},
-  river:{bg:'#9cc2ea',hemi:[.9,'#e8f0ff','#8a8070'],sun:[1.3,760,40,-60,780,0,0],p1:[780,6,2,.6,'#fff0d8',20],p2:null,fog:1}};
+  river:{bg:'#9cc2ea',hemi:[.9,'#e8f0ff','#8a8070'],sun:[1.3,760,40,-60,780,0,0],p1:[780,6,2,.6,'#fff0d8',20],p2:null,fog:1},
+  robots:{bg:'#0d0f16',hemi:[.5,'#e6ebff','#3a3530'],sun:[.85,860,14,6,860,0,-6],p1:[860,4.6,-2.2,.5,'#ffe3bf',16],p2:[860,5,6,.35,'#bcd0ff',18]}};
 function muArea(a){if(MU.area===a)return;MU.area=a;const W=MU.W,L=MULIT[a];for(const k in W.areas)W.areas[k].visible=k===a;W.sky.visible=a==='out'||a==='river';
   W.scene.background.set(L.bg);W.hemi.intensity=L.hemi[0];W.hemi.color.set(L.hemi[1]);W.hemi.groundColor.set(L.hemi[2]);W.sun.intensity=L.sun[0];W.sun.position.set(L.sun[1],L.sun[2],L.sun[3]);W.sun.target.position.set(L.sun[4],L.sun[5],L.sun[6]);W.sun.target.updateMatrixWorld();
   [[W.p1,L.p1],[W.p2,L.p2]].forEach(q=>{const p=q[0],d=q[1];if(!d){p.intensity=0;return;}p.position.set(d[0],d[1],d[2]);p.intensity=d[3];p.color.set(d[4]);p.distance=d[5];});
@@ -1041,14 +1346,16 @@ function muShot(P,L){const tl=innerWidth<innerHeight,tp=(a,b)=>tl?b:a,F=MU.F,K=F
   case 'r_down':P.set(780.4,tp(1.7,1.9),tp(-3.0,-2.2));L.set(781,-7,-30);break;
   case 'r_train':{const p=W.rtrain.position;P.set(781.2,tp(1.45,1.6),tp(-1.2,.4));L.set(p.x,p.y+1.5,Math.min(p.z,-30));break;}
   case 'r_boat':{const p=W.mboat.position;P.set(781.2,tp(1.45,1.6),tp(-1.2,.4));L.set(W.mboat.visible?p.x:740,-8,-85);break;}
+  /* the robot show (860) */
+  case 'rb_in':case 'rb_kid':case 'rb_wide':case 'rb_pres':case 'rb_bot':case 'rb_stop':case 'rb_arm':case 'rb_dog':case 'rb_dogC':case 'rb_steps':muRbShot(MU.shot,P,L,tp);break;
   default:P.set(kp.x,2,kp.z+5);L.set(kp.x,1,kp.z);}}
 function muSpring(p,v,t,dt,w){const e=Math.exp(-w*dt);muV3.copy(p).sub(t);muV2.copy(v).addScaledVector(muV3,w).multiplyScalar(dt);v.addScaledVector(muV2,-w).multiplyScalar(e);p.copy(t).addScaledVector(muV3.add(muV2),e);}
 function muCam(dt){muShot(muTP,muTL);if(MU.camSnap){MU.camSnap=false;muCP.copy(muTP);muCL.copy(muTL);muCPv.set(0,0,0);muCLv.set(0,0,0);}else if(dt>0){muSpring(muCP,muCPv,muTP,dt,1.6);muSpring(muCL,muCLv,muTL,dt,1.9);}
   cam.position.copy(muCP);cam.up.set(0,1,0);cam.lookAt(muCL);}
 function muUpd(dt){if(!MU.on||!MU.built)return;MU.t+=dt;MU.dt=dt;if(!MU.hold)muRun();/* (hold: tests freeze the story) */const W=MU.W;
   for(let i=0;i<W.wtex.length;i++){W.wtex[i].offset.x+=dt*.004;W.wtex[i].offset.y+=dt*.0025;}
-  switch(MU.area){case 'out':muOutUpd(dt);break;case 'lobby':W.planets.rotation.y+=dt*.05;break;case 'dino':muDinoUpd(dt);break;case 'bolt':muBoltUpd(dt);break;case 'stars':muStarsUpd(dt);break;
-    case 'chicks':muChicksUpd(dt);break;case 'balls':muBallsUpd(dt);break;case 'bfly':muBflyUpd(dt);break;case 'river':muRiverUpd(dt);break;}
+  switch(MU.area){case 'out':muOutUpd(dt);break;case 'lobby':W.planets.rotation.y+=dt*.05;muRbLobby(dt);break;case 'dino':muDinoUpd(dt);break;case 'bolt':muBoltUpd(dt);break;case 'stars':muStarsUpd(dt);break;
+    case 'chicks':muChicksUpd(dt);break;case 'balls':muBallsUpd(dt);break;case 'bfly':muBflyUpd(dt);break;case 'river':muRiverUpd(dt);break;case 'robots':muRbUpd(dt);break;}
   muPoseAll(dt);muSpkUpd();muCam(dt);W.sky.position.copy(cam.position);}
 function muScene(){if(!MU.built)muBuild();return MU.W.scene;}
 

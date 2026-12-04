@@ -58,13 +58,16 @@ function tPraise(){addStar(1);snd.ding();tBig('⭐','Great job!',1800);}
 
 /* ---------- the family minivan, the child and the car seat ---------- */
 let _tface=null;
-function tKid(seated){const g=new THREE.Group(),S=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:C(c),roughness:.75},o||{})),skin=S('#f1c9a5',{roughness:.6}),pn=S('#35506e',{roughness:.9}),hair=S('#4a2f1b',{roughness:.95}),shoe=S('#e9ecef',{roughness:.6}),sole=S('#d9362b');
-  const shT=cvs(64,64,c=>{c.fillStyle='#f4f1e6';c.fillRect(0,0,64,64);c.fillStyle='#2f8f6a';for(let y=4;y<64;y+=16)c.fillRect(0,y,64,7);}),sh=new THREE.MeshStandardMaterial({map:shT,roughness:.85});
+/* our girl: pink-striped top, purple skirt and leggings, brown pigtails with pink bows */
+function tKid(seated){const g=new THREE.Group(),S=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:C(c),roughness:.75},o||{})),skin=S('#f1c9a5',{roughness:.6}),pn=S('#5a4a9a',{roughness:.9}),hair=S('#6a3f1f',{roughness:.95}),shoe=S('#e9ecef',{roughness:.6}),sole=S('#d9362b');
+  const shT=cvs(64,64,c=>{c.fillStyle='#fff6fa';c.fillRect(0,0,64,64);c.fillStyle='#ff6fa8';for(let y=4;y<64;y+=16)c.fillRect(0,y,64,7);}),sh=new THREE.MeshStandardMaterial({map:shT,roughness:.85});
   const limb=(r1,r2,len,m,par)=>{const q=new THREE.Group(),c=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,len,12),m);c.position.y=-len/2;q.add(c);const s1=new THREE.Mesh(new THREE.SphereGeometry(r1,12,8),m);q.add(s1);const s2=new THREE.Mesh(new THREE.SphereGeometry(r2,12,8),m);s2.position.y=-len;q.add(s2);par.add(q);return q;};
   const hy=seated?.6:.78,head=new THREE.Group();head.position.y=hy;
   const sk=new THREE.Mesh(new THREE.SphereGeometry(.15,24,18),skin);sk.scale.set(.94,1.04,1);head.add(sk);
   const hc=new THREE.Mesh(new THREE.SphereGeometry(.158,24,14,0,6.283,0,1.75),hair);hc.scale.set(.97,1.06,1.03);hc.rotation.x=-.42;hc.position.set(0,.012,-.008);head.add(hc);
   for(let i=0;i<7;i++){const t=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),hair);t.scale.set(1,.55,.6);t.position.set(-.09+i*.03,.105-Math.abs(i-3)*.006,.115-Math.abs(i-3)*.012);head.add(t);}
+  {const bw=S('#ff4f9a',{roughness:.5});[-1,1].forEach(k=>{const a=new THREE.Mesh(new THREE.SphereGeometry(.04,10,8),hair);a.position.set(k*.148,.035,-.045);head.add(a);const tl=new THREE.Mesh(new THREE.SphereGeometry(.034,10,8),hair);tl.scale.set(1,2.1,1);tl.position.set(k*.178,-.035,-.05);tl.rotation.z=k*.35;head.add(tl);
+    [-1,1].forEach(j=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.024,8,6),bw);b.scale.set(.6,.9,1.3);b.position.set(k*.158,.052,-.045+j*.03);b.rotation.x=j*.3;head.add(b);});});}
   [-1,1].forEach(k=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.03,10,8),skin);e.scale.set(.5,1,.8);e.position.set(k*.142,-.01,0);head.add(e);
     const w=new THREE.Mesh(new THREE.SphereGeometry(.027,12,10),S('#ffffff',{roughness:.3}));w.scale.set(1,1.1,.5);w.position.set(k*.052,.018,.132);head.add(w);const ir=new THREE.Mesh(new THREE.SphereGeometry(.015,10,8),S('#3b2a1c',{roughness:.2}));ir.position.set(k*.052,.018,.146);head.add(ir);const gl=new THREE.Mesh(new THREE.SphereGeometry(.005,6,5),new THREE.MeshBasicMaterial({color:0xffffff}));gl.position.set(k*.052+.006,.025,.159);head.add(gl);
     const br=new THREE.Mesh(new THREE.BoxGeometry(.04,.008,.008),hair);br.position.set(k*.052,.058,.14);br.rotation.z=-k*.12;head.add(br);
@@ -72,32 +75,106 @@ function tKid(seated){const g=new THREE.Group(),S=(c,o)=>new THREE.MeshStandardM
   const ns=new THREE.Mesh(new THREE.SphereGeometry(.018,10,8),skin);ns.position.set(0,-.012,.15);head.add(ns);
   const mo=new THREE.Mesh(new THREE.TorusGeometry(.045,.007,6,14,Math.PI*.8),S('#a8443f',{roughness:.5}));mo.rotation.z=Math.PI+.314;mo.position.set(0,-.035,.136);mo.rotation.x=-.25;head.add(mo);
   g.add(head);cyl(.045,.05,.06,skin,0,hy-.16,0,g,10);
-  const body=y=>{const t=new THREE.Mesh(new THREE.CylinderGeometry(.115,.13,.26,14),sh);t.position.y=y;g.add(t);const s1=new THREE.Mesh(new THREE.SphereGeometry(.115,14,10),sh);s1.scale.y=.55;s1.position.y=y+.13;g.add(s1);const hp=new THREE.Mesh(new THREE.SphereGeometry(.13,14,10),pn);hp.scale.y=.6;hp.position.y=y-.13;g.add(hp);};
+  const body=y=>{const t=new THREE.Mesh(new THREE.CylinderGeometry(.115,.13,.26,14),sh);t.position.y=y;g.add(t);const s1=new THREE.Mesh(new THREE.SphereGeometry(.115,14,10),sh);s1.scale.y=.55;s1.position.y=y+.13;g.add(s1);const hp=new THREE.Mesh(new THREE.SphereGeometry(.13,14,10),pn);hp.scale.y=.6;hp.position.y=y-.13;g.add(hp);const sk2=new THREE.Mesh(new THREE.CylinderGeometry(.13,.2,.13,16),S('#7a5ad6',{roughness:.85}));sk2.position.y=y-.15;g.add(sk2);};
   if(seated){body(.3);[-1,1].forEach(k=>{const th=limb(.058,.05,.24,pn,g);th.position.set(k*.07,.15,.04);th.rotation.x=-1.5;const sn=limb(.045,.04,.2,skin,g);sn.position.set(k*.07,.14,.29);sn.rotation.x=-.25;const sx=new THREE.Mesh(new THREE.SphereGeometry(.05,10,8),shoe);sx.scale.set(1,.7,1.7);sx.position.set(k*.07,-.07,.31);g.add(sx);
       const ua=limb(.04,.036,.15,sh,g);ua.position.set(k*.15,.4,0);ua.rotation.set(-.5,0,k*.2);const fa=limb(.034,.03,.14,skin,g);fa.position.set(k*.165,.275,.075);fa.rotation.x=-1.25;const hd=new THREE.Mesh(new THREE.SphereGeometry(.036,10,8),skin);hd.position.set(k*.165,.23,.215);g.add(hd);});}
   else{body(.48);const legs=[-1,1].map(k=>{const l=limb(.055,.045,.3,pn,g);l.position.set(k*.065,.33,0);const sx=new THREE.Mesh(new THREE.SphereGeometry(.05,10,8),shoe);sx.scale.set(1,.7,1.7);sx.position.set(0,-.31,.035);l.add(sx);const so=new THREE.Mesh(new THREE.BoxGeometry(.09,.02,.16),sole);so.position.set(0,-.345,.035);l.add(so);return l;}),
       arms=[-1,1].map(k=>{const l=limb(.04,.033,.27,sh,g);l.position.set(k*.155,.59,0);l.rotation.z=k*.12;const hd=new THREE.Mesh(new THREE.SphereGeometry(.036,10,8),skin);hd.position.y=-.3;l.add(hd);return l;});g.userData={legs,arms};}
   g.userData.head=head;return g;}
-function tVan(col){const g=new THREE.Group(),bc=new THREE.MeshStandardMaterial({color:C(col),roughness:.28,metalness:.5,side:THREE.DoubleSide}),dk=M('#15171b',{roughness:.6}),gy=M('#5b606b',{roughness:.9}),glass=new THREE.MeshStandardMaterial({color:C('#bcd6e6'),roughness:.15,metalness:0,envMapIntensity:.25,transparent:true,opacity:.13,side:THREE.DoubleSide,depthWrite:false}),hub=M('#aeb3bb',{metalness:.8,roughness:.3}),wheels=[];
-  const wheel=(x,z)=>{const wg=new THREE.Group();wg.position.set(x,.36,z);const t=cyl(.36,.36,.26,dk,0,0,0,wg,14);t.rotation.z=Math.PI/2;const h=cyl(.2,.2,.3,hub,0,0,0,wg,8);h.rotation.z=Math.PI/2;g.add(wg);wheels.push(wg);};
+function tVan(col){const g=new THREE.Group(),wheels=[];
+  /* the family minivan: a glossy black Odyssey-style body lofted from cross-sections (one mesh), dark window band, sliding door */
+  const paint=new THREE.MeshPhysicalMaterial({color:C(col),metalness:0,roughness:.42,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:.75}),
+    trim=M('#0b0c0e',{roughness:.5,metalness:.2}),dk=M('#15171b',{roughness:.6}),
+    glassO=new THREE.MeshStandardMaterial({color:C('#1a2630'),roughness:.04,metalness:.4,envMapIntensity:1.4,transparent:true,opacity:.46,depthWrite:false}),
+    glassI=new THREE.MeshStandardMaterial({color:C('#a9c0cf'),roughness:.1,metalness:0,transparent:true,opacity:.1,side:THREE.BackSide,depthWrite:false}),
+    cabM=new THREE.MeshStandardMaterial({color:C('#55585e'),roughness:.9,side:THREE.BackSide}),
+    red=GL('#ff2a1f'),chrome=M('#dfe3e8',{metalness:1,roughness:.16}),lth=M('#2a2c31',{roughness:.5}),carpet=M('#35383d',{roughness:.95}),
+    S=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);};
+  /* side-profile and plan curves along z (+z is the nose) */
+  const top=z=>z>=1.55?1.22-(z-1.55)*.2-(z-1.55)**2*.12:z>=.55?1.22+.73*(1.55-z):z>=-1.6?1.97-.02*((z+.6)/1.15)**2:1.955-.07*((-1.6-z)/.8)**2,
+    belt=z=>z>-1?1.16+(1.45-z)/2.45*.08:z>-1.16?1.24-.14*S(-1,-1.16,z):1.1+(-1.16-z)/1.14*.05,   /* the beltline kinks down behind the sliding door */
+    wid=z=>1-(z>1.9?.55*(z-1.9)**2:0)-(z<-2.1?1.2*(-2.1-z)**2:0),
+    arch=z=>{let y=.34;[1.55,-1.5].forEach(c=>{const d=z-c;if(Math.abs(d)<.46)y=Math.max(y,.36+Math.sqrt(.2116-d*d));});return y;},
+    zsh=(z,y)=>z<-2.25?z+Math.max(0,y-1.15)*.12*S(-2.25,-2.45,z):z>2.2?z-(Math.max(0,y-.78)*.35+Math.max(0,.45-y)*.25)*S(2.2,2.45,z):z,
+    ring=z=>{const w=wid(z),t=top(z),wt=t-.08,bl=Math.min(belt(z),wt),yb=arch(z),tb=.06+.09*S(1.6,.9,z),ix=w-tb-.07;
+      return [[0,.3],[.76,.3],[.76,yb],[w-.03,yb],[w-.005,Math.max(yb+.03,.56)],[w,Math.min(.95,bl-.06)],[w-.035,bl],[w-tb,wt],[ix,t-.015],[Math.min(.42,ix*.55),t],[0,t+.008]];};
+  /* stations: key edges first, then a 5 cm grid, denser over the wheel arches */
+  const st=[1.12,1.114,1.126,.34,.334,.346,-.99,-.984,-.996,1.48,.4,.3,-.9,-1.02,-2.15,.55,.6,1.5,1.55,1.58,-1,-1.16,-1.08,-2.45,2.45],
+    put=z=>{if(z>=-2.45&&z<=2.45&&!st.some(q=>Math.abs(q-z)<.012))st.push(z);};
+  [1.55,-1.5].forEach(c=>{for(let d=-.46;d<.47;d+=.023)put(+(c+d).toFixed(3));});for(let z=-2.4;z<2.42;z+=.05)put(+z.toFixed(3));st.sort((a,b)=>a-b);
+  const seam=z=>Math.abs(z-1.12)<.0065||Math.abs(z-.34)<.0065||Math.abs(z+.99)<.0065,inDoor=z=>z>-.99&&z<.34,
+    cls=(k,z,s,door)=>{if(s<0&&k>=3&&k<=6&&inDoor(z)!==door)return -1;if(door&&!(k>=3&&k<=6&&inDoor(z)))return -1;
+      if(k<=2)return 1;if(k<=5)return seam(z)?1:0;
+      if(k===6)return (z>.4&&z<1.5)||(z<.3&&z>-.9)||(z<-1.02&&z>-2.15)?2:1;   /* window band: glass with black pillars */
+      if(k===7)return z>.55&&z<1.55?1:0;return z>.6&&z<1.5?2:z>.55&&z<1.58?1:0;};
+  const shell=(door)=>{const P=[],ix=[[],[],[]],R=st.map(ring);
+    [1,-1].forEach(s=>{const b0=P.length/3;st.forEach((z,i)=>R[i].forEach(p=>P.push(s*p[0],p[1],zsh(z,p[1]))));
+      for(let i=0;i<st.length-1;i++)for(let k=0;k<10;k++){const m=cls(k,(st[i]+st[i+1])/2,s,door);if(m<0)continue;
+        const a=b0+i*11+k,b=a+1,c=a+11,d=c+1;if(s>0)ix[m].push(a,b,c,b,d,c);else ix[m].push(a,c,b,b,c,d);}});
+    if(!door)[[2.45,1],[-2.45,-1]].forEach(([z,f])=>{const r=ring(z),o=r.concat(r.slice(1,10).reverse().map(p=>[-p[0],p[1]])),
+        win=f<0?[[-.68,1.2],[.68,1.2],[.67,1.26],[.6,1.72],[.56,1.75],[-.56,1.75],[-.6,1.72],[-.67,1.26]]:null,
+        tri=(pts,holes,m)=>{const all=pts.concat(...(holes||[])),b0=P.length/3;all.forEach(p=>P.push(p[0],p[1],zsh(z,p[1])));
+          THREE.ShapeUtils.triangulateShape(pts.map(p=>new THREE.Vector2(p[0],p[1])),(holes||[]).map(h=>h.map(p=>new THREE.Vector2(p[0],p[1])))).forEach(t=>{
+            const A=all[t[0]],B=all[t[1]],Cc=all[t[2]],cz=(B[0]-A[0])*(Cc[1]-A[1])-(B[1]-A[1])*(Cc[0]-A[0]);
+            if(cz*f>0)ix[m].push(b0+t[0],b0+t[1],b0+t[2]);else ix[m].push(b0+t[0],b0+t[2],b0+t[1]);});};
+      tri(o,win?[win]:null,0);if(win)tri(win,null,2);});
+    const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(P,3));let n=0;
+    q.setIndex(ix[0].concat(ix[1],ix[2]));ix.forEach((l,m)=>{q.addGroup(n,l.length,m);n+=l.length;});q.computeVertexNormals();
+    const o=new THREE.Mesh(q,[paint,trim,glassO]),i=new THREE.Mesh(q,[cabM,cabM,glassI]);o.renderOrder=i.renderOrder=2;return [o,i];};
+  shell(false).forEach(m=>g.add(m));
+  /* merged trim pieces, one mesh per material */
+  const parts=new Map(),addG=(q,m)=>{(parts.get(m)||parts.set(m,[]).get(m)).push(q);},
+    mx=(x,y,z,rx,ry,rz)=>new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx||0,ry||0,rz||0)).setPosition(x,y,z),
+    bx=(m,w,h,d,x,y,z,rx,ry,rz)=>addG(new THREE.BoxGeometry(w,h,d).applyMatrix4(mx(x,y,z,rx,ry,rz)),m),
+    merge=l=>{l=l.map(q=>q.index?q.toNonIndexed():q);let n=0;l.forEach(q=>n+=q.attributes.position.count);const p=new Float32Array(n*3),nr=new Float32Array(n*3);n=0;
+      l.forEach(q=>{p.set(q.attributes.position.array,n*3);nr.set(q.attributes.normal.array,n*3);n+=q.attributes.position.count;});
+      const r=new THREE.BufferGeometry();r.setAttribute('position',new THREE.BufferAttribute(p,3));r.setAttribute('normal',new THREE.BufferAttribute(nr,3));return r;},
+    flush=(par,dz)=>{parts.forEach((l,m)=>{const q=merge(l);if(dz)q.translate(0,0,dz);par.add(new THREE.Mesh(q,m));});parts.clear();},
+    rail=(m,s,z0,z1,dy,out,r)=>{const pts=[];for(let z=z0;z>=z1-1e-6;z-=.05){const p=ring(z)[6];pts.push(new V3(s*(p[0]+out),Math.min(belt(z),top(z)-.08)+dy,z));}
+      addG(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),pts.length*2,r,5,false),m);};
+  /* chrome along the beltline (it follows the lightning-bolt kink), and the sliding-door track on the rear quarter */
+  [1,-1].forEach(s=>{if(s>0)rail(chrome,s,1.45,-2.12,-.004,.012,.011);else{rail(chrome,s,1.45,.35,-.004,.012,.011);rail(chrome,s,-1.0,-2.12,-.004,.012,.011);}
+    rail(trim,s,-1.02,-2.08,-.05,.006,.012);
+    bx(chrome,.03,.025,.15,s*.995,1.04,.62);if(s>0)bx(chrome,.03,.025,.15,.995,1.12,-.78);   /* door handles */
+    bx(trim,.1,.04,.06,s*1.0,1.22,1.3);bx(trim,.17,.13,.2,s*1.1,1.27,1.28,0,s*.12,0);         /* side mirror */
+    bx(trim,.045,.035,2.3,s*.6,2.005,-.85);bx(trim,.05,.06,.14,s*.6,1.975,.22);bx(trim,.05,.07,.14,s*.6,1.97,-1.95);   /* roof rails */
+    bx(red,.16,.44,.05,s*.75,1.2,-2.472,.12,0,0);           /* tall tail lights at the rear corners */
+    bx(chrome,.42,.035,.05,s*.37,.795,2.445,0,0,s*-.06);});
+  bx(GL('#c81d16'),1.36,.035,.04,0,1.145,-2.472);                                    /* thin light bar across the tailgate */
+  {const sh=new THREE.Shape([[-.5,.76],[.5,.76],[.6,.52],[.52,.43],[-.52,.43],[-.6,.52]].map(p=>new THREE.Vector2(p[0],p[1])));
+   addG(new THREE.ExtrudeGeometry(sh,{depth:.05,bevelEnabled:false}).translate(0,0,2.425),M('#07080a',{roughness:.22,metalness:.6}));}
+  [.5,.58,.66].forEach(y=>bx(M('#3b4048',{metalness:.8,roughness:.3}),1.0-(.76-y)*.3,.014,.02,0,y,2.48));
+  bx(trim,1.3,.1,.05,0,.33,2.43);bx(trim,.5,.16,.04,0,.78,-2.47);bx(trim,1.6,.08,.05,0,.37,-2.475);   /* lower intake, plate recess, rear bumper strip */
+  flush(g);
+  /* wheels: black alloys with silver spokes */
+  const tire=M('#121316',{roughness:.88,side:THREE.DoubleSide}),rimM=M('#17191d',{metalness:.7,roughness:.32,side:THREE.DoubleSide}),spM=M('#c5cad1',{metalness:.9,roughness:.25}),
+    tireG=new THREE.LatheGeometry([[.24,-.1],[.3,-.11],[.345,-.105],[.36,-.07],[.36,.07],[.345,.105],[.3,.11],[.24,.1]].map(p=>new THREE.Vector2(p[0],p[1])),22),
+    rimG=new THREE.LatheGeometry([[0,.055],[.2,.055],[.232,.07],[.245,.092],[.245,-.08]].map(p=>new THREE.Vector2(p[0],p[1])),20);
+  const wheel=(x,z)=>{const s=Math.sign(x),wg=new THREE.Group();wg.position.set(x,.36,z);
+    [[tireG,tire],[rimG,rimM]].forEach(([q,m])=>{const w=new THREE.Mesh(q,m);w.rotation.z=-s*Math.PI/2;wg.add(w);});
+    const l=[];for(let k=0;k<5;k++){const a=k*Math.PI*2/5;l.push(new THREE.BoxGeometry(.03,.19,.045).applyMatrix4(mx(s*.08,.125*Math.cos(a),.125*Math.sin(a),a)));}
+    l.push(new THREE.CylinderGeometry(.055,.055,.03,12).applyMatrix4(mx(s*.08,0,0,0,0,Math.PI/2)));wg.add(new THREE.Mesh(merge(l),spM));g.add(wg);wheels.push(wg);};
   [[1.0,1.55],[-1.0,1.55],[1.0,-1.5],[-1.0,-1.5]].forEach(q=>wheel(q[0],q[1]));
-  box(1.9,.1,4.8,gy,0,.5,0,g);box(1.96,.16,4.86,dk,0,.36,0,g);                       /* floor and sill */
-  box(.06,.72,4.8,bc,.98,.86,0,g);box(.06,.72,2.05,bc,-.98,.86,1.375,g);box(.06,.72,1.4,bc,-.98,.86,-1.7,g); /* side skins: the right side leaves a gap for the sliding door */
-  box(1.96,.72,.06,bc,0,.86,2.4,g);box(1.96,.72,.06,bc,0,.86,-2.4,g);box(1.96,.06,1.0,bc,0,1.2,1.9,g);      /* nose, tail, hood */
-  box(1.9,.08,3.75,bc,0,2.04,-.52,g);[[1.35,.14],[.35,.1],[-1.0,.1],[-2.36,.12]].forEach(q=>[.95,-.95].forEach(x=>box(.08,.84,q[1],bc,x,1.62,q[0],g)));box(1.9,.12,.06,bc,0,1.98,-2.39,g);box(1.74,.8,.02,glass,0,1.6,-2.39,g);
-  [.96,-.96].forEach(x=>{box(.02,.78,.9,glass,x,1.62,.85,g);box(.02,.78,1.26,glass,x,1.62,-1.68,g);});box(.02,.78,1.25,glass,.96,1.62,-.32,g);const ws=box(1.8,.9,.02,glass,0,1.62,1.52,g);ws.rotation.x=-.42;box(1.5,.5,.02,glass,0,1.7,-2.43,g);
-  const door=new THREE.Group();box(.06,.72,1.33,bc,0,.86,0,door);box(.02,.78,1.25,glass,.02,1.62,0,door);box(.05,.05,.3,dk,-.05,1.05,.35,door);door.position.set(-1.0,0,-.325);g.add(door);
-  [.5,-.5].forEach(x=>{box(.5,.12,.5,gy,x,.86,.62,g);box(.5,.62,.1,gy,x,1.22,.36,g);box(.26,.2,.09,gy,x,1.66,.36,g);});box(1.8,.3,.4,dk,0,1.16,1.3,g);const sw=cyl(.17,.17,.03,dk,.5,1.4,1.02,g,14);sw.rotation.x=1.15;
-  /* the grown-up driving */
+  /* the sliding door (passenger side): same skin, pops out 16 cm and slides back */
+  const door=new THREE.Group();{const dm=shell(true);dm[0].geometry.translate(0,0,.325);dm.forEach(m=>door.add(m));}
+  rail(chrome,-1,.33,-.98,-.004,.012,.011);bx(chrome,.03,.025,.15,-.995,1.12,-.78);flush(door,.325);
+  door.position.set(0,0,-.325);door.updateMatrix=function(){this.position.x=-.16*S(0,.2,-.325-this.position.z);THREE.Object3D.prototype.updateMatrix.call(this);};g.add(door);
+  /* cabin: carpet floor and sills, dark leather seats, dashboard */
+  box(1.52,.1,3.8,carpet,0,.5,-.45,g);[1,-1].forEach(s=>{box(.18,.1,2.13,carpet,s*.85,.5,.025,g);box(.18,.1,.38,carpet,s*.85,.5,-2.15,g);});
+  [.5,-.5].forEach(x=>{box(.5,.12,.5,lth,x,.86,.62,g);box(.5,.62,.1,lth,x,1.22,.36,g);box(.26,.2,.09,lth,x,1.66,.36,g);});box(1.7,.28,.4,dk,0,1.14,1.2,g);const sw=cyl(.17,.17,.03,dk,.5,1.4,1.02,g,14);sw.rotation.x=1.15;
+  /* Dad drives; Mom rides in the front passenger seat */
   {const sk=M('#e8bf9a',{roughness:.8});box(.4,.5,.2,M('#3f6f8f',{roughness:.8}),.5,1.2,.52,g);sph(.15,sk,.5,1.62,.55,g);const h=sph(.16,M('#3a2a1c',{roughness:.9}),.5,1.66,.51,g);h.scale.set(1,.92,.9);[.3,.7].forEach(x=>{const ar=box(.07,.07,.44,M('#3f6f8f'),x,1.3,.8,g);ar.rotation.x=-.3;});}
-  /* back bench and the car seat on the door side */
-  box(1.8,.28,.55,gy,0,.69,-.62,g);box(1.8,.6,.12,gy,0,1.1,-.92,g);
+  {const sk=M('#efc4a0',{roughness:.8}),top=M('#d4605a',{roughness:.8}),hr=M('#6b3f22',{roughness:.9});box(.38,.48,.2,top,-.5,1.19,.52,g);sph(.145,sk,-.5,1.6,.55,g);
+   const c=sph(.155,hr,-.5,1.64,.52,g);c.scale.set(1.02,.95,.92);const l=sph(.15,hr,-.5,1.5,.47,g);l.scale.set(1.08,1.45,.62);   /* long hair to the shoulders */
+   [-.68,-.32].forEach(x=>{const ar=box(.07,.07,.34,top,x,1.12,.66,g);ar.rotation.x=.35;});}
+  /* middle bench with the car seat on the door side, and a low third row */
+  box(1.8,.28,.55,lth,0,.69,-.62,g);box(1.8,.6,.12,lth,0,1.1,-.92,g);box(1.3,.26,.5,lth,0,.7,-1.7,g);box(1.3,.48,.11,lth,0,1.04,-1.98,g);
   const teal=M('#1f8f8a',{roughness:.7}),cs=new THREE.Group();cs.position.set(-.5,.83,-.42);cs.rotation.y=Math.PI;g.add(cs); /* rear-facing: the child looks out the back */box(.46,.12,.44,teal,0,.06,.04,cs);box(.46,.7,.1,teal,0,.4,-.2,cs);[.21,-.21].forEach(x=>box(.05,.16,.4,teal,x,.2,.02,cs));box(.3,.18,.06,teal,0,.78,-.2,cs);
   const kid=tKid(true);kid.position.set(0,.14,-.04);cs.add(kid);kid.visible=false;
-  const st=new THREE.Group(),stm=M('#e23d3d',{roughness:.6});[.075,-.075].forEach(x=>{const b=box(.065,.36,.03,stm,x,.47,.1,st);b.rotation.x=.12;});box(.15,.06,.035,M('#c9ced6',{metalness:.6}),0,.42,.1,st);box(.05,.14,.03,dk,0,.25,.1,st);box(.07,.07,.04,M('#d9362b'),0,.18,.11,st);st.position.copy(kid.position);cs.add(st);st.visible=false;
-  const hl=[[.7,.95,2.44],[-.7,.95,2.44]];g.userData.lens=hl.map(p=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.14,8,6),new THREE.MeshBasicMaterial({color:0x8a8f98}));m.position.set(p[0],p[1],p[2]);m.scale.z=.4;g.add(m);return m;});
-  [.72,-.72].forEach(x=>box(.4,.2,.06,GL('#ff2a1f'),x,1.0,-2.44,g));
-  g.userData.wheels=wheels;g.userData.len=4.9;g.userData.eye=[.5,1.62,.75];g.userData.door=door;g.userData.kid=kid;g.userData.straps=st;g.userData.seatEye=new V3(-.5,.83+.14+.64,-.5);box(1.5,.5,.02,glass,0,1.7,-2.36,g);g.userData.van=1;return g;}
+  const st2=new THREE.Group(),stm=M('#e23d3d',{roughness:.6});[.075,-.075].forEach(x=>{const b=box(.065,.36,.03,stm,x,.47,.1,st2);b.rotation.x=.12;});box(.15,.06,.035,M('#c9ced6',{metalness:.6}),0,.42,.1,st2);box(.05,.14,.03,dk,0,.25,.1,st2);box(.07,.07,.04,M('#d9362b'),0,.18,.11,st2);st2.position.copy(kid.position);cs.add(st2);st2.visible=false;
+  /* slim swept-back headlights (the 'lights on' lesson colours these lenses) */
+  const lm=new THREE.MeshBasicMaterial({color:0x8a8f98});g.userData.lens=[1,-1].map(s=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.14,16,8),lm.clone());m.position.set(s*.6,.86,2.405);m.scale.set(1.9,.36,.7);m.rotation.set(0,s*.42,s*.1);g.add(m);return m;});
+  g.userData.wheels=wheels;g.userData.len=4.9;g.userData.eye=[.5,1.62,.75];g.userData.door=door;g.userData.kid=kid;g.userData.straps=st2;g.userData.seatEye=new V3(-.5,.83+.14+.64,-.5);g.userData.van=1;return g;}
 function tCar(col,kind){
   const g=new THREE.Group(),dk=M('#15171b',{roughness:.6}),gl=M('#18222e',{roughness:.08,metalness:.85}),hub=M('#aeb3bb',{metalness:.8,roughness:.3}),wheels=[];
   const wheel=(x,y,z,r,w)=>{const wg=new THREE.Group();wg.position.set(x,y,z);const t=cyl(r,r,w,dk,0,0,0,wg,14);t.rotation.z=Math.PI/2;const h=cyl(r*.55,r*.55,w+.04,hub,0,0,0,wg,8);h.rotation.z=Math.PI/2;box(w+.06,r*1.5,.1,dk,0,0,0,wg);g.add(wg);wheels.push(wg);};
@@ -234,7 +311,7 @@ function buildTunnel(){
   for(let i=0;i<46;i++){const sd=i%2?1:-1,d=1556+i*11+Math.random()*6,o=sd*(22+Math.random()*90),h=24+Math.random()*90,w=14+Math.random()*12,p=uP(d,o,0),f=bt[i%bt.length];if(tSecClear(d,o,w*.72+1))continue;const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,w),[f,f,M('#3c4046'),M('#3c4046'),f,f]);m.position.set(p.x,h/2,p.z);m.rotation.y=tYaw(d);far.add(m);}
   {tun.planes=[];const fl=ACS.liner.make();if(fl.userData.gear)fl.userData.gear.visible=false;s.add(fl);tun.flyer=fl;}
   /* --- vehicles --- */
-  tun.veh=[tVan('#2d7fe0'),tCar('','bus'),tCar('','fire')];tun.veh.forEach((v,i)=>{v.visible=i===0;s.add(v);});
+  tun.veh=[tVan('#0a0c11'),tCar('','bus'),tCar('','fire')];tun.veh.forEach((v,i)=>{v.visible=i===0;s.add(v);});
   TCOLS.forEach((c,i)=>{const g=tCar(c[0],'car');g.userData.wheels.forEach(w=>{});s.add(g);tun.traf.push({g,d:140+i*190+Math.random()*60,v:13+((i*7)%5)*1.6,ci:i});});
   tSecBuild(s);tun.lights={hemi,sun,lamp,head,ht};tun.left=left;tun.xr=xr;tun.nearTop=nearTop;tun.far=far;
   s.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;}});
@@ -272,7 +349,7 @@ const levU=Lever($('levU'));
 $('thorn').onclick=()=>{audioInit();snd.horn();if(tIn(TU.d)>.5){[277,330,415].forEach(f=>{tone(f,.9,'sawtooth',.045,.42);tone(f,.8,'sawtooth',.02,.84);tone(f,.7,'sawtooth',.009,1.26);});}if(TU.need==='thorn'){tNeed(null);tPraise();}};
 $('tlight').onclick=()=>{TU.lights=!TU.lights;$('tlight').classList.toggle('on',TU.lights);snd.ding&&tone(1200,.08,'sine',.12);if(TU.lights&&TU.need==='tlight'){tNeed(null);tPraise();say('Lights on. Now we can see.');}};
 $('txray').onclick=()=>{const was=TU.need==='txray';tXray(!TU.xray,false);if(was&&TU.xray){tNeed(null);addStar(1);snd.ding();}};
-document.querySelectorAll('#tveh button').forEach((b,i)=>b.onclick=()=>{audioInit();tSetVeh(i);if(TU.phase==='intro')return;if(i&&TU.view==='seat')TU.view='drive';say(['The blue minivan','The school bus','The fire truck'][i]);});
+document.querySelectorAll('#tveh button').forEach((b,i)=>b.onclick=()=>{audioInit();tSetVeh(i);if(TU.phase==='intro')return;if(i&&TU.view==='seat')TU.view='drive';say(['The black minivan','The school bus','The fire truck'][i]);});
 
 const _tv=new THREE.Vector3(),_tw=new THREE.Vector3();
 function updTunnel(dt){
@@ -339,7 +416,11 @@ const TSEC=[
   {k:'climb',  d:1662, o:26,  a:1622, b:1712, f:[1640,1684,18,34],     mode:'climb',   fn:'clEnter', e:'🧗',w:'A secret climbing ticket!',
    s:'The North End! Look in the big window. It is a climbing gym! A secret ticket to go climbing! Tap it to go!'},
   {k:'concert',d:1702, o:-78, a:1668, b:1e9,  f:[1660,1775,-110,-8],   mode:'concert', fn:'rkEnter', e:'🎸',w:'A secret concert ticket!',
-   s:'Look! The big arena, TD Garden, right next to the bridge. A secret ticket to a rock concert! Tap it to go!'}];
+   s:'Look! The big arena, TD Garden, right next to the bridge. A secret ticket to a rock concert! Tap it to go!'},
+  {k:'bluehills',d:-1290,o:-13,a:-1385,b:-1215,f:[-1297,-1283,-19,-7], mode:'bluehills',fn:'bhEnter',e:'🦉',w:'A secret Blue Hills ticket!',
+   s:'Look! The brown sign says Blue Hills. The Trailside Museum is there, with otters and owls, and a big hill to climb. A secret ticket! Tap it to go!'},
+  {k:'zoo',    d:-1060,o:11,  a:-1150,b:-990, f:[-1067,-1053,5,17],   mode:'zoo',     fn:'zoEnter', e:'🦒',w:'A secret zoo ticket!',
+   s:'Look! The brown sign says Franklin Park Zoo. Gorillas and giraffes live there! A secret ticket. Let\'s drive to the zoo! Tap it to go!'}];
 const tSecClear=(d,o,r)=>TSEC.some(q=>d>q.f[0]-r&&d<q.f[1]+r&&o>q.f[2]-r&&o<q.f[3]+r);
 const tSecOk=q=>typeof window[q.fn]==='function';
 (function(){const st=document.createElement('style');st.textContent='#tsec{position:fixed;left:50%;top:56%;width:136px;height:136px;margin:-68px 0 0 -68px;border-radius:50%;border:6px solid #fff;background:radial-gradient(#fff3b0,#ffc928);font-size:44px;line-height:1;z-index:8;box-shadow:0 0 0 10px #ffd23f66,0 10px 30px #0008;animation:tick 1s ease-in-out infinite;display:flex;align-items:center;justify-content:center;padding:0;letter-spacing:-4px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#tsec.hide{display:none}@media (orientation:portrait){#tsec{top:62%}}';
@@ -417,12 +498,30 @@ function tSecBuild(s){
       c.fillStyle='#ffd23f';c.font='800 52px Arial';c.fillText('ROCK CONCERT TONIGHT',w*.46,h*.8);c.font='120px sans-serif';c.fillText('🎸',w*.9,h*.52);});
     pl(16.4,3.45,B(st),-29.3,10,0,-Math.PI/2,G);
     out.push({G,a:[-29.8,10.3,6.4],n:[-1,0,0]});}
+  /* 6. the Blue Hills: a brown attraction sign with an owl and an exit arrow, left of the highway by the hills */
+  {const q=TSEC.find(x=>x.k==='bluehills'),G=grp(q.d,q.o),pm=M('#8a8f98',{metalness:.7,roughness:.4});[-3,3].forEach(x=>cyl(.16,.18,7.1,pm,x,3.55,0,G,8));box(7.5,.14,.14,pm,0,3.5,0,G);
+    const t=cvs(768,368,(c,w,h)=>{c.fillStyle='#6b3f22';c.fillRect(0,0,w,h);c.strokeStyle='#f4ecdc';c.lineWidth=12;rr(c,12,12,w-24,h-24,26);c.stroke();
+      c.fillStyle='#f4ecdc';c.beginPath();c.arc(w*.16,h*.42,74,0,7);c.fill();c.font='120px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('🦉',w*.16,h*.42+8);
+      c.fillStyle='#f4ecdc';c.textAlign='left';let f=118;c.font='800 '+f+'px Arial';while(c.measureText('BLUE HILLS').width>w*.62&&f>40){f-=4;c.font='800 '+f+'px Arial';}c.fillText('BLUE HILLS',w*.31,h*.35);
+      f=60;c.font='700 '+f+'px Arial';while(c.measureText('Trailside Museum').width>w*.62&&f>20){f-=2;c.font='700 '+f+'px Arial';}c.fillText('Trailside Museum',w*.32,h*.66);
+      c.font='800 90px Arial';c.textAlign='center';c.fillText('↖',w*.16,h*.83);c.font='700 44px Arial';c.fillText('EXIT',w*.86,h*.86);});
+    const sm=new THREE.MeshBasicMaterial({map:t}),bm=M('#5a3420',{roughness:.6});box(7.6,3.6,.16,[bm,bm,bm,bm,sm,sm],0,5.2,0,G);
+    out.push({G,q,a:[2.2,5.3,-.7],b:[-2.2,5.3,.7],n:[0,0,-1]});}
+  /* 7. Franklin Park Zoo: a brown attraction sign with a giraffe and an exit arrow, right of the highway past the hills */
+  {const q=TSEC.find(x=>x.k==='zoo'),G=grp(q.d,q.o),pm=M('#8a8f98',{metalness:.7,roughness:.4});[-3,3].forEach(x=>cyl(.16,.18,7.1,pm,x,3.55,0,G,8));box(7.5,.14,.14,pm,0,3.5,0,G);
+    const t=cvs(768,368,(c,w,h)=>{c.fillStyle='#6b3f22';c.fillRect(0,0,w,h);c.strokeStyle='#f4ecdc';c.lineWidth=12;rr(c,12,12,w-24,h-24,26);c.stroke();
+      c.fillStyle='#f4ecdc';c.beginPath();c.arc(w*.16,h*.42,74,0,7);c.fill();c.font='120px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('🦒',w*.16,h*.42+8);
+      c.fillStyle='#f4ecdc';c.textAlign='left';let f=100;c.font='800 '+f+'px Arial';while(c.measureText('FRANKLIN PARK').width>w*.62&&f>40){f-=4;c.font='800 '+f+'px Arial';}c.fillText('FRANKLIN PARK',w*.31,h*.35);
+      f=88;c.font='800 '+f+'px Arial';while(c.measureText('ZOO').width>w*.62&&f>20){f-=2;c.font='800 '+f+'px Arial';}c.fillText('ZOO',w*.32,h*.66);
+      c.font='800 90px Arial';c.textAlign='center';c.fillText('↗',w*.16,h*.83);c.font='700 44px Arial';c.fillText('EXIT',w*.86,h*.86);});
+    const sm=new THREE.MeshBasicMaterial({map:t}),bm=M('#5a3420',{roughness:.6});box(7.6,3.6,.16,[bm,bm,bm,bm,sm,sm],0,5.2,0,G);
+    out.push({G,q,a:[2.2,5.3,-.7],b:[-2.2,5.3,.7],n:[0,0,-1]});}
   /* the sparkles: a golden glint and a little twinkle on each secret */
   const gt=cvs(128,128,(c,w,h)=>{const g=c.createRadialGradient(64,64,0,64,64,40);g.addColorStop(0,'rgba(255,255,240,1)');g.addColorStop(.35,'rgba(255,226,120,.85)');g.addColorStop(1,'rgba(255,200,40,0)');c.fillStyle=g;c.fillRect(0,0,w,h);
     c.fillStyle='rgba(255,250,220,1)';c.strokeStyle='rgba(214,140,0,.9)';c.lineWidth=3;c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?13:62;c.lineTo(64+Math.cos(a)*r,64+Math.sin(a)*r);}c.closePath();c.stroke();c.fill();});
   tun.sec=out.map((o,i)=>{o.G.updateMatrixWorld(true);const v=a=>o.G.localToWorld(new V3(a[0],a[1],a[2])),n=new V3(o.n[0],o.n[1],o.n[2]).applyQuaternion(o.G.quaternion);
     const sp=[0,1].map(k=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:gt,transparent:true,depthWrite:false,depthTest:true}));m.renderOrder=6;m.frustumCulled=false;m.visible=false;s.add(m);return m;});
-    return {q:TSEC[i],G:o.G,pa:v(o.a),pb:o.b?v(o.b):null,n,sp,p:new V3()};});
+    return {q:o.q||TSEC[i],G:o.G,pa:v(o.a),pb:o.b?v(o.b):null,n,sp,p:new V3()};});
 }
 /* is this secret sparkling now? (on our stretch of road, not used yet, and its game exists in this version) */
 function tSecLive(x){const q=x.q;return TU.phase==='run'&&!TU.leave&&!TU.xray&&!TU.sk[q.k]&&TU.d>=q.a&&TU.d<=q.b&&tSecOk(q);}

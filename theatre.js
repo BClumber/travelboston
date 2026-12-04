@@ -77,7 +77,8 @@ function nutFig(o){nutGeo();const G=NUTG,L=o.L||.9,T=o.T||.5,R=o.R||.135,A=o.A||
   if(o.hair){nutPut(hb,G.cap,o.hair,0,ho+R*.03,-R*.02,R*1.05,R*1.1,R*1.07,-.42,0,0);
     if(o.hs==='bun')nutPut(hb,G.sph,o.hair,0,ho+R*.8,-R*.72,R*.42,R*.42,R*.42);
     if(o.hs==='long')nutPut(hb,G.sph,o.hair,0,ho-R*.45,-R*.72,R*.9,R*1.25,R*.5);
-    if(o.hs==='tuft')for(let i=0;i<5;i++)nutPut(hb,G.sphL,o.hair,(i-2)*R*.24,ho+R*.74-Math.abs(i-2)*R*.07,R*.6-Math.abs(i-2)*R*.1,R*.24,R*.13,R*.2);}
+    if(o.hs==='tuft')for(let i=0;i<5;i++)nutPut(hb,G.sphL,o.hair,(i-2)*R*.24,ho+R*.74-Math.abs(i-2)*R*.07,R*.6-Math.abs(i-2)*R*.1,R*.24,R*.13,R*.2);
+    dcHairX(hb,o,ho,R,nutPut,G);}
   const hat=o.hat;
   if(hat==='shako'){nutPut(hb,G.cyl,'#17171c',0,ho+R*1.45,0,R*.82,R*1.3,R*.82);nutPut(hb,G.cyl,'#e2b53a',0,ho+R*.95,0,R*.86,R*.2,R*.86);nutPut(hb,G.sph,o.plume||'#e23d3d',0,ho+R*2.25,0,R*.3,R*.42,R*.3);nutPut(hb,G.cyl,'#17171c',0,ho+R*.84,R*.5,R*.7,.02,R*.6);}
   if(hat==='crown'){nutPut(hb,nutTap(1,.82),'#f2c230',0,ho+R*1.08,0,R*.66,R*.42,R*.66);for(let i=0;i<6;i++){const a=i/6*6.2832;nutPut(hb,G.cone,'#f2c230',Math.sin(a)*R*.58,ho+R*1.48,Math.cos(a)*R*.58,R*.16,R*.4,R*.16);nutPut(hb,G.sphL,i%2?'#e23d3d':'#39b6ff',Math.sin(a)*R*.58,ho+R*1.72,Math.cos(a)*R*.58,R*.09,R*.09,R*.09);}}
@@ -266,7 +267,7 @@ function nutBuildHall(S){const G=NUTG,g=new THREE.Group();S.add(g);const L=[],H=
   const sb=[];nutPut(sb,G.box,'#a01525',0,.68,.27,.52,.56,.1);nutPut(sb,G.cyl,'#a01525',0,.96,.27,.26,.1,.1,Math.PI/2,0,0);nutPut(sb,G.box,'#b01a2c',0,.43,-.02,.5,.12,.46);nutPut(sb,G.box,'#3a1d12',0,.19,.05,.44,.38,.4);[-.28,.28].forEach(x=>{nutPut(sb,G.box,'#3a1d12',x,.6,.02,.06,.06,.44);nutPut(sb,G.box,'#3a1d12',x,.3,.2,.05,.6,.08);});nutPut(sb,G.box,'#d9b354',0,.99,.325,.2,.05,.012);
   const seats=[],r=nutRng(42);for(let row=1;row<=12;row++)for(let i=0;i<18;i++){const x=nutSeatX(i),y=nutRowY(row),z=nutRowZ(row);seats.push([x,y,z]);if((row===3&&i<5)||(row===2&&i>=1&&i<=5))continue;if(r()<.88)A.push({x,y,z,kid:r()<.13,cl:1});}
   const sm=new THREE.InstancedMesh(nutBake(sb),NUTG.lit,seats.length),dm=new THREE.Object3D();seats.forEach((q,i)=>{dm.position.set(q[0],q[1],q[2]);dm.updateMatrix();sm.setMatrixAt(i,dm.matrix);});sm.frustumCulled=false;g.add(sm);
-  {const b=[];nutPut(b,G.box,'#d9362b',0,0,0,.42,.1,.34);nutPut(b,G.box,'#d9362b',0,.2,.24,.4,.42,.07,-.12,0,0);nutPut(b,G.cyl,'#ffd23f',0,.05,0,.12,.012,.12);nutPut(b,G.cap,'#3b6fb5',.08,.08,-.06,.1,.09,.1);W.kcoat=nutMesh(b,null,g);W.kcoat.position.set(nutSeatX(2),nutRowY(3)+.54,NUTKZ+.02);W.kcoat.visible=false;}
+  {const b=[];nutPut(b,G.box,'#d9362b',0,0,0,.42,.1,.34);nutPut(b,G.box,'#d9362b',0,.2,.24,.4,.42,.07,-.12,0,0);nutPut(b,G.cyl,'#ffd23f',0,.05,0,.12,.012,.12);nutPut(b,G.cap,'#3b6fb5',.08,.08,-.06,.1,.09,.1);W.kcoat=nutMesh(b,null,g);W.kcoat.position.set(nutSeatX(1),nutRowY(3)+.54,NUTKZ+.02);W.kcoat.visible=false;}
   /* audience: heads, hair, shoulders (three instanced meshes) and clapping hands */
   const hbg=[];nutPut(hbg,new THREE.SphereGeometry(1,10,8),'#ffffff',0,0,0,.112,.112,.112);[-1,1].forEach(k=>nutPut(hbg,G.box,'#30241e',k*.04,.012,-.104,.024,.032,.02));const hg=nutBake(hbg),cg=new THREE.SphereGeometry(.118,10,6,0,6.2832,0,1.75);cg.rotateX(-.5);cg.scale(1,1.06,1.05);const shg=new THREE.SphereGeometry(1,10,6);shg.scale(.25,.2,.14);shg.translate(0,-.31,0);
   const n=A.length,mk=()=>new THREE.MeshStandardMaterial({roughness:.85}),ih=new THREE.InstancedMesh(hg,new THREE.MeshStandardMaterial({roughness:.85,vertexColors:true}),n),ic=new THREE.InstancedMesh(cg,mk(),n),is=new THREE.InstancedMesh(shg,mk(),n),col=new THREE.Color(),skins=['#f1c9a5','#e0ac85','#c68a5f','#8d5a3b','#f6d7bd'],hairs=['#2a1c14','#4a2f1b','#8a5a2b','#c9a24a','#9a9aa2','#1a1a1e','#a8452c'],coats=['#3b4f7a','#5a2f6a','#2f5f52','#7a2f2f','#44444e','#8a6a3a','#2f4f7f','#6a3a55','#d8d0c0'];
@@ -341,11 +342,12 @@ function nutBuildCast(S,W){const G=NUTG,sg=new THREE.Group();S.add(sg);W.stageG=
   {const b=[];nutPut(b,G.cyl,'#f4f1e6',-.035,.09,0,.028,.18,.028);nutPut(b,G.cyl,'#f4f1e6',.035,.09,0,.028,.18,.028);nutPut(b,G.cyl,'#d9261f',0,.26,0,.07,.18,.06);nutPut(b,G.sph,'#f1c9a5',0,.4,0,.06,.065,.06);nutPut(b,G.cyl,'#17171c',0,.5,0,.05,.12,.05);nutPut(b,G.cyl,'#e2b53a',0,.45,0,.054,.025,.054);nutPut(b,G.box,'#ffffff',0,.36,.052,.05,.035,.02);[-1,1].forEach(k=>nutPut(b,G.cyl,'#d9261f',k*.085,.25,0,.02,.16,.02));nutPut(b,G.box,'#111111',0,.012,.01,.13,.024,.09);W.toy=nutMesh(b,null,sg);W.toy.scale.setScalar(1.25);}
   /* the people we follow */
   const ps=new THREE.Group();S.add(ps);
-  W.kid=add({L:.4,T:.32,R:.15,A:.3,W:.15,lr:.055,ar:.04,top:'#f4f1e6',stripe:'#2f8f6a',leg:'#35506e',shoe:'#e9ecef',hair:'#4a2f1b',hs:'tuft',smile:1,headSep:1},ps);
+  W.kid=add({L:.4,T:.32,R:.15,A:.3,W:.15,lr:.055,ar:.04,top:'#c2185b',b:'skirt',bot:'#c2185b',leg:'#f6e0ea',shoe:'#3a2230',hair:'#6a3f1f',hs:'pig',bow:'#ff8fc0',smile:1,headSep:1},ps);   /* our girl: a party dress, white tights, pigtails */
   {const K=W.kid,b=[],T=K.T,Wd=K.W,R=K.R;nutPut(b,nutTap(.9,1.06),'#d9362b',0,T*.42,0,Wd*1.16,T*1.2,Wd*.94);nutPut(b,G.tor,'#ffd23f',0,T+.01,0,Wd*.62,Wd*.62,1.5,Math.PI/2,0,0);for(let i=0;i<3;i++)nutPut(b,G.sphL,'#ffd23f',0,T*(.2+i*.28),Wd*.93,.022,.022,.014);
     const c1=nutMesh(b,null,K.torso),hb=[];nutPut(hb,G.cap,'#3b6fb5',0,R*.12,0,R*1.1,R*1.08,R*1.1,-.25,0,0);nutPut(hb,G.cyl,'#ffffff',0,R*.34,.01,R*1.08,R*.26,R*1.06,-.25,0,0);nutPut(hb,G.sph,'#ffffff',0,R*1.2,-R*.25,R*.3,R*.3,R*.3);const c2=nutMesh(hb,null,K.head);
     K.coat=[c1,c2];[K.aP,K.aM].forEach(a=>{const q=[];nutPut(q,G.cyl,'#d9362b',0,-K.A*.42,0,.056,K.A*.84,.056);nutPut(q,G.sph,'#d9362b',0,0,0,.066,.066,.066);nutPut(q,G.sph,'#3b6fb5',0,-K.A,0,.055,.06,.055);K.coat.push(nutMesh(q,null,a));});}
   W.grown=add({top:'#6a4a8a',b:'coat',bot:'#6a4a8a',leg:'#2a2a3a',shoe:'#3a2a22',hair:'#3a2618',hs:'bun',smile:1,headSep:1,belt:'#4a2f6a',cuff:'#9fd8ff'},ps);
+  W.dad=add({top:'#2f5a7a',b:'coat',bot:'#2f5a7a',leg:'#2a2a33',shoe:'#2a1e18',hair:'#4a2f1b',beard:'#4a2f1b',smile:1,headSep:1,cuff:'#ffd23f'},ps);   /* Dad (Mom is W.grown) */
   W.usher=add({top:'#b3261f',leg:'#1d1d26',shoe:'#111111',hair:'#2a1c14',hat:'pill',btn:'#e2b53a',cuff:'#e2b53a',smile:1,headSep:1,skin:'#c68a5f',glove:'#ffffff'},ps);
   W.cond=add({top:'#16161c',b:'coat',bot:'#16161c',leg:'#16161c',shoe:'#111111',hair:'#c9c9d2',hs:'long',baton:1,cuff:'#ffffff',headSep:1},ps);
   W.ticket=new THREE.Mesh(new THREE.BoxGeometry(.4,.22,.02),new THREE.MeshBasicMaterial({color:C('#ffd23f')}));ps.add(W.ticket);W.cast=W.all.filter(D=>D.g.parent===sg);}
@@ -418,7 +420,7 @@ const NUTCUE=[
   [127,'🥁','Toy soldiers march','The toy soldiers march. Left, right, left, right.','m:march:marchB'],
   [132.6,'🐭','The Mouse King','Here comes the Mouse King with his crown. The mice are silly, not scary.','m:mice'],
   [139.4,'👋','Bye bye, silly mice','Shoo! The silly mice run away. Bye bye, mice.','m:march:marchB'],
-  [144.6,'🤫','Whisper if you need something','If you need something, whisper to your grown up.','m:'],
+  [144.6,'🤫','Whisper if you need something','If you need something, whisper to Mom or Dad.','m:'],
   [150.4,'❄️','The snowflakes dance','Now the snowflakes dance.','m:snow:snowB'],
   [157.6,'👀','Eyes on the stage','Eyes on the stage. Watch them twirl.'],
   [165.5,'🌀','Round and round','Round and round they go.'],
@@ -585,9 +587,10 @@ function nutStage(t){const W=nutW,sc=t<113?0:t<147?1:t<181?2:t<217.5?3:4,cast=W.
 /* ---------- the child, the grown-up and the usher ---------- */
 /* Paths (built once): on the street along the pavement in front of the rope posts, up the carpet, through the open middle door;
    in the hall the grown-up leads down the aisle and both shuffle along row 3 facing the stage, between the seat backs. */
-function nutPaths(W){if(W.kR1)return;W.kR1=nutRoute([[-4,5.5],[0,5.5],[0,2.0]],.9);W.kR2=nutRoute([[0,2.0],[0,-1.4]],0);W.hR=nutRoute([[-3.0,9.6],[-3.0,6.52],[NUTGX,6.52]],.3);}
+function nutPaths(W){if(W.kR1)return;W.kR1=nutRoute([[-4,5.5],[0,5.5],[0,2.0]],.9);W.kR2=nutRoute([[0,2.0],[0,-1.4]],0);W.hR=nutRoute([[-3.0,9.6],[-3.0,6.52],[NUTGX,6.52]],.3);W.dR=nutRoute([[-3.0,10.5],[-3.0,6.52],[NUTGX,6.52]],.3);}
 const NUTHS=.77;   /* how far apart the child and grown-up walk when holding hands (their hands just meet) */
-function nutFolks(t){const W=nutW,T=NUTT,K=W.kid,Gp=W.grown,U=W.usher,o=nutRo,o2=nutRo2;nutPaths(W);
+function nutFolks(t){const W=nutW,T=NUTT,K=W.kid,Gp=W.grown,U=W.usher,Dd=W.dad,o=nutRo,o2=nutRo2;nutPaths(W);
+  let dx=0,dy=0,dz=0,dyw=Math.PI,dD=0,dSp=0,df=1,ds=0,dhold=0,dsit=0;
   let kx,ky=0,kz,yw=Math.PI,gx,gy=0,gz,gyw=Math.PI,kSp=0,kD=0,gSp=0,gD=0,kf=1,ks=0,gf=1,gs=0,hold=0,sit=0,gsit=0;
   /* the coat comes off in a little whoosh and lands folded on the empty seat beside */
   const cs=1-ss(51.05,51.6,t);for(let i=0;i<K.coat.length;i++){K.coat[i].visible=cs>.02;K.coat[i].scale.setScalar(Math.max(.02,cs));}if(W.kcoat){const k=ss(51.3,51.9,t);W.kcoat.visible=k>.02;W.kcoat.scale.setScalar(Math.max(.02,k));}
@@ -596,22 +599,28 @@ function nutFolks(t){const W=nutW,T=NUTT,K=W.kid,Gp=W.grown,U=W.usher,o=nutRo,o2
     if(t<gv+1.2){const e0=ss(-1.6,7.5,0),e=(ss(-1.6,7.5,t)-e0)/(1-e0);nutRAt(R1,e*R1.L,o);kD=e*R1.L;kSp=nutDss(-1.6,7.5,t)/(1-e0)*R1.L;}
     else{const e=ss(gv+1.2,gv+4.7,t);nutRAt(R2,e*R2.L,o);kD=R1.L+e*R2.L;kSp=nutDss(gv+1.2,gv+4.7,t)*R2.L;}
     kx=o.x;kz=o.z;gyw=Math.atan2(o.hx,o.hz);gx=kx+o.hz*NUTHS;gz=kz-o.hx*NUTHS;gD=kD;gSp=kSp;kf=gf=1;ks=gs=0;hold=1;
+    {const b=ss(R1.L-2.2,R1.L-.6,kD),sd=Math.max(0,kD-1.0*b),lat=NUTHS*(1-ss(R1.L+.1,R1.L+1.4,kD));if(sd<R1.L)nutRAt(R1,sd,o2);else nutRAt(R2,sd-R1.L,o2);dx=o2.x-o2.hz*lat+NUTOX;dz=o2.z+o2.hx*lat;dyw=Math.atan2(o2.hx,o2.hz);dD=kD;dSp=kSp;}
     const tu=ss(7.4,8.3,t)-ss(gv+1.1,gv+1.8,t);yw=gyw-.55*tu;kx+=NUTOX;gx+=NUTOX;
     /* usher by the door */
     U.g.position.set(NUTOX+.85,0,1.2);U.g.rotation.set(0,-.95,0);nutRest(U);const rc=ss(7.6,8.4,t),gk=ss(gv,gv+.8,t);nutArms(U,.15,.15+1.5*ss(gv+1,gv+1.8,t),-1.15*rc*(1-gk*.6),0);U.head.rotation.x=.25*rc*(1-ss(gv+1,gv+2,t));U.head.rotation.z=Math.sin(t*2)*.05;
     const hx=kx+Math.sin(yw)*.26-Math.cos(yw)*.1,hz=kz+Math.cos(yw)*.26+Math.sin(yw)*.1;W.ticket.position.set(nutL(hx,NUTOX+.55,gk),nutL(.62,1.2,gk)+Math.sin(gk*Math.PI)*.2,nutL(hz,1.55,gk));W.ticket.rotation.set(0,.6,Math.sin(t*3)*.1);W.ticket.scale.setScalar(1+.12*Math.sin(t*6));
     W.out.doors.forEach(d=>{const th=d.mid?1.62*ss(gv+.4,gv+1.7,t):1.62;d.pv.rotation.y=-d.sd*th;});}
-  else if(t<T.C){kz=8.5-(t-T.B)/9*14;kx=NUTLX+NUTHS/2;gx=kx-NUTHS;gz=kz;hold=1;kD=gD=8.5-kz;kSp=gSp=14/9;}
+  else if(t<T.C){kz=8.5-(t-T.B)/9*14;kx=NUTLX+NUTHS/2;gx=kx-NUTHS;gz=kz;hold=1;kD=gD=8.5-kz;kSp=gSp=14/9;dx=kx+NUTHS;dz=kz;dD=kD;dSp=kSp;dhold=1;}
   else if(t<53.8){const R=W.hR,e=ss(45.5,50.3,t),de=nutDss(45.5,50.3,t),sk0=.5,sk1=R.L-(NUTGX-NUTKX)-.12,sg0=1.55;
     nutRAt(R,nutL(sk0,sk1,e),o);nutRAt(R,nutL(sg0,R.L,e),o2);kx=o.x;kz=o.z;gx=o2.x;gz=o2.z;kD=nutL(sk0,sk1,e);gD=nutL(sg0,R.L,e);kSp=(sk1-sk0)*de;gSp=(R.L-sg0)*de;
     kf=Math.abs(o.hz);ks=Math.abs(o.hx);gf=Math.abs(o2.hz);gs=Math.abs(o2.hx);ky=nutStepY(kz);gy=nutStepY(gz);
-    gsit=ss(52.4,53.4,t);gz=nutL(gz,NUTKZ,gsit);gy=nutL(gy,NUTKY-.46,gsit);}
-  else{sit=ss(53.8,54.8,t);gsit=1;kx=nutL(NUTKX-.12,NUTKX,sit);kz=nutL(6.52,NUTKZ,sit);ky=NUTKY;gx=NUTGX;gz=NUTKZ;gy=NUTKY-.46;}
+    gsit=ss(52.4,53.4,t);gz=nutL(gz,NUTKZ,gsit);gy=nutL(gy,NUTKY-.46,gsit);
+    {const Rd=W.dR,sd0=.15,sd1=Rd.L-(NUTGX-NUTKX)-.6-.12;nutRAt(Rd,nutL(sd0,sd1,e),o2);dx=o2.x;dz=o2.z;dD=nutL(sd0,sd1,e);dSp=(sd1-sd0)*de;df=Math.abs(o2.hz);ds=Math.abs(o2.hx);dy=nutStepY(dz);
+      dsit=ss(52.8,53.8,t);dx=nutL(dx,NUTKX-.6,dsit);dz=nutL(dz,NUTKZ,dsit);dy=nutL(dy,NUTKY-.46,dsit);}}
+  else{sit=ss(53.8,54.8,t);gsit=1;kx=nutL(NUTKX-.12,NUTKX,sit);kz=nutL(6.52,NUTKZ,sit);ky=NUTKY;gx=NUTGX;gz=NUTKZ;gy=NUTKY-.46;dsit=1;dx=NUTKX-.6;dz=NUTKZ;dy=NUTKY-.46;}
   /* place them; legs follow the distance walked, so they settle as they stop */
   const ka=clamp(kSp/.9,0,1),ga=clamp(gSp/.9,0,1);K.g.visible=Gp.g.visible=true;
   K.g.position.set(kx,ky+.14*sit,kz);K.g.rotation.set(0,yw,0);nutRest(K);const kph=nutWalk(K,kD,.5,.55*ka,kf,ks);
   Gp.g.position.set(gx,gy,gz);Gp.g.rotation.set(0,gyw,0);nutRest(Gp);const gph=nutWalk(Gp,gD,1.2,.35*ga,gf,gs);
   if(!hold){nutSwing(K,kph,.25*ka*kf);nutSwing(Gp,gph+Math.PI,.2*ga*gf);}
+  {const da=clamp(dSp/.9,0,1);Dd.g.visible=true;Dd.g.position.set(dx,dy,dz);Dd.g.rotation.set(0,dyw,0);nutRest(Dd);const dph=nutWalk(Dd,dD,1.2,.35*da,df,ds);if(!dhold)nutSwing(Dd,dph,.2*da*df);
+    if(dsit>0){Dd.lP.rotation.x=Dd.lM.rotation.x=-1.5*dsit;Dd.kP.rotation.x=Dd.kM.rotation.x=1.5*dsit;Dd.lP.rotation.z=Dd.lM.rotation.z=0;nutArms(Dd,.1,.1,-.7*dsit);Dd.aP.rotation.z=-.35*dsit;Dd.aM.rotation.z=.35*dsit;}
+    if(dhold){K.aM.rotation.set(0,0,-2.24);Dd.aP.rotation.set(0,0,.35);}}
   if(gsit>0){Gp.lP.rotation.x=Gp.lM.rotation.x=-1.5*gsit;Gp.kP.rotation.x=Gp.kM.rotation.x=1.5*gsit;Gp.lP.rotation.z=Gp.lM.rotation.z=0;nutArms(Gp,.1,.1,-.7*gsit);Gp.aP.rotation.z=-.35*gsit;Gp.aM.rotation.z=.35*gsit;}
   /* holding hands: the grown-up always walks on the child's own +x side, so it is the child's aP and the grown-up's aM */
   if(hold){K.aP.rotation.set(0,0,2.24);Gp.aM.rotation.set(0,0,-.35);if(t<T.B)K.aM.rotation.x=-1.05*(1-ss(gv+.5,gv+1.2,t));}
@@ -625,11 +634,12 @@ function nutFolks(t){const W=nutW,T=NUTT,K=W.kid,Gp=W.grown,U=W.usher,o=nutRo,o2
     if(sh>0){K.aP.rotation.x=-2.55*sh;K.aP.rotation.z=.1-.5*sh;}
     const gk=ss(64.6,65.4,t)-ss(67.6,68.4,t),wk=ss(145.2,146,t)-ss(148.6,149.4,t),wg=ss(176.6,177,t)-ss(178.6,180,t);
     K.torso.rotation.z=.3*wk+Math.sin(t*11)*.13*wg;K.head.rotation.y+=-.8*wk-.5*gk;Gp.torso.rotation.z=-.2*wk-.12*gk;Gp.head.rotation.y=.7*wk+.6*gk;Gp.head.rotation.x=Math.sin(t*5)*.12*wk+.1*gk;
+    Dd.torso.rotation.z=.12*wk+.08*gk;Dd.head.rotation.y=-.6*wk-.5*gk+.35*wg;Dd.head.rotation.x=Math.sin(t*5+1)*.1*wk+.1*gk;
     if(t>=177.4&&t<185.6){const bk=nutBreath(t);K.torso.scale.set(1+.08*bk,1+.05*bk,1+.12*bk);K.head.rotation.x=-.12*bk;}
         /* clapping and the goodbye wave grow out of whatever the arms were doing, so nothing snaps */
     const bl=(r,x,z,k)=>{r.x=nutL(r.x,x,k);r.y=nutL(r.y,0,k);r.z=nutL(r.z,z,k);};
-    const ck=ss(237,237.5,t)-ss(250.8,251.3,t);if(ck>0){const c=.32+Math.sin(t*14)*.22,c2=.3+Math.sin(t*12+1)*.2;bl(K.aP.rotation,-1.15,.1-c,ck);bl(K.aM.rotation,-1.15,-.1+c,ck);bl(Gp.aP.rotation,-1.1,.1-c2,ck);bl(Gp.aM.rotation,-1.1,-.1+c2,ck);}
-    const wv=ss(251.2,251.9,t);if(wv>0){const w=Math.sin(t*6)*.2;bl(K.aP.rotation,-2.55,.45+w,wv);bl(K.aM.rotation,-2.55,-(.45-w),wv);K.g.position.y+=Math.abs(Math.sin(t*5))*.03*wv;Gp.head.rotation.y=.6*wv;Gp.torso.rotation.z=-.12*wv;}}
+    const ck=ss(237,237.5,t)-ss(250.8,251.3,t);if(ck>0){const c=.32+Math.sin(t*14)*.22,c2=.3+Math.sin(t*12+1)*.2;bl(K.aP.rotation,-1.15,.1-c,ck);bl(K.aM.rotation,-1.15,-.1+c,ck);bl(Gp.aP.rotation,-1.1,.1-c2,ck);bl(Gp.aM.rotation,-1.1,-.1+c2,ck);bl(Dd.aP.rotation,-1.1,.1-c,ck);bl(Dd.aM.rotation,-1.1,-.1+c,ck);}
+    const wv=ss(251.2,251.9,t);if(wv>0){const w=Math.sin(t*6)*.2;bl(K.aP.rotation,-2.55,.45+w,wv);bl(K.aM.rotation,-2.55,-(.45-w),wv);K.g.position.y+=Math.abs(Math.sin(t*5))*.03*wv;Gp.head.rotation.y=.6*wv;Gp.torso.rotation.z=-.12*wv;Dd.head.rotation.y=-.6*wv;Dd.torso.rotation.z=.12*wv;}}
   /* people in coats: on the street they walk their own lanes to a side door and in; in the lobby they chat */
   if(t<T.B){const P=W.out.P;for(let i=0;i<P.length;i++){const p=((t+i*2.5+3)%15)/15,m=P[i],R=W.out.R[i];m.visible=p<.95;nutRAt(R,p/.95*R.L,o);m.position.set(o.x,Math.abs(Math.sin(t*7+i))*.035,o.z);m.rotation.set(0,Math.atan2(o.hx,o.hz),Math.sin(t*7+i)*.04);}}
   else if(t<T.C){const P=W.lob.P;for(let i=0;i<P.length;i++){const m=P[i];m.position.y=Math.abs(Math.sin(t*2+i*1.7))*.02;if(i===4){m.position.x=2.45;m.position.z=7.4-(t-T.B)*1.75;m.rotation.y=Math.PI;m.position.y=Math.abs(Math.sin(t*7))*.035;}}}}

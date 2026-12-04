@@ -97,7 +97,8 @@ function dcFig(o){dcGeo();const G=DCG,L=o.L,T=o.T,R=o.R,A=o.A,W=o.W,lr=o.lr,ar=o
     if(o.hs==='bun')dcPut(h,G.sph,o.hair,0,hy+R*.82,-R*.7,R*.42,R*.42,R*.42);
     if(o.hs==='puff'){dcPut(h,G.sph,o.hair,0,hy+R*.62,-R*.55,R*.62,R*.6,R*.6);}
     if(o.hs==='tuft')for(let i=0;i<5;i++)dcPut(h,G.sphL,o.hair,(i-2)*R*.24,hy+R*.74-Math.abs(i-2)*R*.07,R*.6-Math.abs(i-2)*R*.1,R*.24,R*.13,R*.2);
-    if(o.hs==='spike')for(let i=0;i<7;i++){const a=(i-3)*.32;dcPut(h,G.cone,o.hair,Math.sin(a)*R*.7,hy+R*.95*Math.cos(a)+R*.15,-R*.15,R*.2,R*.5,R*.2,-.3,0,-a);}}
+    if(o.hs==='spike')for(let i=0;i<7;i++){const a=(i-3)*.32;dcPut(h,G.cone,o.hair,Math.sin(a)*R*.7,hy+R*.95*Math.cos(a)+R*.15,-R*.15,R*.2,R*.5,R*.2,-.3,0,-a);}
+    dcHairX(h,o,hy,R,dcPut,G);}
   if(o.hat==='tiara'){for(let i=-2;i<=2;i++)dcPut(h,G.cone,o.hatC,i*R*.24,hy+R*(1.12-Math.abs(i)*.09),R*(.5-Math.abs(i)*.07),R*.1,R*(.42-Math.abs(i)*.09),R*.1);dcPut(h,G.sphL,'#ff5aa0',0,hy+R*1.12,R*.56,R*.08,R*.08,R*.08);}
   if(o.hat==='band')dcPut(h,G.tor,o.hatC,0,hy+R*.42,-R*.02,R*1.0,R*1.0,R*1.25,Math.PI/2-.42,0,0);
   if(o.shades){[-1,1].forEach(k=>dcPut(h,G.box,'#16161c',k*R*.38,hy+R*.12,R*1.0,R*.52,R*.3,.02,0,-k*.25,0));dcPut(h,G.box,'#16161c',0,hy+R*.2,R*1.03,R*.4,R*.06,.02);}
@@ -116,6 +117,41 @@ function dcFig(o){dcGeo();const G=DCG,L=o.L,T=o.T,R=o.R,A=o.A,W=o.W,lr=o.lr,ar=o
   /* foot sole points (ankle space): heel and toe */
   F.sole=[new V3(0,-fh,-fl*.13),new V3(0,-fh*.95,fl*.82),new V3(0,-fh*.6,fl*.85)];F.hand=new V3(0,-A2-ar*.5,0);
   return F;}
+
+/* girls' and grown-ups' hair, shared by every figure builder (put = that builder's own dcPut-style function, G its geometry set):
+   'pig' two pigtails with bows (o.bow), 'pony' a ponytail with a bow, 'long' long hair down the back, plus a soft fringe for 'pig'/'pony' */
+function dcHairX(h,o,hy,R,put,G){const bw=o.bow||'#ff4f9a';
+  if(o.hs==='pig'){for(let i=0;i<3;i++)put(h,G.sph,o.hair,(i-1)*R*.34,hy+R*.66,R*.62,R*.3,R*.16,R*.2);
+    [-1,1].forEach(k=>{put(h,G.sph,o.hair,k*R*.98,hy+R*.22,-R*.28,R*.26,R*.26,R*.26);put(h,G.sph,o.hair,k*R*1.2,hy-R*.24,-R*.34,R*.22,R*.46,R*.22,0,0,k*.35);
+      put(h,G.sph,bw,k*R*1.04,hy+R*.34,-R*.1,R*.1,R*.14,R*.17,.3,0,0);put(h,G.sph,bw,k*R*1.04,hy+R*.34,-R*.46,R*.1,R*.14,R*.17,-.3,0,0);put(h,G.sph,bw,k*R*1.08,hy+R*.34,-R*.28,R*.08,R*.08,R*.08);});}
+  if(o.hs==='pony'){if(o.fringe!==0)for(let i=0;i<3;i++)put(h,G.sph,o.hair,(i-1)*R*.34,hy+R*.66,R*.62,R*.3,R*.16,R*.2);
+    put(h,G.sph,o.hair,0,hy+R*.42,-R*1.0,R*.24,R*.24,R*.24);put(h,G.sph,o.hair,0,hy-R*.12,-R*1.16,R*.24,R*.56,R*.22,.32,0,0);
+    if(o.bow!==0){put(h,G.sph,bw,R*.17,hy+R*.6,-R*.98,R*.16,R*.11,R*.08,0,0,-.3);put(h,G.sph,bw,-R*.17,hy+R*.6,-R*.98,R*.16,R*.11,R*.08,0,0,.3);put(h,G.sph,bw,0,hy+R*.6,-R*1.0,R*.07,R*.07,R*.07);}}
+  if(o.hs==='long'){put(h,G.sph,o.hair,0,hy-R*.3,-R*.5,R*1.02,R*1.08,R*.58);[-1,1].forEach(k=>put(h,G.sph,o.hair,k*R*.78,hy-R*.35,-R*.05,R*.3,R*.85,R*.42));}
+  if(o.beard){put(h,G.sph,o.beard,0,hy-R*.8,R*.4,R*.52,R*.24,R*.5);[-1,1].forEach(k=>put(h,G.sph,o.beard,k*R*.66,hy-R*.5,R*.28,R*.22,R*.36,R*.36));}}
+
+/* ---------- the family, shared by the outings built on dcFig (museum, aquarium, climbing gym, Norwood) ----------
+   DCGIRL: our girl (pink-striped top, purple skirt, leggings, pigtails with bows); DCMOM: Mom (ponytail, raspberry top, jeans).
+   Dad is each outing's own grown-up figure. */
+const DCGIRL={kid:1,L:.46,T:.34,R:.165,A:.34,W:.155,lr:.06,ar:.044,fh:.05,fl:.14,skin:'#f1c9a5',top:'#fff6fa',stripe:'#ff6fa8',sleeve:'long',leg:'#5a4a9a',hip:'#7a5ad6',b:'flare',bot:'#7a5ad6',shoe:'#e9ecef',sole:'#ff8ac0',hair:'#6a3f1f',hs:'pig',bow:'#ff4f9a'};
+const DCMOM={L:.88,T:.52,R:.15,A:.58,W:.19,lr:.06,ar:.043,fh:.06,fl:.2,skin:'#f1c9a5',top:'#c8467a',sleeve:'long',leg:'#3b4e74',shoe:'#7a3a4a',sole:'#2a2018',hair:'#7a4a26',hs:'pony',bow:0};
+/* Mom (B) goes along on the child's (K) other side from Dad (A): she mirrors Dad's walks across the child and copies what Dad does.
+   fn: {place(F,x,z,yaw), walk(F,pts,face,dur), act(F,mv), map(mv,A) optional, posts: Dad's hand jobs Mom may copy} */
+const dcTwO={x:0,z:0,hx:0,hz:1},dcTwP={x:0,z:0},dcTwV=new V3(),dcTwV2=new V3();
+function dcTwinPt(K,A,f,o){let kx,kz,ax,az;if(K.rt){dcRAt(K.rt,ss(0,1,f)*K.rt.L,dcTwO);kx=dcTwO.x;kz=dcTwO.z;}else{kx=K.px;kz=K.pz;}
+  if(A.rt&&K.rt&&Math.abs(A.rt0-K.rt0)<.05){dcRAt(A.rt,ss(0,1,f)*A.rt.L,dcTwO);ax=dcTwO.x;az=dcTwO.z;}else{ax=A.px;az=A.pz;}
+  let dx=kx-ax,dz=kz-az,d=Math.hypot(dx,dz);if(d<.25){dx=-Math.cos(K.yaw);dz=Math.sin(K.yaw);d=1;}
+  const r=clamp(d,.62,.8);o.x=kx+dx/d*r;o.z=kz+dz/d*r;return o;}
+function dcTwin(B,K,A,fn){if(!K.g.visible){B.g.visible=false;return;}B.g.visible=true;const o=dcTwP;
+  if(K.rt){if(B.twR!==K.rt){B.twR=K.rt;if(K.snap){dcTwinPt(K,A,0,o);fn.place(B,o.x,o.z,K.yaw);}const P=[[B.px,B.pz]];for(let i=1;i<=16;i++){dcTwinPt(K,A,i/16,o);P.push([o.x,o.z]);}
+      fn.walk(B,P,K.face,K.rtD);B.rt0=K.rt0;}}
+  else{B.twR=null;dcTwinPt(K,A,1,o);const d=Math.hypot(o.x-B.px,o.z-B.pz);
+    if(K.snap||d>4){fn.place(B,o.x,o.z,K.yaw);}else if(!B.rt&&d>.3)fn.walk(B,[[B.px,B.pz],[o.x,o.z]],K.yaw,Math.max(.8,d/.8*1.2));else if(!B.rt)B.face=B.yawT=K.yawT;}
+  const mv=fn.map?fn.map(A.mv,A):A.mv;if(mv&&B.mv!==mv)fn.act(B,mv);
+  B.post=A.post&&fn.posts&&fn.posts.indexOf(A.post)>=0?A.post:null;if(A.gyT!=null)B.gyT=A.gyT;B.gyFn=A.gyFn||null;}
+/* the child's free hand in Mom's: same reach as each outing's own hand-holding (handTo = that outing's two-bone reach) */
+function dcTwinHands(K,B,handTo){if(!B.g.visible)return;const dx=B.px-K.px,dz=B.pz-K.pz;if(dx*dx+dz*dz>1.25||Math.abs((K.gy||0)-(B.gy||0))>.25||(K.mv||'').slice(0,3)==='sit'||(B.mv||'').slice(0,3)==='sit')return;
+  const xs=Math.cos(K.yaw)*dx-Math.sin(K.yaw)*dz,ks=xs>0?0:1,bs=1-ks;K.sh[ks].getWorldPosition(dcTwV);B.sh[bs].getWorldPosition(dcTwV2);dcTwV.lerp(dcTwV2,.42);dcTwV.y=Math.min(dcTwV.y,B.g.position.y+.72);handTo(K,ks,dcTwV);handTo(B,bs,dcTwV);}
 
 /* ---------- poses ---------- */
 function dcRest(o){o.fill(0);o[DCAP]=o[DCAM]=.13;o[DCAP+2]=o[DCAM+2]=.22;}
@@ -284,7 +320,7 @@ function dcAudience(W){const G=DCG,S=W.scene,A=[],r=dcRng(42);for(let row=0;row<
   const hm=new THREE.InstancedMesh(new THREE.SphereGeometry(.05,6,5),new THREE.MeshStandardMaterial({color:C('#e9bd98'),roughness:.8}),n*2);hm.frustumCulled=false;hm.visible=false;dm.rotation.set(0,0,0);dm.scale.setScalar(1);dm.position.set(0,0,0);dm.updateMatrix();for(let i=0;i<n*2;i++)hm.setMatrixAt(i,dm.matrix);S.add(hm);W.hands=hm;W.aud=A;}
 function dcBuildCast(W){const S=W.scene,cast=new THREE.Group();S.add(cast);W.cast=cast;
   const add=o=>{const F=dcFig(o);cast.add(F.g);F.g.visible=false;return F;};
-  W.kid=add({kid:1,L:.46,T:.34,R:.165,A:.34,W:.155,lr:.06,ar:.044,fh:.05,fl:.14,skin:'#f1c9a5',top:'#f4f1e6',stripe:'#2f8f6a',sleeve:'long',leg:'#35506e',shoe:'#e9ecef',sole:'#c9ced6',hair:'#4a2f1b',hs:'tuft'});
+  W.kid=add({kid:1,L:.46,T:.34,R:.165,A:.34,W:.155,lr:.06,ar:.044,fh:.05,fl:.14,skin:'#f1c9a5',top:'#ff8fc0',sleeve:'tee',neckline:1,leg:'#ffd9e8',hip:'#ff8fc0',shoe:'#ff9fc0',b:'tutu',bot:'#ffb0d4',bot2:'#fff0f6',hair:'#6a3f1f',hs:'pig',bow:'#ff4f9a'});   /* our girl: pink leotard, tutu, tights, ballet shoes, pigtails */
   W.tB=add({L:.92,T:.5,R:.15,A:.6,W:.19,lr:.06,ar:.042,fh:.055,fl:.19,skin:'#e0ac85',top:'#8a5ad6',sleeve:'bare',neckline:1,leg:'#f6d0d8',hip:'#8a5ad6',shoe:'#ff9fc0',b:'flare',bot:'#c9b6ff',hair:'#4a2f1b',hs:'bun'});
   W.tR=add({L:.92,T:.5,R:.15,A:.6,W:.19,lr:.06,ar:.042,fh:.06,fl:.2,skin:'#e0ac85',top:'#26222e',sleeve:'tee',bolt:'#ffd23f',leg:'#2f3a66',hip:'#2f3a66',shoe:'#ffffff',sole:'#d9362b',lace:'#d9362b',b:'flare',bot:'#d9362b',hair:'#4a2f1b',hs:'puff',hat:'band',hatC:'#ff4fa0'});
   W.fairy=add({L:.84,T:.46,R:.14,A:.55,W:.17,lr:.055,ar:.038,fh:.05,fl:.17,skin:'#f6d7bd',top:'#ff8fc0',sleeve:'bare',leg:'#ffe6ee',hip:'#ff8fc0',shoe:'#ff7fb5',b:'tutu',bot:'#ff9fd0',bot2:'#ffe0f0',hair:'#3a2618',hs:'bun',hat:'tiara',hatC:'#f2c230',wings:'#f4dcff'});

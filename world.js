@@ -124,7 +124,9 @@ function slab(pf,a,b,o1,o2,y1,y2,th,mat,cast){const g=new THREE.Group(),A=(d,o,y
   [a,b].forEach(d=>{const bg=new THREE.BufferGeometry().setFromPoints([A(d,o1,y1),A(d,o2,y2),A(d,o2,y2-th),A(d,o1,y1-th)]);bg.setIndex([0,1,2,0,2,3]);bg.setAttribute('uv',new THREE.Float32BufferAttribute([0,1,1,1,1,0,0,0],2));bg.computeVertexNormals();const m=new THREE.Mesh(bg,mat);m.userData.noCast=true;g.add(m);});
   if(cast)g.children.forEach(c=>c.userData.noCast=false);world.add(g);return g;}
 function sideSign(pf,tf,d,o,name,col){const sm=new THREE.MeshBasicMaterial({map:signTex(name,'#1b2145',col)}),p=pf(d,o),q=pf(d,0),t=tf(d);p.y=(p.y||0)+3.5;q.y=p.y;const m=new THREE.Mesh(new THREE.PlaneGeometry(7.4,1.85),sm);m.position.copy(p);m.lookAt(q);world.add(m);[-3.5,3.5].forEach(k=>cyl(.1,.1,3.4,post,p.x+t.x*k,p.y-1.25,p.z+t.z*k,world,6));}
-function sbox(w,h,d,x,y,z,ry,mat,k){const g=new THREE.BoxGeometry(w,h,d),uv=g.attributes.uv,s=k||12;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*Math.max(w,d)/s,uv.getY(i)*h/s);const m=new THREE.Mesh(g,mat||stoneM);m.position.set(x,y,z);m.rotation.y=ry||0;world.add(m);return m;}
+/* xmas.js reads these: every sbox block (for wreaths and roof-line lights on the brick ones) and the houses by the line */
+const XMBOX=[];let XMHOUSE=[];
+function sbox(w,h,d,x,y,z,ry,mat,k){XMBOX.push([w,h,d,x,y,z,ry||0,mat||null]);const g=new THREE.BoxGeometry(w,h,d),uv=g.attributes.uv,s=k||12;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*Math.max(w,d)/s,uv.getY(i)*h/s);const m=new THREE.Mesh(g,mat||stoneM);m.position.set(x,y,z);m.rotation.y=ry||0;world.add(m);return m;}
 let bt=[],tower=null;
 const carCols=['#b3261f','#1f4f9f','#e6e6e6','#2b2b2b','#8a8f98','#d9b21a','#2e6b45'];
 function car(parent,x,y,z,ry){const g=new THREE.Group(),c=M(carCols[(Math.random()*carCols.length)|0],{roughness:.3,metalness:.5});box(1.9,.9,4.4,c,0,.75,0,g);box(1.7,.8,2.3,M('#18222e',{roughness:.1,metalness:.8}),0,1.55,-.2,g);[[.95,1.4],[-.95,1.4],[.95,-1.4],[-.95,-1.4]].forEach(a=>{const w=cyl(.36,.36,.25,M('#111'),a[0],.36,a[1],g,10);w.rotation.z=Math.PI/2;});g.position.set(x,y,z);g.rotation.y=ry||0;parent.add(g);return g;}
@@ -430,6 +432,7 @@ function buildNature(){
       world.add(inst(hG,hM,L,1,(s,i,m,dm,col)=>{s.r=rnd(0,6);dm.scale.set(1,s[3],1);dm.position.set(s[0],3*s[3],s[1]);dm.rotation.set(0,s.r,0);dm.updateMatrix();m.setMatrixAt(i,dm.matrix);m.setColorAt(i,col.set(hc[(Math.random()*(s[3]>1.6?hc.length:9))|0]).convertSRGBToLinear());}));
       world.add(inst(rG,roofI,L,1,(s,i,m,dm,col)=>{dm.scale.set(1,s[3]>2?.12:1,1);dm.position.set(s[0],6*s[3],s[1]);dm.rotation.set(0,s.r,0);dm.updateMatrix();m.setMatrixAt(i,dm.matrix);m.setColorAt(i,col.set(['#3a3d44','#4a3a30','#2f3238','#5a3a32'][i%4]).convertSRGBToLinear());}));
     }else addTrees(L);});
+  XMHOUSE=spots.filter(s=>s[2]);
   /* clouds */
   const cT=cvs(256,128,g=>{for(let i=0;i<22;i++){const x=rnd(50,206),y=rnd(52,84),r=rnd(22,46),gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,241,222,.75)');gr.addColorStop(1,'rgba(255,214,176,0)');g.fillStyle=gr;g.fillRect(0,0,256,128);}});
   for(let i=0;i<70;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:cT,transparent:true,depthWrite:false,fog:false,opacity:rnd(.6,.95)}));const k=rnd(900,2200);s.scale.set(k,k*.5,1);s.position.set(rnd(-9000,9000),rnd(1100,2000),rnd(-8000,17000));world.add(s);}
