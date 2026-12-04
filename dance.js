@@ -128,7 +128,8 @@ function dcHairX(h,o,hy,R,put,G){const bw=o.bow||'#ff4f9a';
     put(h,G.sph,o.hair,0,hy+R*.42,-R*1.0,R*.24,R*.24,R*.24);put(h,G.sph,o.hair,0,hy-R*.12,-R*1.16,R*.24,R*.56,R*.22,.32,0,0);
     if(o.bow!==0){put(h,G.sph,bw,R*.17,hy+R*.6,-R*.98,R*.16,R*.11,R*.08,0,0,-.3);put(h,G.sph,bw,-R*.17,hy+R*.6,-R*.98,R*.16,R*.11,R*.08,0,0,.3);put(h,G.sph,bw,0,hy+R*.6,-R*1.0,R*.07,R*.07,R*.07);}}
   if(o.hs==='long'){put(h,G.sph,o.hair,0,hy-R*.3,-R*.5,R*1.02,R*1.08,R*.58);[-1,1].forEach(k=>put(h,G.sph,o.hair,k*R*.78,hy-R*.35,-R*.05,R*.3,R*.85,R*.42));}
-  if(o.beard){put(h,G.sph,o.beard,0,hy-R*.8,R*.4,R*.52,R*.24,R*.5);[-1,1].forEach(k=>put(h,G.sph,o.beard,k*R*.66,hy-R*.5,R*.28,R*.22,R*.36,R*.36));}}
+  if(o.beard&&o.beardOn){   /* Dec 4 2026: beards turned off — the parent found them strange-looking; Dad is clean-shaven */
+    put(h,G.sph,o.beard,0,hy-R*.8,R*.4,R*.52,R*.24,R*.5);[-1,1].forEach(k=>put(h,G.sph,o.beard,k*R*.66,hy-R*.5,R*.28,R*.22,R*.36,R*.36));}}
 
 /* ---------- the family, shared by the outings built on dcFig (museum, aquarium, climbing gym, Norwood) ----------
    DCGIRL: our girl (pink-striped top, purple skirt, leggings, pigtails with bows); DCMOM: Mom (ponytail, raspberry top, jeans).
