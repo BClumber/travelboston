@@ -510,13 +510,13 @@ function dvBuildCab(W){const S=W.cab=new THREE.Scene(),g=W.cg=new THREE.Group();
   {const m=dvPlane(.2,.125,new THREE.MeshBasicMaterial({map:W.scrT,toneMapped:false}),DVSX[5],DVFL+.9,DVROW(DVMY-1)-.285-.03,-.12,Math.PI,g);m.rotation.set(.12,Math.PI,0);W.scr=m;}
   /* seated people: instanced bodies, heads, hair */
   {const tb=[];dcPut(tb,DCG.box,'#ffffff',0,.75,-.12,.36,.5,.22);const hb=[];dcPut(hb,DCG.sph,'#ffffff',0,1.13,-.11,.1,.12,.11);const hr=[];dcPut(hr,DCG.cap,'#ffffff',0,1.15,-.12,.108,.11,.115,-.3);
-    const P=[],r=dvRng(55);for(let rr2=1;rr2<=nr;rr2++)for(let i=0;i<6;i++){if(rr2===DVMY&&i>=3)continue;if(rr2===4&&i===2)continue;if(rr2===2&&i===3)continue;if(rr2===13&&i>=3)continue;if(r()<.16)continue;P.push([DVSX[i],DVROW(rr2)]);}
+    const P=[],r=dvRng(55);for(let rr2=1;rr2<=nr;rr2++)for(let i=0;i<6;i++){if(rr2===DVMY&&i>=3)continue;if(rr2===4&&i===2)continue;if(rr2===2&&i===3)continue;if(rr2===13&&i>=3)continue;if(r()<.16)continue;P.push([DVSX[i],DVROW(rr2)]);}W.paxP=P;
     const mk=(bag,cols)=>{const geo=dcBake(bag);geo.translate(0,DVFL,0);const m=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8}),P.length);const c=new THREE.Color();
       P.forEach((p,i)=>{dvM.makeTranslation(p[0],0,p[1]);m.setMatrixAt(i,dvM);m.setColorAt(i,c.set(cols[(dvNoise2(p[0]*7,p[1]*3)*cols.length)|0]).convertSRGBToLinear());});m.instanceMatrix.needsUpdate=true;m.frustumCulled=false;g.add(m);return m;};
     mk(tb,['#c94f3a','#3f8a5a','#5a6f8f','#e0b040','#8a6ad0','#2f3a4f','#d0d0d0','#7a4a3a']);mk(hb,['#f2cfb3','#e0ac85','#8a5a3c','#c68e65','#f1c9a5']);mk(hr,['#3a2618','#1a1a1e','#c9a24a','#7a4a26','#d8d8d8','#5a3a20']);}
   /* front bulkhead with the cockpit door, the back wall, galley, lavatory, exit doors */
   const bh=dvMat('#e4e1da');dvBox(1.4,2.4,.08,bh,-1.0,.4,11.62,g);dvBox(1.4,2.4,.08,bh,1.0,.4,11.62,g);dvBox(.8,.3,.08,bh,0,1.45,11.62,g);
-  W.ckDoor=new THREE.Group();W.ckDoor.position.set(-.4,0,11.6);g.add(W.ckDoor);dvBox(.8,2.0,.05,dvMat('#cfccc4'),.4,.2,0,W.ckDoor);dvBox(.06,.06,.06,dvMat('#888'),.7,.3,-.04,W.ckDoor);
+  W.ckDoor=new THREE.Group();W.ckDoor.position.set(-.4,0,11.6);g.add(W.ckDoor);dvBox(.8,2.0,.05,dvMat('#7d8794'),.4,.2,0,W.ckDoor);dvPlane(.42,.12,new THREE.MeshBasicMaterial({map:dvSign('COCKPIT','#1f3a6a','#ffffff',256,72),toneMapped:false}),.4,.95,-.04,0,Math.PI,W.ckDoor);dvBox(.06,.06,.06,dvMat('#888'),.7,.3,-.04,W.ckDoor);
   dvBox(3.6,2.6,.1,bh,0,.4,-10.95,g);
   /* galley on the right at the back: counters, carts, cups */
   const gm=dvMat('#c9ccd2',{metalness:.4,roughness:.4});dvBox(1.2,1.0,.6,gm,-1.05,-.3,-10.55,g);dvBox(1.2,.04,.62,dvMat('#e8e8e8'),-1.05,.22,-10.55,g);dvBox(1.2,.8,.4,gm,-1.05,1.0,-10.68,g);
@@ -614,7 +614,7 @@ function dvBuildCast(W){const tc=W.tcast=new THREE.Group();W.term.add(tc);const 
   /* the baby: a little bundle in her arms */
   {const b=new THREE.Group(),G=DCG,p=[];dcPut(p,G.sph,'#f6e7d8',0,0,0,.11,.08,.16);dcPut(p,G.sph,'#f1c9a5',0,.04,.13,.06,.06,.06);dcMesh(p,null,b);BP.torso.add(b);b.position.set(0,.12,.17);W.baby=b;}
   /* the boarding pass in her hand, the book in the reader's */
-  W.F={K,A,B,AG,OF,T1,T2,FA,FB,CP,FO,RD,BP,all:[K,A,B,AG,OF,T1,T2,FA,FB,CP,FO,RD,BP]};}
+  W.F={K,A,B,AG,OF,T1,T2,FA,FB,CP,FO,RD,BP,all:[K,A,B,AG,OF,T1,T2,FA,FB,CP,FO,RD,BP]};for(const k in W.F)if(W.F[k]&&W.F[k].g)W.F[k].nm=k;}
 const DVPOSE={
   sit(o,b,F){dcRest(o);dcLeg(o,0,1.5,.06,F.kid?1.25:1.5,F.kid?.2:0);dcLeg(o,1,1.5,.06,F.kid?1.25:1.5,F.kid?.2:0);dcArm(o,0,.3,1.05,1.15,0);dcArm(o,1,.3,1.05,1.15,0);o[DCTX]=-.06;o[DCHX]=.05+.03*Math.sin(b*.7);},
   sitwin(o,b,F){DVPOSE.sit(o,b,F);o[DCHY]=-.75;o[DCTY]=-.2;o[DCHX]=.1;},
@@ -655,7 +655,9 @@ function dvFigUpd(F,dt){let v=0;if(F.rt){const R=F.rt,u=clamp((DV.t-F.rt0)/F.rtD
   if(w<1){for(let i=0;i<DCN;i++)t[i]=dvL(F.pa[i],F.pb[i],w);}else t.set(F.pb);
   if(F.wk>.002){DCPOSE.walk(F.pw,0,F);for(let i=0;i<DCN;i++)t[i]=dvL(t[i],F.pw[i],F.wk);}
   const c=F.cur,k=F.snap?1:1-Math.exp(-dt/.06);F.snap=false;for(let i=0;i<DCN;i++)c[i]+=(t[i]-c[i])*k;
-  dcApply(F,c);if(F.sitY!=null){F.g.position.y=F.sitY-F.L;F.g.updateMatrixWorld(true);}if(F.post)F.post(F);}
+  dcApply(F,c);
+  /* dcApply stands the feet on WORLD y=0; the cabin's people group sits lower (the cabin floor), so move them down onto it (they used to float 0.8 m up, heads in the ceiling) */
+  if(F.sitY!=null){F.g.position.y=F.sitY-F.L;F.g.updateMatrixWorld(true);}else if(F.g.parent&&F.g.parent.position.y){F.g.position.y+=F.g.parent.position.y;F.g.updateMatrixWorld(true);}if(F.post)F.post(F);}
 /* two-bone arm reach (as in climb.js / aquarium.js, own scratch) */
 function dvIK(root,mid,l1,l2,T,P,sgn){root.getWorldPosition(dvV);dvV2.copy(T).sub(dvV);const D=dvV2.length(),Dc=clamp(D,Math.abs(l1-l2)+1e-3,(l1+l2)*.9995);
   const ci=clamp((l1*l1+l2*l2-Dc*Dc)/(2*l1*l2),-1,1),th=sgn*(Math.PI-Math.acos(ci));mid.rotation.set(th,0,0);
@@ -683,7 +685,7 @@ let dvHumT=0;
 function dvHum(dt){dvHumT-=dt;if(dvHumT>0||!AC)return;dvHumT=.25;const tk=talking()?.5:1,k=DV.hum*tk;
   if(DV.out==='world'&&!DV.ov)engine(.012*k,300+900*DV.roar,.004*k,70+40*DV.roar);else engine(.016*k,260+500*DV.roar,.003*k,62+30*DV.roar);}
 function dvEst(s){return .8+s.split(/\s+/).length*.37;}
-function dvCap(e,w){const b=$('dvcap');if(!b)return;b.innerHTML='<span>'+e+'</span><b>'+w+'</b>';b.style.opacity=1;}
+function dvCap(e,w){const b=$('dvcap');if(!b)return;b.innerHTML='<span>'+e+'</span><b>'+w+'</b>';b.style.opacity=1;DV.capT=DV.t;DV.capW=w;}
 function dvCapOff(){const b=$('dvcap');if(b)b.style.opacity=0;}
 /* how long a line lasts: its recorded length (vox/index.js), else an estimate for the slow teaching voice */
 function dvDur(k){const q=DVSAY[k];if(!q)return 0;let e=null;try{e=window.RVOX&&RVOX[rvKey(q[2])];}catch(x){}return e&&e.d?e.d:.9+q[2].split(/\s+/).length*.5;}
@@ -700,12 +702,13 @@ function dvHud(){if($('dvHud'))return;const st=document.createElement('style');s
   '.dvb span{font-size:40px;line-height:1.05;display:flex}.dvb.glow{background:linear-gradient(#fff6c8,#ffd23f);animation:dvGlow 1s ease-in-out infinite}.dvb.tap{animation:dvTapA .3s ease-out}.dvb.dim{opacity:.35}'+
   '@keyframes dvGlow{50%{transform:scale(1.1);box-shadow:0 5px 0 #d9a514,0 0 26px 10px #ffe95a}}@keyframes dvTapA{40%{transform:scale(.86)}}'+
   '#dvwalk{position:fixed;right:12px;bottom:10px;display:flex;gap:8px}#dvwalk .dvb{width:78px;height:76px;font-size:13px}#dvwalk .dvb span{font-size:34px}'+
+  '#dvbadge{position:fixed;left:10px;bottom:12px;padding:6px 12px;border-radius:16px;background:rgba(13,27,68,.85);color:#fff;font-weight:800;font-size:15px;white-space:nowrap;max-width:40vw;overflow:hidden;text-overflow:ellipsis}#dvbadge.hide{display:none}'+
   '#dvskip{top:76px;right:10px;width:46px;height:46px;font-size:20px;opacity:.75;pointer-events:auto;border:0;padding:0}#dvbtns.hide,#dvwalk.hide,#dvmapw.hide{display:none}'+
   '#dvmapw{position:fixed;left:10px;bottom:10px;width:min(34vw,300px);pointer-events:auto;border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.45);background:#0d1b44;border:3px solid #fff}#dvmap{display:block;width:100%;height:auto}'+
-  '@media (orientation:portrait){#dvcap{top:78px;max-width:calc(100% - 24px)}#dvbtns{bottom:24px}#dvskip{top:140px}#dvmapw{left:10px;bottom:128px;width:min(52vw,220px)}#dvwalk{bottom:24px}}'+
+  '@media (orientation:portrait){#dvcap{top:78px;max-width:calc(100% - 24px)}#dvbtns{bottom:24px}#dvskip{top:auto;bottom:250px}#dvbadge{left:10px;bottom:auto;top:150px;max-width:60vw}#dvmapw{left:10px;bottom:128px;width:min(52vw,220px)}#dvwalk{bottom:24px}}'+
   '@media (orientation:landscape) and (max-height:430px){#dvcap{max-width:calc(100% - 300px)}#dvcap span{font-size:26px}#dvcap b{font-size:20px}.dvb{width:84px;height:78px;font-size:13px}.dvb span{font-size:33px}#dvwalk .dvb{width:66px;height:64px}#dvwalk .dvb span{font-size:28px}#dvmapw{width:min(30vw,230px)}}';
   document.head.appendChild(st);const h=document.createElement('div');h.id='dvHud';h.className='hide';
-  h.innerHTML='<div id="dvcap"></div><div id="dvmapw" class="hide"><canvas id="dvmap" width="480" height="300"></canvas></div><div id="dvbtns" class="hide"></div><div id="dvwalk" class="hide"></div><button class="rb" id="dvskip" aria-label="Skip to the next part">⏭</button>';document.body.appendChild(h);
+  h.innerHTML='<div id="dvcap"></div><div id="dvmapw" class="hide"><canvas id="dvmap" width="480" height="300"></canvas></div><div id="dvbtns" class="hide"></div><div id="dvbadge" class="hide"></div><div id="dvwalk" class="hide"></div><button class="rb" id="dvskip" aria-label="Skip to the next part">⏭</button>';document.body.appendChild(h);
   $('dvbtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audioInit();b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap');dvTapKey(b.dataset.k);});
   $('dvwalk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audioInit();b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap');dvWalkKey(b.dataset.k);});
   $('dvskip').onclick=()=>{audioInit();dvSkip();};
@@ -713,7 +716,7 @@ function dvHud(){if($('dvHud'))return;const st=document.createElement('style');s
 function dvBtns(keys,glow){const k=keys.join(',')+'|'+(glow||'');if(k===DV.btnK)return;DV.btnK=k;const e=$('dvbtns');e.classList.toggle('hide',!keys.length);
   e.innerHTML=keys.map(q=>{const d=DVBTN[q];return '<button class="dvb'+(q===glow?' glow':'')+'" data-k="'+q+'" aria-label="'+d[1]+'"><span>'+d[0]+'</span>'+d[1]+'</button>';}).join('');}
 const DVWB={walk:['🚶','Walk'],prev:['◀️','Back'],next:['▶️','Front'],seat:['💺','My seat'],look:['👀','Look'],unlook:['💺','Back']};
-function dvWalkBar(){let keys=[];if(DV.walk&&!DVK.gen)keys=['prev','seat','next'];else if(!DV.walk&&DV.canWalk&&!DVK.gen&&DV.btnK.split('|')[0]==='')keys=DV.look?['unlook']:['look','walk'];else if(!DV.walk&&!DVK.gen&&DV.area==='cabin'&&DV.seated&&!DV.cockpit)keys=[DV.look?'unlook':'look'];
+function dvWalkBar(){let keys=[];const busy=DV.btnK.split('|')[0]!=='';if(DV.walk&&!DVK.gen)keys=['prev','seat','next'];else if(!DV.walk&&DV.canWalk&&!DVK.gen&&DV.btnK.split('|')[0]==='')keys=DV.look?['unlook']:['look','walk'];else if(!busy&&!DV.walk&&!DVK.gen&&DV.area==='cabin'&&DV.seated&&!DV.cockpit)keys=[DV.look?'unlook':'look'];
   if(DV.look&&(DV.area!=='cabin'||DV.walk||DV.cockpit))DV.look=false;
   const k=keys.join(',')+(DV.walk?DV.wi:'');if(k===DV.wbK)return;DV.wbK=k;const e=$('dvwalk');e.classList.toggle('hide',!keys.length);
   e.innerHTML=keys.map(q=>{const d=DVWB[q],dim=(q==='prev'&&DV.wi<=0)||(q==='next'&&DV.wi>=DVWS.length-1);return '<button class="dvb'+(dim?' dim':'')+(q==='walk'&&DV.walkGlow?' glow':'')+'" data-k="'+q+'"><span>'+d[0]+'</span>'+d[1]+'</button>';}).join('');}
@@ -735,7 +738,10 @@ function dvMapDraw(c,w,h){const P=(lon,lat)=>dvMapXY(lon,lat,w,h),poly=(pts,fill
   c.fillText('Boston',a[0]-6*w/480,a[1]+16*w/480);c.fillText('Denver',b[0],b[1]+16*w/480);
   dvRouteAt(DV.s,dvRo);const q=P(DV.lon,DV.lat);c.save();c.translate(q[0],q[1]);c.rotate(dvRo.hd);c.font=(26*w/480)+'px serif';c.fillText('✈️',0,0);c.restore();
   if(DV.st>=0){const s=DVST[DV.st];c.fillStyle='rgba(13,27,68,.85)';c.fillRect(0,h-40*w/480,w,40*w/480);c.fillStyle='#fff';c.font='800 '+(22*w/480)+'px Arial';c.textAlign='left';c.fillText(s[2]+'  '+(DV.st+1)+'. '+s[1],12*w/480,h-19*w/480);}}
-function dvMapUpd(){DV.mapT-=DV.dt;if(DV.mapT>0)return;DV.mapT=.5;const show=DV.mapOn&&DV.on&&!DV.look;$('dvmapw').classList.toggle('hide',!show);if(show){const c=$('dvmap');dvMapDraw(c.getContext('2d'),480,300);}
+function dvMapUpd(){DV.mapT-=DV.dt;if(DV.mapT>0)return;DV.mapT=.5;const away=DV.walk||!!DVK.gen||DV.cockpit,show=DV.mapOn&&DV.on&&!DV.look&&!away;
+  {const bd=$('dvbadge'),on=DV.mapOn&&DV.on&&away&&DV.st>=0;bd.classList.toggle('hide',!on);if(on){const t=DVST[DV.st][2]+' '+(DV.st+1)+'. '+DVST[DV.st][1];if(bd.textContent!==t)bd.textContent=t;}}
+  /* walking with nothing to do: say what she can do now */
+  if(DV.walk&&!DVK.gen&&!DV.W.F.K.rt&&DV.t-(DV.capT||0)>4&&!dvTalking()&&DV.capW!=='Walk to the front or the back!')dvCap('🚶','Walk to the front or the back!');$('dvmapw').classList.toggle('hide',!show);if(show){const c=$('dvmap');dvMapDraw(c.getContext('2d'),480,300);}
   if(DV.ov==='cab'&&DV.W){dvMapDraw(DV.W.scrC.getContext('2d'),512,320);DV.W.scrT.needsUpdate=true;}}
 /* the cockpit screens */
 function dvPanelDraw(){const c=DV.W.pnC.getContext('2d'),w=1024,h=320,hl=DV.hlt;c.fillStyle='#16181c';c.fillRect(0,0,w,h);
@@ -784,7 +790,7 @@ function dvWaitDone(w,X){if(w.k==='t')return DV.t>=w.until;
 function dvRunX(X,onDone){let g=0;while(X.gen&&g++<12){if(X.w&&!dvWaitDone(X.w,X))return;const v=X.wv;X.wv=undefined;let r;try{r=X.gen.next(v);}catch(e){console.error(e);r={done:true};}if(r.done){X.gen=null;X.w=null;if(onDone)onDone();return;}X.w=dvWaitInit(r.value);}}
 function dvTapKey(k){if(!DV.on)return;DV.tapK=k;}
 /* every line: wait until the voice is free, say it, wait until it has finished, then a little pause */
-function* dvTalk(k,extra){yield dvWQ(0,0);const d=dvSay(k);yield dvWQ(d*.85,.8);if(extra)yield dvW(extra);}
+function* dvTalk(k,extra){yield dvWQ(0,0);if(k==='walkhint'&&(DV.walk||DVK.gen))return;const d=dvSay(k);yield dvWQ(d*.85,.8);if(extra)yield dvW(extra);}
 /* say a line, show buttons, wait for a tap (or carry on by itself after a while: never a fail) */
 function* dvAsk(k,keys,glow,s){yield dvWQ(0,0);const d=dvSay(k);dvBtns(keys,glow||keys[0]);const r=yield dvWT(keys,d+Math.max(s||0,20));dvBtns([]);return r||keys[0];}
 function* dvLater(){dvDip();DV.camSnap=true;yield* dvTalk('later',.2);}
@@ -811,7 +817,7 @@ const dvFix=(px,py,pz,lx,ly,lz)=>(P,L)=>{P.set(px,py,pz);L.set(lx,ly,lz);};
 const dvWin=dy=>(P,L)=>{const z=DVROW(DVMY);P.set(-1.56,.47,z-.1);L.set(-2.8,.36+dy*.9,z+.32);};
 /* the family's seats in the cabin, and in the gate area */
 function dvSeatFamily(){const F=DV.W.F,z=DVROW(DVMY)-.1;dvArea('cabin');dvPlace(F.K,DVSX[5],z,0,'sitwin',.48);dvPlace(F.B,DVSX[4],z,0,'sitkid',.5);dvPlace(F.A,DVSX[3],z,0,'sit',.5);DV.seated=true;DV.walk=false;}
-function dvCrew(){const F=DV.W.F;dvTo(F.FA,DV.W.ccast);dvPlace(F.FA,.95,11.05,-Math.PI/2,'idle');dvPlace(F.FB,0,-9.9,0,'idle');dvPlace(F.CP,.5,14.05,0,'sitpilot',.5);dvPlace(F.FO,-.5,14.05,0,'sitpilot',.5);
+function dvCrew(){const F=DV.W.F;dvTo(F.FA,DV.W.ccast);dvPlace(F.FA,.95,11.05,-Math.PI/2,'idle');dvPlace(F.FB,-.9,-10.0,Math.PI/2,'idle');dvPlace(F.CP,.5,14.05,0,'sitpilot',.5);dvPlace(F.FO,-.5,14.05,0,'sitpilot',.5);
   dvPlace(F.RD,DVSX[2],DVROW(4)-.1,0,'sitread',.5);dvPlace(F.BP,DVSX[3],DVROW(2)-.1,0,'sitbaby',.5);const W=DV.W;W.book.position.set(DVSX[2],DVFL+.78,DVROW(4)+.2);W.book.rotation.set(-.9,0,0);}
 /* the outside, world: our airplane parked, pushed, taxiing, rolling, climbing */
 function dvWPark(){const P=DV.W.park;DV.wm='park';DV.wx=P.x;DV.wz=P.z;DV.wy=0;DV.wyaw=P.yaw;DV.wpitch=0;DV.wroll=0;DV.wvel=0;DV.push=0;DV.gear=1;}
@@ -871,30 +877,30 @@ function* dvPhBoard(){const W=DV.W,F=W.F;dvArea('logan');dvOut('world');dvWPark(
   /* the jet bridge (inside) */
   dvDip();DV.camSnap=true;const g=W.jb,L=W.jbLen,sl=W.jbSl,pt=(t,x)=>{dvV.set(x,0,t);dvV.applyAxisAngle(dvV2.set(1,0,0),-sl);dvV.applyAxisAngle(dvV2.set(0,1,0),g.rotation.y);return [g.position.x+dvV.x,g.position.z+dvV.z,dvV.y];};
   const gy=(x,z)=>{const dx=x-g.position.x,dz=z-g.position.z,t=dx*Math.sin(g.rotation.y)+dz*Math.cos(g.rotation.y);return Math.tan(sl)*clamp(t,0,L);};
-  [F.K,F.B,F.A].forEach(f=>f.gyFn=gy);const a=pt(1.5,0),b=pt(L-1.4,0),bm=pt(1.0,.5),em=pt(L-2.2,.45),bd=pt(.4,-.4),ed=pt(L-2.6,-.4),yw=g.rotation.y;
+  [F.K,F.B,F.A].forEach(f=>f.gyFn=gy);const a=pt(3.6,0),b=pt(L-1.4,0),bm=pt(3.1,.45),em=pt(L-2.2,.45),bd=pt(2.4,-.3),ed=pt(L-2.8,-.3),yw=g.rotation.y;
   dvPlace(F.K,a[0],a[1],yw,'idle');dvPlace(F.B,bm[0],bm[1],yw,'idle');dvPlace(F.A,bd[0],bd[1],yw,'idle');[F.K,F.B,F.A].forEach(f=>f.gyFn=gy);DV.hands=[F.K,F.B];
   dvTo(F.FA,W.tcast);const fa=pt(L-.5,0);dvPlace(F.FA,fa[0],fa[1],yw+Math.PI,'idle');F.FA.gyFn=gy;
-  dvShot((P,Lk)=>{const p=pt(0.2,0);P.set(p[0],p[2]+1.6,p[1]);const q=pt(L,0);Lk.set(q[0],q[2]+1.0,q[1]);},50,true);
+  dvShot((P,Lk)=>{const A=F.A,t=Math.max(.35,(A.px-g.position.x)*Math.sin(yw)+(A.pz-g.position.z)*Math.cos(yw)-1.7),p=pt(t,0);P.set(p[0],p[2]+1.95,p[1]);const q=pt(L,0);Lk.set(q[0],q[2]+1.0,q[1]);},50,true);
   const d=dvWalk(F.K,[[a[0],a[1]],[b[0],b[1]]],.85,yw);dvWalk(F.B,[[bm[0],bm[1]],[em[0],em[1]]],0,yw,d);dvWalk(F.A,[[bd[0],bd[1]],[ed[0],ed[1]]],0,yw,d);
-  const jt0=DV.t;yield* dvTalk('bridge',0);DV.shotF=(P,Lk)=>{const p=pt(clamp((DV.t-jt0)*.7,0,L-5),0);P.set(p[0],p[2]+1.55,p[1]);const q=pt(L,0);Lk.set(q[0],q[2]+1.1,q[1]);};
+  yield* dvTalk('bridge',0);DV.shotF=(P,Lk)=>{const A=F.A,t=Math.max(.35,(A.px-g.position.x)*Math.sin(yw)+(A.pz-g.position.z)*Math.cos(yw)-1.7),p=pt(t,0);P.set(p[0],p[2]+1.95,p[1]);const q=pt(L,0);Lk.set(q[0],q[2]+1.0,q[1]);};
   yield dvW(Math.max(.5,d-4));dvDo(F.FA,'wave');yield* dvTalk('welcome',.2);
   /* inside the airplane, at the front door: count the rows */
   dvCrew();dvArea('cabin');dvOut('world');dvWPark();dvDip();DV.camSnap=true;F.FA.gyFn=null;dvPlace(F.FA,1.0,11.0,-Math.PI/2,'wave');
   W.cbag.visible=true;W.binDoor.rotation.x=0;W.sbelt.visible=false;W.tray.visible=false;W.cup.visible=false;
   dvPlace(F.K,0,10.6,Math.PI,'idle');dvPlace(F.B,.2,11.2,Math.PI,'idle');dvPlace(F.A,-.25,11.5,Math.PI,'idle');DV.hands=[F.K,F.B];DV.cbagF=F.A;
-  dvShot((P,Lk)=>{P.set(-.1,.75,F.K.pz-1.7);Lk.set(0,-.15,F.K.pz+1.0);},58,true);
+  dvShot((P,Lk)=>{P.set(-.15,1.2,F.K.pz-2.0);Lk.set(0,-.1,F.K.pz+.8);},58,true);
   yield* dvTalk('count',.2);
   for(let r=1;r<=DVMY;r++){const k='n'+r;dvBtns([k],k);const t=yield dvWT([k],8);dvBtns([]);const z=DVROW(r)-.05;const dd=dvWalk(F.K,[[F.K.px,F.K.pz],[0,z]],.8,Math.PI);dvWalk(F.B,[[F.B.px,F.B.pz],[.15,z+.7]],0,Math.PI,dd);dvWalk(F.A,[[F.A.px,F.A.pz],[-.15,z+1.4]],0,Math.PI,dd);
     yield* dvTalk('r'+r,0);}
   dvDo(F.K,'yay');yield dvW(1);dvDip();dvSeatFamily();dvPlace(F.A,0,DVROW(DVMY)+.15,Math.PI/2,'idle');dvDo(F.K,'sitkid');DV.hands=null;
-  dvShot(dvFix(.25,.85,DVROW(DVMY-1)+.1,-1.0,.05,DVROW(DVMY)),56,true);yield* dvTalk('win',.3);
-  yield* dvAsk('bin',['bin']);dvDo(F.A,'reachup');DV.binOpen=1;const b0=W.cbag.position.clone();
+  dvShot(dvFix(.2,1.05,DVROW(DVMY-1)+.15,-1.0,.0,DVROW(DVMY)),56,true);yield* dvTalk('win',.3);
+  dvShot(dvFix(.15,1.25,DVROW(DVMY)+2.0,-.6,.55,DVROW(DVMY)),54);yield* dvAsk('bin',['bin']);dvDo(F.A,'reachup');DV.binOpen=1;const b0=W.cbag.position.clone();
   yield dvWF(()=>{const k=ss(0,1,(DV.t-DV.tw0)/1.4);W.cbag.position.lerpVectors(b0,dvV.set(-1.12,1.05,DVROW(DVMY)),k);return k>=1;},3);DV.cbagF=null;
   DV.binOpen=0;dvClick();yield* dvTalk('binok',.2);dvPlace(F.A,DVSX[3],DVROW(DVMY)-.1,0,'sit',.5);
   yield* dvAsk('belt',['belt']);dvClick();W.sbelt.visible=true;yield* dvTalk('click',.2);yield* dvTalk('voice',.3);}
 /* ---------- 5. the safety show ---------- */
 function* dvPhSafety(){const W=DV.W,F=W.F;if(dvSnap()||DV.area!=='cabin'){dvCrew();dvSeatFamily();dvOut('world');dvWPark();W.sbelt.visible=true;W.cbag.visible=false;W.binDoor.rotation.x=0;}
-  dvPlace(F.FA,0,DVROW(4)+.2,Math.PI,'idle');dvShot(dvFix(-.25,.8,DVROW(DVMY)-.45,0,.55,DVROW(4)+.2),52,true);
+  dvPlace(F.FA,0,DVROW(4)+.2,Math.PI,'idle');dvShot(dvFix(.1,1.12,DVROW(DVMY)-.7,0,.5,DVROW(4)+.2),52,true);
   yield* dvTalk('demo',.2);dvDo(F.FA,'belt');yield* dvTalk('demo1',.3);dvDo(F.FA,'mask');DV.maskOn=1;yield* dvTalk('demo2',.3);DV.maskOn=0;dvDo(F.FA,'vest');DV.vestOn=1;yield* dvTalk('demo3',.3);DV.vestOn=0;
   dvDo(F.FA,'exits');yield* dvTalk('demo4',.6);dvDo(F.FA,'idle');dvWalk(F.FA,[[F.FA.px,F.FA.pz],[0,10.6]],.9,Math.PI);}
 /* ---------- 6. pushback and taxi (outside) ---------- */
@@ -905,21 +911,21 @@ function* dvPhPush(){const W=DV.W,F=W.F;dvCrew();dvSeatFamily();W.sbelt.visible=
   yield* dvTalk('taxi',3);yield* dvLater();}
 /* ---------- 7. take-off over Boston Harbor ---------- */
 function* dvPhTakeoff(){const W=DV.W,F=W.F;dvCrew();dvSeatFamily();W.sbelt.visible=true;W.cbag.visible=false;W.tray.visible=false;W.cup.visible=false;dvOut('world');dvWDep();DV.hum=.6;DV.roar=0;
-  if(DV.entry==='runway'&&DV.pi===DVPI(dvPhTakeoff)&&!DV.saidDiv){DV.saidDiv=1;dvArea('cabin');dvShot(dvFix(.25,.85,DVROW(DVMY-1)+.1,-1.0,.05,DVROW(DVMY)),56,true);yield* dvTalk('divok',.3);}
+  if(DV.entry==='runway'&&DV.pi===DVPI(dvPhTakeoff)&&!DV.saidDiv){DV.saidDiv=1;dvArea('cabin');dvShot(dvFix(.2,1.05,DVROW(DVMY-1)+.15,-1.0,.0,DVROW(DVMY)),56,true);yield* dvTalk('divok',.3);}
   dvArea('cabin');dvDip();dvShot(dvWin(-.32),55,true);dvDo(F.K,'sitwin');
   yield* dvTalk('runway',.3);DV.wm='roll';DV.wvel=0;yield* dvTalk('fast');yield dvWF(()=>DV.wvel>45,14);
   dvShot((P,L)=>{P.set(DV.wx+Math.cos(DV.wyaw)*90-Math.sin(DV.wyaw)*40,10,DV.wz-Math.sin(DV.wyaw)*90-Math.cos(DV.wyaw)*40);L.set(DV.wx,DV.wy+6,DV.wz);},42,true);dvDip();dvArea('ext');
   yield dvWF(()=>DV.wy>6,12);yield* dvTalk('up');DV.gear=0;dvThunk();yield* dvTalk('wheels',.5);
   dvArea('cabin');dvDip();dvShot(dvWin(-.55),55,true);
   yield* dvTalk('harbor',1);yield* dvTalk('city',1);yield* dvTalk('ma',.2);DV.st=0;DV.mapOn=true;
-  dvShot(dvFix(.25,.85,DVROW(DVMY-1)+.1,-1.0,.05,DVROW(DVMY)),56);const r=yield* dvAsk('ears',['yawn']);dvDo(F.K,'sityawn');yield* dvTalk('pop',.6);dvDo(F.K,'sitwin');
+  dvShot(dvFix(.2,1.05,DVROW(DVMY-1)+.15,-1.0,.0,DVROW(DVMY)),56);const r=yield* dvAsk('ears',['yawn']);dvDo(F.K,'sityawn');yield* dvTalk('pop',.6);dvDo(F.K,'sitwin');
   yield* dvTalk('west',.3);}
 /* ---------- 8. into the clouds and above ---------- */
 function* dvPhClimb(){const W=DV.W,F=W.F;dvCrew();dvSeatFamily();W.sbelt.visible=true;W.cbag.visible=false;dvArea('cabin');dvOut('sky');dvSkyRoute(70,1500);DV.climb=70;DV.st=Math.max(DV.st,0);DV.mapOn=true;DV.hum=.55;DV.roar=.3;
   dvDip();dvShot(dvWin(-.15),55,true);
   yield dvW(1.5);yield* dvTalk('clouds',0);yield dvWF(()=>DV.alt>3100,40);DV.climb=40;yield* dvTalk('above',.6);
   dvShot((P,L)=>{P.set(-30,DV.alt+9,-55).applyAxisAngle(dvV.set(0,1,0),DV.yaw);L.set(0,DV.alt+2,0);},40,true);dvDip();dvArea('ext');yield dvW(4);
-  yield* dvLater();DV.alt=10668;DV.climb=0;DV.roar=0;dvArea('cabin');dvShot(dvFix(.25,.85,DVROW(DVMY-1)+.1,-1.0,.05,DVROW(DVMY)),56,true);dvDing();W.sbelt.visible=true;yield* dvTalk('ding',.3);
+  yield* dvLater();DV.alt=10668;DV.climb=0;DV.roar=0;dvArea('cabin');dvShot(dvFix(.2,1.05,DVROW(DVMY-1)+.15,-1.0,.0,DVROW(DVMY)),56,true);dvDing();W.sbelt.visible=true;yield* dvTalk('ding',.3);
   dvShot(dvFix(-1.49,.24,DVROW(DVMY)+.14,-1.49,.1,DVROW(DVMY)+.5),46);yield* dvTalk('map',.3);yield* dvTalk('mapeast',.3);}
 /* ---------- 9-13. cruising across the country ---------- */
 function dvCruiseSetup(s0){const W=DV.W;if(DV.reg!=='route'||DV.s<s0-1||DV.snapCruise){dvCrew();if(!DV.walk)dvSeatFamily();dvOut('sky');dvSkyRoute(Math.max(DV.s,s0),10668);DV.climb=0;}
@@ -933,7 +939,7 @@ function* dvCruise(sEnd){let next=DV.t+3,shot=0;DV.canWalk=true;
     if(!DV.stSaid.tiny&&DV.st>=2&&!DV.walk){DV.stSaid.tiny=1;DV.sp2T=0;dvShot(dvWin(-.12),55);DV.canWalk=false;yield dvW(2);yield* dvTalk('tiny',3);DV.canWalk=true;continue;}
     if(!DV.stSaid.walkhint&&!DV.walk&&!DV.visited.any){DV.stSaid.walkhint=1;DV.walkGlow=true;DV.wbK='?';yield* dvTalk('walkhint',.5);}
     if(DV.t>next&&!DV.walk&&!DV.look&&!dvTalking()){next=DV.t+24;shot=(shot+1)%4;const sh=[dvWin(-.42),
-        (P,L)=>{P.set(-34,DV.alt+7,-50).applyAxisAngle(dvV.set(0,1,0),DV.yaw);L.set(0,DV.alt+1,4).applyAxisAngle(dvV,0);},dvFix(.25,.85,DVROW(DVMY-1)+.1,-1.0,.05,DVROW(DVMY)),dvFix(-1.49,.24,DVROW(DVMY)+.14,-1.49,.1,DVROW(DVMY)+.5)][shot];
+        (P,L)=>{P.set(-34,DV.alt+7,-50).applyAxisAngle(dvV.set(0,1,0),DV.yaw);L.set(0,DV.alt+1,4).applyAxisAngle(dvV,0);},dvFix(.2,1.05,DVROW(DVMY-1)+.15,-1.0,.0,DVROW(DVMY)),dvFix(-1.49,.24,DVROW(DVMY)+.14,-1.49,.1,DVROW(DVMY)+.5)][shot];
       if(shot===1){dvArea('ext');dvDip();dvShot(sh,40,true);}else{if(DV.area!=='cabin'){dvArea('cabin');dvDip();DV.camSnap=true;}dvShot(sh,shot===3?46:55);}}
     yield dvW(.25);}
   DV.canWalk=false;if(DV.area==='ext'){dvArea('cabin');dvDip();DV.camSnap=true;dvShot(dvWin(-.42),55);}}
@@ -945,23 +951,23 @@ function* dvPhCr2(){if(dvSnap())dvSkipTo(DVSTS[3]);dvCruiseSetup(DVSTS[3]);yield
   /* the snack cart */
   yield* dvNeedSeat('cartsoon');const W=DV.W,F=W.F;dvSeatFamily();dvArea('cabin');DV.canWalk=false;
   W.cart.position.set(-.05,0,DVROW(DVMY)+.85);dvPlace(F.FB,.08,DVROW(DVMY)+.2,-Math.PI/2,'cart');
-  dvShot(dvFix(.42,.85,DVROW(DVMY)+1.75,-.8,.05,DVROW(DVMY)+.05),54,true);dvDip();yield* dvTalk('cart',.3);dvDo(F.FB,'idle');
+  dvShot(dvFix(.2,1.15,DVROW(DVMY)+1.8,-.8,.0,DVROW(DVMY)+.05),54,true);dvDip();yield* dvTalk('cart',.3);dvDo(F.FB,'idle');
   const d=yield* dvAsk('drinkq',['juice','water','milk'],'juice',18);DV.drink=d;W.cupIn.material.color.set(C(d==='juice'?'#ffb22a':d==='milk'?'#ffffff':'#bfe4ff'));
   yield* dvAsk('please',['please'],null,14);yield* dvTalk('pls',.2);dvDo(F.FB,'give');W.tray.visible=true;yield* dvTalk('here',.2);
   W.cup.visible=true;W.cup.position.set(DVSX[5]+.05,DVFL+.735,DVROW(DVMY)+.33);dvDo(F.FB,'idle');
-  yield* dvAsk('ty',['ty'],null,12);dvDo(F.FB,'wave');yield dvW(1);dvWalk(F.FB,[[F.FB.px,F.FB.pz],[0,-9.9]],.8,0);DV.cartBack=1;
+  yield* dvAsk('ty',['ty'],null,12);dvDo(F.FB,'wave');yield dvW(1);dvWalk(F.FB,[[F.FB.px,F.FB.pz],[0,-9.6],[-.9,-10.0]],.8,Math.PI/2);DV.cartBack=1;
   dvDo(F.K,'sitdrink');DV.cupHand=1;yield* dvTalk('sip',1);DV.cupHand=0;dvDo(F.K,'sitwin');W.cup.visible=false;W.tray.visible=false;
   yield* dvCruise(DVSTS[4]);}
 function* dvPhCr3(){if(dvSnap())dvSkipTo(DVSTS[4]);dvCruiseSetup(DVSTS[4]);yield* dvCruise(DVSTS[4]+70);
   /* the captain invites her to the cockpit (unless she has been already) */
   if(!DV.visited.front){DV.canWalk=false;yield* dvNeedSeat();if(DV.area!=='cabin'){dvArea('cabin');dvDip();}const F=DV.W.F;dvPlace(F.FA,0,DVROW(DVMY)+.7,Math.PI,'wave');
-    dvShot(dvFix(.35,.85,DVROW(DVMY)+1.4,-.6,.1,DVROW(DVMY)+.1),54,true);const r=yield* dvAsk('invite',['cockpit'],null,16);
+    dvShot(dvFix(.15,1.15,DVROW(DVMY)+1.6,-.7,.0,DVROW(DVMY)+.1),54,true);const r=yield* dvAsk('invite',['cockpit'],null,16);
     dvPlace(F.FA,0,10.9,Math.PI,'idle');DV.walk=true;DV.wi=DVWS.length-1;dvStartWalkAt(DV.wi);DVK.gen=dvStopGen('front');DVK.w=null;yield dvWF(()=>!DVK.gen,240);if(DV.walk)dvEndWalk(true);}
   yield* dvCruise(DVSTS[6]);}
 function* dvPhCr4(){if(dvSnap())dvSkipTo(DVSTS[6]);dvCruiseSetup(DVSTS[6]);yield* dvCruise(DVSTS[6]+60);
   /* a bumpy part */
   const W=DV.W,F=W.F;if(DV.walk||DVK.gen){yield* dvTalk('bumpy0');dvEndWalk(true);}dvSeatFamily();DV.canWalk=false;dvDing();
-  dvShot(dvFix(.25,.85,DVROW(DVMY-1)+.1,-1.0,.05,DVROW(DVMY)),56,true);yield* dvTalk('bumpy0',.2);DV.bump=1;dvDo(F.K,'sitbump');dvDo(F.B,'sitbump');dvDo(F.A,'sitbump');
+  dvShot(dvFix(.2,1.05,DVROW(DVMY-1)+.15,-1.0,.0,DVROW(DVMY)),56,true);yield* dvTalk('bumpy0',.2);DV.bump=1;dvDo(F.K,'sitbump');dvDo(F.B,'sitbump');dvDo(F.A,'sitbump');
   yield* dvTalk('bumpy',.3);yield* dvAsk('hand',['hand']);DV.hands=[F.K,F.B];yield* dvTalk('ok',1.5);DV.bump=0;yield dvW(1.5);dvDing();yield* dvTalk('smooth',.5);DV.hands=null;
   dvDo(F.K,'sitwin');dvDo(F.B,'sitkid');dvDo(F.A,'sit');yield* dvCruise(DVSTS[7]);}
 function* dvPhCr5(){if(dvSnap())dvSkipTo(DVSTS[7]);dvCruiseSetup(DVSTS[7]);yield* dvCruise(DVSTS[8]);}
@@ -970,7 +976,7 @@ function* dvPhDesc(){const W=DV.W,F=W.F;if(DV.walk||DVK.gen)dvEndWalk(true);dvCr
   if(!DV.stSaid.co){DV.stSaid.co=1;dvSkyRoute(Math.max(DV.s,DVSTS[8]),10668);dvArea('cabin');dvDip();dvShot(dvWin(-.42),55,true);yield* dvTalk('co',.4);}
   yield* dvLater();DV.s=DVR.L-90;dvSkyDen(38000,-52000,7000,-2.35,210);DV.denPath='d1';dvArea('cabin');dvShot(dvWin(-.1),55,true);
   yield dvW(1);yield* dvTalk('rocky',.6);yield* dvTalk('rocky2',.4);dvShot((P,L)=>{P.set(40,DV.alt+12,-60).applyAxisAngle(dvV.set(0,1,0),DV.yaw);L.set(-200,DV.alt-80,200).applyAxisAngle(dvV,DV.yaw);},40,true);dvDip();dvArea('ext');yield dvW(3.5);
-  dvArea('cabin');dvDip();dvShot(dvFix(.25,.85,DVROW(DVMY-1)+.1,-1.0,.05,DVROW(DVMY)),56,true);yield* dvTalk('nine',.4);dvChime();yield* dvTalk('desc',.3);DV.cmode=1;
+  dvArea('cabin');dvDip();dvShot(dvFix(.2,1.05,DVROW(DVMY-1)+.15,-1.0,.0,DVROW(DVMY)),56,true);yield* dvTalk('nine',.4);dvChime();yield* dvTalk('desc',.3);DV.cmode=1;
   yield* dvAsk('ears2',['yawn']);dvDo(F.K,'sityawn');yield* dvTalk('pop',.4);dvDo(F.K,'sitwin');}
 /* ---------- 15. the approach: wheels down, the roof, the windsock ---------- */
 function* dvPhApp(){const W=DV.W,F=W.F;dvCrew();dvSeatFamily();dvOut('sky');W.sbelt.visible=true;W.cbag.visible=false;DV.mapOn=false;
@@ -989,15 +995,15 @@ function* dvPhLand(){const W=DV.W,F=W.F;dvCrew();dvSeatFamily();dvOut('sky');W.s
 /* ---------- 17. at the gate: unbuckle, the bag, walk off ---------- */
 function* dvPhArrive(){const W=DV.W,F=W.F;dvCrew();dvSeatFamily();dvOut('sky');const G=W.denGate;dvSkyDen(G.x,G.z,0,G.yaw,0);DV.denPath=null;DV.gear=1;DV.mapOn=false;DV.hum=.25;W.sbelt.visible=true;W.cbag.visible=true;
   W.cbag.position.set(-1.12,1.05,DVROW(DVMY));yield* dvLater();dvArea('cabin');DV.st=8;
-  dvShot(dvFix(.25,.85,DVROW(DVMY-1)+.1,-1.0,.05,DVROW(DVMY)),56,true);dvDing();
+  dvShot(dvFix(.2,1.05,DVROW(DVMY-1)+.15,-1.0,.0,DVROW(DVMY)),56,true);dvDing();
   yield* dvAsk('unbuck',['unbuck']);dvClick();W.sbelt.visible=false;yield* dvTalk('unclick',.2);
-  dvPlace(F.A,0,DVROW(DVMY)+.15,Math.PI/2,'reachup');DV.binOpen=1;yield* dvAsk('getbag',['getbag']);const b0=W.cbag.position.clone();
+  dvPlace(F.A,0,DVROW(DVMY)+.15,Math.PI/2,'reachup');dvShot(dvFix(.15,1.25,DVROW(DVMY)+2.0,-.6,.55,DVROW(DVMY)),54);DV.binOpen=1;yield* dvAsk('getbag',['getbag']);const b0=W.cbag.position.clone();
   yield dvWF(()=>{const k=ss(0,1,(DV.t-DV.tw0)/1.2);W.cbag.position.lerpVectors(b0,dvV.set(.2,.0,DVROW(DVMY)+.2),k);return k>=1;},3);DV.cbagF=F.A;DV.binOpen=0;dvDo(F.A,'idle');
-  dvDip();dvPlace(F.K,0,DVROW(DVMY)-.1,Math.PI*0,'idle');dvPlace(F.B,0,DVROW(DVMY)-.9,0,'idle');dvPlace(F.A,0,DVROW(DVMY)+.8,0,'idle');DV.hands=[F.K,F.B];
-  dvShot((P,L)=>{P.set(.05,.75,F.K.pz-1.9);L.set(0,-.05,F.K.pz+1.2);},58,true);yield* dvTalk('off',.2);
-  const d=dvWalk(F.K,[[F.K.px,F.K.pz],[0,10.0]],.8,0);dvWalk(F.B,[[F.B.px,F.B.pz],[0,9.3]],0,0,d);dvWalk(F.A,[[F.A.px,F.A.pz],[.1,10.6]],0,0,d);
+  dvDip();dvPlace(F.K,0,DVROW(DVMY)-.1,Math.PI*0,'idle');dvPlace(F.B,0,DVROW(DVMY)-.9,0,'idle');dvPlace(F.A,0,DVROW(DVMY)-1.7,0,'idle');DV.hands=[F.K,F.B];
+  dvShot((P,L)=>{P.set(.15,1.2,F.K.pz+2.0);L.set(0,-.05,F.K.pz-.4);},58,true);yield* dvTalk('off',.2);
+  const d=dvWalk(F.K,[[F.K.px,F.K.pz],[0,10.0]],.8,0);dvWalk(F.B,[[F.B.px,F.B.pz],[0,9.3]],0,0,d);dvWalk(F.A,[[F.A.px,F.A.pz],[0,8.5]],0,0,d);
   dvPlace(F.FA,1.1,11.1,-Math.PI/2+.3,'wave');F.CP.g.visible=true;dvPlace(F.CP,-.2,11.9,Math.PI,'wave');W.ckDoor.rotation.y=-1.4;
-  yield dvW(d-.5);dvShot(dvFix(-.4,.75,8.6,.3,.25,11.4),54);yield* dvAsk('byecrew',['wave']);dvDo(F.K,'wave');yield* dvTalk('byecrew2',.6);W.ckDoor.rotation.y=0;dvPlace(F.CP,.5,14.05,0,'sitpilot',.5);DV.cbagF=null;}
+  yield dvW(d-.5);dvShot(dvFix(.95,1.2,9.3,-.1,.4,10.9),52);yield* dvAsk('byecrew',['wave']);dvDo(F.K,'wave');yield* dvTalk('byecrew2',.6);W.ckDoor.rotation.y=0;dvPlace(F.CP,.5,14.05,0,'sitpilot',.5);DV.cbagF=null;}
 /* ---------- 18. baggage claim under the tent roof ---------- */
 function* dvPhBag(){const W=DV.W,F=W.F;dvArea('den');dvOut(null);dvDip();DV.mapOn=false;DV.hum=0;DV.cbagF=null;W.cbag.visible=false;
   dvPlace(F.K,300+0,3.6,Math.PI,'idle');dvPlace(F.B,300-.8,3.9,Math.PI,'idle');dvPlace(F.A,300+.9,3.9,Math.PI,'idle');DV.hands=[F.K,F.B];
@@ -1027,41 +1033,45 @@ function dvWalkKey(k){if(!DV.on)return;const F=DV.W.F;
   if(k==='prev'&&DV.wi>0)dvWalkTo(DV.wi-1);if(k==='next'&&DV.wi<DVWS.length-1)dvWalkTo(DV.wi+1);}
 function dvWalkTo(i){const F=DV.W.F,z0=F.K.pz,z=DVWS[i].z,dir=z>z0?1:-1;DV.wdir=dir;DV.wi=i;DV.wbK='?';const d=dvWalk(F.K,[[0,z0],[0,z]],.8,dir>0?0:Math.PI);
   const rev=(F.A.pz-z0)*dir>0;dvWalk(F.A,rev?[[F.A.px,F.A.pz],[.3,F.A.pz],[.3,z0+dir*.3],[0,z-dir*.95]]:[[F.A.px,F.A.pz],[0,z0-dir*.2],[0,z-dir*.95]],0,dir>0?0:Math.PI,d);DVK.gen=dvStopGen(DVWS[i].k,d);DVK.w=null;}
-function dvEndWalk(dip){DVK.gen=null;DVK.w=null;DV.walk=false;dvBtns([]);if(dip)dvDip();DV.camSnap=true;dvSeatFamily();dvCrew();const W=DV.W;W.sbelt.visible=true;W.ckDoor.rotation.y=0;DV.hlt='';dvShot(dvFix(.25,.85,DVROW(DVMY-1)+.1,-1.0,.05,DVROW(DVMY)),56,true);DV.wbK='?';}
+function dvEndWalk(dip){DVK.gen=null;DVK.w=null;DV.walk=false;dvBtns([]);if(dip)dvDip();DV.camSnap=true;dvSeatFamily();dvCrew();const W=DV.W;W.sbelt.visible=true;W.ckDoor.rotation.y=0;DV.hlt='';dvShot(dvFix(.2,1.05,DVROW(DVMY-1)+.15,-1.0,.0,DVROW(DVMY)),56,true);DV.wbK='?';}
 /* the walking camera: behind and above her, looking the way she walks */
-function dvWalkShot(P,L){const K=DV.W.F.K,d=DV.wdir||1;P.set(.05,.7,K.pz+d*2.4);L.set(0,-.2,K.pz-d*.3);}
+function dvWalkShot(P,L){const K=DV.W.F.K,d=DV.wdir||1;P.set(.2,1.28,K.pz+d*2.3);L.set(0,-.05,K.pz-d*.5);}
+/* a stop: the camera stands up high, ahead of her (Dad is behind her), looking at what she found */
+function dvStopShot(tx,ty,tz){return (P,L)=>{const K=DV.W.F.K,d=DV.wdir||1;P.set(tx>0?-.18:.18,1.18,K.pz+d*1.35);L.set(tx,ty,tz);};}
 function* dvStopGen(k,d){const W=DV.W,F=W.F;dvShot(dvWalkShot,58);if(d)yield dvW(d+.1);const first=!DV.visited[k];DV.visited[k]=1;
-  if(k==='seat'){dvDo(F.B,'sitwave');dvShot(dvFix(.1,.8,DVROW(DVMY)+1.2,-.9,0,DVROW(DVMY)),54);yield* dvTalk('w_seat',.3);dvDo(F.B,'sitkid');dvShot(dvWalkShot,58);return;}
-  if(k==='reader'){dvDo(F.K,'shh');dvShot(dvFix(-.05,.75,DVROW(4)+1.2,.5,-.05,DVROW(4)),54);yield* dvTalk('w_reader',.3);dvDo(F.K,'idle');dvShot(dvWalkShot,58);return;}
-  if(k==='baby'){dvDo(F.K,'shh');dvShot(dvFix(.05,.75,DVROW(2)+1.1,-.5,-.05,DVROW(2)),54);yield* dvTalk('w_baby',.4);dvDo(F.K,'idle');dvShot(dvWalkShot,58);return;}
-  if(k==='exit'){dvShot(dvFix(.1,.75,DVROW(12)-.8,1.2,.1,DVROW(12)+.7),54);dvDo(F.A,'point');yield* dvTalk('w_exit',.4);dvDo(F.A,'idle');dvShot(dvWalkShot,58);return;}
-  if(k==='lav'){dvShot(dvFix(-.3,.75,-10.0,.45,.15,-9.0),52);dvLavSign(W,true);yield* dvTalk('w_lav',1.5);dvLavSign(W,false);dvClick();
+  if(k==='seat'){dvDo(F.B,'sitwave');dvShot(dvStopShot(-1.0,.0,DVROW(DVMY)),54);yield* dvTalk('w_seat',.3);dvDo(F.B,'sitkid');dvShot(dvWalkShot,58);return;}
+  if(k==='reader'){dvDo(F.K,'shh');dvShot(dvStopShot(.55,.1,DVROW(4)),54);yield* dvTalk('w_reader',.3);dvDo(F.K,'idle');dvShot(dvWalkShot,58);return;}
+  if(k==='baby'){dvDo(F.K,'shh');dvShot(dvStopShot(-.55,.15,DVROW(2)),54);yield* dvTalk('w_baby',.4);dvDo(F.K,'idle');dvShot(dvWalkShot,58);return;}
+  if(k==='exit'){dvShot(dvStopShot(1.6,.1,DVROW(12)+.4),54);dvDo(F.A,'point');yield* dvTalk('w_exit',.4);dvDo(F.A,'idle');dvShot(dvWalkShot,58);return;}
+  if(k==='lav'){dvShot(dvStopShot(.6,.45,-10.15),52);dvLavSign(W,true);yield* dvTalk('w_lav',1.5);dvLavSign(W,false);dvClick();
     const r=yield* dvAsk('w_lav2',['wash'],null,12);dvDo(F.K,'wash');yield* dvTalk('w_wash',.5);dvDo(F.K,'idle');dvShot(dvWalkShot,58);return;}
-  if(k==='galley'){dvPlace(F.FB,-.45,-10.0,Math.PI/2+.4,'wave');dvShot(dvFix(.3,.8,-10.55,-.4,-.05,-9.1),52);yield* dvTalk('w_galley',.3);dvDo(F.FB,'give');
+  if(k==='galley'){dvPlace(F.FB,-.9,-10.0,Math.PI/2+.3,'wave');dvWalk(F.A,[[F.A.px,F.A.pz],[.3,F.A.pz-.2],[.32,-8.95]],.6,Math.PI);dvShot(dvFix(-.05,1.3,-8.25,-.45,.25,-10.0),54);yield* dvTalk('w_galley',.3);dvDo(F.FB,'give');
     W.cup.visible=true;W.cup.position.set(-.3,DVFL+1.0,-9.75);const r=yield* dvAsk('w_water',['cup'],null,12);W.cupIn.material.color.set(C('#bfe4ff'));W.cup.position.set(-.1,DVFL+.6,-9.55);
     dvDo(F.K,'yay');yield* dvTalk('w_cup',.3);W.cup.visible=false;dvDo(F.K,'idle');dvDo(F.FB,'idle');dvShot(dvWalkShot,58);return;}
-  if(k==='front'){dvShot(dvFix(-1.0,.85,10.45,.1,.2,11.25),52);yield* dvTalk('w_front',.2);yield* dvAsk('w_knock',['knock'],null,14);dvDo(F.K,'knock');dvClick();yield dvW(.3);dvClick();yield dvW(.8);dvDo(F.K,'idle');
+  if(k==='front'){dvShot(dvFix(.75,1.2,10.1,-.1,.2,11.5),52);yield* dvTalk('w_front',.2);yield* dvAsk('w_knock',['knock'],null,14);dvDo(F.K,'knock');dvClick();yield dvW(.3);dvClick();yield dvW(.8);dvDo(F.K,'idle');
     yield* dvCockpit();return;}}
 /* ---------- the cockpit visit ---------- */
 function* dvCockpit(){const W=DV.W,F=W.F;W.ckDoor.rotation.y=-1.4;DV.cockpit=1;DV.visited.front=1;
-  dvWalk(F.K,[[F.K.px,F.K.pz],[0,12.4],[0,13.1]],.6,0);dvWalk(F.A,[[F.A.px,F.A.pz],[0,11.4],[0,12.3]],.6,0);yield dvW(1.8);
-  dvDip();DV.camSnap=true;dvPlace(F.K,.28,13.2,-.2,'idle');dvPlace(F.A,-.3,12.4,0,'idle');
-  dvShot(dvFix(-.12,.58,12.7,.05,-.05,16.8),58,true);dvDo(F.CP,'sitturn');F.CP.turn=-.7;dvDo(F.FO,'sitturn');F.FO.turn=.7;
+  dvWalk(F.K,[[F.K.px,F.K.pz],[0,12.4],[0,13.1]],.6,0);dvWalk(F.A,[[F.A.px,F.A.pz],[0,11.2],[0,11.95]],.6,0);yield dvW(1.8);
+  dvDip();DV.camSnap=true;dvPlace(F.K,.3,12.6,-.15,'idle');dvPlace(F.A,-.2,11.95,0,'idle');
+  /* the cockpit is small: the camera stays up high between the pilots' seats and behind them, and zooms (lens) for close-ups */
+  const ckHi=dvFix(-.15,.78,13.62,.2,.05,12.6);
+  dvShot(ckHi,52,true);dvDo(F.CP,'sitturn');F.CP.turn=-.7;dvDo(F.FO,'sitturn');F.FO.turn=.7;
   yield* dvTalk('ck_hi',.2);yield* dvTalk('ck_hi2',.4);dvDo(F.CP,'sitpilot');dvDo(F.FO,'sitpilot');
-  dvShot(dvFix(-.1,.55,13.0,0,.2,18),58);yield* dvTalk('ck_win',.8);
-  dvShot(dvFix(.05,.4,13.4,0,-.15,15.4),56);yield* dvTalk('ck_btn',.3);
-  dvShot(dvFix(.2,.25,13.6,.5,-.2,15.0),56);DV.yokeWig=1;yield* dvTalk('ck_yoke',.3);DV.yokeWig=0;
-  dvShot(dvFix(.05,.3,13.7,0,-.3,14.8),56);DV.thrWig=1;yield* dvTalk('ck_thr',.3);DV.thrWig=0;
+  dvShot(dvFix(0,.55,13.15,0,.45,17.5),58);yield* dvTalk('ck_win',.8);
+  dvShot(dvFix(0,.78,13.15,0,-.05,15.4),40);yield* dvTalk('ck_btn',.3);
+  dvShot(dvFix(0,.78,13.15,.5,-.1,15.0),32);DV.yokeWig=1;yield* dvTalk('ck_yoke',.3);DV.yokeWig=0;
+  dvShot(dvFix(0,.78,13.15,0,-.25,14.8),30);DV.thrWig=1;yield* dvTalk('ck_thr',.3);DV.thrWig=0;
   /* the screens */
   /* the panel: look toward the screen being taught; in portrait step back a little so the whole screen fits */
-  const sc=(P,L)=>{const pt=innerWidth<innerHeight,hx={alt:.68,spd:.68,hdg:.3,wind:.38,auto:-.4,radio:-.4}[DV.hlt]||0;P.set(pt?0:hx*.25,pt?.3:.2,pt?13.75:14.3);L.set(hx*(pt?1:.5),-.15,15.42);};
-  dvShot(sc,54);DV.hlt='alt';dvPanelDraw();yield* dvAsk('ck_alt',['alt'],null,14);yield* dvTalk('ck_alt2',.4);yield* dvTalk('ck_elev',.3);yield* dvTalk('ck_elev2',.5);
+  const sc=(P,L)=>{const pt=innerWidth<innerHeight,hx={alt:.68,spd:.68,hdg:.3,wind:.38,auto:-.4,radio:-.4}[DV.hlt]||0;P.set(0,.78,13.15);L.set(hx*(pt?1:.5),-.13,15.42);};
+  dvShot(sc,34);DV.hlt='alt';dvPanelDraw();yield* dvAsk('ck_alt',['alt'],null,14);yield* dvTalk('ck_alt2',.4);yield* dvTalk('ck_elev',.3);yield* dvTalk('ck_elev2',.5);
   DV.hlt='spd';dvPanelDraw();yield* dvAsk('ck_spd',['spd'],null,14);yield* dvTalk('ck_spd2',.4);
   DV.hlt='hdg';dvPanelDraw();yield* dvAsk('ck_hdg',['hdg'],null,14);yield* dvTalk('ck_hdg2',.4);
   DV.hlt='wind';dvPanelDraw();yield* dvAsk('ck_wind',['wind'],null,14);yield* dvTalk('ck_wind2',.4);yield* dvTalk('ck_wind3',.4);yield* dvTalk('ck_wind4',.4);
   DV.hlt='auto';dvPanelDraw();yield* dvTalk('ck_auto',.4);DV.hlt='radio';dvPanelDraw();yield* dvTalk('ck_radio',.2);dvDo(F.FO,'shh');yield* dvTalk('ck_radio2',.4);dvDo(F.FO,'sitpilot');DV.hlt='';dvPanelDraw();
-  dvShot(dvFix(0,.35,13.4,0,.95,14.55),56);DV.signGlow=1;yield* dvAsk('ck_sign',['sign'],null,14);DV.signGlow=0;dvDing();yield* dvTalk('ck_ding',.3);
-  dvShot(dvFix(-.12,.58,12.7,.05,-.05,16.8),58);dvDo(F.CP,'sitwave');dvDo(F.FO,'sitwave');yield* dvAsk('ck_bye',['wave'],null,12);dvDo(F.K,'wave');yield* dvTalk('ck_byeok',.4);
+  dvShot(dvFix(0,.78,13.15,.03,1.0,14.5),40);DV.signGlow=1;yield* dvAsk('ck_sign',['sign'],null,14);DV.signGlow=0;dvDing();yield* dvTalk('ck_ding',.3);
+  dvShot(ckHi,52);dvDo(F.CP,'sitwave');dvDo(F.FO,'sitwave');yield* dvAsk('ck_bye',['wave'],null,12);dvDo(F.K,'wave');yield* dvTalk('ck_byeok',.4);
   dvDip();DV.camSnap=true;dvDo(F.CP,'sitpilot');dvDo(F.FO,'sitpilot');W.ckDoor.rotation.y=0;DV.cockpit=0;dvPlace(F.K,0,DVWS[6].z,Math.PI,'idle');dvPlace(F.A,0,DVWS[6].z+.8,Math.PI,'idle');DV.wdir=-1;DV.wi=6;dvShot(dvWalkShot,58,true);}
 
 /* =====================================================================
@@ -1131,6 +1141,8 @@ function dvCam(dt){if(!DV.shotF)return;if(DV.walk&&!DVK.gen&&DV.shotF!==dvWalkSh
   cam.up.set(0,1,0);cam.position.copy(dvCP);if(DV.bump&&DV.ov==='cab'){cam.position.y+=Math.sin(DV.t*9.3)*.012+Math.sin(DV.t*15.1)*.006;}
   dvV5.copy(dvCL).sub(dvCP);if(Math.abs(DV.lyaw)+Math.abs(DV.lpitch)>1e-4){const L0=dvV5.length();dvV5.applyAxisAngle(dvV6.set(0,1,0),DV.lyaw);dvV6.set(dvV5.z,0,-dvV5.x).normalize();const el=Math.atan2(dvV5.y,Math.hypot(dvV5.x,dvV5.z)),np=clamp(el+DV.lpitch,-1.25,1.25);dvV5.applyAxisAngle(dvV6,el-np);dvV5.setLength(L0);}
   dvV4.copy(dvCP).add(dvV5);cam.lookAt(dvV4);
+  /* her own eyes: when the camera is at her seat (window, screen), she is the camera, so she is not drawn */
+  if(DV.area==='cabin'){const K=DV.W.F.K;if(K.sitY!=null){K.head.getWorldPosition(dvV6);K.g.visible=dvV6.distanceTo(cam.position)>.55;DV.pov=!K.g.visible;}else{K.g.visible=true;DV.pov=false;}}else DV.pov=false;
   const nr=DV.ov==='cab'?.04:DV.ov==='term'?.1:1,fr=DV.ov==='cab'?70:DV.ov==='term'?400:16000;if(cam.near!==nr||cam.far!==fr){cam.near=nr;cam.far=fr;cam.updateProjectionMatrix();}}
 /* ---------- the runners and the frame ---------- */
 function dvUpd(dt){if(!DV.on||!DV.built||!DV.W)return;DV.t+=dt;DV.dt=dt;
@@ -1175,4 +1187,18 @@ function dvStart(){const W=DV.W;DV.t=0;DV.fin=false;DV.sayEnd=0;DV.btnK='?';DV.w
 function dvLeave(){DV.on=false;DV.id++;DVM.gen=null;DVM.w=null;DVK.gen=null;DV.walk=false;clearTimeout(DV.homeT);renderer.autoClearColor=true;dvCapOff();if(DV.W){dvBtns([]);DV.W.wg.visible=false;}
   const h=$('dvHud');if(h)h.classList.add('hide');const m=$('dvmapw');if(m)m.classList.add('hide');const wb=$('dvwalk');if(wb)wb.classList.add('hide');const cb=$('camb');if(cb&&!DV.camb)cb.classList.remove('hide');
   cam.near=DV.near0||1;cam.far=DV.far0||14000;cam.updateProjectionMatrix();try{engine(0,200,0,40);}catch(e){}$('load').textContent='🚂 Getting the train ready…';}
-window.dvDbg={DV,DVM,DVK,DVPH,DVSTS,DVR,DVWS,dvPhase,dvSkip,dvTapKey,dvWalkKey,dvStateAt,dvRouteAt};
+/* test aid: everything wrong in this frame (people too close to the camera, heads in the ceiling or bins, people standing in seats, the camera outside the cabin) */
+const dvCkV=new THREE.Vector3(),dvCkV2=new THREE.Vector3();
+const dvCkF=new THREE.Vector3(),dvCkD=new THREE.Vector3();
+function dvInView(p){cam.getWorldDirection(dvCkF);dvCkD.copy(p).sub(cam.position);const L=dvCkD.length();if(L<.25)return true;const a=Math.acos(clamp(dvCkD.dot(dvCkF)/L,-1,1)),hf=cam.fov*Math.PI/360*Math.max(1,cam.aspect)*1.15;return a<hf;}
+function dvCheck(){const out=[];if(!DV.on||!DV.W)return out;const W=DV.W,cast=DV.ov==='cab'?W.ccast:DV.ov==='term'?W.tcast:null;if(!cast)return out;const cp=cam.position,cab=DV.ov==='cab';
+  for(const f of W.F.all){if(!f.g.visible||f.g.parent!==cast)continue;f.g.updateMatrixWorld(true);f.head.getWorldPosition(dvCkV);const top=dvCkV.y+f.R*1.15,dh=dvCkV.distanceTo(cp)-f.R;f.torso.getWorldPosition(dvCkV2);dvCkV2.y+=f.T*.5;const dt=dvCkV2.distanceTo(cp)-f.W*1.1;
+    const dmin=Math.min(dh,dt);if(dmin<.6&&(dvInView(dvCkV)||dvInView(dvCkV2)))out.push(['near',f.nm,+dmin.toFixed(2)]);
+    if(cab){if(f.sitY==null){const z=f.pz;if(Math.abs(f.px)>.42&&z>DVROW(22)-.45&&z<DVROW(1)+.35)out.push(['inseat',f.nm,+f.px.toFixed(2)]);const ceil=z>11.6?1.55:1.47;if(top>ceil)out.push(['ceiling',f.nm,+top.toFixed(2)]);}
+      else if(Math.abs(f.px)>.8&&f.pz<11.6&&top>.8)out.push(['bin',f.nm,+top.toFixed(2)]);}
+    else if(f.gyFn){const fl=f.gyFn(f.px,f.pz);if(top-fl>2.3)out.push(['bridge',f.nm,+(top-fl).toFixed(2)]);}
+    if(f.sitY==null&&f.mv!=='yay'){let mn=1e9;for(let q=0;q<2;q++)for(let k=0;k<3;k++){dvCkV.copy(f.sole[k]).applyMatrix4(f.an[q].matrixWorld);if(dvCkV.y<mn)mn=dvCkV.y;}const fl=(cab?DVFL:0)+(f.gyFn?f.gyFn(f.px,f.pz):0);if(Math.abs(mn-fl)>.04)out.push(['float',f.nm,+(mn-fl).toFixed(2)]);}}
+  if(cab){for(const p of W.paxP){dvCkV.set(p[0],DVFL+1.13,p[1]-.11);const d=dvCkV.distanceTo(cp)-.12;if(d<.6&&dvInView(dvCkV))out.push(['pax',p[0].toFixed(2)+','+p[1].toFixed(2),+d.toFixed(2)]);}
+    if(!DV.cockpit&&cp.z<11.55){if(cp.y>1.47)out.push(['camceil','',+cp.y.toFixed(2)]);const wx=Math.sqrt(Math.max(0,1.9*1.9-cp.y*cp.y))-.12;if(Math.abs(cp.x)>wx)out.push(['camwall','',+cp.x.toFixed(2)]);if(Math.abs(cp.x)>.34&&cp.y<.52&&!DV.pov)out.push(['camseat','',+cp.y.toFixed(2)]);}}
+  return out;}
+window.dvDbg={dvCheck,DV,DVM,DVK,DVPH,DVSTS,DVR,DVWS,dvPhase,dvSkip,dvTapKey,dvWalkKey,dvStateAt,dvRouteAt};
