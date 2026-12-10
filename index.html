@@ -193,7 +193,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 #tmore i{position:absolute;left:0;top:0;bottom:0;width:0;background:#ffffff40}#tmore.h i{width:100%;transition:width 3s linear}
 
 /* Old-Time Train */
-.card.o{border-bottom:8px solid #7a4a22}
+.card.o{border-bottom:8px solid #7a4a22}.card.r{border-bottom:8px solid #2b2d6e}
 #obell{left:108px;bottom:22px;background:#ffe9a8}#owalk{left:14px;bottom:118px;background:#bfe6ff}
 #oprev,#onxt{bottom:22px;width:96px;height:96px;font-size:48px;background:#fff;left:50%}#oprev{margin-left:-110px}#onxt{margin-left:14px}
 #ocar{position:fixed;top:112px;left:50%;transform:translateX(-50%);z-index:4;padding:6px 16px;border-radius:16px;background:rgba(255,255,255,.9);font-weight:800;font-size:18px;box-shadow:0 3px 0 #0003;white-space:nowrap}
@@ -248,6 +248,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
   <div id="cards">
     <button class="card t" data-m="train"><span class="e">🚆</span><div><b>Drive the Train</b><span>To Stoughton or Providence</span></div></button>
     <button class="card f" data-m="fly"><span class="e">✈️</span><div><b>Fly the Plane</b><span>Take off from Logan Airport</span></div></button>
+    <button class="card r" data-m="spaceport"><span class="e">🚀</span><div><b>Spaceport</b><span>Blast off from Boston Harbor</span></div></button>
     <button class="card a" data-m="acela"><span class="e">🚄</span><div><b>Fast Train</b><span>Acela: Boston to Washington, D.C.</span></div></button>
     <button class="card o" data-m="steam"><span class="e">🚂</span><div><b>Old-Time Train</b><span>Steam train to Cleveland</span></div></button>
     <button class="card b" data-m="shows"><span class="e">🎟️</span><div><b>Boston Shows</b><span>Ballet, rock concert, baseball</span></div></button>
@@ -257,7 +258,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
   </div>
   <div id="mrow"><button id="lset" aria-label="Lesson">📚 Lesson</button><button id="vset" aria-label="Voice">🗣️<span class="l"> Voice</span></button><button id="sset" aria-label="Season">🍂<span class="l"> Season</span></button><button id="tset" aria-label="Play timer">⏱️ Play timer: Off</button></div>
   <a id="novox" href="https://bclumber.github.io/travelboston/" target="_blank" rel="noopener">🔈 No voice here. Tap to open in Chrome</a>
-<div id="turn">📱 Turn the phone sideways for a bigger view</div><div id="ver">v46</div>
+<div id="turn">📱 Turn the phone sideways for a bigger view</div><div id="ver">v47</div>
 </div>
 
 <div id="hud" class="hide">
@@ -445,6 +446,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 <script src="zoo.js"></script>
 <script src="bluehills.js"></script>
 <script src="denver.js"></script>
+<script src="spaceport_world.js"></script>
+<script src="spaceport.js"></script>
 <script src="main.js"></script>
 <script src="secrets.js"></script>
 <script src="learn.js"></script>

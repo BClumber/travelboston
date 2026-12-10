@@ -1,8 +1,8 @@
 /* Travel Boston offline cache.
    Everything the game needs is saved on the device the first time it opens.
    With a signal it fetches fresh files (so updates show up); with no signal, or a slow one, it plays from the saved copy. */
-const C='travelboston-v46';
-const FILES=['./','index.html','three.min.js','core.js','world.js','seasons.js','aircraft.js','places.js','region.js','life.js','train.js','fly.js','flygames.js','norwood.js','model.js','tunnel.js','acela.js','acela_cars.js','acela_world.js','subway.js','theatre.js','concert.js','ballgame.js','dance.js','soccer.js','climb.js','museum.js','aquarium.js','steam.js','steam_world.js','steam_cars.js','movie.js','zoo.js','bluehills.js','denver.js','main.js','secrets.js','learn.js','xmas.js','vox/index.js',
+const C='travelboston-v47';
+const FILES=['./','index.html','three.min.js','core.js','world.js','seasons.js','aircraft.js','places.js','region.js','life.js','train.js','fly.js','flygames.js','norwood.js','model.js','tunnel.js','acela.js','acela_cars.js','acela_world.js','subway.js','theatre.js','concert.js','ballgame.js','dance.js','soccer.js','climb.js','museum.js','aquarium.js','steam.js','steam_world.js','steam_cars.js','movie.js','zoo.js','bluehills.js','denver.js','spaceport_world.js','spaceport.js','main.js','secrets.js','learn.js','xmas.js','vox/index.js',
  'manifest.webmanifest','baloo-600.woff2','baloo-800.woff2','icon-180.png','icon-192.png','icon-512.png','icon-maskable.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(FILES.map(f=>fetch(f,{cache:'reload'}).then(r=>{if(!r.ok)throw 0;return c.put(f,r);})))));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});

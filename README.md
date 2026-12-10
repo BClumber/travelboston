@@ -8,6 +8,7 @@ A train, flight and model-train simulator of the Boston area, made for a young t
 - **Tunnel drive** - drive a car, school bus or fire truck under the harbor to the airport, with spoken lessons for 3-4 year olds (down/up, dark/light, in/out, counting, colours) and a see-through side view of the water above.
 - **Subway** - pick the Red, Orange, Blue or Green Line by colour and drive it stop by stop: tunnels, tiled stations, the bridge over the Charles, the open cut, under the harbor to the airport and the beach, and the trolley on the street. Counts the stops out loud.
 - **Model trains** - build a table layout with hills, a mountain, scenery and a wild track option.
+- **Spaceport** - pick a Saturn V with its Moon Lander, the Space Shuttle, a Falcon 9 or Starship, count down and launch from the spaceport island in Boston Harbor (east of Logan, with the skyline behind the pad), lean over and drop stages to reach orbit, then go on to land on the Moon or Mars and come home: the capsule splashes down in the harbor under parachutes, the Shuttle glides in over the city to the island runway, the Falcon 9 booster and Starship land on the landing pad. Lever = engine power, stick = lean. No crashes: a hard landing bounces back up to try again, and the autopilot can fly any part.
 
 ## Running it
 
@@ -25,6 +26,8 @@ Play it at https://bclumber.github.io/travelboston/ . On a phone or tablet use "
 | `life.js` | People, shops, buses, subway and trolley lines, street details |
 | `aircraft.js` | Planes and the helicopter |
 | `train.js` / `fly.js` / `acela.js` / `tunnel.js` / `model.js` | The five play modes |
+| `spaceport.js` | The Spaceport mode: picker, climb to orbit, trips, landings, autopilot |
+| `spaceport_world.js` | The spaceport island in Boston Harbor, Earth, Moon and Mars, and the four spacecraft |
 | `main.js` | Mode switching and the main loop |
 
 The map is compressed: places are in the right order and direction, not at true distance. Aircraft and trains are generic, with no real company markings.
