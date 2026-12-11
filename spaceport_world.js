@@ -180,7 +180,7 @@ function spBuildGround(){const root=new THREE.Group(),S=new THREE.Group();root.a
   const sm=[];for(let i=0;i<170;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:pt,color:0xf2efea,transparent:true,opacity:0,depthWrite:false}));s.visible=false;s.userData={v:new V3(),life:0,max:1,g:1};S.add(s);sm.push(s);}
   /* splash rings for the capsule */
   const ring=new THREE.Mesh(new THREE.RingGeometry(.8,1,40),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.set(SP_SEA.x,SP_SEA.y+.1,SP_SEA.z);S.add(ring);
-  /* glide rings for the Shuttle, on the 12-degree path down to the runway, and a green beam on the landing pad */
+  /* glide rings for the Space Plane, on the 12-degree path down to the runway, and a green beam on the landing pad */
   const rings=[9000,6000,3600,1700].map(d=>{const g=new THREE.Mesh(new THREE.TorusGeometry(70,5,8,40),new THREE.MeshBasicMaterial({color:C('#ffd23f'),transparent:true,opacity:.85,fog:false}));
     g.position.set(SP_RWY.x0-d,SP_RWY.y+d*Math.tan(.21)+20,SP_RWY.z);g.rotation.y=Math.PI/2;g.visible=false;S.add(g);return g;});
   const lzb=new THREE.Mesh(new THREE.CylinderGeometry(6,6,1600,12,1,true),new THREE.MeshBasicMaterial({color:C('#5dff8a'),transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false,fog:false}));lzb.position.set(SP_LZ.x,800,SP_LZ.z);lzb.visible=false;S.add(lzb);

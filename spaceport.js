@@ -1,11 +1,11 @@
 'use strict';
 /* =====================================================================
    SPACEPORT (mode 'spaceport'): fly a spaceship up through the sky to orbit, on to the Moon or Mars, and back home.
-   Pick a craft (Saturn V + Moon Lander, Space Shuttle, Falcon 9, Starship) and a trip (Orbit, Moon, Mars).
+   Pick a craft (Moon Rocket + Moon Lander, Space Plane, Landing Rocket, Mars Rocket) and a trip (Orbit, Moon, Mars).
    Countdown, liftoff, lean over to reach orbit (lever = power, stick = lean, STAGE drops empty stages),
    then: the Moon or Mars (cruise, land with the lever and stick, an astronaut steps out, fly home)
-   and the trip home: Saturn's capsule splashes down under parachutes, the Shuttle glides to the runway,
-   the Falcon 9 booster lands itself on the landing pad, Starship flips and lands there too.
+   and the trip home: the Moon Rocket's capsule splashes down under parachutes, the Space Plane glides to the runway,
+   the Landing Rocket's booster lands itself on the landing pad, the Mars Rocket flips and lands there too.
    Easy on purpose: no explosions. A hard landing bounces you back up to try again, running out of fuel offers a
    retry or the autopilot, and the 🤖 autopilot can fly any part of the trip.
    Physics: the climb is a real two-body orbit in a vertical plane (radius, up speed, sideways speed) with a time
@@ -13,14 +13,14 @@
    ===================================================================== */
 const SP_GM=3.986e14,SP_REm=6.371e6;
 const SPC={
-  saturn:{name:'Saturn V',sub:'+ Moon Lander',mis:['orbit','moon'],home:'splash',st:[{a0:13,a1:36,T:150},{a0:9,a1:24,T:340},{a0:7,a1:12,T:160}],
+  saturn:{name:'Moon Rocket',sub:'+ Moon Lander',mis:['orbit','moon'],home:'splash',st:[{a0:13,a1:36,T:150},{a0:9,a1:24,T:340},{a0:7,a1:12,T:160}],
     say:'The giant Moon rocket! It carried astronauts all the way to the Moon.'},
-  shuttle:{name:'Space Shuttle',sub:'glides home',mis:['orbit'],home:'glide',st:[{a0:15,a1:27,T:125},{a0:9,a1:30,T:400}],
-    say:'The Space Shuttle! It flies up like a rocket and lands like a plane.'},
-  falcon:{name:'Falcon 9',sub:'booster lands',mis:['orbit'],home:'booster',st:[{a0:13,a1:40,T:150},{a0:8,a1:30,T:380}],
-    say:'Falcon 9! Its booster flies back and lands standing up.'},
-  starship:{name:'Starship',sub:'Moon and Mars',mis:['orbit','moon','mars'],home:'ship',st:[{a0:13,a1:34,T:160},{a0:8,a1:26,T:390}],
-    say:'Starship! The biggest rocket of all. It can go to the Moon and to Mars.'}};
+  shuttle:{name:'Space Plane',sub:'glides home',mis:['orbit'],home:'glide',st:[{a0:15,a1:27,T:125},{a0:9,a1:30,T:400}],
+    say:'The Space Plane! It flies up like a rocket and lands like a plane.'},
+  falcon:{name:'Landing Rocket',sub:'booster lands',mis:['orbit'],home:'booster',st:[{a0:13,a1:40,T:150},{a0:8,a1:30,T:380}],
+    say:'The Landing Rocket! Its booster flies back and lands standing up.'},
+  starship:{name:'Mars Rocket',sub:'Moon and Mars',mis:['orbit','moon','mars'],home:'ship',st:[{a0:13,a1:34,T:160},{a0:8,a1:26,T:390}],
+    say:'The Mars Rocket! The biggest rocket of all. It can go to the Moon and to Mars.'}};
 const SPMIS={orbit:['🌍','Orbit','around the Earth'],moon:['🌙','The Moon','land on it!'],mars:['🔴','Mars','the red planet']};
 const SP={on:false,built:false,id:0,phase:'',craft:'saturn',mis:'orbit',auto:false,view:'side',env:'ground',lens:50,t:0,pt:0,warp:1,
   wpos:new V3(),kpos:new V3(),phiE:0,obj:null,M:null,A:null,L:null,G:null,R:null,deb:[],btnK:'?',hold:false,said:{},thrV:0,glowK:0,stageAt:0,
@@ -74,7 +74,7 @@ function spHud(){if($('spHud'))return;const st=document.createElement('style');s
   $('spBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audioInit();spAct(b.dataset.k);});
   $('spCraft').onclick=e=>{const b=e.target.closest('button');if(!b)return;audioInit();SP.craft=b.dataset.c;if(SPC[SP.craft].mis.indexOf(SP.mis)<0)SP.mis='orbit';spPickDraw();spPadModel();sayNow(SPC[SP.craft].say);};
   $('spMis').onclick=e=>{const b=e.target.closest('button');if(!b)return;audioInit();const m=b.dataset.m;
-    if(SPC[SP.craft].mis.indexOf(m)<0){const t=SP.craft==='shuttle'?'The Space Shuttle stays close to Earth. Try Starship or the Saturn V for the Moon!':SP.craft==='falcon'?'Falcon 9 flies around the Earth. Try Starship for the Moon or Mars!':'Only Starship can go to Mars!';$('spNote').textContent=t;sayNow(t);return;}
+    if(SPC[SP.craft].mis.indexOf(m)<0){const t=SP.craft==='shuttle'?'The Space Plane stays close to Earth. Try the Mars Rocket or the Moon Rocket for the Moon!':SP.craft==='falcon'?'The Landing Rocket flies around the Earth. Try the Mars Rocket for the Moon or Mars!':'Only the Mars Rocket can go to Mars!';$('spNote').textContent=t;sayNow(t);return;}
     SP.mis=m;spPickDraw();sayNow({orbit:'Around the Earth! That is called orbit.',moon:'To the Moon!',mars:'All the way to Mars!'}[m]);};
   $('spGo').onclick=()=>{audioInit();spGo('pad');};
   const cb=$('camb');cb.addEventListener('click',()=>{if(typeof mode!=='undefined'&&mode==='spaceport')spNextView();});}
@@ -126,7 +126,7 @@ function spStage(){const A=SP.A;if(!A||A.si>=A.stages.length-1)return;const s=SP
   ((SP.M.stages[A.si]||{}).drop||[]).forEach(d=>{spDrop(d,2);});SP.slowT=3;puff(.7,.7,700);tone(220,.3,'square',.08);$('spStage').classList.remove('glow');
   msg(['','🔥 Second stage!','🔥 Third stage!'][A.si]||'🔥 Next stage!',2500);say(A.si===1?'Stage! The empty part falls away. Second stage, go!':'Stage! Next engine, go!');}
 
-/* ---------- landing (Moon, Mars, and the booster or Starship at home) ---------- */
+/* ---------- landing (Moon, Mars, and the booster or Mars Rocket at home) ---------- */
 function spLandNew(o){return Object.assign({x:-600,h:1500,vx:25,vy:-30,th:0,thr:0,g:1.62,aMax:4.5,drag:0,R:30,flop:false,flipT:0,done:false,legs:0},o);}
 function spLandAuto(L){const vxT=clamp(-L.x*.06,-30,30),stop=L.vy*L.vy/(2*Math.max(.5,L.aMax*.85-L.g));
   L.thT=clamp((vxT-L.vx)*.06,-.4,.4);
@@ -260,7 +260,7 @@ function spUpd(dt){if(!SP.on||!SP.built)return;SP.t+=dt;SP.pt+=dt;const W=SPW,J=
     if(G.h<300)spSayIfNew('gear','Wheels down!');if(G.h<120&&!SP.auto)spSayIfNew('flare','Pull the stick back gently, nose up, to land softly!');
     if(G.h<=0&&!G.done){const sink=-G.v*Math.sin(G.gam),onR=G.x>-50&&G.x<SP_RWY.len&&Math.abs(G.z)<50;
       if(onR&&sink<7){G.done=true;G.h=0;}else{spBump(onR?'Too hard!':'That was not the runway!');Object.assign(G,{x:-5000,z:0,h:1150,v:150,gam:-.21,psi:0});}}
-    if(G.done){G.h=0;G.gam=0;G.v=Math.max(0,G.v-dt*4.5);if(G.v<=0&&SP.phase==='glide')spWin('🛬 The Shuttle landed on the runway! ⭐⭐⭐⭐','Wheels stop! The Space Shuttle landed on the runway, just like an airplane. Welcome home!',4);}
+    if(G.done){G.h=0;G.gam=0;G.v=Math.max(0,G.v-dt*4.5);if(G.v<=0&&SP.phase==='glide')spWin('🛬 The Space Plane landed on the runway! ⭐⭐⭐⭐','Wheels stop! The Space Plane landed on the runway, just like an airplane. Welcome home!',4);}
     SP.wpos.set(SP_RWY.x0+G.x,SP_RWY.y+G.h+3.2,SP_RWY.z+G.z);SP.obj.rotation.order='YXZ';SP.obj.rotation.set(0,-G.psi,-Math.PI/2+G.gam+.16);}
   /* engines, flames, smoke, sound */
   const A=SP.A;SP.thrV+=(thr-SP.thrV)*Math.min(1,dt*6);spPlumes(SP.thrV,thin);spSmoke(dt,thr);
