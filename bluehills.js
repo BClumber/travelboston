@@ -926,7 +926,17 @@ function bhOtterTo(O,T,speed,dt,surf){const dx=T.x-O.p.x,dy=T.y-O.p.y,dz=T.z-O.p
   if(hd>.05)O.yaw+=bhWrap(Math.atan2(dx,dz)-O.yaw)*Math.min(1,dt*2.4);const pT=surf?0:clamp(Math.atan2(-dy,Math.max(hd,.4)),-.8,.9);O.pit+=(pT-O.pit)*Math.min(1,dt*2.5);
   O.sp+=(speed-O.sp)*Math.min(1,dt*1.6);const cp=Math.cos(O.pit);O.p.x+=Math.sin(O.yaw)*cp*O.sp*dt;O.p.z+=Math.cos(O.yaw)*cp*O.sp*dt;O.p.y+=surf?(T.y-O.p.y)*Math.min(1,dt*3):-Math.sin(O.pit)*O.sp*dt;
   const PL=BHPOOL,ex=(O.p.x-BHOX)/(PL.a-.55),ez=O.p.z/(PL.b-.55),e=ex*ex+ez*ez;if(e>1){const k=1/Math.sqrt(e);O.p.x=BHOX+(O.p.x-BHOX)*k;O.p.z*=k;}O.p.y=clamp(O.p.y,PL.floor+.28,-.03);return Math.hypot(hd,dy);}
-const BHSLL=(()=>{const L=[0];for(let i=1;i<BHSLP.length;i++){const a=BHSLP[i-1],b=BHSLP[i];L.push(L[i-1]+Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]));}return L;})();
+/* the climb up to the slide follows the real tops of the rocks and the ground: the path is sampled every 8 cm, each point is
+   dropped onto whatever is under it, and lifted to the highest top within an otter's length, so no part of the otter goes into a rock */
+function bhSlideClimb(){const W=BHO.W;if(W.slC)return W.slC;const A=W.areas.otter,skip=new Set();A.updateMatrixWorld(true);W.otters.forEach(O=>O.g.traverse(m=>skip.add(m)));W.fish.traverse(m=>skip.add(m));
+  const M=[];A.traverse(m=>{if(m.isMesh&&!skip.has(m)&&!(m.material&&m.material.transparent))M.push(m);});
+  const R=new THREE.Raycaster(),o=new THREE.Vector3(),dn=new THREE.Vector3(0,-1,0),P=[];
+  for(let i=1;i<BHSLP.length;i++){const a=BHSLP[i-1],b=BHSLP[i],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[2]-a[2])/.08));for(let k=i===1?0:1;k<=n;k++){const f=k/n;P.push([bhL(a[0],b[0],f),0,bhL(a[2],b[2],f)]);}}
+  const top=P.map(p=>{o.set(p[0],6,p[2]);R.set(o,dn);const h=R.intersectObjects(M,false);return h.length?h[0].point.y:-9;}),S=[0];
+  for(let i=1;i<P.length;i++)S.push(S[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][2]-P[i-1][2]));
+  for(let i=0;i<P.length;i++){let m=-9;for(let j=0;j<P.length;j++)if(Math.abs(S[j]-S[i])<=.34)m=Math.max(m,top[j]);P[i][1]=Math.max(BHSLP[0][1],m+.11);}
+  P[P.length-1][1]=Math.max(P[P.length-1][1],BHSLT.y+.1);
+  const L=[0];for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];L.push(L[i-1]+Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]));}return W.slC={P,L};}
 function bhOtterUpd(O,dt){const W=BHO.W,ox=BHOX,T=O.tgt;O.u+=dt;let spd=.85,surf=true,steer=true;O.land=0;
   const loopT=(cx,ra,rb,y,lead)=>{const th=Math.atan2(O.p.z/rb,(O.p.x-cx)/ra)+(lead||.7)*O.dir;T.set(cx+ra*Math.cos(th),y,rb*Math.sin(th));};
   switch(O.mode){
@@ -938,11 +948,11 @@ function bhOtterUpd(O,dt){const W=BHO.W,ox=BHOX,T=O.tgt;O.u+=dt;let spd=.85,surf
     case 'eat':case 'back':O.rolT=Math.PI;spd=.14;loopT(ox,O.ra,O.rb,-.03,.4);if(O.u>(O.mode==='eat'?3.4:8)){O.mode='loop';O.rolT=0;}break;
     case 'slide':steer=false;
       if(O.st===0){steer=true;spd=1.6;T.set(BHSLP[0][0],BHSLP[0][1],BHSLP[0][2]);if(O.p.distanceTo(T)<.45){O.st=1;O.s=0;}}
-      else if(O.st===1){O.land=1;O.s+=dt*1.05;const L=BHSLL;let i=1;while(i<L.length-1&&L[i]<O.s)i++;const a=BHSLP[i-1],b=BHSLP[i],f=clamp((O.s-L[i-1])/(L[i]-L[i-1]),0,1);
-        O.p.set(bhL(a[0],b[0],f),bhL(a[1],b[1],f)+.09,bhL(a[2],b[2],f));const dx=b[0]-a[0],dz=b[2]-a[2];O.yaw+=bhWrap(Math.atan2(dx,dz)-O.yaw)*Math.min(1,dt*6);O.pit+=(-Math.atan2(b[1]-a[1],Math.hypot(dx,dz))*.8-O.pit)*Math.min(1,dt*6);O.rol=0;O.rolT=0;
+      else if(O.st===1){O.land=1;O.s+=dt*1.05;const C=bhSlideClimb(),L=C.L,Q=C.P;let i=1;while(i<L.length-1&&L[i]<O.s)i++;const a=Q[i-1],b=Q[Math.min(i+2,Q.length-1)],f=clamp((O.s-L[i-1])/(L[i]-L[i-1]),0,1);
+        O.p.set(bhL(Q[i-1][0],Q[i][0],f),bhL(Q[i-1][1],Q[i][1],f),bhL(Q[i-1][2],Q[i][2],f));const dx=b[0]-a[0],dz=b[2]-a[2];O.yaw+=bhWrap(Math.atan2(dx,dz)-O.yaw)*Math.min(1,dt*6);O.pit+=(-Math.atan2(b[1]-a[1],Math.hypot(dx,dz))*.8-O.pit)*Math.min(1,dt*6);O.rol=0;O.rolT=0;
         O.ph+=dt*10;O.wa=.05;O.arch=.18*Math.sin(O.ph);if(O.s>=L[L.length-1]){O.st=2;O.u=0;}}
-      else if(O.st===2){O.land=1;O.arch*=.8;const yw=Math.atan2(BHSLB.x-BHSLT.x,BHSLB.z-BHSLT.z),sl=Math.atan2(BHSLT.y-BHSLB.y,Math.hypot(BHSLB.x-BHSLT.x,BHSLB.z-BHSLT.z));O.yaw+=bhWrap(yw-O.yaw)*Math.min(1,dt*5);O.pit+=(sl-O.pit)*Math.min(1,dt*5);O.p.copy(BHSLT);O.p.y+=.1;if(O.u>.6){O.st=3;O.u=0;bhWhoosh();}}
-      else{const k=Math.min(1,(O.u/1.05)*(O.u/1.05));O.p.lerpVectors(BHSLT,BHSLB,k);O.p.y+=.1;O.flx=-1.3;O.arch=0;O.wa=.02;if(k>=1){O.mode='dive';O.u=1.4;O.sp=1.4;W.splashT=BHO.t;bhSplash(true);O.flx=-.9;}}
+      else if(O.st===2){O.land=1;O.arch*=.8;const yw=Math.atan2(BHSLB.x-BHSLT.x,BHSLB.z-BHSLT.z),sl=Math.atan2(BHSLT.y-BHSLB.y,Math.hypot(BHSLB.x-BHSLT.x,BHSLB.z-BHSLT.z));O.yaw+=bhWrap(yw-O.yaw)*Math.min(1,dt*5);O.pit+=(sl-O.pit)*Math.min(1,dt*5);O.p.copy(BHSLT);O.p.y+=.18;if(O.u>.6){O.st=3;O.u=0;bhWhoosh();}}
+      else{const k=Math.min(1,(O.u/1.05)*(O.u/1.05));O.p.lerpVectors(BHSLT,BHSLB,k);O.p.y+=.1+.08*(1-Math.min(1,k*4));O.flx=-1.3;O.arch=0;O.wa=.02;if(k>=1){O.mode='dive';O.u=1.4;O.sp=1.4;W.splashT=BHO.t;bhSplash(true);O.flx=-.9;}}
       break;}
   if(steer){bhOtterTo(O,T,spd,dt,surf);O.ph+=dt*(4+O.sp*4);O.wa=.07+.1*Math.min(1,O.sp);O.kick=.45;O.arch*=.9;}
   if(O.mode!=='twirl'&&O.mode!=='slide')O.rol+=(O.rolT-O.rol)*Math.min(1,dt*3);

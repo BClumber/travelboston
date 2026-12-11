@@ -672,8 +672,17 @@ function aqCrowd(a){const L=aqCrowdOf(a),F=AQ.F,set=(f,q)=>{const on=!!q;f.g.vis
     if(q[5]){f.patrol=q[5];f.pi=1;f.pw0=AQ.t+2;}};
   set(F.S,L.S);F.V.forEach((f,i)=>set(f,L.V&&L.V[i]));}
 function aqPatrol(f){if(!f.patrol||f.rt||AQ.t<f.pw0)return;const P=f.patrol,a=P[1-f.pi],b=P[f.pi];aqWalk(f,[[f.px,f.pz],b],.7,Math.atan2(b[0]-a[0],b[1]-a[1]));f.pi=1-f.pi;f.pw0=AQ.t+f.rtD+2.5;}
-const aqTW={place:(F,x,z,y)=>aqPlace(F,x,z,y),walk:(F,P,face,dur)=>aqWalk(F,P,0,face,dur),act:(F,mv)=>aqDo(F,mv),map:m=>m&&m.slice(0,5)==='point'?'look':m,posts:[aqShhPost]};
-function aqPoseAll(dt){const F=AQ.F;dcTwin(F.B,F.K,F.A,aqTW);for(let i=0;i<F.all.length;i++){const f=F.all[i];if(!f.g.visible)continue;if(f.patrol)aqPatrol(f);aqFloorApply(f,dt);}
+/* Mom walks on the child's other side from Dad: keep her feet on a real floor. On the ramp and the top deck she stays between the
+   glass rail and the wall (she was being put past the rail, over the tank); at the touch tank she stays out of the stone rim */
+function aqKeep(x,z){const g=AQ.F.A.gyFn;
+  if(g===aqMidY||g===aqTopY){const r=Math.hypot(x-AQHX,z),th=aqAng(x,z);let lo,hi;
+    if(g===aqTopY){const u=aqRampU(x,z,1);if(u>=1||u<.75){lo=5.5;hi=7.0;}else{const c=aqRampR(u);lo=c-.76;hi=c+.68;}}
+    else{const c=aqRampR(aqRampU(x,z,0));lo=c-.76;hi=c+.68;}
+    const rr=clamp(r,lo,hi);if(rr!==r){x=AQHX+rr*Math.cos(th);z=rr*Math.sin(th);}}
+  if(AQ.area==='touch'){const T=AQTK;if(Math.abs(x-T.x)<T.a+.25&&Math.abs(z-T.z)<T.b+.25)z=T.z+T.b+.25;}
+  return [x,z];}
+const aqTW={place:(F,x,z,y)=>{const p=aqKeep(x,z);aqPlace(F,p[0],p[1],y);},walk:(F,P,face,dur)=>aqWalk(F,P.map(q=>aqKeep(q[0],q[1])),0,face,dur),act:(F,mv)=>aqDo(F,mv),map:m=>m&&m.slice(0,5)==='point'?'look':m,posts:[aqShhPost]};
+function aqPoseAll(dt){const F=AQ.F;dcTwin(F.B,F.K,F.A,aqTW);if(!F.A.gyFn&&!F.B.gyFn&&F.B.gy!==F.A.gy){F.B.gy=F.B.fy=F.A.gy;}for(let i=0;i<F.all.length;i++){const f=F.all[i];if(!f.g.visible)continue;if(f.patrol)aqPatrol(f);aqFloorApply(f,dt);}
   for(let i=0;i<F.all.length;i++){const f=F.all[i];if(f.g.visible&&f.post)f.post(f);}
   if(AQ.handsOn&&(F.K.rt||F.A.rt||AQ.handsStill)){aqHands();dcTwinHands(F.K,F.B,aqHandTo);}
   for(let i=0;i<F.all.length;i++){const f=F.all[i],b=f.blob;if(!f.g.visible){b.visible=false;continue;}b.visible=true;f.hip.getWorldPosition(aqV);b.position.set(aqV.x,f.fy+.012,aqV.z);b.scale.set(f.L*.95,f.L*.95,1);}}
@@ -806,7 +815,7 @@ function aqTankLook(){const K=AQ.F.K;return aqAng(K.px,K.pz);}
 function* aqExTank(){const F=AQ.F,K=F.K,A=F.A,W=AQ.W;
   /* behind the fade: put a turtle and a shark where they will swim past the child soon */
   const tv=aqRampTh(.56);W.turt[0].th=tv-.9;W.turt[0].up=0;W.breath=0;W.rayD[0].ph=aqWrap(tv+.15-4.4-W.rayD[0].w*AQ.t);W.sharkD[0].ph=aqWrap(tv-3.9-W.sharkD[0].w*AQ.t);
-  const k1=aqRampPts(.46,.56,-.3,8),a1=aqRampPts(.46,.56,.45,8),cf=p=>aqYaw(p[0],p[1],AQHX,0);
+  const k1=aqRampPts(.46,.56,-.1,8),a1=aqRampPts(.46,.56,.55,8),cf=p=>aqYaw(p[0],p[1],AQHX,0);
   yield* aqComeIn('main',k1,a1,cf(k1[8]),cf(a1[8]),{cut:true,gy:aqMidY,sp:.8});
   const fc=()=>{const y=aqYaw(K.px,K.pz,AQHX,0);K.yawT=K.face=y;A.yawT=A.face=aqYaw(A.px,A.pz,AQHX,0);};
   AQ.shot='t_ramp';yield aqW(.4);yield* aqTalk('t_in',.2);yield aqWF(()=>!K.rt,8);fc();aqDo(K,'look');aqDo(A,'look');
@@ -817,7 +826,7 @@ function* aqExTank(){const F=AQ.F,K=F.K,A=F.A,W=AQ.W;
   AQ.shot='t_down';aqDo(K,'pointdn');yield* aqTalk('t_ray',.3);yield* aqTalk('t_reef',.3);aqDo(K,'look');
   /* up to the top: behind a fade, onto the last part of the ramp; the turtle is sent up to breathe */
   aqSay('t_up');yield aqW(1.2);
-  const kp=aqRampPts(.9,1,-.3,6).concat(aqArcPts(AQDEC0+.02,AQDEC0+.62,5.95,5)),ap=aqRampPts(.9,1,.45,6).concat(aqArcPts(AQDEC0+.02,AQDEC0+.62,6.75,5));
+  const kp=aqRampPts(.9,1,-.1,6).concat(aqArcPts(AQDEC0+.02,AQDEC0+.62,6.2,5)),ap=aqRampPts(.9,1,.55,6).concat(aqArcPts(AQDEC0+.02,AQDEC0+.62,6.9,5));
   const kE=kp[kp.length-1];W.turt[0].th=aqAng(kE[0],kE[1])-.55*Math.sign(W.turt[0].w);W.breath=1;
   yield* aqComeIn('main',kp,ap,cf(kE),cf(ap[ap.length-1]),{cut:true,gy:aqTopY,sp:.9});AQ.shot='t_upw';yield aqWF(()=>!K.rt,10);fc();aqDo(K,'lookdn');aqDo(A,'lookdn');
   AQ.shot='t_top';yield* aqTalk('t_top',.4);yield aqWF(()=>W.turt[0].up>.9,8);AQ.shot='t_breath';aqPuff();aqBubEmit(W.tbub,W.turt[0].p.x,W.turt[0].p.y,W.turt[0].p.z,AQWY,8,.3);yield* aqTalk('t_breath',.2);
