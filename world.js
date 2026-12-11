@@ -22,9 +22,9 @@ const ENV=(()=>{const s=new THREE.Scene();s.add(new THREE.Mesh(new THREE.SphereG
   const p=new THREE.PMREMGenerator(renderer),e=p.fromScene(s,.03).texture;p.dispose();return e;})();
 world.environment=ENV;
 const hemi=new THREE.HemisphereLight(C(LOOK.fill),C(LOOK.bounce),HEMI_I);world.add(hemi);
-const sun=new THREE.DirectionalLight(C(LOOK.sun),LOOK.sunI);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.near=100;sun.shadow.camera.far=3400;sun.shadow.bias=-.0006;sun.shadow.normalBias=.7;sun.shadow.radius=2.2;world.add(sun,sun.target);
+const sun=new THREE.DirectionalLight(C(LOOK.sun),LOOK.sunI);sun.castShadow=true;sun.shadow.mapSize.set(SHMAP,SHMAP);sun.shadow.camera.near=100;sun.shadow.camera.far=3400;sun.shadow.bias=-.0006;sun.shadow.normalBias=.7;sun.shadow.radius=2.2;world.add(sun,sun.target);
 const SR=new V3().crossVectors(new V3(0,1,0),SD).normalize(),SU=new V3().crossVectors(SD,SR).normalize(),_sf=new V3();
-function sunFollow(x,y,z,R){const tx=2*R/2048;_sf.set(x,y,z);const a=Math.round(_sf.dot(SR)/tx)*tx,b=Math.round(_sf.dot(SU)/tx)*tx,c=_sf.dot(SD);_sf.set(0,0,0).addScaledVector(SR,a).addScaledVector(SU,b).addScaledVector(SD,c);
+function sunFollow(x,y,z,R){const tx=2*R/SHMAP;_sf.set(x,y,z);const a=Math.round(_sf.dot(SR)/tx)*tx,b=Math.round(_sf.dot(SU)/tx)*tx,c=_sf.dot(SD);_sf.set(0,0,0).addScaledVector(SR,a).addScaledVector(SU,b).addScaledVector(SD,c);
   sun.position.copy(_sf).addScaledVector(SD,1700);sun.target.position.copy(_sf);sun.target.updateMatrixWorld();const s=sun.shadow.camera;if(s.right!==R){s.left=-R;s.right=R;s.top=R;s.bottom=-R;s.updateProjectionMatrix();}}
 
 /* ---------- trees: crossed leafy cards with a canopy disc ---------- */

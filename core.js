@@ -6,12 +6,29 @@ const V3=THREE.Vector3;
 /* ---------- renderer ---------- */
 const canvas=$('c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
-let PR=Math.min(window.devicePixelRatio||1,2);renderer.setPixelRatio(PR);
+/* phones start lighter: fewer pixels and smaller, harder-edged shadows (see QUAL below for the step-downs) */
+const PHONE=(()=>{try{return matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<900;}catch(e){return false;}})();
+const SHMAP=PHONE?1024:2048;
+const PR0=Math.min(window.devicePixelRatio||1,PHONE?1.5:2);
+let PR=PR0;renderer.setPixelRatio(PR);
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=PHONE?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;
 const cam=new THREE.PerspectiveCamera(60,1,1,14000);
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?78:60;cam.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
+/* ---------- quality steps ----------
+   When the game runs slow (two slow checks in a row), it steps down: 1 = fewer pixels, 2 = no shadows,
+   3 = fewer pixels again, 4 = lowest. The step is remembered on this phone so the next visit starts there. */
+const QUAL={L:0,noShadow:false,seen:new Map(),slow:0};
+function qualApply(){const L=QUAL.L,pr=[PR0,Math.min(PR0,1.3),Math.min(PR0,1.3),1,.8][L];
+  PR=pr;renderer.setPixelRatio(PR);resize();QUAL.noShadow=L>=2;QUAL.seen.clear();
+  try{localStorage.setItem('tbQual',String(L));}catch(e){}}
+function qualDown(){if(QUAL.L>=4)return;QUAL.L++;qualApply();}
+try{const q=+localStorage.getItem('tbQual');if(q>0&&q<=4){QUAL.L=q;qualApply();}}catch(e){}
+{const _render=renderer.render.bind(renderer);
+  renderer.render=function(sc,c){if(QUAL.noShadow&&sc&&sc.traverse){const t=performance.now(),k=QUAL.seen.get(sc);
+      if(!k||t-k>2000){QUAL.seen.set(sc,t);sc.traverse(o=>{if(o.isLight&&o.castShadow)o.castShadow=false;});}}
+    return _render(sc,c);};}
 const ANISO=renderer.capabilities.getMaxAnisotropy();
 
 /* ---------- helpers ---------- */
