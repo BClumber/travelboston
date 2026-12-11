@@ -21,7 +21,8 @@
     ['🏔️','Flight to Denver',    'dvEnter',()=>setMode('denver')],
     ['🩰','The Nutcracker',       'nutEnter',()=>setMode('theatre')],
     ['🤘','Rock concert',         'rkEnter',()=>setMode('concert')],
-    ['🏟️','Baseball at Fenway',   'bbEnter',()=>setMode('ballgame')]
+    ['🏟️','Baseball at Fenway',   'bbEnter',()=>setMode('ballgame')],
+    ['🚀','Spaceport',            'spEnter',()=>setMode('spaceport')]
   ];
   const css=document.createElement('style');
   css.textContent='#secp{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:#0d1b44cc;padding:12px}'+

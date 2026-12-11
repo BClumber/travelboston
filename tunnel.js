@@ -417,6 +417,8 @@ const TSEC=[
    s:'The North End! Look in the big window. It is a climbing gym! A secret ticket to go climbing! Tap it to go!'},
   {k:'concert',d:1702, o:-78, a:1668, b:1e9,  f:[1660,1775,-110,-8],   mode:'concert', fn:'rkEnter', e:'🎸',w:'A secret concert ticket!',
    s:'Look! The big arena, TD Garden, right next to the bridge. A secret ticket to a rock concert! Tap it to go!'},
+  {k:'space',  d:-90,  o:11,  a:-160, b:-25,  f:[-97,-83,5,17],     mode:'spaceport',fn:'spEnter',e:'🚀',w:'A secret rocket ticket!',
+   s:'Look! The sign says Spaceport. Rockets blast off from an island in Boston Harbor. A secret rocket ticket! Tap it to go!'},
   {k:'bluehills',d:-1290,o:-13,a:-1385,b:-1215,f:[-1297,-1283,-19,-7], mode:'bluehills',fn:'bhEnter',e:'🦉',w:'A secret Blue Hills ticket!',
    s:'Look! The brown sign says Blue Hills. The Trailside Museum is there, with otters and owls, and a big hill to climb. A secret ticket! Tap it to go!'},
   {k:'zoo',    d:-1060,o:11,  a:-1150,b:-990, f:[-1067,-1053,5,17],   mode:'zoo',     fn:'zoEnter', e:'🦒',w:'A secret zoo ticket!',
@@ -515,6 +517,15 @@ function tSecBuild(s){
       f=88;c.font='800 '+f+'px Arial';while(c.measureText('ZOO').width>w*.62&&f>20){f-=2;c.font='800 '+f+'px Arial';}c.fillText('ZOO',w*.32,h*.66);
       c.font='800 90px Arial';c.textAlign='center';c.fillText('↗',w*.16,h*.83);c.font='700 44px Arial';c.fillText('EXIT',w*.86,h*.86);});
     const sm=new THREE.MeshBasicMaterial({map:t}),bm=M('#5a3420',{roughness:.6});box(7.6,3.6,.16,[bm,bm,bm,bm,sm,sm],0,5.2,0,G);
+    out.push({G,q,a:[2.2,5.3,-.7],b:[-2.2,5.3,.7],n:[0,0,-1]});}
+  /* 8. the Spaceport: a green highway sign with a rocket, by the sea, pointing out to the harbor */
+  {const q=TSEC.find(x=>x.k==='space'),G=grp(q.d,q.o),pm=M('#8a8f98',{metalness:.7,roughness:.4});[-3,3].forEach(x=>cyl(.16,.18,7.1,pm,x,3.55,0,G,8));box(7.5,.14,.14,pm,0,3.5,0,G);
+    const t=cvs(768,368,(c,w,h)=>{c.fillStyle='#17703f';c.fillRect(0,0,w,h);c.strokeStyle='#fff';c.lineWidth=12;rr(c,12,12,w-24,h-24,26);c.stroke();
+      c.fillStyle='#fff';c.beginPath();c.arc(w*.16,h*.42,74,0,7);c.fill();c.font='120px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('🚀',w*.16,h*.42+8);
+      c.fillStyle='#fff';c.textAlign='left';let f=118;c.font='800 '+f+'px Arial';while(c.measureText('SPACEPORT').width>w*.62&&f>40){f-=4;c.font='800 '+f+'px Arial';}c.fillText('SPACEPORT',w*.31,h*.36);
+      f=60;c.font='700 '+f+'px Arial';while(c.measureText('Boston Harbor').width>w*.6&&f>20){f-=2;c.font='700 '+f+'px Arial';}c.fillText('Boston Harbor',w*.32,h*.68);
+      c.font='800 90px Arial';c.textAlign='center';c.fillText('↗',w*.16,h*.83);c.font='700 44px Arial';c.fillText('EXIT',w*.86,h*.86);});
+    const sm=new THREE.MeshBasicMaterial({map:t}),bm=M('#14643a',{roughness:.6});box(7.6,3.6,.16,[bm,bm,bm,bm,sm,sm],0,5.2,0,G);
     out.push({G,q,a:[2.2,5.3,-.7],b:[-2.2,5.3,.7],n:[0,0,-1]});}
   /* the sparkles: a golden glint and a little twinkle on each secret */
   const gt=cvs(128,128,(c,w,h)=>{const g=c.createRadialGradient(64,64,0,64,64,40);g.addColorStop(0,'rgba(255,255,240,1)');g.addColorStop(.35,'rgba(255,226,120,.85)');g.addColorStop(1,'rgba(255,200,40,0)');c.fillStyle=g;c.fillRect(0,0,w,h);
