@@ -413,3 +413,23 @@ function batchStatic(root,dyn,cell){
 /* inside some app windows (like the Claude app's viewer) there is no speech at all: offer the real site, where the phone's voice works */
 /* (not needed when the recorded voice is here: recordings play in any window) */
 if(!window.speechSynthesis&&!rvHave()){const e=document.getElementById('novox');if(e)e.classList.add('on');}
+
+/* ---------- keep the screen on while playing ----------
+   Screen Wake Lock asks the phone not to dim or sleep. It must be asked for after a tap, and the phone drops it
+   whenever the app goes to the background, so it is asked for again on the next tap or when the app comes back.
+   Phones without it (or where it is refused) play a tiny silent looping video instead, which also keeps the screen on. */
+const WAKE={lock:null,vid:null,busy:false};
+function wakeVideo(){try{if(!WAKE.vid){const v=document.createElement('video');v.src='wake.mp4';v.muted=true;v.loop=true;
+    v.setAttribute('playsinline','');v.setAttribute('muted','');v.setAttribute('aria-hidden','true');
+    v.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:.01;pointer-events:none;z-index:-1';
+    document.body.appendChild(v);WAKE.vid=v;}
+  if(WAKE.vid.paused){const p=WAKE.vid.play();if(p&&p.catch)p.catch(()=>{});}}catch(e){}}
+function wakeOn(){if(document.hidden||WAKE.busy)return;
+  if(WAKE.lock&&!WAKE.lock.released)return;
+  if('wakeLock' in navigator){WAKE.busy=true;
+    navigator.wakeLock.request('screen').then(l=>{WAKE.lock=l;WAKE.busy=false;if(WAKE.vid&&!WAKE.vid.paused)WAKE.vid.pause();
+        l.addEventListener('release',()=>{WAKE.lock=null;});})
+      .catch(()=>{WAKE.busy=false;wakeVideo();});}
+  else wakeVideo();}
+['pointerdown','touchend','keydown','click'].forEach(ev=>document.addEventListener(ev,wakeOn,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wakeOn();});
