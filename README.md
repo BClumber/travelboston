@@ -28,6 +28,7 @@ Play it at https://bclumber.github.io/travelboston/ . On a phone or tablet use "
 | `train.js` / `fly.js` / `acela.js` / `tunnel.js` / `model.js` | The five play modes |
 | `spaceport.js` | The Spaceport mode: picker, climb to orbit, trips, landings, autopilot |
 | `spaceport_world.js` | The spaceport island in Boston Harbor, Earth, Moon and Mars, and the four spacecraft |
+| `xspy.js` | X-ray I Spy at airport security: find things in the bags on the X-ray screen, four levels from toddler to grown-up screener |
 | `main.js` | Mode switching and the main loop |
 
 The map is compressed: places are in the right order and direction, not at true distance. Aircraft and trains are generic, with no real company markings.

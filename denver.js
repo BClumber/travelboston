@@ -848,14 +848,14 @@ function* dvPhSec(){const W=DV.W,F=W.F;if(dvSnap()||DV.area!=='logan'){dvArea('l
   F.T1.g.visible=false;W.suit.visible=false;W.bin.position.set(-24.6,.8,-8);W.shoes.visible=false;W.archL.material.color.set(0x666666);
   dvPlace(F.K,-26.2,-5.2,Math.PI/2,'idle');dvPlace(F.B,-27,-4.6,Math.PI/2,'idle');dvPlace(F.A,-27.1,-5.9,Math.PI/2,'idle');DV.hands=null;
   dvDip();dvShot((P,L)=>{P.set(F.K.px-4.2,2.0,-.4);L.set(F.K.px+.6,.8,-6.0);},48,true);
-  yield* dvTalk('sec',.2);dvDo(F.K,'lookdn');
+  yield* dvTalk('sec',.2);dvDo(F.K,'lookdn');if(typeof xsHint==='function')xsHint(true);   /* secret: a 🔍 sparkles; tap it for X-ray I Spy */
   yield* dvAsk('shoes',['shoes']);dvClick();W.shoes.visible=true;dvDo(F.K,'idle');
   const b0=W.bin.position.x;yield* dvTalk('xray',0);yield dvWF(()=>{W.bin.position.x=dvL(b0,-19.6,ss(0,1,(DV.t-DV.tw0)/4));return DV.t-DV.tw0>4;},5);
   dvDo(F.OF,'wave');const r=yield* dvAsk('arch',['arch']);dvDo(F.OF,'idle');
   dvWalk(F.K,[[F.K.px,F.K.pz],[-23.4,-4.2],[-20.9,-4.2],[-20.2,-5.4]],.7,-Math.PI/2);yield dvWF(()=>F.K.px>-21.9,6);
   W.archL.material.color.set(0x35ff6a);dvDing();dvDo(F.K,'yay');yield* dvTalk('green',.2);W.archL.material.color.set(0x666666);
   dvWalk(F.B,[[F.B.px,F.B.pz],[-23.4,-4.2],[-20.9,-4.0],[-20.0,-4.8]],.8,Math.PI/2);yield dvW(1.6);dvWalk(F.A,[[F.A.px,F.A.pz],[-23.4,-4.2],[-20.9,-4.2],[-19.6,-6.0]],.8,Math.PI/2);
-  W.shoes.visible=false;dvDo(F.K,'idle');yield* dvTalk('shoes2',.3);}
+  W.shoes.visible=false;dvDo(F.K,'idle');yield* dvTalk('shoes2',.3);if(typeof xsHint==='function')xsHint(false);}
 /* ---------- 3. the gate ---------- */
 function* dvPhGate(){const W=DV.W,F=W.F;dvArea('logan');dvOut('world');dvWPark();dvDip();DV.camSnap=true;
   const cx=i=>-6+i*.62+(i>4?.8:0);dvPlace(F.K,cx(6),-4.2-.06,0,'sitkid',.5);dvPlace(F.B,cx(7),-4.26,0,'sit',.5);dvPlace(F.A,cx(5),-4.26,0,'sit',.5);
@@ -1184,7 +1184,7 @@ function dvStart(){const W=DV.W;DV.t=0;DV.fin=false;DV.sayEnd=0;DV.btnK='?';DV.w
   if(!DV.compiled){DV.compiled=true;[W.term,W.cab,W.skyF,W.skyN].forEach(S=>{const hid=[];S.traverse(o=>{if(!o.visible){hid.push(o);o.visible=true;}});try{renderer.compile(S,cam);}catch(e){}hid.forEach(o=>o.visible=false);});
     if(renderer.initTexture){Object.values(W.tex).forEach(t=>{try{renderer.initTexture(t);}catch(e){}});}}
   DV.entry='panel';}
-function dvLeave(){DV.on=false;DV.id++;DVM.gen=null;DVM.w=null;DVK.gen=null;DV.walk=false;clearTimeout(DV.homeT);renderer.autoClearColor=true;dvCapOff();if(DV.W){dvBtns([]);DV.W.wg.visible=false;}
+function dvLeave(){if(typeof xsHint==='function')xsHint(false);DV.on=false;DV.id++;DVM.gen=null;DVM.w=null;DVK.gen=null;DV.walk=false;clearTimeout(DV.homeT);renderer.autoClearColor=true;dvCapOff();if(DV.W){dvBtns([]);DV.W.wg.visible=false;}
   const h=$('dvHud');if(h)h.classList.add('hide');const m=$('dvmapw');if(m)m.classList.add('hide');const wb=$('dvwalk');if(wb)wb.classList.add('hide');const cb=$('camb');if(cb&&!DV.camb)cb.classList.remove('hide');
   cam.near=DV.near0||1;cam.far=DV.far0||14000;cam.updateProjectionMatrix();try{engine(0,200,0,40);}catch(e){}$('load').textContent='🚂 Getting the train ready…';}
 /* test aid: everything wrong in this frame (people too close to the camera, heads in the ceiling or bins, people standing in seats, the camera outside the cabin) */

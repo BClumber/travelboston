@@ -104,7 +104,7 @@ const FG_CNTN=['One!','Two!','Three!','Four!','Five planes! Great counting!'];
 
 /* ---------- state ---------- */
 const FG_GAMES=[['rings','🌈','Rings',1],['pop','🎈','Balloons',1],['drop','📦','Delivery',1],['hunt','🔎','Find it',1],
-  ['bags','🧳','Bags',0],['xray','🧸','X-ray',0],['spot','🪟','Window',0],['wait','🪑','Board',0]];
+  ['bags','🧳','Bags',0],['xray','🧸','X-ray',0],['xspy','🔍','I Spy',0],['spot','🪟','Window',0],['wait','🪑','Board',0]];
 const FG_SKY={rings:1,pop:1,drop:1,hunt:1};
 const FG_HUB={x:1350,z:250};          /* open harbour water east of downtown: the rings and balloons play here */
 const FG={on:null,t:0,q:[],n:0,ph:'',fr:0,floor:0,tx:0,tz:0,steer:0,wy:0,st:{},rv:null,capT:0,lock:false};
@@ -295,7 +295,7 @@ function fgFlyStep(dt){
 }
 
 /* ---------- start / stop / leave ---------- */
-function fgStart(k){if(!k)return;audioInit();fgPickClose();if(FG.on)fgStop();FGL.mv=null;fgBuild3();const sky=!!FG_SKY[k];
+function fgStart(k){if(!k)return;if(k==='xspy'){fgPickClose();if(typeof xsOpen==='function')xsOpen();return;}audioInit();fgPickClose();if(FG.on)fgStop();FGL.mv=null;fgBuild3();const sky=!!FG_SKY[k];
   if(sky&&F.phase!=='fly')startFlight();
   if(!FG.rv)FG.rv=RINGS.map(r=>r.g.visible);
   try{msg.flush();}catch(e){}$('msg').style.opacity=0;$('again').classList.add('hide');
