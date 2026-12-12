@@ -21,7 +21,7 @@ window.XS=XS;
 
 /* ---------- colours (dual-energy X-ray palette, drawn with multiply so overlaps get darker like the real screen) ---------- */
 const BASE={O:[214,104,18],P:[46,140,64],M:[26,52,178]};
-function col(m,d){d=Math.min(1,d*1.45);const b=BASE[m];return 'rgb('+b.map(v=>Math.round(255-(255-v)*d)).join(',')+')';}
+function col(m,d){d=Math.min(1,d*1.6);const b=BASE[m];return 'rgb('+b.map(v=>Math.round(255-(255-v)*d)).join(',')+')';}
 
 /* ---------- little path helpers (all add sub-paths to the current path) ---------- */
 let c=null;
@@ -45,14 +45,14 @@ const IT={
  train:['🚂','toy train',124,60,'P',[['P',.45,()=>{R(-58,-6,84,22,3);R(10,-30,34,46,3);R(-48,-24,10,18,2);R(-60,14,104,4,1);}],['M',.55,()=>{C(-42,22,9);C(-16,22,9);C(14,22,11);C(36,22,9);}],['M',.85,()=>{L([-42,22,36,22]);},3]]],
  dino:['🦖','toy dinosaur',124,84,'P',[['P',.45,()=>{Pl([-60,10,-30,0,-14,-10,4,-14,20,-30,34,-38,52,-36,58,-28,46,-22,38,-18,40,-8,30,-8,26,6,18,14,16,38,6,38,4,18,-14,18,-16,40,-26,40,-24,16,-40,16])}],['P',.8,()=>{C(44,-31,2.5);}]]],
  blocks:['🧱','wooden blocks',90,70,'O',[['O',.5,()=>{R(-44,-2,40,36,3);R(2,-2,40,36,3);R(-22,-36,40,36,3);}]]],
- shoe:['👟','sneaker',116,56,'O',[['O',.35,()=>{Pl([-56,16,-56,-6,-40,-12,-34,-26,-6,-26,6,-8,40,0,56,10,56,16]);}],['O',.7,()=>{R(-58,12,116,12,6);}],['M',.7,()=>{for(let i=0;i<4;i++)C(-26+i*8,-18+i*3,2);}]]],
+ shoe:['👟','sneaker',116,56,'O',[['O',.35,()=>{c.moveTo(-56,14);c.lineTo(-56,-8);c.quadraticCurveTo(-52,-26,-36,-26);c.lineTo(-10,-26);c.quadraticCurveTo(0,-26,6,-12);c.quadraticCurveTo(40,-6,54,4);c.quadraticCurveTo(58,14,52,16);c.closePath();}],['O',.65,()=>{for(let i=0;i<4;i++)L([-28+i*8,-22+i*3,-16+i*8,-24+i*3]);},2],['O',.7,()=>{R(-58,12,116,12,6);}],['M',.7,()=>{for(let i=0;i<4;i++)C(-26+i*8,-18+i*3,2);}]]],
  book:['📕','book',84,104,'O',[['O',.55,()=>{R(-42,-52,84,104,3);}],['O',.75,()=>{L([-30,-52,-30,52]);for(let i=0;i<5;i++)L([-22,-34+i*16,32,-34+i*16]);},2]]],
  crayons:['🖍️','crayons',76,70,'O',[['P',.3,()=>{R(-38,-10,76,44,3);}],['O',.55,()=>{for(let i=0;i<5;i++){Pl([-32+i*15,-10,-32+i*15,-30,-26+i*15,-38,-20+i*15,-30,-20+i*15,-10]);R(-32+i*15,-10,12,40,1);}}]]],
- socks:['🧦','socks',86,76,'O',[['O',.24,()=>{Pl([-30,-38,-6,-38,-6,10,24,10,34,22,24,38,-14,38,-30,24]);}]],{clutterish:1}],
+ socks:['🧦','socks',90,80,'O',[['O',.34,()=>{c.moveTo(-28,-40);c.lineTo(-4,-40);c.lineTo(-4,6);c.quadraticCurveTo(-2,12,8,12);c.lineTo(28,12);c.quadraticCurveTo(44,24,28,38);c.lineTo(-8,38);c.quadraticCurveTo(-30,36,-28,14);c.closePath();}],['O',.6,()=>{for(let i=0;i<4;i++)L([-26,-36+i*5,-6,-36+i*5]);},1.6],['O',.55,()=>{E(30,25,9,11);E(-14,30,12,8);}]]],
  apple:['🍎','apple',66,70,'O',[['O',.55,()=>{c.moveTo(0,-20);c.bezierCurveTo(26,-36,40,-8,28,18);c.bezierCurveTo(20,34,6,34,0,28);c.bezierCurveTo(-6,34,-20,34,-28,18);c.bezierCurveTo(-40,-8,-26,-36,0,-20);}],
    ['O',.8,()=>{L([0,-20,4,-34]);},4],['O',.75,()=>{E(-4,4,3,5);E(5,6,3,5);}]],{food:1}],
  banana:['🍌','banana',116,46,'O',[['O',.48,()=>{c.moveTo(-56,-14);c.quadraticCurveTo(0,40,56,-14);c.lineTo(52,-20);c.quadraticCurveTo(0,20,-52,-20);c.closePath();}],['O',.8,()=>{L([-56,-14,-60,-20]);},4]],{food:1}],
- sandwich:['🥪','sandwich',86,70,'O',[['O',.3,()=>{Pl([-42,30,42,30,0,-34]);}],['O',.55,()=>{Pl([-30,18,30,18,0,-24]);}]],{food:1}],
+ sandwich:['🥪','sandwich',90,60,'O',[['O',.34,()=>{R(-44,-28,88,16,8);R(-44,12,88,16,8);}],['P',.4,()=>{c.moveTo(-46,-10);for(let x=-46;x<=46;x+=8)c.lineTo(x,(x/8)%2?-4:-14);c.lineTo(46,0);c.lineTo(-46,0);c.closePath();}],['O',.62,()=>{R(-42,0,84,10,3);}]],{food:1}],
  cookie:['🍪','cookie',60,60,'O',[['O',.42,()=>{C(0,0,29);}],['O',.75,()=>{C(-10,-8,4);C(9,-12,4);C(4,8,4);C(-12,10,3);C(14,6,3);}]],{food:1}],
  sippy:['🍼','sippy cup',58,88,'P',[['P',.3,()=>{R(-20,-30,40,72,8);Pl([-14,-30,14,-30,8,-44,-8,-44]);}],['O',.45,()=>{R(-18,0,36,40,6);}],['P',.5,()=>{E(-26,6,6,14);E(26,6,6,14);}]],{food:1}],
  spoon:['🥄','spoon',96,26,'M',[['M',.55,()=>{E(-30,0,16,11);R(-16,-3,62,6,3);}]]],
@@ -97,8 +97,8 @@ const LITTLE=['teddy','duck','ball','car','train','dino','shoe','book','apple','
 
 /* ---------- levels ---------- */
 const LV={
-  little:{e:'🧸',n:'Little',a:'ages 2-4',d:'Find the toy',items:3,scale:1.45,rot:0,over:0,hint:1,rounds:6,col:0},
-  kid:{e:'🎒',n:'Kid',a:'ages 5-7',d:'Find it + X-ray colours',items:5,scale:1.15,rot:.35,over:.12,hint:1,rounds:8,col:1},
+  little:{e:'🧸',n:'Little',a:'ages 2-4',d:'Find the toy',items:3,scale:1.45,even:170,rot:0,over:0,hint:1,rounds:6,col:0},
+  kid:{e:'🎒',n:'Kid',a:'ages 5-7',d:'Find it + X-ray colours',items:4,scale:1.3,even:140,rot:.25,over:0,hint:1,rounds:8,col:1},
   big:{e:'🧳',n:'Big kid',a:'ages 8-12',d:'Busy bags + safety checks',items:8,scale:.95,rot:Math.PI,over:.45,hint:0,rounds:10,col:1,safe:.4,clutter:1},
   pro:{e:'🛂',n:'Grown-up',a:'TSA screener',d:'Timed. Catch what can\'t fly.',items:11,scale:.88,rot:Math.PI,over:.7,hint:0,rounds:12,col:0,safe:1,clutter:3,time:14}
 };
@@ -135,7 +135,7 @@ css.textContent=
 '#xs .cap i{font-style:normal;font-size:1.6em;line-height:1}'+
 '#xs .sc{flex:none;min-width:58px;text-align:right;font-weight:800;font-size:18px;line-height:1.1}#xs .sc small{display:block;font-size:11px;opacity:.7;font-weight:600}'+
 '#xs .mon{position:relative;flex:1;min-height:0;margin:2px 10px 0;border-radius:18px;background:#2c3340;border:7px solid #3d4554;box-shadow:inset 0 0 0 2px #0006,0 8px 26px #0007;overflow:hidden}'+
-'#xs canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}'+
+'#xs .mon canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}'+
 '#xs .lab{position:absolute;left:10px;top:7px;font:800 12px/1 sans-serif;color:#7df9ff;letter-spacing:.12em;pointer-events:none;text-shadow:0 0 6px #7df9ff}'+
 '#xs .leg{position:absolute;right:8px;top:6px;display:flex;gap:6px;font:700 11px/1 sans-serif;pointer-events:none}'+
 '#xs .leg b{padding:4px 7px;border-radius:8px;color:#fff}'+
@@ -143,7 +143,7 @@ css.textContent=
 '#xs .belt{height:16px;margin:0 10px;background:repeating-linear-gradient(90deg,#252a32 0 18px,#3c424d 18px 36px);border-top:3px solid #8e96a3;border-radius:0 0 8px 8px}'+
 '#xs .bot{display:flex;gap:10px;justify-content:center;align-items:center;padding:8px 10px max(10px,env(safe-area-inset-bottom));min-height:66px}'+
 '#xs .bot button{min-height:56px;padding:0 22px;border-radius:18px;font-weight:800;font-size:20px;color:#fff;box-shadow:0 5px 0 #0005}'+
-'#xs .clr{background:#2e9e57}#xs .nxt{background:#3b6fe0}#xs .tip{font-size:14px;opacity:.85;max-width:560px;text-align:center;line-height:1.3}'+
+'#xs .pk{background:#8e44ad}#xs .pk.on{background:#c38be0}#xs .clr{background:#2e9e57}#xs .nxt{background:#3b6fe0}#xs .tip{font-size:14px;opacity:.85;max-width:560px;text-align:center;line-height:1.3}'+
 '#xs .pick{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:70px 12px 16px;overflow:auto;background:#0b1430f2}'+
 '#xs .pick .w{max-width:640px;width:100%;text-align:center}#xs .pick h2{margin:0 0 4px;font-size:clamp(24px,6vmin,36px)}#xs .pick p{margin:0 0 12px;opacity:.85;font-size:15px}'+
 '#xs .lvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}'+
@@ -161,7 +161,7 @@ const lg=(m,t)=>'<b style="background:'+col(m,.9)+'">'+t+'</b>';
 const root=document.createElement('div');root.id='xs';root.className='hide';
 root.innerHTML='<div class="top"><button class="x" aria-label="Close">✕</button><div class="cap"><i></i><span>X-ray I Spy</span></div><div class="sc"></div></div>'+
  '<div class="mon"><canvas></canvas><div class="lab">X-RAY</div><div class="leg">'+lg('O','soft')+lg('P','plastic')+lg('M','metal')+'</div><div class="tbar hide"><i></i></div></div><div class="belt"></div>'+
- '<div class="bot"><span class="tip"></span><button class="clr hide">✅ All clear</button><button class="nxt hide">Next bag ➜</button></div>'+
+ '<div class="bot"><span class="tip"></span><button class="pk hide">👓 Peek</button><button class="clr hide">✅ All clear</button><button class="nxt hide">Next bag ➜</button></div>'+
  '<div class="pick"><div class="w"><h2>🛂 X-ray I Spy</h2><p>The X-ray at airport security sees inside the bags. Find what it asks for!</p><div class="lvs">'+
  Object.keys(LV).map(k=>'<button data-lv="'+k+'"><i>'+LV[k].e+'</i>'+LV[k].n+'<small>'+LV[k].a+'</small><em>'+LV[k].d+'</em></button>').join('')+
  '</div><div class="key">'+lg('O','🟠 Orange = soft things & food')+lg('P','🟢 Green = plastic')+lg('M','🔵 Blue = metal')+'</div><p class="best" style="margin-top:10px;font-size:13px"></p></div></div>'+
@@ -199,7 +199,9 @@ function noiseLayer(){if(XS.noise)return XS.noise;const n=document.createElement
 /* ---------- making a bag ---------- */
 function rad(k,s){return Math.hypot(IT[k][2],IT[k][3])/2*s;}
 function place(keys,l){const out=[],W=XS.IW,H=XS.IH,pad=18;
-  for(const k of keys){const cl=isClutter(k);let s=l.scale*(cl?1:(.92+rnd(.16)));let best=null,bs=1e9;
+  for(const k of keys){const cl=isClutter(k);let s=l.scale*(cl?1:(.92+rnd(.16)));
+    /* little ones: every thing about the same, big size (a cookie as big as a book), so shapes are easy to see */
+    if(!cl&&l.even)s=l.even/Math.max(IT[k][2],IT[k][3])*(.95+rnd(.1));let best=null,bs=1e9;
     for(let tries=0;tries<260;tries++){const r=cl?0:(l.rot?(rnd(2)-1)*l.rot:0);
       const hw=(Math.abs(Math.cos(r))*IT[k][2]+Math.abs(Math.sin(r))*IT[k][3])/2*s,hh=(Math.abs(Math.sin(r))*IT[k][2]+Math.abs(Math.cos(r))*IT[k][3])/2*s;
       if(hw*2>W-2*pad||hh*2>H-2*pad){s*=.93;continue;}
@@ -237,12 +239,18 @@ function paintBag(bag){const n=bag.img||document.createElement('canvas');n.width
   if(vert){L([x+w*.32,y+6*k,x+w*.32,y+h-6*k]);L([x+w*.68,y+6*k,x+w*.68,y+h-6*k]);}else{L([x+6*k,y+h*.3,x+w-6*k,y+h*.3]);L([x+6*k,y+h*.7,x+w-6*k,y+h*.7]);}g.stroke();
   g.beginPath();const wr=12*k;if(vert){C(x+18*k,y+h-14*k,wr);C(x+w-18*k,y+h-14*k,wr);}else{C(x+w-14*k,y+18*k,wr);C(x+w-14*k,y+h-18*k,wr);}g.fillStyle=col('P',.55);g.fill();
   /* everything inside */
-  for(const o of bag.items){const it=IT[o.k];g.save();g.translate(x+o.x*k,y+o.y*k);g.rotate(o.r);g.scale(o.s*k,o.s*k);
-    for(const ly of it[5]){g.beginPath();ly[2]();if(ly[3]){g.lineWidth=ly[3];g.lineCap='round';g.strokeStyle=col(ly[0],ly[1]);g.stroke();}else{g.fillStyle=col(ly[0],ly[1]);g.fill();
-      /* real X-ray pictures have a darker rim where the edge is seen side-on */g.lineWidth=1.6/(o.s*k);g.lineJoin='round';g.strokeStyle=col(ly[0],Math.min(.69,ly[1]*.5+.2));g.stroke();}}
-    g.restore();}
+  for(const o of bag.items){g.save();g.translate(x+o.x*k,y+o.y*k);g.rotate(o.r);g.scale(o.s*k,o.s*k);paintItem(g,o.k,o.s*k);g.restore();}
   g.globalCompositeOperation='multiply';g.globalAlpha=.5;g.setTransform(1,0,0,1,0,0);g.drawImage(noiseLayer(),0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';
   bag.img=n;}
+function paintItem(g,key,sk){const it=IT[key];const o={s:sk,};const k=1;c=g;g.globalCompositeOperation='multiply';{
+    for(const ly of it[5]){g.beginPath();ly[2]();if(ly[3]){g.lineWidth=ly[3];g.lineCap='round';g.strokeStyle=col(ly[0],ly[1]);g.stroke();}else{g.fillStyle=col(ly[0],ly[1]);g.fill();
+      /* real X-ray pictures have a darker rim where the edge is seen side-on */g.lineWidth=2.4/(o.s*k);g.lineJoin='round';g.strokeStyle=col(ly[0],Math.min(.75,ly[1]*.6+.25));g.stroke();}}
+    }}
+
+/* the X-ray picture of one thing, for the question bar (so you match the shape you are looking for) */
+function thumb(key){const it=IT[key],cw=it[2]>it[3]*1.6?96:64,chh=48,n=document.createElement('canvas'),d=Math.min(2,devicePixelRatio||1);n.width=cw*d;n.height=chh*d;
+  n.style.cssText='width:'+cw+'px;height:'+chh+'px;border-radius:10px;background:#f4f6f1;vertical-align:middle;border:2px solid #7df9ff';
+  const g=n.getContext('2d'),sc=Math.min((cw-8)/it[2],(chh-8)/it[3]);g.fillStyle='#f4f6f1';g.fillRect(0,0,n.width,n.height);g.setTransform(d*sc,0,0,d*sc,d*cw/2,d*chh/2);paintItem(g,key,sc);return n;}
 
 /* ---------- drawing each frame ---------- */
 function frame(ts){if(!XS.open)return;XS.raf=requestAnimationFrame(frame);const dt=Math.min(.05,(ts-(XS.last||ts))/1000);XS.last=ts;XS.t+=dt;
@@ -264,6 +272,8 @@ function draw(){const g=ctx;g.setTransform(1,0,0,1,0,0);g.fillStyle='#f4f6f1';g.
   const k=XS.k,sx=shift/XS.dpr;
   if(XS.hint&&XS.phase==='look'){const o=XS.hint,p=.5+.5*Math.sin(XS.t*6);g.save();g.translate(XS.bx+o.x*k+sx,XS.by+o.y*k);g.strokeStyle='rgba(255,196,0,'+(.45+.45*p)+')';g.lineWidth=5;
     g.beginPath();g.ellipse(0,0,o.hw*k+14,o.hh*k+14,0,0,Math.PI*2);g.stroke();g.restore();}
+  if(XS.peek&&XS.phase==='look'){for(const o of b.items){if(o.cl)continue;const cx=XS.bx+o.x*k+sx,cy=XS.by+o.y*k,fs=Math.max(30,Math.min(90,Math.min(o.hw,o.hh)*k*1.6));
+      g.globalAlpha=.85;g.fillStyle='#fff';g.beginPath();g.arc(cx,cy,fs*.62,0,Math.PI*2);g.fill();g.globalAlpha=1;g.font=fs+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(IT[o.k][0],cx,cy);}}
   if(XS.pop){const P=XS.pop,a=Math.min(1,(XS.t-P.t0)*3);for(const o of P.list){const cx=XS.bx+o.x*k+sx,cy=XS.by+o.y*k;
       g.save();g.translate(cx,cy);g.strokeStyle=P.good?'#ffc400':'#e5484d';g.lineWidth=5;g.setLineDash(P.good?[]:[10,7]);g.beginPath();g.ellipse(0,0,(o.hw*k+12)*(1.3-.3*a),(o.hh*k+12)*(1.3-.3*a),0,0,Math.PI*2);g.stroke();g.setLineDash([]);
       if(P.emoji){const fs=Math.max(34,Math.min(96,Math.max(o.hw,o.hh)*k*1.1))*(0.4+.6*a)*(1+.06*Math.sin(XS.t*5));g.font=fs+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';g.textAlign='center';g.textBaseline='middle';
@@ -281,12 +291,12 @@ function start(lv){XS.lv=lv;const l=LV[lv];XS.round=0;XS.score=0;XS.finds=0;XS.m
 function nextBag(){const l=LV[XS.lv];XS.pop=null;XS.hint=null;XS.lock=false;$x('.nxt').classList.add('hide');
   if(XS.round>=l.rounds){finish();return;}
   XS.round++;setScore();XS.bag=newBag();paintBag(XS.bag);XS.off=1;XS.phase='in';
-  $x('.clr').classList.toggle('hide',!XS.bag.safety);
+  $x('.clr').classList.toggle('hide',!XS.bag.safety);$x('.pk').classList.toggle('hide',XS.lv==='pro');
   setCap('🧳',XS.lv==='pro'?'Bag '+XS.round:XS.bag.own);tn(520,.12,'sine',.08);}
 function askNow(){const b=XS.bag,l=LV[XS.lv];b.asked=XS.t;
   if(b.safety){if(XS.lv==='pro'){XS.tmax=XS.timer=l.time;setCap('🔎','Anything that can\'t fly?');}else{setCap('🔎','Safety check! Anything not allowed?');sp(XSAY.safe);}return;}
   const q=b.ask;if(q.col){const w={M:['🔵','Find something METAL'],O:['🟠','Find some FOOD'],P:['🟢','Find something PLASTIC']}[q.col];setCap(w[0],w[1]);sp(XSAY[{M:'metal',O:'food',P:'plastic'}[q.col]]);}
-  else{const it=IT[q.k];setCap(l.hint?it[0]:'🔎',(l.hint?'Find the ':'I spy… the ')+it[1]);sp(XSAY.find(it[1]));}}
+  else{const it=IT[q.k];setCap(l.hint?it[0]:'🔎',(l.hint?'Find the ':'I spy… the ')+it[1]);const ci=$x('.cap i');if(XS.lv!=='pro'){ci.appendChild(document.createTextNode(' '));ci.appendChild(thumb(q.k));}sp(XSAY.find(it[1]));}}
 /* which item is under the finger (top-most, with a little slack for small fingers) */
 function itemAt(px,py){const b=XS.bag,k=XS.k;const ux=(px-XS.bx)/k,uy=(py-XS.by)/k;let best=null,bd=1e9;
   for(const o of b.items){if(o.cl)continue;const dx=ux-o.x,dy=uy-o.y,cs=Math.cos(-o.r),sn=Math.sin(-o.r);const lx=(dx*cs-dy*sn)/o.s,ly=(dx*sn+dy*cs)/o.s;
@@ -315,7 +325,7 @@ function tap(e){if(!XS.lv||XS.phase!=='look'||XS.lock)return;try{audioInit();}ca
   b.wrong++;XS.miss++;boo();
   if(o){XS.pop={list:[o],good:false,emoji:XS.lv!=='big'?1:0,t0:XS.t};setTimeout(()=>{if(XS.pop&&!XS.pop.good)XS.pop=null;},1300);if(XS.lv!=='big')sp(XSAY.that(IT[o.k][1]));else sp(XSAY.again);}
   else sp(XSAY.again);
-  if(b.wrong>=2&&XS.lv!=='pro')XS.hint=q.ok[0];}
+  if(b.wrong>=(XS.lv==='little'?1:2)&&XS.lv!=='pro')XS.hint=q.ok[0];}
 function decideClear(timeout){const b=XS.bag;if(!b||!b.safety||XS.phase!=='look'||XS.lock)return;XS.lock=true;
   if(!b.bad){if(XS.lv==='pro'){XS.score+=50;XS.ok++;setCap('✅',timeout?'Time! Bag was clear  +50':'Clear  +50');}else{XS.finds++;try{addStar(1);}catch(_){}setCap('✅','All clear!');sp(XSAY.clearOk);}happy();setScore();endBag(XS.lv==='pro'?1.4:3,true);return;}
   const o=b.items.find(i=>i.k===b.bad);XS.pop={list:[o],good:false,emoji:1,t0:XS.t};boo();$x('.tip').textContent=IT[b.bad][6].bad[1];
@@ -325,7 +335,7 @@ function endBag(wait,safety,hold){XS.phase='done';$x('.clr').classList.add('hide
   const go=()=>{if(!XS.open||XS.phase!=='done')return;if(XS.lv==='pro'||safety)$x('.tip').textContent=XS.lv==='pro'?'Tap anything that can\'t go in a carry-on bag. Nothing? Press All clear.':'';XS.phase='out';tn(440,.1,'sine',.06);};
   if(hold){$x('.nxt').classList.remove('hide');return;}
   setTimeout(go,wait*1000);}
-function finish(){XS.phase='end';const l=LV[XS.lv],e=$x('.end');e.classList.remove('hide');$x('.clr').classList.add('hide');$x('.nxt').classList.add('hide');
+function finish(){XS.phase='end';$x('.pk').classList.add('hide');XS.peek=false;const l=LV[XS.lv],e=$x('.end');e.classList.remove('hide');$x('.clr').classList.add('hide');$x('.nxt').classList.add('hide');
   try{confetti();snd.fanfare();}catch(_){}
   if(XS.lv==='pro'){let best=0;try{best=+localStorage.getItem('xs-best')||0;}catch(_){}const nb=XS.score>best;if(nb)try{localStorage.setItem('xs-best',XS.score);}catch(_){}
     const tot=XS.caught+XS.missed,acc=Math.round(100*(XS.caught+XS.ok)/l.rounds);
@@ -345,6 +355,8 @@ function close(){if(!XS.open)return;XS.open=false;cancelAnimationFrame(XS.raf);r
 $x('.top .x').onclick=()=>{if(XS.lv&&$x('.pick').classList.contains('hide')){/* in a game: back to the levels */XS.lv=null;XS.bag=null;XS.phase='';setScore();setCap('🛂','X-ray I Spy');$x('.end').classList.add('hide');$x('.clr').classList.add('hide');$x('.nxt').classList.add('hide');$x('.tbar').classList.add('hide');$x('.tip').textContent='';$x('.pick').classList.remove('hide');try{speechSynthesis.cancel();}catch(_){}}else close();};
 $x('.lvs').addEventListener('click',e=>{const b=e.target.closest('button[data-lv]');if(b)start(b.dataset.lv);});
 $x('.clr').onclick=()=>decideClear(false);
+{const pk=$x('.pk'),on=e=>{e.preventDefault();XS.peek=true;pk.classList.add('on');if(XS.bag)XS.bag.peeked=1;},off=()=>{XS.peek=false;pk.classList.remove('on');};
+  pk.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(ev=>pk.addEventListener(ev,off));}
 $x('.nxt').onclick=()=>{if(XS.phase==='done'){$x('.nxt').classList.add('hide');$x('.tip').textContent=XS.lv==='pro'?'Tap anything that can\'t go in a carry-on bag. Nothing? Press All clear.':'';XS.phase='out';}};
 $x('.again').onclick=()=>start(XS.lv);
 $x('.lvl').onclick=()=>{$x('.end').classList.add('hide');XS.lv=null;XS.bag=null;setScore();setCap('🛂','X-ray I Spy');$x('.tbar').classList.add('hide');$x('.pick').classList.remove('hide');};
