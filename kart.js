@@ -13,7 +13,7 @@
    Hidden on the Car Ride (tunnel.js TSEC): a green "Grand Prix" sign sparkles; its golden ticket starts this.
    Generic vehicles, no real logos or brands.
    ===================================================================== */
-const KR={on:false,built:false,scene:null,lv:'kid',veh:0,trk:0,race:null,t:0,hud:null,picked:false};
+const KR={flags:null,crowd:null,fan:null,hd:null,on:false,built:false,scene:null,lv:'kid',veh:0,trk:0,race:null,t:0,hud:null,picked:false};
 const KR_LV={
   little:{e:'🧸',n:'Little',a:'ages 2-4',d:'Goes by itself',auto:1,assist:.92,max:21,ai:.74,laps:2},
   kid:{e:'🎒',n:'Kid',a:'ages 5-7',d:'Goes by itself, you steer',auto:1,assist:.55,max:25,ai:.86,laps:3},
@@ -112,6 +112,30 @@ function krBuildTrack(ti){const TK=KR_TRK[ti],S=new THREE.Scene();S.background=c
     const bm=new THREE.Mesh(bg,M(snowy?'#eef3f8':TK.k==='logan'?'#6a6e73':TK.ground,{roughness:1,side:THREE.DoubleSide}));bm.receiveShadow=true;S.add(bm);}
   /* ground */
   const gm=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),M(TK.ground,{roughness:1}));gm.rotation.x=-Math.PI/2;gm.position.y=snowy?-1:-.05;gm.receiveShadow=true;S.add(gm);
+  /* barriers along both sides, right where the soft wall stops the cars: tyre walls (red/white), concrete on Storrow,
+     clipped hedges in the Public Garden, snow banks with red poles in the Blue Hills */
+  {const off=W/2+3.6,step=3.2,list=[];let acc=0;for(let i=0;i<n;i++){const d=P[i].distanceTo(P[(i+1)%n]);acc+=d;if(acc<step)continue;acc=0;for(const sd of[1,-1])list.push([i,sd]);}
+    const kind=TK.k==='garden'?'hedge':TK.k==='storrow'?'jersey':TK.k==='snow'?'snow':'tyre';
+    const geo=kind==='hedge'?new THREE.BoxGeometry(.9,1.1,3.3):kind==='jersey'?new THREE.BoxGeometry(.7,1.0,3.1):kind==='snow'?new THREE.SphereGeometry(1.3,8,6):new THREE.CylinderGeometry(.55,.55,1.1,10);
+    const mat=M(kind==='hedge'?'#2f6b33':kind==='jersey'?'#c9c7c1':kind==='snow'?'#ffffff':'#ffffff',{roughness:.9});
+    const im=new THREE.InstancedMesh(geo,mat,list.length*(kind==='tyre'?2:1));const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new V3(1,1,1),col=new THREE.Color();let k=0;
+    list.forEach(([i,sd],j)=>{const p=P[i],l=Nl[i],t=T[i],y=hAt(i),yaw=Math.atan2(t.x,t.z);q.setFromEuler(new THREE.Euler(0,yaw,0));
+      if(kind==='tyre'){for(const dy of[0,1]){m4.compose(new V3(p.x+l.x*off*sd,y+.55+dy*1.05,p.z+l.z*off*sd),q,sc);im.setMatrixAt(k,m4);im.setColorAt(k,col.set(((j>>1)+dy)%2?'#d32f2f':'#f4f4f4'));k++;}}
+      else{m4.compose(new V3(p.x+l.x*off*sd,y+(kind==='snow'?.1:kind==='hedge'?.55:.5),p.z+l.z*off*sd),q,kind==='snow'?sc.set(1.2,.6,1.6):sc.set(1,1,1));im.setMatrixAt(k,m4);
+        if(kind==='jersey')im.setColorAt(k,col.set((j>>1)%6===0?'#ff8f00':'#c9c7c1'));k++;sc.set(1,1,1);}});
+    im.castShadow=im.receiveShadow=true;S.add(im);
+    if(kind==='snow'){for(let j=0;j<list.length;j+=8){const [i,sd]=list[j],p=P[i],l=Nl[i];const pole=cyl(.07,.07,2.4,M(j%16?'#d32f2f':'#ffd23f'),p.x+l.x*(off-.6)*sd,hAt(i)+1.2,p.z+l.z*(off-.6)*sd,S,6);}}
+    if(kind==='jersey'){/* a lamp post now and then */for(let j=0;j<list.length;j+=18){const [i,sd]=list[j],p=P[i],l=Nl[i];cyl(.12,.15,8,M('#3a3f47',{metalness:.5}),p.x+l.x*(off+1.2)*sd,hAt(i)+4,p.z+l.z*(off+1.2)*sd,S,6);}}}
+  /* bunting: little coloured flags on poles around the course */
+  {const cols=['#e53935','#fdd835','#1e88e5','#43a047','#fb8c00','#8e24aa'];for(let i=0,k=0;i<n;i+=Math.round(60/2.5),k++){const p=P[i],l=Nl[i],sd=k%2?1:-1,y=hAt(i),x=p.x+l.x*(W/2+8)*sd,z=p.z+l.z*(W/2+8)*sd;
+      cyl(.08,.08,6,M('#d9dde2',{metalness:.5}),x,y+3,z,S,6);const f=new THREE.Mesh(new THREE.PlaneGeometry(1.6,1),M(cols[k%6],{side:THREE.DoubleSide,roughness:.7}));f.position.set(x+.85,y+5.4,z);f.rotation.y=Math.random()*3;S.add(f);(KR.flags=KR.flags||[]).push(f);}}
+  /* grandstand with a cheering crowd beside the start */
+  {const i0=Math.round(n*.03),p=P[i0],l=Nl[i0],t=T[i0],sd=TK.k==='storrow'?-1:1;const G=new THREE.Group();G.position.set(p.x+l.x*(W/2+14)*sd,hAt(i0),p.z+l.z*(W/2+14)*sd);G.rotation.y=Math.atan2(t.x,t.z)+(sd>0?-Math.PI/2:Math.PI/2);S.add(G);
+    const st=M('#9aa1ac',{metalness:.4,roughness:.6});for(let r=0;r<5;r++)box(30,.6,2,st,0,.6+r*1.1,r*1.6,G);box(31,.3,10,M('#1e3a8a'),0,7.2,4,G);[-15,15].forEach(x=>cyl(.15,.15,7,st,x,3.6,8,G,6));
+    const fan=new THREE.InstancedMesh(new THREE.BoxGeometry(.55,.9,.4),M('#ffffff',{roughness:.8}),90),hd=new THREE.InstancedMesh(new THREE.SphereGeometry(.24,8,6),M('#e0ac85'),90);const m4=new THREE.Matrix4(),c=new THREE.Color(),q=new THREE.Quaternion(),one=new V3(1,1,1);KR.crowd=[];
+    for(let k=0;k<90;k++){const r=k%5,x=-14+((k/5)|0)*1.6+(r%2)*.4,y=1.35+r*1.1,z=r*1.6;KR.crowd.push([x,y,z,Math.random()*6]);m4.compose(new V3(x,y,z),q,one);fan.setMatrixAt(k,m4);fan.setColorAt(k,c.set(['#e53935','#1e88e5','#fdd835','#43a047','#ffffff','#8e24aa'][k%6]));m4.compose(new V3(x,y+.7,z),q,one);hd.setMatrixAt(k,m4);
+      hd.setColorAt(k,c.set(['#e0ac85','#8d5524','#f1c27d','#c68642'][k%4]));}
+    G.add(fan);G.add(hd);KR.fan=fan;KR.hd=hd;}
   /* start/finish line + gantry */
   {const p=P[0],l=Nl[0],t=T[0],chk=cvs(128,32,(c,w,h)=>{for(let x=0;x<16;x++)for(let y=0;y<4;y++){c.fillStyle=(x+y)%2?'#111':'#fff';c.fillRect(x*8,y*8,8,8);}});
     const sl=new THREE.Mesh(new THREE.PlaneGeometry(W,2.4),new THREE.MeshStandardMaterial({map:chk,roughness:.8}));sl.rotation.x=-Math.PI/2;sl.rotation.z=Math.atan2(t.x,t.z)+Math.PI/2;sl.position.set(p.x,hAt(0)+.05,p.z);S.add(sl);
@@ -174,7 +198,7 @@ function krBuildTrack(ti){const TK=KR_TRK[ti],S=new THREE.Scene();S.background=c
 /* ---------- race state ---------- */
 function krNearest(c){const R=KR.race,P=R.P,n=R.n;let bi=c.ti,bd=1e9;for(let k=-14;k<=14;k++){const i=(c.ti+k+n)%n,d=(P[i].x-c.x)**2+(P[i].z-c.z)**2;if(d<bd){bd=d;bi=i;}}
   let dt=bi-c.ti;if(dt>n/2)dt-=n;if(dt<-n/2)dt+=n;c.prog+=dt;c.ti=bi;const l=R.N[bi];c.lat=(c.x-P[bi].x)*l.x+(c.z-P[bi].z)*l.z;}
-function krStart(){const R=KR.race=krBuildTrack(KR.trk),L=KR_LV[KR.lv];KR.scene=R.S;R.cars=[];R.t=-3.6;R.go=false;R.fin=false;R.said={};R.place=0;R.finT=0;R.lapT=0;R.best=0;
+function krStart(){KR.flags=[];KR.crowd=null;KR.fan=null;const R=KR.race=krBuildTrack(KR.trk),L=KR_LV[KR.lv];KR.scene=R.S;R.cars=[];R.t=-3.6;R.go=false;R.fin=false;R.said={};R.place=0;R.finT=0;R.lapT=0;R.best=0;
   const order=[KR.veh].concat([0,1,2,3,4,5].filter(v=>v!==KR.veh));
   order.forEach((v,k)=>{const m=krVehicle(KR_VEH[v][0]);R.S.add(m);const row=1+Math.floor(k/2),side=k%2?-1:1,i=(R.n-row*6)%R.n,p=R.P[i],l=R.N[i];
     const c={k,v,m,x:p.x+l.x*side*R.W*.22,z:p.z+l.z*side*R.W*.22,y:R.hAt(i),vy:0,air:false,yaw:Math.atan2(R.T[i].x,R.T[i].z),vx:0,vz:0,sp:0,ti:i,prog:i-R.n,lat:0,lap:0,done:false,ft:0,
@@ -185,8 +209,8 @@ function krStart(){const R=KR.race=krBuildTrack(KR.trk),L=KR_LV[KR.lv];KR.scene=
   cam.near=.5;cam.far=1600;cam.fov=62;cam.updateProjectionMatrix();krCam(1,true);
   setTimeout(()=>{if(KR.on&&KR.race===R)say(KR_SAY.ready);},400);}
 function krUse(c){if(!c.item||KR.race.fin&&c.me)return;const it=c.item;c.item=null;const R=KR.race;
-  if(it==='boost'){c.boost=1.6;if(c.me){say(KR_SAY.boost);snd.ding();}}
-  else if(it==='bubble'){c.shield=7;c.bub.visible=true;if(c.me)say(KR_SAY.bubble);}
+  if(it==='boost'){c.boost=1.6;if(c.me){say(KR_SAY.boost);krSfx('boost');}}
+  else if(it==='bubble'){c.shield=7;c.bub.visible=true;if(c.me){say(KR_SAY.bubble);krSfx('bubble');}}
   else if(it==='honk'){if(c.me){say(KR_SAY.honk);tone(392,.25,'sawtooth',.12);tone(330,.3,'sawtooth',.12,.25);}R.cars.forEach(o=>{if(o!==c&&!(o.me&&KR.lv==='little')&&o.prog>c.prog&&o.prog-c.prog<40&&!o.shield){o.slow=1.4;o.lane=-Math.sign(o.lat||1)*R.W*.35;}});}
   else if(it==='leaf'){if(c.me)say(KR_SAY.leaf);const i=(c.ti-4+R.n)%R.n,p=R.P[i];const g=new THREE.Group();g.position.set(c.x-Math.sin(c.yaw)*5,R.hAt(i)+.1,c.z-Math.cos(c.yaw)*5);
     ['#c0392b','#e67e22','#f1c40f','#8e5a2a'].forEach((cl,j)=>{for(let q=0;q<6;q++){const lf=new THREE.Mesh(new THREE.CircleGeometry(.5,5),M(cl,{side:THREE.DoubleSide}));lf.rotation.x=-Math.PI/2+.3*Math.random();lf.position.set((Math.random()-.5)*3,.1+q*.06,(Math.random()-.5)*3);g.add(lf);}});
@@ -214,7 +238,7 @@ function krUpdCar(c,dt){const R=KR.race,L=KR_LV[KR.lv],TK=R.TK,me=c.me;
   const grip=TK.k==='snow'?2.2:7,hx=Math.sin(c.yaw)*c.sp,hz=Math.cos(c.yaw)*c.sp,k=Math.min(1,grip*dt);c.vx+=(hx-c.vx)*k;c.vz+=(hz-c.vz)*k;
   c.x+=c.vx*dt;c.z+=c.vz*dt;
   /* walls: soft barrier a little outside the curbs */
-  krNearest(c);const lim=R.W/2+5;if(Math.abs(c.lat)>lim){const l=R.N[c.ti],e=c.lat-Math.sign(c.lat)*lim;c.x-=l.x*e;c.z-=l.z*e;c.sp*=.97;const vn=c.vx*l.x+c.vz*l.z;if(Math.sign(vn)===Math.sign(c.lat)){c.vx-=l.x*vn;c.vz-=l.z*vn;}}
+  krNearest(c);const lim=R.W/2+3;if(Math.abs(c.lat)>lim){const l=R.N[c.ti],e=c.lat-Math.sign(c.lat)*lim;c.x-=l.x*e;c.z-=l.z*e;c.sp*=.97;const vn=c.vx*l.x+c.vz*l.z;if(Math.sign(vn)===Math.sign(c.lat)){c.vx-=l.x*vn*1.6;c.vz-=l.z*vn*1.6;c.yaw+=Math.sign(c.lat)*Math.min(.25,Math.abs(vn)*.02)*(c.sp>0?1:-1);if(me&&Math.abs(vn)>2)krSfx('wall',Math.abs(vn));}}
   /* height: follow the road, fly off the ramp */
   const gy=R.hAt(c.ti);if(R.jump&&c.ti===R.jump.b&&!c.air&&c.sp>12){c.air=true;c.vy=c.sp*.22;}
   if(c.air){c.vy-=22*dt;c.y+=c.vy*dt;if(c.y<=gy){c.y=gy;c.air=false;if(me)tone(140,.15,'triangle',.15);}}else c.y+=(gy-c.y)*Math.min(1,dt*12);
@@ -224,38 +248,64 @@ function krUpdCar(c,dt){const R=KR.race,L=KR_LV[KR.lv],TK=R.TK,me=c.me;
     else if(!me&&lap>=L.laps&&!c.done){c.done=true;c.ft=R.t;}}
   /* item boxes */
   for(const b of R.ib){if(b.t>0)continue;if((b.m.position.x-c.x)**2+(b.m.position.z-c.z)**2<5.5&&Math.abs(b.m.position.y-1.4-c.y)<3){b.t=3;b.m.visible=false;if(!c.item){const pool=KR.lv==='little'&&!me?['boost','bubble']:KR_ITEMS.map(q=>q[0]);
-        c.item=me&&KR.lv==='little'?(Math.random()<.6?'boost':'bubble'):pool[(Math.random()*pool.length)|0];if(me){snd.ding();krHudItem();if(!R.said.item){R.said.item=1;say(KR_SAY.item);}}}}}
+        c.item=me&&KR.lv==='little'?(Math.random()<.6?'boost':'bubble'):pool[(Math.random()*pool.length)|0];if(me){krSfx('box');krHudItem();if(!R.said.item){R.said.item=1;say(KR_SAY.item);}}}}}
   /* leaf piles */
-  for(const f of R.leaves){if(f.t<=0||f.by===c)continue;if((f.x-c.x)**2+(f.z-c.z)**2<9){f.t=0;f.g.visible=false;if(c.shield>0){c.shield=0;c.bub.visible=false;continue;}if(me&&KR.lv==='little')continue;c.spin=1.1;if(me)say(KR_SAY.twirl);}}
+  for(const f of R.leaves){if(f.t<=0||f.by===c)continue;if((f.x-c.x)**2+(f.z-c.z)**2<9){f.t=0;f.g.visible=false;if(c.shield>0){c.shield=0;c.bub.visible=false;continue;}if(me&&KR.lv==='little')continue;c.spin=1.1;if(me){say(KR_SAY.twirl);krSfx('leaf');krSfx('twirl');}}}
   /* draw */
-  c.m.position.set(c.x,c.y,c.z);c.m.rotation.y=c.yaw;c.m.rotation.z=c.air?0:-steer*.04*Math.min(1,c.sp/20);
+  c.wob=Math.max(0,(c.wob||0)-dt);c.m.position.set(c.x,c.y+(c.wob>0?Math.sin(c.wob*30)*.08:0),c.z);c.m.rotation.y=c.yaw;c.m.rotation.z=(c.air?0:-steer*.04*Math.min(1,c.sp/20))+(c.wob>0?Math.sin(c.wob*24)*.06*c.wob:0);
   const W=c.m.userData.W;if(W)for(const w of W)w.rotation.x+=c.sp*dt/.45;if(c.m.userData.rotor)c.m.userData.rotor.rotation.y+=dt*(10+c.sp);if(c.m.userData.siren)c.m.userData.siren.material.color.setHex(((R.t*6)|0)%2?0xff2020:0x2050ff);}
+/* how sideways the car is sliding (snow) */
+function c_ang(c){const s=Math.hypot(c.vx,c.vz);if(s<1)return 0;return Math.atan2(c.vx,c.vz)-c.yaw;}
 /* cars bump each other apart (no damage) */
-function krBump(){const C=KR.race.cars;for(let a=0;a<C.length;a++)for(let b=a+1;b<C.length;b++){const p=C[a],q=C[b],dx=q.x-p.x,dz=q.z-p.z,d=Math.hypot(dx,dz);if(d>0&&d<3.4){const e=(3.4-d)/2,nx=dx/d,nz=dz/d;p.x-=nx*e;p.z-=nz*e;q.x+=nx*e;q.z+=nz*e;}}}
-function krCam(dt,snap){const c=KR.race.me,f=new V3(Math.sin(c.yaw),0,Math.cos(c.yaw));const back=c.m.userData.W&&KR_VEH[c.v][0]==='bus'?10:8.5;
-  const want=new V3(c.x-f.x*back,c.y+3.6,c.z-f.z*back);if(snap)cam.position.copy(want);else cam.position.lerp(want,1-Math.exp(-dt*6));
-  cam.lookAt(c.x+f.x*7,c.y+1.4,c.z+f.z*7);const fv=(innerWidth<innerHeight?78:62)+(c.boost>0?8:0);if(Math.abs(cam.fov-fv)>.1){cam.fov+=(fv-cam.fov)*Math.min(1,dt*3);cam.updateProjectionMatrix();}
+function krBump(){const C=KR.race.cars;for(let a=0;a<C.length;a++)for(let b=a+1;b<C.length;b++){const p=C[a],q=C[b],dx=q.x-p.x,dz=q.z-p.z,d=Math.hypot(dx,dz);if(d>0&&d<3.6){
+    const e=(3.6-d)/2,nx=dx/d,nz=dz/d;p.x-=nx*e;p.z-=nz*e;q.x+=nx*e;q.z+=nz*e;
+    /* bounce: swap some of the push along the line between them, like bumper cars */
+    const rv=(q.vx-p.vx)*nx+(q.vz-p.vz)*nz;if(rv<0){const j=-(1.7)*rv/2+1.5;p.vx-=nx*j;p.vz-=nz*j;q.vx+=nx*j;q.vz+=nz*j;
+      const side=(sx,sz,c)=>Math.sign(Math.sin(c.yaw)*sz-Math.cos(c.yaw)*sx);p.yaw+=.12*side(nx,nz,p);q.yaw-=.12*side(nx,nz,q);p.wob=q.wob=.5;
+      if(p.me||q.me)krSfx('bump',-rv);}}}}
+function krCam(dt,snap){const c=KR.race.me,f=new V3(Math.sin(c.yaw),0,Math.cos(c.yaw));const por=innerWidth<innerHeight,back=(KR_VEH[c.v][0]==='bus'?10:8.5)*(por?1.45:1);
+  const want=new V3(c.x-f.x*back,c.y+(por?5.6:3.6),c.z-f.z*back);if(snap)cam.position.copy(want);else cam.position.lerp(want,1-Math.exp(-dt*6));
+  cam.lookAt(c.x+f.x*(por?12:7),c.y+1.4,c.z+f.z*(por?12:7));const fv=(por?70:62)+(c.boost>0?8:0);if(Math.abs(cam.fov-fv)>.1){cam.fov+=(fv-cam.fov)*Math.min(1,dt*3);cam.updateProjectionMatrix();}
   const R=KR.race;R.sun.position.set(c.x+60,140,c.z+40);R.sun.target.position.set(c.x,0,c.z);if(KR.snow){KR.snow.position.set(c.x,0,c.z);}}
 
 function krUpd(dt){if(!KR.on||!KR.race)return;const R=KR.race;dt=Math.min(dt,.05);KR.t+=dt;
   if(KR.pick)return;
   R.t+=dt;
   if(!R.go){const s=Math.ceil(-R.t);if(R.cd!==s&&s>=1&&s<=3){R.cd=s;krBig(''+s,'',800);tone(440,.18,'square',.08);if(KR.lights)KR.lights.forEach((m,i)=>m.material.color.setHex(i<4-s?0xff2a2a:0x331111));}
-    if(R.t>=0){R.go=true;R.lapT=0;krBig('GO!','',900);tone(880,.4,'square',.1);if(KR.lights)KR.lights.forEach(m=>m.material.color.setHex(0x2aff5a));}}
+    if(R.t>=0){R.go=true;R.lapT=0;krBig('GO!','',900);tone(880,.4,'square',.1);krSfx('cheer');if(KR.lights)KR.lights.forEach(m=>m.material.color.setHex(0x2aff5a));}}
   for(const c of R.cars)krUpdCar(c,dt);krBump();
   for(const b of R.ib){if(b.t>0){b.t-=dt;if(b.t<=0)b.m.visible=true;}b.m.rotation.y+=dt*1.5;b.m.rotation.x=Math.sin(KR.t+b.i)*.3;}
   for(const f of R.leaves)if(f.t>0){f.t-=dt;if(f.t<=0)f.g.visible=false;}
   for(const g of KR.boats)g.position.x+=Math.sin(KR.t*.1+g.id)*.02;
   if(KR.snow){const a=KR.snow.geometry.attributes.position;for(let i=0;i<a.count;i++){let y=a.getY(i)-dt*4;if(y<0)y+=60;a.setY(i,y);}a.needsUpdate=true;}
   krCam(dt);
+  {const me=R.me,v=Math.abs(me.sp);if(R.fin)engine(.01,300,.01,50);else engine(.025+v*.0016,300+v*42,.025+v*.0011,48+v*5.5);
+    if(R.TK.k==='snow'&&v>10){const sl=Math.abs(Math.sin(c_ang(me)));if(sl>.25)krSfx('skid');}}
+  /* flags flap, the crowd bounces */
+  if(KR.flags)for(const f of KR.flags)f.rotation.y+=Math.sin(KR.t*3+f.id)*.02;
+  if(KR.fan&&(KR.fr&1)){const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),one=new V3(1,1,1),ex=R.fin?3:1;KR.crowd.forEach((c,k)=>{const j=Math.max(0,Math.sin(KR.t*(4+ex*2)+c[3]))*.25*ex;m4.compose(new V3(c[0],c[1]+j,c[2]),q,one);KR.fan.setMatrixAt(k,m4);m4.compose(new V3(c[0],c[1]+.7+j,c[2]),q,one);KR.hd.setMatrixAt(k,m4);});KR.fan.instanceMatrix.needsUpdate=KR.hd.instanceMatrix.needsUpdate=true;}
   /* place */
   const me=R.me;if(!me.done){let p=1;for(const c of R.cars)if(c!==me&&(c.done||c.prog>me.prog))p++;R.place=p;}
   if((KR.fr=(KR.fr||0)+1)%3===0)krHudTick();}
 function krScene(){return KR.scene||(KR.scene=new THREE.Scene());}
 
+/* ---------- sound effects (made on the fly, no files) ---------- */
+function krNoise(dur,vol,f0,f1,type){if(typeof AC==='undefined'||!AC||muted)return;try{const t=AC.currentTime,len=Math.max(1,(dur*AC.sampleRate)|0),b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type=type||'bandpass';f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(Math.max(40,f1),t+dur);f.Q.value=1.2;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);g.connect(master||AC.destination);s.start(t);s.stop(t+dur);}catch(e){}}
+function krSfx(k,v){const now=performance.now();KR.sfxT=KR.sfxT||{};if(now-(KR.sfxT[k]||0)<(k==='wall'?280:k==='bump'?200:0))return;KR.sfxT[k]=now;
+  if(k==='bump'){krNoise(.18,Math.min(.5,.15+v*.03),600,120,'lowpass');tone(110,.15,'triangle',.18);tone(160,.1,'square',.05,.03);}
+  else if(k==='wall'){krNoise(.25,Math.min(.35,.08+v*.02),2400,900);tone(90,.12,'triangle',.12);}
+  else if(k==='boost'){krNoise(.8,.25,300,4000);tone(330,.5,'sawtooth',.05);tone(660,.5,'sawtooth',.04,.1);tone(990,.4,'sine',.05,.25);}
+  else if(k==='box'){[880,1108,1318,1760].forEach((f,i)=>tone(f,.12,'sine',.1,i*.05));}
+  else if(k==='leaf'){krNoise(.35,.3,3500,1500,'highpass');}
+  else if(k==='twirl'){for(let i=0;i<6;i++)tone(500+i*120,.12,'sine',.08,i*.08);}
+  else if(k==='bubble'){for(let i=0;i<5;i++)tone(400+i*200,.1,'sine',.08,i*.06);}
+  else if(k==='skid'){krNoise(.3,.12,3000,2000);}
+  else if(k==='cheer'){krNoise(1.6,.18,1400,900);krNoise(1.2,.12,2200,1600);}}
 /* ---------- finish ---------- */
 function krFinish(){const R=KR.race,me=R.me;me.ft=R.t;let p=1;for(const c of R.cars)if(c!==me&&c.done&&c.ft<=me.ft)p++;R.place=p;
-  snd.fanfare();confetti();addStar(p===1?3:2);say(p===1?KR_SAY.p1:p===2?KR_SAY.p2:p===3?KR_SAY.p3:KR_SAY.pN);
+  snd.fanfare();krSfx('cheer');confetti();addStar(p===1?3:2);say(p===1?KR_SAY.p1:p===2?KR_SAY.p2:p===3?KR_SAY.p3:KR_SAY.pN);
   if(KR.lv==='pro'||KR.lv==='big'){const k='kr-best-'+KR.trk;let b=0;try{b=+localStorage.getItem(k)||0;}catch(e){}if(!b||R.best<b)try{localStorage.setItem(k,R.best.toFixed(2));}catch(e){}R.bestOld=b;}
   setTimeout(()=>{if(!KR.on||KR.race!==R)return;krResults();},3200);}
 function krResults(){const R=KR.race,me=R.me,h=$('krEnd');const medal=['🥇','🥈','🥉'][R.place-1]||'🏅';
@@ -280,6 +330,7 @@ function krHud(){if($('krHud'))return;const st=document.createElement('style');
   '#krRace .rt{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));right:12px;display:flex;gap:10px;align-items:flex-end}#krRace .rt button{width:84px;height:84px;border-radius:50%;border:3px solid #fffa;color:#fff;font-weight:800;font-size:18px}'+
   '#krGas{background:#2e9e57cc}#krBrk{background:#c0392bcc;width:64px!important;height:64px!important}#krGas.on,#krBrk.on{filter:brightness(1.4)}'+
   '#krItem{width:96px!important;height:96px!important;background:radial-gradient(#fff,#ffe6a8)!important;color:#1b2550!important;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 5px #ffd23f88}#krItem i{font-style:normal;font-size:40px;line-height:1}#krItem span{font-size:10px}#krItem.empty{opacity:.45;box-shadow:none}'+
+  '@media (orientation:portrait){#krRace .st button{width:72px;height:72px;font-size:30px}#krRace .rt{flex-direction:column;align-items:center;gap:10px}#krItem{order:-1;width:84px!important;height:84px!important}#krBrk{order:1}#krGas{order:2;width:80px!important;height:80px!important}#krRace .st{gap:10px}}'+
   '#krBig{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);text-align:center;transition:opacity .3s;opacity:0;text-shadow:0 4px 18px #000a}#krBig b{display:block;font-size:clamp(60px,16vmin,120px);line-height:1}#krBig span{font-size:clamp(20px,5vmin,34px);font-weight:800}'+
   '#krPick,#krEnd{position:absolute;inset:0;pointer-events:auto;background:#0b1430ee;display:flex;align-items:center;justify-content:center;padding:66px 12px 84px;overflow:auto}#krPick{align-items:flex-start}#krPick .w,#krEnd .w{max-width:720px;width:100%;text-align:center}'+
   '#krPick h2{margin:0;font-size:clamp(20px,5vmin,34px)}@media (max-height:500px){#krPick h3{margin:6px 0 4px!important}#krPick .row button{padding:5px 10px!important}#krPick .row button i{font-size:26px!important}#krPick{padding-top:58px!important}}#krPick h3{margin:12px 0 6px;font-size:15px;opacity:.85;font-weight:700}#krPick .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}'+
@@ -306,8 +357,8 @@ function krHud(){if($('krHud'))return;const st=document.createElement('style');
   hold('krL','l');hold('krR','r');hold('krGas','g');hold('krBrk','b');$('krItem').addEventListener('pointerdown',e=>{e.preventDefault();if(KR.race&&KR.race.go)krUse(KR.race.me);});
   addEventListener('keydown',e=>{if(mode!=='kart')return;const k=e.key;if(k==='ArrowLeft'||k==='a')KR.in.l=1;else if(k==='ArrowRight'||k==='d')KR.in.r=1;else if(k==='ArrowUp'||k==='w')KR.in.g=1;else if(k==='ArrowDown'||k==='s')KR.in.b=1;else if(k===' '){if(KR.race&&KR.race.go)krUse(KR.race.me);}else return;e.preventDefault();e.stopPropagation();},true);
   addEventListener('keyup',e=>{if(mode!=='kart')return;const k=e.key;if(k==='ArrowLeft'||k==='a')KR.in.l=0;else if(k==='ArrowRight'||k==='d')KR.in.r=0;else if(k==='ArrowUp'||k==='w')KR.in.g=0;else if(k==='ArrowDown'||k==='s')KR.in.b=0;},true);}
-function krPickOpen(){KR.pick=true;$('krRace').classList.add('hide');$('krEnd').classList.add('hide');$('krPick').classList.remove('hide');KR.mark();
+function krPickOpen(){try{engine(0,200,0,40);}catch(e){}KR.pick=true;$('krRace').classList.add('hide');$('krEnd').classList.add('hide');$('krPick').classList.remove('hide');KR.mark();
   if(!KR.race){KR.scene=new THREE.Scene();KR.scene.background=new THREE.Color(0x0b1430);}}
 function krEnter(){krHud();KR.on=true;KR.in={};KR.t=0;try{const p=JSON.parse(localStorage.getItem('kr-pick')||'null');if(p){KR.lv=p.lv in KR_LV?p.lv:'kid';KR.veh=p.veh|0;KR.trk=p.trk|0;}}catch(e){}
   $('krHud').classList.remove('hide');const cb=$('camb');if(cb)cb.classList.add('hide');KR.race=null;krPickOpen();say(KR_SAY.hello);}
-function krLeave(){KR.on=false;KR.in={};const h=$('krHud');if(h)h.classList.add('hide');if(KR.race){KR.race.S.traverse(o=>{if(o.geometry)o.geometry.dispose();});}KR.race=null;KR.scene=null;cam.near=1;cam.far=14000;cam.fov=60;cam.updateProjectionMatrix();}
+function krLeave(){try{engine(0,200,0,40);}catch(e){}KR.on=false;KR.in={};const h=$('krHud');if(h)h.classList.add('hide');if(KR.race){KR.race.S.traverse(o=>{if(o.geometry)o.geometry.dispose();});}KR.race=null;KR.scene=null;cam.near=1;cam.far=14000;cam.fov=60;cam.updateProjectionMatrix();}
