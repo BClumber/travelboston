@@ -25,7 +25,7 @@
     ['🚓','Police station','lpOpen',()=>lpOpen('police')],
     ['📚','The library','lpOpen',()=>lpOpen('library')],
     ['🩺','Doctor and dentist','lpOpen',()=>lpOpen('doctor')],
-    ['🐄','Drumlin Farm','lpOpen',()=>lpOpen('farm')],
+    ['🐄','Drumlin Farm','dfEnter',()=>setMode('drumlin')],
     ['✉️','Post office','lpOpen',()=>lpOpen('post')],
     ['🏗️','Construction site','lpOpen',()=>lpOpen('build')],
     ['🎻','Symphony Hall music','lpOpen',()=>lpOpen('music')],

@@ -423,7 +423,7 @@ const TSEC=[
    s:'Look! The brown sign says Blue Hills. The Trailside Museum is there, with otters and owls, and a big hill to climb. A secret ticket! Tap it to go!'},
   {k:'grocery',d:-1700,o:11,  a:-1790,b:-1650,f:[-1707,-1693,5,17],  mode:'',lp:'grocery',fn:'lpOpen',e:'🛒',w:'A secret shopping ticket!',
    s:'Look! The sign says Market. Let us stop and help Mom and Dad shop! A secret ticket! Tap it!'},
-  {k:'farm',   d:-1550,o:11,  a:-1600,b:-1500,f:[-1557,-1543,5,17],  mode:'',lp:'farm',fn:'lpOpen',e:'🐄',w:'A secret farm ticket!',
+  {k:'farm',   d:-1550,o:11,  a:-1600,b:-1500,f:[-1557,-1543,5,17],  mode:'drumlin',fn:'dfEnter',e:'🐄',w:'A secret farm ticket!',
    s:'Look! The brown sign says Drumlin Farm. Cows and sheep and hens live there! A secret ticket! Tap it!'},
   {k:'fire',   d:-760, o:-12, a:-830, b:-700, f:[-767,-753,-18,-6],  mode:'',lp:'fire',fn:'lpOpen',e:'🚒',w:'A secret fire station ticket!',
    s:'Look! The fire station! The big doors are open and the fire truck is inside. A secret ticket! Tap it!'},
