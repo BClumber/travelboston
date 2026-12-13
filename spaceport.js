@@ -61,9 +61,10 @@ function spHud(){if($('spHud'))return;const st=document.createElement('style');s
     '<button id="spStage" aria-label="Drop the empty stage">🔥<small>STAGE</small></button><div id="spJoy"><div class="knob"></div></div><div id="spFuel"><b>⛽</b><i></i></div>'+
     '<div class="lever" id="levSp"><i class="a">🔥</i><i class="b">🛑</i><div class="knob">🚀</div></div><div id="spBtns"></div><div id="spCount"></div><button class="rb" id="spSkip" aria-label="Skip ahead">⏭</button>'+
     '<div id="spPick" class="hide"><h2>Pick your spaceship</h2><div class="prow" id="spCraft">'+Object.keys(SPC).map(k=>'<button data-c="'+k+'">'+SPIC[k]+'<b>'+SPC[k].name+'</b><i>'+SPC[k].sub+'</i></button>').join('')+'</div>'+
-    '<h2>Where to?</h2><div class="prow" id="spMis">'+Object.keys(SPMIS).map(k=>'<button data-m="'+k+'"><span>'+SPMIS[k][0]+'</span><b>'+SPMIS[k][1]+'</b><i>'+SPMIS[k][2]+'</i></button>').join('')+'</div><p id="spNote"></p><button id="spGo">To the launch pad! 🚀</button></div>';
+    '<h2>Where to?</h2><div class="prow" id="spMis">'+Object.keys(SPMIS).map(k=>'<button data-m="'+k+'"><span>'+SPMIS[k][0]+'</span><b>'+SPMIS[k][1]+'</b><i>'+SPMIS[k][2]+'</i></button>').join('')+'</div><p id="spNote"></p><button id="spGo">To the launch pad! 🚀</button><button id="spInv" style="margin-top:6px;padding:10px 18px;border-radius:16px;background:#6a1b9a;color:#fff;font-weight:800;font-size:17px">🛸 Space Patrol game</button></div>';
   document.body.appendChild(h);
   SP.lev=Lever($('levSp'));
+  $('spInv').onclick=()=>{audioInit();if(typeof spiOpen==='function')spiOpen();};
   const sj={x:0,y:0,id:null};SP.joy=sj;(function(){const el=$('spJoy'),k=el.querySelector('.knob');const set=(x,y)=>{sj.x=x;sj.y=y;k.style.transform='translate('+x*44+'px,'+(-y*44)+'px)';};
     const ev=e=>{const r=el.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/55,y=-(e.clientY-r.top-r.height/2)/55;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l;}set(x,y);e.preventDefault();};
     el.addEventListener('pointerdown',e=>{audioInit();try{el.setPointerCapture(e.pointerId);}catch(x){}sj.id=e.pointerId;ev(e);});el.addEventListener('pointermove',e=>{if(sj.id===e.pointerId)ev(e);});
