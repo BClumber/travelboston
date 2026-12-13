@@ -18,6 +18,7 @@
     ['🎬','Movie theatre',        'mvEnter',()=>setMode('movie')],
     ['🦒','Franklin Park Zoo',    'zoEnter',()=>setMode('zoo')],
     ['🦉','Blue Hills & Trailside','bhEnter',()=>setMode('bluehills')],
+    ['⛴️','Harbor ferry to the islands','fyEnter',()=>setMode('ferry')],
     ['🛸','Space Patrol','spiOpen',()=>spiOpen()],
     ['🏁','Boston Grand Prix','krEnter',()=>setMode('kart')],
     ['🚋','Trolley Zoom','trOpen',()=>trOpen()],

@@ -32,6 +32,7 @@ Play it at https://bclumber.github.io/travelboston/ . On a phone or tablet use "
 | `trolley.js` | Trolley Zoom: a fast running game with Little Green the runaway trolley (loops, jumps, coins), hidden at the end of the Green Line |
 | `kart.js` | Boston Grand Prix: a kart-style race of the game's vehicles on four Boston tracks, hidden as a sign on the Car Ride |
 | `invaders.js` | Space Patrol: a space-invaders-style game at the Spaceport (zap marching space critters into stars), four levels |
+| `ferry.js` | The Harbor Islands ferry: Long Wharf to Georges Island (Fort Warren, Boston Light) and home at sunset, with boating lessons and steering between buoys |
 | `main.js` | Mode switching and the main loop |
 
 The map is compressed: places are in the right order and direction, not at true distance. Aircraft and trains are generic, with no real company markings.

@@ -421,6 +421,8 @@ const TSEC=[
    s:'Look! The sign says Spaceport. Rockets blast off from an island in Boston Harbor. A secret rocket ticket! Tap it to go!'},
   {k:'bluehills',d:-1290,o:-13,a:-1385,b:-1215,f:[-1297,-1283,-19,-7], mode:'bluehills',fn:'bhEnter',e:'🦉',w:'A secret Blue Hills ticket!',
    s:'Look! The brown sign says Blue Hills. The Trailside Museum is there, with otters and owls, and a big hill to climb. A secret ticket! Tap it to go!'},
+  {k:'ferry',  d:1540,o:-12, a:1490,b:1585, f:[1533,1547,-18,-6],  mode:'ferry',   fn:'fyEnter', e:'⛴️',w:'A secret ferry ticket!',
+   s:'Look! The brown sign says Harbor Islands Ferry. Big boats go from Long Wharf to the islands. A secret ferry ticket! Tap it to go!'},
   {k:'kart',   d:-1460,o:11,  a:-1545,b:-1400,f:[-1467,-1453,5,17],  mode:'kart',    fn:'krEnter', e:'🏁',w:'A secret racing ticket!',
    s:'Look! The sign says Grand Prix. That is a race track! A secret ticket to go racing! Tap it to go!'},
   {k:'zoo',    d:-1060,o:11,  a:-1150,b:-990, f:[-1067,-1053,5,17],   mode:'zoo',     fn:'zoEnter', e:'🦒',w:'A secret zoo ticket!',
@@ -518,6 +520,15 @@ function tSecBuild(s){
       c.fillStyle='#f4ecdc';c.textAlign='left';let f=100;c.font='800 '+f+'px Arial';while(c.measureText('FRANKLIN PARK').width>w*.62&&f>40){f-=4;c.font='800 '+f+'px Arial';}c.fillText('FRANKLIN PARK',w*.31,h*.35);
       f=88;c.font='800 '+f+'px Arial';while(c.measureText('ZOO').width>w*.62&&f>20){f-=2;c.font='800 '+f+'px Arial';}c.fillText('ZOO',w*.32,h*.66);
       c.font='800 90px Arial';c.textAlign='center';c.fillText('↗',w*.16,h*.83);c.font='700 44px Arial';c.fillText('EXIT',w*.86,h*.86);});
+    const sm=new THREE.MeshBasicMaterial({map:t}),bm=M('#5a3420',{roughness:.6});box(7.6,3.6,.16,[bm,bm,bm,bm,sm,sm],0,5.2,0,G);
+    out.push({G,q,a:[2.2,5.3,-.7],b:[-2.2,5.3,.7],n:[0,0,-1]});}
+  /* 10. the Harbor Islands ferry: a brown attraction sign with a ferry, on the left by the waterfront */
+  {const q=TSEC.find(x=>x.k==='ferry'),G=grp(q.d,q.o),pm=M('#8a8f98',{metalness:.7,roughness:.4});[-3,3].forEach(x=>cyl(.16,.18,7.1,pm,x,3.55,0,G,8));box(7.5,.14,.14,pm,0,3.5,0,G);
+    const t=cvs(768,368,(c,w,h)=>{c.fillStyle='#6b3f22';c.fillRect(0,0,w,h);c.strokeStyle='#f4ecdc';c.lineWidth=12;rr(c,12,12,w-24,h-24,26);c.stroke();
+      c.fillStyle='#f4ecdc';c.beginPath();c.arc(w*.16,h*.42,74,0,7);c.fill();c.font='120px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('⛴️',w*.16,h*.42+8);
+      c.fillStyle='#f4ecdc';c.textAlign='left';let f=100;c.font='800 '+f+'px Arial';while(c.measureText('HARBOR ISLANDS').width>w*.62&&f>40){f-=4;c.font='800 '+f+'px Arial';}c.fillText('HARBOR ISLANDS',w*.31,h*.35);
+      f=60;c.font='700 '+f+'px Arial';while(c.measureText('Ferry · Long Wharf').width>w*.62&&f>20){f-=2;c.font='700 '+f+'px Arial';}c.fillText('Ferry · Long Wharf',w*.32,h*.66);
+      c.font='800 90px Arial';c.textAlign='center';c.fillText('↖',w*.16,h*.83);c.font='700 44px Arial';c.fillText('EXIT',w*.86,h*.86);});
     const sm=new THREE.MeshBasicMaterial({map:t}),bm=M('#5a3420',{roughness:.6});box(7.6,3.6,.16,[bm,bm,bm,bm,sm,sm],0,5.2,0,G);
     out.push({G,q,a:[2.2,5.3,-.7],b:[-2.2,5.3,.7],n:[0,0,-1]});}
   /* 9. the Boston Grand Prix: a green highway sign with a checkered flag */
