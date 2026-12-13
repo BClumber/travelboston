@@ -26,6 +26,7 @@
     ['📚','The library','lpOpen',()=>lpOpen('library')],
     ['🩺','Doctor and dentist','lpOpen',()=>lpOpen('doctor')],
     ['🐄','Drumlin Farm','dfEnter',()=>setMode('drumlin')],
+    ['🚲','Strider bike on the Esplanade','stEnter',()=>setMode('strider')],
     ['✉️','Post office','lpOpen',()=>lpOpen('post')],
     ['🏗️','Construction site','lpOpen',()=>lpOpen('build')],
     ['🎻','Symphony Hall music','lpOpen',()=>lpOpen('music')],
