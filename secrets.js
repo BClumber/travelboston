@@ -18,6 +18,7 @@
     ['🎬','Movie theatre',        'mvEnter',()=>setMode('movie')],
     ['🦒','Franklin Park Zoo',    'zoEnter',()=>setMode('zoo')],
     ['🦉','Blue Hills & Trailside','bhEnter',()=>setMode('bluehills')],
+    ['🏁','Boston Grand Prix','krEnter',()=>setMode('kart')],
     ['🚋','Trolley Zoom','trOpen',()=>trOpen()],
     ['🔍','X-ray I Spy (security)','xsOpen',()=>xsOpen()],
     ['🏔️','Flight to Denver',    'dvEnter',()=>setMode('denver')],
