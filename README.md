@@ -35,6 +35,7 @@ Play it at https://bclumber.github.io/travelboston/ . On a phone or tablet use "
 | `ferry.js` | The Harbor Islands ferry: Long Wharf to Georges Island (Fort Warren, Boston Light) and home at sunset, with boating lessons and steering between buoys |
 | `arcade.js` | Arcade pack: nine little games hidden around the game (duckling crossing, North End maze, container stacker, paper route, acorn time, seagull flap, train pinball, moon lander, train snake) |
 | `places_learn.js` | Learning places: weather station, grocery store, fire station, police station, library, doctor and dentist, farm, post office, construction site, Symphony Hall music room |
+| `duck.js` | Duck boat tour: through Back Bay, Beacon Hill, Faneuil Hall and the North End, then a splash into the Charles River past the Longfellow Bridge, MIT and the Hatch Shell |
 | `main.js` | Mode switching and the main loop |
 
 The map is compressed: places are in the right order and direction, not at true distance. Aircraft and trains are generic, with no real company markings.

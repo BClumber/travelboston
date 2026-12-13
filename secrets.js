@@ -18,6 +18,7 @@
     ['🎬','Movie theatre',        'mvEnter',()=>setMode('movie')],
     ['🦒','Franklin Park Zoo',    'zoEnter',()=>setMode('zoo')],
     ['🦉','Blue Hills & Trailside','bhEnter',()=>setMode('bluehills')],
+    ['🦆','Duck boat tour','dkEnter',()=>setMode('duckboat')],
     ['⛅','Weather station','lpOpen',()=>lpOpen('weather')],
     ['🛒','Grocery store','lpOpen',()=>lpOpen('grocery')],
     ['🚒','Fire station','lpOpen',()=>lpOpen('fire')],

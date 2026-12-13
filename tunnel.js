@@ -427,6 +427,8 @@ const TSEC=[
    s:'Look! The brown sign says Drumlin Farm. Cows and sheep and hens live there! A secret ticket! Tap it!'},
   {k:'fire',   d:-760, o:-12, a:-830, b:-700, f:[-767,-753,-18,-6],  mode:'',lp:'fire',fn:'lpOpen',e:'🚒',w:'A secret fire station ticket!',
    s:'Look! The fire station! The big doors are open and the fire truck is inside. A secret ticket! Tap it!'},
+  {k:'duck',   d:1730,o:14,  a:1690, b:1e9, f:[1723,1737,8,20],     mode:'duckboat',fn:'dkEnter',e:'🦆',w:'A secret duck boat ticket!',
+   s:'Look! The sign says Duck Tours! A boat that drives on the road and swims in the river! A secret ticket! Tap it!'},
   {k:'ferry',  d:1540,o:-12, a:1490,b:1585, f:[1533,1547,-18,-6],  mode:'ferry',   fn:'fyEnter', e:'⛴️',w:'A secret ferry ticket!',
    s:'Look! The brown sign says Harbor Islands Ferry. Big boats go from Long Wharf to the islands. A secret ferry ticket! Tap it to go!'},
   {k:'kart',   d:-1460,o:11,  a:-1545,b:-1400,f:[-1467,-1453,5,17],  mode:'kart',    fn:'krEnter', e:'🏁',w:'A secret racing ticket!',
@@ -528,6 +530,11 @@ function tSecBuild(s){
       c.font='800 90px Arial';c.textAlign='center';c.fillText('↗',w*.16,h*.83);c.font='700 44px Arial';c.fillText('EXIT',w*.86,h*.86);});
     const sm=new THREE.MeshBasicMaterial({map:t}),bm=M('#5a3420',{roughness:.6});box(7.6,3.6,.16,[bm,bm,bm,bm,sm,sm],0,5.2,0,G);
     out.push({G,q,a:[2.2,5.3,-.7],b:[-2.2,5.3,.7],n:[0,0,-1]});}
+  /* the duck boat tour: a yellow sign with a duck */
+  {const q=TSEC.find(x=>x.k==='duck'),G=grp(q.d,q.o),pm=M('#8a8f98',{metalness:.7,roughness:.4});[-3,3].forEach(x=>cyl(.16,.18,7.1,pm,x,3.55,0,G,8));box(7.5,.14,.14,pm,0,3.5,0,G);
+    const t=cvs(768,368,(c,w,h)=>{c.fillStyle='#f2c230';c.fillRect(0,0,w,h);c.strokeStyle='#1e5aa8';c.lineWidth=12;rr(c,12,12,w-24,h-24,26);c.stroke();c.fillStyle='#fff';c.beginPath();c.arc(w*.16,h*.42,74,0,7);c.fill();c.font='120px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('🦆',w*.16,h*.42+8);
+      c.fillStyle='#1e5aa8';c.textAlign='left';let f=118;c.font='800 '+f+'px Arial';while(c.measureText('DUCK TOURS').width>w*.62&&f>40){f-=4;c.font='800 '+f+'px Arial';}c.fillText('DUCK TOURS',w*.31,h*.36);f=56;c.font='700 '+f+'px Arial';while(c.measureText('Land & River').width>w*.6&&f>20){f-=2;c.font='700 '+f+'px Arial';}c.fillText('Land & River',w*.32,h*.68);});
+    const sm=new THREE.MeshBasicMaterial({map:t}),bm=M('#1e5aa8',{roughness:.6});box(7.6,3.6,.16,[bm,bm,bm,bm,sm,sm],0,5.2,0,G);out.push({G,q,a:[2.2,5.3,-.7],b:[-2.2,5.3,.7],n:[0,0,-1]});}
   /* 11-13. the learning places on the drive: a market sign, the farm sign, a fire station sign */
   [['grocery','#17703f','#fff','🛒','MARKET','Groceries · Open','#14643a'],['farm','#6b3f22','#f4ecdc','🐄','DRUMLIN FARM','Mass Audubon','#5a3420'],['fire','#a33a2a','#fff','🚒','FIRE STATION','Engine Company','#7a2a1e']].forEach(([k,bgc,fg,em,t1,t2,edge])=>{
     const q=TSEC.find(x=>x.k===k);if(!q)return;const G=grp(q.d,q.o),pm=M('#8a8f98',{metalness:.7,roughness:.4});[-3,3].forEach(x=>cyl(.16,.18,7.1,pm,x,3.55,0,G,8));box(7.5,.14,.14,pm,0,3.5,0,G);
