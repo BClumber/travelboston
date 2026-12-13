@@ -421,6 +421,12 @@ const TSEC=[
    s:'Look! The sign says Spaceport. Rockets blast off from an island in Boston Harbor. A secret rocket ticket! Tap it to go!'},
   {k:'bluehills',d:-1290,o:-13,a:-1385,b:-1215,f:[-1297,-1283,-19,-7], mode:'bluehills',fn:'bhEnter',e:'🦉',w:'A secret Blue Hills ticket!',
    s:'Look! The brown sign says Blue Hills. The Trailside Museum is there, with otters and owls, and a big hill to climb. A secret ticket! Tap it to go!'},
+  {k:'grocery',d:-1700,o:11,  a:-1790,b:-1650,f:[-1707,-1693,5,17],  mode:'',lp:'grocery',fn:'lpOpen',e:'🛒',w:'A secret shopping ticket!',
+   s:'Look! The sign says Market. Let us stop and help Mom and Dad shop! A secret ticket! Tap it!'},
+  {k:'farm',   d:-1550,o:11,  a:-1600,b:-1500,f:[-1557,-1543,5,17],  mode:'',lp:'farm',fn:'lpOpen',e:'🐄',w:'A secret farm ticket!',
+   s:'Look! The brown sign says Drumlin Farm. Cows and sheep and hens live there! A secret ticket! Tap it!'},
+  {k:'fire',   d:-760, o:-12, a:-830, b:-700, f:[-767,-753,-18,-6],  mode:'',lp:'fire',fn:'lpOpen',e:'🚒',w:'A secret fire station ticket!',
+   s:'Look! The fire station! The big doors are open and the fire truck is inside. A secret ticket! Tap it!'},
   {k:'ferry',  d:1540,o:-12, a:1490,b:1585, f:[1533,1547,-18,-6],  mode:'ferry',   fn:'fyEnter', e:'⛴️',w:'A secret ferry ticket!',
    s:'Look! The brown sign says Harbor Islands Ferry. Big boats go from Long Wharf to the islands. A secret ferry ticket! Tap it to go!'},
   {k:'kart',   d:-1460,o:11,  a:-1545,b:-1400,f:[-1467,-1453,5,17],  mode:'kart',    fn:'krEnter', e:'🏁',w:'A secret racing ticket!',
@@ -522,6 +528,12 @@ function tSecBuild(s){
       c.font='800 90px Arial';c.textAlign='center';c.fillText('↗',w*.16,h*.83);c.font='700 44px Arial';c.fillText('EXIT',w*.86,h*.86);});
     const sm=new THREE.MeshBasicMaterial({map:t}),bm=M('#5a3420',{roughness:.6});box(7.6,3.6,.16,[bm,bm,bm,bm,sm,sm],0,5.2,0,G);
     out.push({G,q,a:[2.2,5.3,-.7],b:[-2.2,5.3,.7],n:[0,0,-1]});}
+  /* 11-13. the learning places on the drive: a market sign, the farm sign, a fire station sign */
+  [['grocery','#17703f','#fff','🛒','MARKET','Groceries · Open','#14643a'],['farm','#6b3f22','#f4ecdc','🐄','DRUMLIN FARM','Mass Audubon','#5a3420'],['fire','#a33a2a','#fff','🚒','FIRE STATION','Engine Company','#7a2a1e']].forEach(([k,bgc,fg,em,t1,t2,edge])=>{
+    const q=TSEC.find(x=>x.k===k);if(!q)return;const G=grp(q.d,q.o),pm=M('#8a8f98',{metalness:.7,roughness:.4});[-3,3].forEach(x=>cyl(.16,.18,7.1,pm,x,3.55,0,G,8));box(7.5,.14,.14,pm,0,3.5,0,G);
+    const t=cvs(768,368,(c,w,h)=>{c.fillStyle=bgc;c.fillRect(0,0,w,h);c.strokeStyle=fg;c.lineWidth=12;rr(c,12,12,w-24,h-24,26);c.stroke();c.fillStyle=fg;c.beginPath();c.arc(w*.16,h*.42,74,0,7);c.fill();c.font='120px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(em,w*.16,h*.42+8);
+      c.fillStyle=fg;c.textAlign='left';let f=110;c.font='800 '+f+'px Arial';while(c.measureText(t1).width>w*.62&&f>40){f-=4;c.font='800 '+f+'px Arial';}c.fillText(t1,w*.31,h*.36);f=60;c.font='700 '+f+'px Arial';while(c.measureText(t2).width>w*.6&&f>20){f-=2;c.font='700 '+f+'px Arial';}c.fillText(t2,w*.32,h*.68);});
+    const sm=new THREE.MeshBasicMaterial({map:t}),bm=M(edge,{roughness:.6});box(7.6,3.6,.16,[bm,bm,bm,bm,sm,sm],0,5.2,0,G);out.push({G,q,a:[2.2,5.3,-.7],b:[-2.2,5.3,.7],n:[0,0,-1]});});
   /* 10. the Harbor Islands ferry: a brown attraction sign with a ferry, on the left by the waterfront */
   {const q=TSEC.find(x=>x.k==='ferry'),G=grp(q.d,q.o),pm=M('#8a8f98',{metalness:.7,roughness:.4});[-3,3].forEach(x=>cyl(.16,.18,7.1,pm,x,3.55,0,G,8));box(7.5,.14,.14,pm,0,3.5,0,G);
     const t=cvs(768,368,(c,w,h)=>{c.fillStyle='#6b3f22';c.fillRect(0,0,w,h);c.strokeStyle='#f4ecdc';c.lineWidth=12;rr(c,12,12,w-24,h-24,26);c.stroke();
@@ -585,7 +597,7 @@ function tSecTap(cx,cy){if(mode!=='tunnel'||!tun||!tun.sec||TU.phase!=='run'||TU
   if(!best)return false;const q=best.q,now=performance.now();audioInit();TU.sk[q.k]=1;TU.tk=q;TU.tkT=16;TU.tkAt=now;const b=$('tsec');b.textContent=q.e+'🎟️';b.classList.remove('hide');
   snd.chime&&snd.chime();tone(1320,.12,'sine',.12,.1);tBig('🎟️',q.w,6000);TU.sq={t:q.s,at:now};
   return true;}
-function tSecGo(){const q=TU.tk;if(!q||TU.leave||mode!=='tunnel')return;/* the same tap that found the sparkle must not also take the ticket */if(performance.now()-(TU.tkAt||0)<500)return;audioInit();$('tsec').classList.add('hide');TU.leave=1;TU.sq=null;const id=++TU.fid;
+function tSecGo(){const q=TU.tk;if(!q||TU.leave||mode!=='tunnel')return;if(q.lp){if(performance.now()-(TU.tkAt||0)<500)return;audioInit();$('tsec').classList.add('hide');TU.tk=null;TU.sq=null;if(typeof lpOpen==='function')lpOpen(q.lp);return;}/* the same tap that found the sparkle must not also take the ticket */if(performance.now()-(TU.tkAt||0)<500)return;audioInit();$('tsec').classList.add('hide');TU.leave=1;TU.sq=null;const id=++TU.fid;
   tNeed(null);if(TU.xray)tXray(false);levU.set(0);snd.ding();tBig.flush();$('tbig').style.opacity=0;
   setTimeout(()=>{if(mode!=='tunnel'||TU.fid!==id)return;engine(0,200,0,40);setMode(q.mode);},700);}
 canvas.addEventListener('pointerdown',e=>{if(mode==='tunnel')tSecTap(e.clientX,e.clientY);});
