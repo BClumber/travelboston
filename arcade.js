@@ -112,14 +112,14 @@ const stack={t:'📦 Container Stacker',ds:'Load the cargo ship! Stack the shipp
   key(k,dn){if(!dn)return;if(k==='ArrowLeft')this.mv(-1);else if(k==='ArrowRight')this.mv(1);else if(k==='ArrowUp')this.rot();else if(k==='ArrowDown'||k===' ')this.drop();},
   swipe(dx,dy){if(Math.abs(dx)>Math.abs(dy))this.mv(dx>0?1:-1);else if(dy>0)this.drop();else this.rot();},tap(){this.rot();},
   upd(dt){const s=this;s.ft+=dt;if(s.ft>=s.fall){s.ft=0;if(!s.hit(s.p.s,s.p.x,s.p.y+1))s.p.y++;else s.lock();}},
-  draw(){const s=this,top=70,bot=A.H-(A.H>A.W?170:20),cs=Math.min((A.W*.7)/s.w,(bot-top)/(s.h+1.5)),x0=(A.W-cs*s.w)/2,y0=top;
+  draw(){const s=this,top=70,bot=A.H-(A.H>A.W?120:20),cs=Math.min((A.W-36)/(s.w+3.6),(A.W*.62)/s.w,(bot-top)/(s.h+1.5)),x0=(A.W-cs*(s.w+3.6))/2+cs*.4,y0=top;
     const sky=g.createLinearGradient(0,0,0,A.H);sky.addColorStop(0,'#5d93d6');sky.addColorStop(1,'#bcd8ee');g.fillStyle=sky;g.fillRect(0,0,A.W,A.H);
-    rect(x0+cs*s.w+8,top,8,cs*s.h,'#f2c230');rect(x0-20,top-10,cs*s.w+44,10,'#f2c230');/* the crane */
+    rect(x0-cs*.45,top,Math.max(4,cs*.18),cs*s.h,'#f2c230');rect(x0-cs*.45,top-10,cs*s.w+cs*.6,10,'#f2c230');/* the crane */
     rect(x0,y0,cs*s.w,cs*s.h,'#ffffff22');const blk=(x,y,c)=>{const px=x0+x*cs,py=y0+y*cs;rect(px+1,py+1,cs-2,cs-2,CCOL[c-1],2);g.fillStyle='#0003';for(let i=1;i<4;i++)g.fillRect(px+i*cs/4,py+3,1.5,cs-6);};
     s.b.forEach((r,y)=>r.forEach((v,x)=>{if(v)blk(x,y,v);}));let gy=s.p.y;while(!s.hit(s.p.s,s.p.x,gy+1))gy++;g.globalAlpha=.25;s.p.s.forEach((r,ry)=>r.forEach((v,rx)=>{if(v)blk(s.p.x+rx,gy+ry,s.p.c);}));g.globalAlpha=1;
     s.p.s.forEach((r,ry)=>r.forEach((v,rx)=>{if(v)blk(s.p.x+rx,s.p.y+ry,s.p.c);}));
     /* the ship's hull under the stack, and the sea */rect(x0-cs,y0+cs*s.h,cs*(s.w+2),cs*1.1,'#1f3a5a');rect(x0-cs,y0+cs*s.h,cs*(s.w+2),cs*.25,'#c62828');g.fillStyle='#2b6a96';g.fillRect(0,y0+cs*(s.h+1.1),A.W,A.H);
-    txt('Next',x0+cs*s.w+40,top+14,14,'#1b2550');s.next.s.forEach((r,ry)=>r.forEach((v,rx)=>{if(v)rect(x0+cs*s.w+26+rx*cs*.6,top+28+ry*cs*.6,cs*.56,cs*.56,CCOL[s.next.c-1],2);}));}};
+    /* the next container, in its own box beside the ship so it always fits on a phone */const nx=x0+cs*s.w+cs*.5,nw=cs*2.9,q=cs*.62,ns=s.next.s,pw=ns[0].length*q,ph=ns.length*q;rect(nx,top,nw,cs*3.6,'#ffffffcc',10);txt('Next',nx+nw/2,top+cs*.55,Math.max(12,Math.min(18,cs*.55)),'#1b2550');ns.forEach((r,ry)=>r.forEach((v,rx)=>{if(v)rect(nx+(nw-pw)/2+rx*q,top+cs*.95+(cs*2.5-ph)/2+ry*q,q-2,q-2,CCOL[s.next.c-1],2);}));}};
 
 /* ===================== 4. PAPER ROUTE ===================== */
 const paper={t:'📰 Paper Route',ds:'Ride your bike down the street in Cambridge and toss the newspaper onto the porches with a blue flag.',how:'Steer ◀ ▶. Tap a side (or 📰 ⬅ / 📰 ➡) to throw left or right.',pad:'paper',
