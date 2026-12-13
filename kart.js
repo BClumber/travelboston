@@ -198,7 +198,7 @@ function krBuildTrack(ti){const TK=KR_TRK[ti],S=new THREE.Scene();S.background=c
 /* ---------- race state ---------- */
 function krNearest(c){const R=KR.race,P=R.P,n=R.n;let bi=c.ti,bd=1e9;for(let k=-14;k<=14;k++){const i=(c.ti+k+n)%n,d=(P[i].x-c.x)**2+(P[i].z-c.z)**2;if(d<bd){bd=d;bi=i;}}
   let dt=bi-c.ti;if(dt>n/2)dt-=n;if(dt<-n/2)dt+=n;c.prog+=dt;c.ti=bi;const l=R.N[bi];c.lat=(c.x-P[bi].x)*l.x+(c.z-P[bi].z)*l.z;}
-function krStart(){KR.flags=[];KR.crowd=null;KR.fan=null;const R=KR.race=krBuildTrack(KR.trk),L=KR_LV[KR.lv];KR.scene=R.S;R.cars=[];R.t=-3.6;R.go=false;R.fin=false;R.said={};R.place=0;R.finT=0;R.lapT=0;R.best=0;
+function krStart(){krMusStop();KR.flags=[];KR.crowd=null;KR.fan=null;const R=KR.race=krBuildTrack(KR.trk),L=KR_LV[KR.lv];KR.scene=R.S;R.cars=[];R.t=-3.6;R.go=false;R.fin=false;R.said={};R.place=0;R.finT=0;R.lapT=0;R.best=0;
   const order=[KR.veh].concat([0,1,2,3,4,5].filter(v=>v!==KR.veh));
   order.forEach((v,k)=>{const m=krVehicle(KR_VEH[v][0]);R.S.add(m);const row=1+Math.floor(k/2),side=k%2?-1:1,i=(R.n-row*6)%R.n,p=R.P[i],l=R.N[i];
     const c={k,v,m,x:p.x+l.x*side*R.W*.22,z:p.z+l.z*side*R.W*.22,y:R.hAt(i),vy:0,air:false,yaw:Math.atan2(R.T[i].x,R.T[i].z),vx:0,vz:0,sp:0,ti:i,prog:i-R.n,lat:0,lap:0,done:false,ft:0,
@@ -272,7 +272,7 @@ function krUpd(dt){if(!KR.on||!KR.race)return;const R=KR.race;dt=Math.min(dt,.05
   if(KR.pick)return;
   R.t+=dt;
   if(!R.go){const s=Math.ceil(-R.t);if(R.cd!==s&&s>=1&&s<=3){R.cd=s;krBig(''+s,'',800);tone(440,.18,'square',.08);if(KR.lights)KR.lights.forEach((m,i)=>m.material.color.setHex(i<4-s?0xff2a2a:0x331111));}
-    if(R.t>=0){R.go=true;R.lapT=0;krBig('GO!','',900);tone(880,.4,'square',.1);krSfx('cheer');if(KR.lights)KR.lights.forEach(m=>m.material.color.setHex(0x2aff5a));}}
+    if(R.t>=0){R.go=true;R.lapT=0;krBig('GO!','',900);krMusStart();tone(880,.4,'square',.1);krSfx('cheer');if(KR.lights)KR.lights.forEach(m=>m.material.color.setHex(0x2aff5a));}}
   for(const c of R.cars)krUpdCar(c,dt);krBump();
   for(const b of R.ib){if(b.t>0){b.t-=dt;if(b.t<=0)b.m.visible=true;}b.m.rotation.y+=dt*1.5;b.m.rotation.x=Math.sin(KR.t+b.i)*.3;}
   for(const f of R.leaves)if(f.t>0){f.t-=dt;if(f.t<=0)f.g.visible=false;}
@@ -303,8 +303,33 @@ function krSfx(k,v){const now=performance.now();KR.sfxT=KR.sfxT||{};if(now-(KR.s
   else if(k==='bubble'){for(let i=0;i<5;i++)tone(400+i*200,.1,'sine',.08,i*.06);}
   else if(k==='skid'){krNoise(.3,.12,3000,2000);}
   else if(k==='cheer'){krNoise(1.6,.18,1400,900);krNoise(1.2,.12,2200,1600);}}
+/* ---------- race music: an original bouncy chiptune (square-wave lead, triangle bass, offbeat chords, little drums).
+   8 bars, C - Am - F - G - C - Am - F/G - C. Each track plays it in its own key; the last lap speeds up. ---------- */
+const KR_LEAD=[[[76,2],[79,2],[84,2],[79,1],[76,1],[-1,1],[74,1],[76,2],[79,4]],[[81,2],[79,1],[76,1],[72,2],[76,2],[74,2],[72,2],[69,4]],
+  [[77,2],[81,2],[84,2],[81,1],[77,1],[-1,1],[76,1],[77,2],[81,4]],[[79,2],[83,2],[86,2],[83,2],[79,2],[77,2],[74,4]],
+  [[84,1],[83,1],[84,2],[79,2],[76,2],[79,1],[81,1],[79,2],[76,4]],[[76,2],[72,2],[76,2],[81,2],[79,2],[76,2],[74,4]],
+  [[77,2],[76,2],[74,2],[72,2],[74,2],[76,2],[79,2],[83,2]],[[84,6],[79,2],[84,4],[-1,4]]];
+const KR_CH=[[48,[60,64,67]],[45,[57,60,64]],[41,[57,60,65]],[43,[55,59,62]],[48,[60,64,67]],[45,[57,60,64]],[41,[57,60,65],43,[55,59,62]],[48,[60,64,67]]];
+const KR_KEY={garden:0,storrow:2,logan:5,snow:-3};
+const KRM={on:false,g:null,step:0,t:0,iv:0};
+const mf=n=>440*Math.pow(2,(n-69)/12);
+function krNote(f,t,d,type,vol,dest){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.setValueAtTime(vol,t+Math.max(.01,d*.7));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(dest);o.start(t);o.stop(t+d+.02);}
+function krDrum(k,t,dest){if(k==='kick'){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g);g.connect(dest);o.start(t);o.stop(t+.16);return;}
+  const len=k==='snare'?.12:.04,b=AC.createBuffer(1,(len*AC.sampleRate)|0,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
+  s.buffer=b;f.type='highpass';f.frequency.value=k==='snare'?1200:6000;g.gain.setValueAtTime(k==='snare'?.22:.08,t);g.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(f);f.connect(g);g.connect(dest);s.start(t);}
+function krMusStep(i,t,sp){const bar=(i>>4)%8,st=i&15,key=KR_KEY[(KR.race&&KR.race.TK.k)||'garden']||0,g=KRM.g,snow=KR.race&&KR.race.TK.k==='snow';
+  /* lead */let pos=0;for(const [n,l] of KR_LEAD[bar]){if(pos===st&&n>0)krNote(mf(n+key),t,l*sp*.92,snow?'triangle':'square',snow?.11:.055,g);pos+=l;}
+  /* bass: root, octave, fifth, octave on eighth notes */const c=KR_CH[bar],half=c.length>2&&st>=8,root=(half?c[2]:c[0])+key,tri=half?c[3]:c[1];
+  if(st%2===0){const off=[0,12,7,12][(st>>1)%4];krNote(mf(root+off),t,sp*1.8,'triangle',.16,g);}
+  /* offbeat chord stabs */if(st%4===2)tri.forEach(n=>krNote(mf(n+key),t,sp*.7,'square',.018,g));
+  /* drums */if(st%8===0)krDrum('kick',t,g);if(st%8===4)krDrum('snare',t,g);if(st%2===0)krDrum('hat',t,g);}
+function krMusTick(){if(!KRM.on||!AC)return;const R=KR.race,fast=R&&R.me&&R.me.lap>=KR_LV[KR.lv].laps-1&&KR_LV[KR.lv].laps>1;const bpm=fast?168:144,sp=60/bpm/4;
+  let talk=false;try{talk=!!((typeof RV!=='undefined'&&RV.src)||(window.speechSynthesis&&speechSynthesis.speaking));}catch(e){}KRM.g.gain.setTargetAtTime(KR.musOff?0:talk?.35:.8,AC.currentTime,.12);
+  if(KRM.t<AC.currentTime)KRM.t=AC.currentTime+.05;while(KRM.t<AC.currentTime+.25){krMusStep(KRM.step,KRM.t,sp);KRM.step=(KRM.step+1)%128;KRM.t+=sp;}}
+function krMusStart(){if(typeof AC==='undefined'||!AC)return;krMusStop();KRM.g=AC.createGain();KRM.g.gain.value=.8;KRM.g.connect(master||AC.destination);KRM.on=true;KRM.step=0;KRM.t=AC.currentTime+.1;KRM.iv=setInterval(krMusTick,40);krMusTick();}
+function krMusStop(){KRM.on=false;clearInterval(KRM.iv);if(KRM.g){const g=KRM.g;try{g.gain.setTargetAtTime(0,AC.currentTime,.15);setTimeout(()=>{try{g.disconnect();}catch(e){}},800);}catch(e){}KRM.g=null;}}
 /* ---------- finish ---------- */
-function krFinish(){const R=KR.race,me=R.me;me.ft=R.t;let p=1;for(const c of R.cars)if(c!==me&&c.done&&c.ft<=me.ft)p++;R.place=p;
+function krFinish(){krMusStop();const R=KR.race,me=R.me;me.ft=R.t;let p=1;for(const c of R.cars)if(c!==me&&c.done&&c.ft<=me.ft)p++;R.place=p;
   snd.fanfare();krSfx('cheer');confetti();addStar(p===1?3:2);say(p===1?KR_SAY.p1:p===2?KR_SAY.p2:p===3?KR_SAY.p3:KR_SAY.pN);
   if(KR.lv==='pro'||KR.lv==='big'){const k='kr-best-'+KR.trk;let b=0;try{b=+localStorage.getItem(k)||0;}catch(e){}if(!b||R.best<b)try{localStorage.setItem(k,R.best.toFixed(2));}catch(e){}R.bestOld=b;}
   setTimeout(()=>{if(!KR.on||KR.race!==R)return;krResults();},3200);}
@@ -339,7 +364,7 @@ function krHud(){if($('krHud'))return;const st=document.createElement('style');
   '#krEnd .w{background:#fff;color:#1b2550;border-radius:24px;padding:18px 20px;max-width:440px}#krEnd h2{margin:0;font-size:32px}#krEnd p{font-size:17px;line-height:1.4;margin:8px 0 14px}#krEnd button{min-height:54px;padding:0 18px;margin:4px;border-radius:16px;font-weight:800;font-size:18px;color:#fff;background:#3b6fe0}#krEnd button.g{background:#2e9e57}';
   document.head.appendChild(st);const h=document.createElement('div');h.id='krHud';h.className='hide';
   const row=(arr,key)=>'<div class="row" data-k="'+key+'">'+arr.map((x,i)=>'<button data-i="'+i+'"><i>'+x[0]+'</i>'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</button>').join('')+'</div>';
-  h.innerHTML='<div id="krRace" class="hide"><div class="tl"><div class="pl" id="krPos">1st</div><div class="pl" id="krLap">Lap 1</div></div><canvas id="krMap" width="220" height="220"></canvas><div id="krBig"></div>'+
+  h.innerHTML='<div id="krRace" class="hide"><div class="tl"><div class="pl" id="krPos">1st</div><div class="pl" id="krLap">Lap 1</div><button class="pl" id="krMus" aria-label="Music" style="pointer-events:auto;color:#fff">🎵</button></div><canvas id="krMap" width="220" height="220"></canvas><div id="krBig"></div>'+
    '<div class="st"><button id="krL" aria-label="Left">◀</button><button id="krR" aria-label="Right">▶</button></div><div class="rt"><button id="krBrk" aria-label="Brake">⏪</button><button id="krItem" aria-label="Use item"><i>❔</i></button><button id="krGas" aria-label="Go">GO</button></div></div>'+
    '<div id="krPick" class="hide"><div class="w"><h2>🏁 Boston Grand Prix</h2><h3>Who are you?</h3>'+row(Object.keys(KR_LV).map(k=>[KR_LV[k].e,KR_LV[k].n,KR_LV[k].a]),'lv')+
    '<h3>Pick your racer</h3>'+row(KR_VEH.map(v=>[v[1],v[2]]),'veh')+'<h3>Pick a track</h3>'+row(KR_TRK.map(t=>[t.e,t.n]),'trk')+'<br><button class="go">GO! 🏁</button><p id="krBest" style="font-size:13px;opacity:.8"></p></div></div>'+
@@ -354,11 +379,13 @@ function krHud(){if($('krHud'))return;const st=document.createElement('style');
   h.querySelector('#krPick .go').onclick=()=>{audioInit();KR.pick=false;krStart();};
   $('krAgain').onclick=()=>{KR.pick=false;krStart();};$('krNew').onclick=()=>krPickOpen();$('krHome').onclick=()=>setMode('menu');
   const hold=(id,k)=>{const b=$(id),on=e=>{e.preventDefault();KR.in[k]=1;b.classList.add('on');},off=()=>{KR.in[k]=0;b.classList.remove('on');};b.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,off));};
+  $('krMus').onclick=()=>{KR.musOff=!KR.musOff;$('krMus').textContent=KR.musOff?'🔇':'🎵';try{localStorage.setItem('kr-mus',KR.musOff?'0':'1');}catch(e){}};
+  try{KR.musOff=localStorage.getItem('kr-mus')==='0';}catch(e){}$('krMus').textContent=KR.musOff?'🔇':'🎵';
   hold('krL','l');hold('krR','r');hold('krGas','g');hold('krBrk','b');$('krItem').addEventListener('pointerdown',e=>{e.preventDefault();if(KR.race&&KR.race.go)krUse(KR.race.me);});
   addEventListener('keydown',e=>{if(mode!=='kart')return;const k=e.key;if(k==='ArrowLeft'||k==='a')KR.in.l=1;else if(k==='ArrowRight'||k==='d')KR.in.r=1;else if(k==='ArrowUp'||k==='w')KR.in.g=1;else if(k==='ArrowDown'||k==='s')KR.in.b=1;else if(k===' '){if(KR.race&&KR.race.go)krUse(KR.race.me);}else return;e.preventDefault();e.stopPropagation();},true);
   addEventListener('keyup',e=>{if(mode!=='kart')return;const k=e.key;if(k==='ArrowLeft'||k==='a')KR.in.l=0;else if(k==='ArrowRight'||k==='d')KR.in.r=0;else if(k==='ArrowUp'||k==='w')KR.in.g=0;else if(k==='ArrowDown'||k==='s')KR.in.b=0;},true);}
-function krPickOpen(){try{engine(0,200,0,40);}catch(e){}KR.pick=true;$('krRace').classList.add('hide');$('krEnd').classList.add('hide');$('krPick').classList.remove('hide');KR.mark();
+function krPickOpen(){krMusStop();try{engine(0,200,0,40);}catch(e){}KR.pick=true;$('krRace').classList.add('hide');$('krEnd').classList.add('hide');$('krPick').classList.remove('hide');KR.mark();
   if(!KR.race){KR.scene=new THREE.Scene();KR.scene.background=new THREE.Color(0x0b1430);}}
 function krEnter(){krHud();KR.on=true;KR.in={};KR.t=0;try{const p=JSON.parse(localStorage.getItem('kr-pick')||'null');if(p){KR.lv=p.lv in KR_LV?p.lv:'kid';KR.veh=p.veh|0;KR.trk=p.trk|0;}}catch(e){}
   $('krHud').classList.remove('hide');const cb=$('camb');if(cb)cb.classList.add('hide');KR.race=null;krPickOpen();say(KR_SAY.hello);}
-function krLeave(){try{engine(0,200,0,40);}catch(e){}KR.on=false;KR.in={};const h=$('krHud');if(h)h.classList.add('hide');if(KR.race){KR.race.S.traverse(o=>{if(o.geometry)o.geometry.dispose();});}KR.race=null;KR.scene=null;cam.near=1;cam.far=14000;cam.fov=60;cam.updateProjectionMatrix();}
+function krLeave(){krMusStop();try{engine(0,200,0,40);}catch(e){}KR.on=false;KR.in={};const h=$('krHud');if(h)h.classList.add('hide');if(KR.race){KR.race.S.traverse(o=>{if(o.geometry)o.geometry.dispose();});}KR.race=null;KR.scene=null;cam.near=1;cam.far=14000;cam.fov=60;cam.updateProjectionMatrix();}
