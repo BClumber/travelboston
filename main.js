@@ -10,7 +10,7 @@ function setMode(m){if(typeof dcHold==='function'&&dcHold(m))return;if(typeof nu
   setView('cab');if(m!=='train'){hemi.intensity=HEMI_I;CAR.all.forEach(q=>q.envMapIntensity=1);}
   if(m==='train'){resetTrain();msg('Push the lever up to go! 🚆',6000);say('Welcome aboard! Push the lever up to go.');}
   if(m==='fly')openPicker();
-  if(m==='model'){if(!model)buildModel();MT.ride=false;msg('Tap ✏️ and draw your own track!',6000);}
+  if(m==='model'){if(!model)buildModel();mHome();MT.ride=false;msg('Tap ✏️ and draw your own track!',6000);}
   if(m==='tunnel'){if(!tun)buildTunnel();tReset();$('msg').style.opacity=0;}
   if(m==='acela'){if(!ace)buildAcela();aReset();$('msg').style.opacity=0;aBig('🚄','Push the lever up to go!',6000);say('All aboard! Push the lever up to go.');}
   if(m==='theatre'){$('msg').style.opacity=0;nutEnter();}
