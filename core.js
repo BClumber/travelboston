@@ -230,7 +230,7 @@ function voxScore(v){const n=v.name||'',l=(v.lang||'').replace('_','-');if(!/^en
 function voxLoad(){try{const all=speechSynthesis.getVoices()||[];VOX.list=all.map(v=>({v,s:voxScore(v)})).filter(q=>q.s>=0).sort((a,b)=>b.s-a.s);VOX.pick=(VOX.saved&&VOX.list.find(q=>q.v.voiceURI===VOX.saved||q.v.name===VOX.saved)||VOX.list[0]||{}).v||null;}catch(e){}}
 if(window.speechSynthesis){voxLoad();try{speechSynthesis.addEventListener('voiceschanged',voxLoad);}catch(e){speechSynthesis.onvoiceschanged=voxLoad;}setTimeout(voxLoad,800);setTimeout(voxLoad,3000);}
 function voxSet(uri){VOX.saved=uri||'';try{localStorage.setItem('tb_voice',VOX.saved);}catch(e){}voxLoad();}
-function rvTts(t){try{if(!window.speechSynthesis)return;if(!VOX.list.length)voxLoad();const u=new SpeechSynthesisUtterance(t);if(VOX.pick){u.voice=VOX.pick;u.lang=VOX.pick.lang;}else u.lang='en-US';u.rate=.9;u.pitch=1.02;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function rvTts(t){try{if(!window.speechSynthesis)return;if(!VOX.list.length)voxLoad();const u=new SpeechSynthesisUtterance(t);if(VOX.pick){u.voice=VOX.pick;u.lang=VOX.pick.lang;}else u.lang='en-US';u.rate=.9;u.pitch=(typeof MPV!=='undefined'&&MPV.get(t))||1.02;/* talking engines have their own voices */speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 /* ---------- recorded voice ----------
    Every line the game says is pre-recorded with a natural voice (vox/<hash>.mp3; the list is vox/index.js = window.RVOX,
    made by build_vox.py): a Conductor for the trains, plane and car, a Teacher for lessons, the show and the timer.

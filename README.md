@@ -37,6 +37,7 @@ Play it at https://bclumber.github.io/travelboston/ . On a phone or tablet use "
 | `places_learn.js` | Learning places: weather station, grocery store, fire station, police station, library, doctor and dentist, farm, post office, construction site, Symphony Hall music room |
 | `duck.js` | Duck boat tour: through Back Bay, Beacon Hill, Faneuil Hall and the North End, then a splash into the Charles River past the Longfellow Bridge, MIT and the Hatch Shell |
 | `brick.js` | The brick train: tap the tiny brick train on the rim of the Model Train table, shrink down and ride over the brick mountains (colours, counting, a snowman, fixing the trestle, a crystal cave and a surprise) |
+| `maple.js` | Maple and the Big Treehouse: an original story with talking engines whose faces move (Maple, Gus the crane, Pip), a choice of two tracks, a drawbridge and a treehouse to build. Tap little Maple on the Model Train table |
 | `main.js` | Mode switching and the main loop |
 
 The map is compressed: places are in the right order and direction, not at true distance. Aircraft and trains are generic, with no real company markings.
