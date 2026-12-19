@@ -1,13 +1,13 @@
 'use strict';
 /* =====================================================================
-   MAPLE AND THE BIG TREEHOUSE (mode 'maple'). Our own talking little engine: Maple is a cab-forward mountain engine with a
+   ACORN AND THE BIG TREEHOUSE (mode 'maple'). Our own talking little engine: Acorn is a cab-forward mountain engine with a
    honey-coloured maple-wood body, a green roof like a cap, an acorn chimney and a leaf badge. Her face moves: eyes that look
    around and blink, lids, eyebrows and a mouth that opens while she talks. Her friends are Gus the crane (a broom for a
    moustache) and Pip the tiny round violet railcar. An original story in New England autumn, about 1.4 times the brick ride:
-   wake Maple, wipe her face, load three logs with Gus, CHOOSE the hill track or the sea track (a moose, or a whale), help sad
+   wake Acorn, wipe her face, load three logs with Gus, CHOOSE the hill track or the sea track (a moose, or a whale), help sad
    Pip, wait for the sailboat at the drawbridge and lower it, then hammer a treehouse together and ride home.
    Nothing can fail, and lots of things beside the line answer when they are tapped.
-   Way in: tap little Maple on the rim of the Model Train table (next to the brick train), or the grown-up secret panel.
+   Way in: tap little Acorn on the rim of the Model Train table (next to the brick train), or the grown-up secret panel.
    Uses the brick kit (bkKit) and the family figures from brick.js and dance.js.
    ===================================================================== */
 const MP={on:false,built:false,W:null,t:0,gen:null,wfn:null,wt:0,s:0,v:0,lvl:0,stop:1e9,view:'face',warp:1,tap:null,want:null,yaw:0,who:null,talkT:0,route:0,done:0,homeT:0,hits:[]};
@@ -18,12 +18,12 @@ const MP_A=[[-170,90,4.4],[-120,94,4.2],[-70,92,4.2],[-20,96,4.2],[35,98,4.4],[7
   MP_Z=[[112,-140,14],[72,-152,13],[22,-146,12],[-15,-131,10.4],[-45,-130,9.8],[-75,-130,9.8],[-104,-129,9.4],[-146,-114,8.6],[-178,-80,7.4],[-190,-40,6.2],[-193,0,5.6],[-200,44,5],[-194,76,4.6]];
 /* the story: who speaks, picture, short words, what is said */
 const MP_SAY={
-  hello:['N','🌅','Good morning!','Good morning! This is Maple. She is a little engine made of wood. Shhh, she is asleep. Tap Maple to wake her up!'],
-  wake:['M','🥱','I am awake!','Aaah! Good morning! I am Maple. Today is a big day. We are going to build a treehouse!'],
+  hello:['N','🌅','Good morning!','Good morning! This is Acorn. She is a little engine made of wood. Shhh, she is asleep. Tap Acorn to wake her up!'],
+  wake:['M','🥱','I am awake!','Aaah! Good morning! I am Acorn. Today is a big day. We are going to build a treehouse!'],
   wash:['M','🧽','Wipe my face!','Oh! I have mud on my face. Can you wipe it off? Tap the mud!'],
   washok:['M','✨','So clean!','Hee hee, that tickles! Thank you. Now I am nice and clean.'],
   go:['M','🐇','Tap the bunny to go!','All aboard! Tap the bunny, and off we go!'],
-  gus:['G','🏗️','Load three logs','Well, hello Maple! I am Gus the crane. I lift heavy things. Tap the log, and I will load it. We need three!'],
+  gus:['G','🏗️','Load three logs','Well, hello Acorn! I am Gus the crane. I lift heavy things. Tap the log, and I will load it. We need three!'],
   gusok:['G','💪','Three heavy logs!','One, two, three. Three heavy logs! Drive safely, my friends.'],
   thanks:['M','👋','Thank you, Gus!','Thank you, Gus! You are so strong.'],
   pick:['M','🔀','Which way?','Look, two tracks! You choose. The hill, or the sea?'],
@@ -45,7 +45,7 @@ const MP_SAY={
   proud:['M','🥲','I feel proud','I feel so proud. We worked as a team. Now let us go home.'],
   home:['M','🚉','Home again','There is my shed. Nice and slow.'],
   end:['M','😴','Night night','What a good day. Thank you for helping me. I am sleepy now. Night night!']};
-const MP_PITCH={N:1.0,M:1.3,G:.6,P:1.65},MP_NAME={M:'Maple',G:'Gus',P:'Pip'},MP_WHO={M:'#c8641e',G:'#2f7d4f',P:'#7a58c8'};
+const MP_PITCH={N:1.0,M:1.3,G:.6,P:1.65},MP_NAME={M:'Acorn',G:'Gus',P:'Pip'},MP_WHO={M:'#c8641e',G:'#2f7d4f',P:'#7a58c8'};
 const MP_MOOD={happy:{sm:.75,br:.25,bt:0,lid:.08},sleep:{sm:.2,br:-.1,bt:.1,lid:1},sad:{sm:-.75,br:.1,bt:.6,lid:.35},wow:{sm:.35,br:.9,bt:.1,lid:-.05,op:.55},proud:{sm:1,br:.5,bt:.1,lid:.12},worry:{sm:-.35,br:.55,bt:.5,lid:.05},laugh:{sm:1,br:.6,bt:0,lid:.75,op:.5},drowsy:{sm:.35,br:0,bt:.15,lid:.62}};
 
 /* ---------- shapes and paint ---------- */
@@ -157,9 +157,9 @@ function mpBeast(k,o){const g=new THREE.Group(),b=mpMat(o.c,{roughness:.9}),d=mp
   if(k==='cow')[[.5,1.9,.5],[-.5,1.8,-.4],[.1,2.2,-.5]].forEach(p=>mpSp(.36,bk,p[0],p[1],p[2],.8,.7,1,g));if(k==='sheep'){for(let i=0;i<14;i++)mpSp(.42,b,Math.sin(i*2.4)*.5,1.6+Math.cos(i*1.7)*.42,Math.cos(i*2.4)*.8,1,1,1,g);}
   if(k==='moose'){g.scale.setScalar(1.5);[1,-1].forEach(s=>{const a=mpSp(.5,mpMat('#d8bf94',{roughness:.8}),s*.85,.62,-.1,1,.16,.6,h);a.rotation.z=s*.35;[-.2,.15,.5].forEach(z=>{const t=cyl(.05,.07,.45,mpMat('#d8bf94'),s*(1.05+z*.3),.95,z-.25,h,6);t.rotation.z=-s*.3;});});mpSp(.16,d,0,-.5,.35,.7,1.6,.6,h);}g.userData.h=h;return g;}
 function mpPlaces(W){const S=W.S,k=bkKit(),std=mpVc(),house=(x,z,w,d,h,c,r,ry)=>{const y=Math.min(mpH(x,z),mpH(x+3,z+3),mpH(x-3,z-3)),g=new THREE.Group(),b=mpRB(w,h,d,.12,mpMat(c,{roughness:.7}),0,h/2,0,g),rf=new THREE.Mesh(gable(w+.8,h*.62,d+.9),mpMat(r,{roughness:.8}));rf.position.y=h-.05;rf.castShadow=true;g.add(rf);mpRB(1.1,2,.14,.05,mpMat('#2f6b4a'),0,1,d/2+.03,g);[-1,1].forEach(s=>{mpRB(1.1,1.2,.12,.04,mpMat('#fffaf0'),s*w*.3,h*.58,d/2+.03,g);mpRB(.85,.95,.14,.04,mpMat('#ffe9a8',{roughness:.1}),s*w*.3,h*.58,d/2+.05,g);});mpRB(.8,2,.8,.06,mpMat('#a0523a',{roughness:.9}),w*.28,h*1.5,-d*.2,g);g.position.set(x,y,z);g.rotation.y=ry||0;S.add(g);return g;};
-  /* Maple's shed, the lumber yard, the village by the sea, a church */
+  /* Acorn's shed, the lumber yard, the village by the sea, a church */
   {const x=-126,z=107,y=mpH(x,z);[1,-1].forEach(s=>mpRB(.5,6,8,.1,mpWood(),x+s*7,y+3,z,S));mpRB(14.5,6,.5,.1,mpWood(),x,y+3,z+4,S);const rf=new THREE.Mesh(gable(16,3.2,10),mpMat('#2f6b4a',{roughness:.7}));rf.position.set(x,y+5.9,z);rf.castShadow=true;S.add(rf);
-    const sg=cvs(512,96,(c,w,h)=>{c.fillStyle='#fff1d6';c.fillRect(0,0,w,h);c.fillStyle='#c8641e';c.font='800 60px "Baloo 2",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText("MAPLE'S SHED",w/2,h/2+4);}),m=new THREE.Mesh(new THREE.PlaneGeometry(8,1.5),new THREE.MeshBasicMaterial({map:sg}));m.position.set(x,y+5.3,z-4.2);m.rotation.y=Math.PI;S.add(m);}
+    const sg=cvs(512,96,(c,w,h)=>{c.fillStyle='#fff1d6';c.fillRect(0,0,w,h);c.fillStyle='#c8641e';c.font='800 60px "Baloo 2",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText("ACORN'S SHED",w/2,h/2+4);}),m=new THREE.Mesh(new THREE.PlaneGeometry(8,1.5),new THREE.MeshBasicMaterial({map:sg}));m.position.set(x,y+5.3,z-4.2);m.rotation.y=Math.PI;S.add(m);}
   {const y=mpH(20,110);for(let i=0;i<3;i++)for(let j=0;j<4-i;j++){const l=mpLog();l.scale.setScalar(1.15);l.position.set(20+j*1.02+i*.5,y+.5+i*.85,111);S.add(l);}for(let i=0;i<3;i++)for(let a=0;a<5;a++)k.put('box',6,.28,1.1,a%2?'#e2b678':'#d8a864',-14+i*7.2,mpH(-14+i*7.2,113)+.3+a*.42,113+(a%2)*.1);house(-24,116,9,7,4.4,'#b5452b','#4a4f58',Math.PI);}
   [[48,112,'#f4f1ea','#5a6a7a'],[60,120,'#e9c46a','#7a4a3a'],[72,113,'#8fb8c8','#5a4a4a'],[85,118,'#e8a090','#4a5a6a'],[97,110,'#f4f1ea','#7a4a3a']].forEach((a,i)=>house(a[0],a[1],6.4,6.4,4.6,a[2],a[3],Math.PI+(i-2)*.12));{const g=house(60,134,6,10,6,'#fffaf0','#4a5560',Math.PI);mpRB(2.4,11,2.4,.1,mpMat('#fffaf0'),0,5.5,4,g);const c=new THREE.Mesh(new THREE.ConeGeometry(1.7,6,4),mpMat('#4a5560'));c.position.set(0,14,4);c.rotation.y=Math.PI/4;g.add(c);}
   /* the covered bridge, red boards and a cedar roof */
@@ -254,7 +254,7 @@ function mpScene(){if(!MP.built)mpBuild();return MP.W.S;}
 /* ---------- buttons ---------- */
 function mpLvl(n){MP.lvl=clamp(n,0,3);document.querySelectorAll('#mpSpd i').forEach((e,i)=>e.classList.toggle('on',i<MP.lvl));}
 function mpBig(e,t,ms){const b=$('mpBig');b.innerHTML='<span>'+e+'</span><b>'+t+'</b>';b.style.opacity=1;clearTimeout(MP.bigT);MP.bigT=setTimeout(()=>b.style.opacity=0,ms||3000);}
-const MP_V=['face','out','ride','fly'],MP_VN={face:['😊','See Maple'],out:['🎥','Behind'],ride:['💺','Ride along'],fly:['🐦','Bird view']};
+const MP_V=['face','out','ride','fly'],MP_VN={face:['😊','See Acorn'],out:['🎥','Behind'],ride:['💺','Ride along'],fly:['🐦','Bird view']};
 /* a tap in the world: what the story is waiting for, a friend's face, or anything that answers */
 function mpTapAt(cx,cy){const W=MP.W,r=canvas.getBoundingClientRect(),rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2((cx-r.left)/r.width*2-1,1-(cy-r.top)/r.height*2),cam);const hs=rc.intersectObjects([W.M,W.P,W.G,W.moose,W.whale].concat(W.tap),true).filter(h=>{let o=h.object;while(o){if(!o.visible)return false;o=o.parent;}return true;});if(!hs.length){if(MP.hit)MP.hit();return;}
   let o=hs[0].object,n=null;while(o){if(o===W.M)n='M';else if(o===W.P)n='P';else if(o===W.G)n='G';if(n||o===W.moose||o===W.whale||o.userData.tf)break;o=o.parent;}
