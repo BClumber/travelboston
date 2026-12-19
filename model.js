@@ -141,6 +141,7 @@ function buildModel(){
   model.feat.push({t:'mount',x:44,z:-22,r:30,h:26},{t:'hill',x:-48,z:26,r:17,h:4.2},{t:'hill',x:-10,z:-34,r:14,h:3.6});
   setPath(layoutPts(0),false);rebuildTerrain();setStyle(0);
   [[-70,-44,'pine'],[-62,-46,'tree'],[70,44,'tree'],[72,34,'pine'],[-70,42,'tree'],[-20,-8,'house'],[-8,-10,'house'],[-14,4,'church'],[0,49,'station'],[-30,10,'cow'],[-36,4,'cow'],[14,6,'barn'],[30,14,'horse'],[-52,-14,'windmill'],[8,-6,'pond'],[66,-2,'tree'],[-72,2,'pine'],[26,-2,'tower'],[-2,20,'people'],[52,-40,'pine'],[60,-36,'pine'],[24,-40,'pine']].forEach(a=>addScen(a[2],a[0],a[1]));
+  if(typeof bkTable==='function')bkTable(s);/* the tiny brick train on the rim: a secret way into brick.js */
 }
 function mLook(){const dark=MT.wild||MT.night;model.stars.visible=dark;model.scene.environment=dark?null:ENV;model.scene.background=C(MT.wild?'#0b0f2a':MT.night?'#101a3c':'#e3cfb4');model.wall.color.copy(C(dark?'#141a3a':'#ecdcc4'));model.hemi.intensity=MT.wild?.22:MT.night?.3:.62;model.sun.intensity=MT.wild?.9:MT.night?.75:2.5;model.sun.color.set(MT.night&&!MT.wild?0xa9c4ff:new THREE.Color(C(LOOK.sun)).getHex());if(model.lamp)model.lamp.intensity=dark?1.6:0;}
 function setNight(on){MT.night=on;$('mnight').classList.toggle('on',on);mLook();msg(on?'🌙 Night time. The train has its light on':'☀️ Day time',2600);say(on?'Night time.':'Day time.');}
@@ -188,7 +189,7 @@ function updModel(dt){
   model.smoke.forEach(p=>{if(p.userData.life>0){p.userData.life-=dt;p.position.y+=dt*1.6;p.scale.multiplyScalar(1+dt*1.2);p.material.opacity=Math.max(0,p.userData.life/.7)*.3;if(p.userData.life<=0){p.position.y=-99;p.material.opacity=0;}}});
   if(MT.wild){if(loco.userData.flame)loco.userData.flame.scale.set(1,rnd(.7,1.3),1);MT.fw-=dt;if(MT.fw<=0){MT.fw=rnd(.6,1.5);burst(rnd(-60,60),rnd(30,55),rnd(-40,40),18,Math.random());if(Math.random()<.5)puff(.15,.25,rnd(300,900));const v=model.feat.find(f=>f.t==='volcano');if(v&&Math.random()<.6)burst(v.x,gridH(v.x,v.z)+1,v.z,14,-1,10);}}
   model.fx.forEach(p=>{const u=p.userData;if(u.life>0){u.life-=dt;p.position.addScaledVector(u.v,dt);u.v.y-=dt*9;p.material.opacity=clamp(u.life,0,1);}else p.material.opacity=0;});
-  model.anim.forEach(f=>f(dt));
+  model.anim.forEach(f=>f(dt));if(typeof bkTableUpd==='function')bkTableUpd(dt);
   if(MT.ride){const u=model.up(MT.d+.5),p=model.pos(MT.d+.5).addScaledVector(u,1.8),l=model.pos(MT.d+9).addScaledVector(model.up(MT.d+9),1.3);cam.up.copy(u);cam.position.copy(p);cam.lookAt(l);}
   if(model.lamp){const lp=model.pos(MT.d+1.5);model.lamp.position.set(lp.x,lp.y+2.2,lp.z);}
   {const low=innerWidth>innerHeight&&innerHeight<440&&!MT.ride;if(low)cam.setViewOffset(innerWidth,innerHeight,0,innerHeight*.11,innerWidth,innerHeight);else if(cam.view&&cam.view.enabled)cam.clearViewOffset();}

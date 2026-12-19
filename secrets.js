@@ -27,7 +27,7 @@
     ['🩺','Doctor and dentist','lpOpen',()=>lpOpen('doctor')],
     ['🐄','Drumlin Farm','dfEnter',()=>setMode('drumlin')],
     ['🚲','Strider bike on the Esplanade','stEnter',()=>setMode('strider')],
-    ['🐞','Report a bug','bugOpen',()=>bugOpen()],
+    ['🧱','Brick train through the mountains','bkEnter',()=>setMode('brick')],
     ['🐞','Report a bug','bugOpen',()=>bugOpen()],
     ['✉️','Post office','lpOpen',()=>lpOpen('post')],
     ['🏗️','Construction site','lpOpen',()=>lpOpen('build')],
