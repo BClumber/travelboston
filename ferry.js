@@ -1,4 +1,5 @@
 'use strict';
+const FYLF=flFix(flLeaf({color:'#5b9444'}));
 /* =====================================================================
    THE HARBOR FERRY (mode 'ferry'): a trip on the Boston Harbor Islands ferry, Long Wharf -> Georges Island -> home at sunset.
    The girl goes with Mom and Dad (dance.js figures, standing at the rail of the top deck).
@@ -79,7 +80,7 @@ function fyBuild(){if(FY.built)return;FY.built=true;const S=new THREE.Scene();S.
   const blob=(x,z,rx,rz,h,col)=>{const g=new THREE.SphereGeometry(1,28,14,0,Math.PI*2,0,Math.PI/2);const m=new THREE.Mesh(g,std(col));m.scale.set(rx,h,rz);m.position.set(x,-.5,z);m.receiveShadow=true;return add(m);};
   const rocks=(x,z,n,r)=>{for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.DodecahedronGeometry(1,0),std(i%2?'#6f6a63':'#857f76'));const s=r*(.5+Math.random());m.scale.set(s,s*.55,s*.8);m.position.set(x+(Math.random()-.5)*r*5,-.2,z+(Math.random()-.5)*r*3);m.rotation.y=Math.random()*6;add(m);}
     /* the tide line: a dark wet band */const t=new THREE.Mesh(new THREE.RingGeometry(r*2.6,r*3.1,24),new THREE.MeshBasicMaterial({color:0x2f3a30,transparent:true,opacity:.35,depthWrite:false}));t.rotation.x=-Math.PI/2;t.position.set(x,.15,z);add(t);};
-  const winTex=(col,lit)=>{const t=cvs(128,256,(c,w,h)=>{c.fillStyle=col;c.fillRect(0,0,w,h);for(let y=10;y<h-6;y+=18)for(let x=8;x<w-8;x+=20){c.fillStyle=lit&&Math.random()<.55?'#ffd98a':'#2b3a4a';c.fillRect(x,y,12,11);}});t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;};
+  const winTex=(col,lit)=>flFacade(col,{w:5,h:7,kind:'glass',lit}),winTex0=(col,lit)=>{const t=cvs(128,256,(c,w,h)=>{c.fillStyle=col;c.fillRect(0,0,w,h);for(let y=10;y<h-6;y+=18)for(let x=8;x<w-8;x+=20){c.fillStyle=lit&&Math.random()<.55?'#ffd98a':'#2b3a4a';c.fillRect(x,y,12,11);}});t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;};
   const tower=(x,z,w,d,h,col)=>{const day=winTex(col,false),night=winTex(col,true);[day,night].forEach(t=>t.repeat.set(Math.max(1,w/14),Math.max(1,h/26)));const m=new THREE.MeshStandardMaterial({map:day,roughness:.7,emissiveMap:night,emissive:new THREE.Color(0x000000)});W.lit.push(m);
     const b=box(w,h,d,m,x,h/2,z,S);b.castShadow=true;return b;};
   /* --- downtown: skyline, Custom House, Harbor Towers, the Aquarium, Long Wharf --- */
@@ -92,9 +93,9 @@ function fyBuild(){if(FY.built)return;FY.built=true;const S=new THREE.Scene();S.
     const py=new THREE.Mesh(new THREE.ConeGeometry(15.5,22,4),std('#4f7a6a',{roughness:.6,metalness:.3}));py.position.y=157;py.rotation.y=Math.PI/4;G.add(py);W.spot.custom=G;}
   FY_LM.towers.forEach(([x,z])=>{const m=std('#b9b3a6');const t=box(28,120,28,m,x,60,z,S);t.castShadow=true;for(let y=6;y<120;y+=6)box(28.6,.8,28.6,std('#8a8478'),x,y,z,S);});W.spot.towers={position:new V3(-105,60,150)};
   {/* the Aquarium: a concrete box with a blue wave front */const [x,z]=FY_LM.aq;box(60,22,50,std('#b8b4aa'),x,11,z,S);box(2,14,40,std('#2d6fa8',{roughness:.3,metalness:.4}),x+31,12,z,S);W.spot.aq={position:new V3(x,11,z)};}
-  {/* Long Wharf: granite pier, the ticket booth, bollards, gangway */const gm=std('#9b958b');box(110,3,30,gm,-25,1.2,0,S);for(let i=0;i<8;i++){cyl(.45,.55,1.2,std('#2a2d31',{metalness:.5}),20-i*12,3.2,-14,S,10);cyl(.45,.55,1.2,std('#2a2d31',{metalness:.5}),20-i*12,3.2,14,S,10);}
+  {/* Long Wharf: granite pier, the ticket booth, bollards, gangway */const gt=flGround('slab').clone();gt.needsUpdate=true;gt.repeat.set(14,4);const gm=std('#9b958b'),gtm=new THREE.MeshStandardMaterial({map:gt,roughness:.9});{const p=new THREE.Mesh(new THREE.BoxGeometry(110,3,30),[gm,gm,gtm,gm,gm,gm]);p.position.set(-25,1.2,0);p.receiveShadow=true;S.add(p);for(let x=-76;x<=22;x+=14){flLamp(S,x,-12.6,2.7,4.4);if(x<20)flLamp(S,x+7,12.6,2.7,4.4);}[[-62,-11.6,0],[-34,-11.6,0],[-6,-11.6,0],[-54,11.6,Math.PI],[-20,11.6,Math.PI]].forEach(q=>flBench(S,q[0],q[1],q[2],2.7));const r=flRng(77);flFolk(S,[[-62.4,-11.5,.0,1],[-33.6,-11.5,0,1],[-48,-9,1.2],[-46.8,-8.4,-1.8],[-20.4,11.5,Math.PI,1],[-28,9.6,2.6],[-12,-9.6,.4],[-10.9,-9.1,-1],[4,10.4,2.9],[-70,8,1.8]].map(q=>flSomeone(r,{x:q[0],y:2.7,z:q[1],ry:q[2],sit:q[3]?.46:0,cap:r()<.4?'#1f4f86':0})));}for(let i=0;i<8;i++){cyl(.45,.55,1.2,std('#2a2d31',{metalness:.5}),20-i*12,3.2,-14,S,10);cyl(.45,.55,1.2,std('#2a2d31',{metalness:.5}),20-i*12,3.2,14,S,10);}
     const G=new THREE.Group();G.position.set(-45,2.7,10);add(G);box(8,4,5,std('#1f4f86'),0,2,0,G);box(8.6,.5,5.6,std('#e9ecef'),0,4.2,0,G);box(3,1.6,.1,new THREE.MeshStandardMaterial({color:C('#bfe3f2'),roughness:.1,metalness:.2}),0,2.2,2.55,G);
-    const st=cvs(256,64,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#1f4f86';c.font='800 34px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText('🎟️ ISLAND FERRY',w/2,h/2);});
+    const st=cvs(256,64,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#1f4f86';c.font='800 27px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText('ISLAND FERRY',w/2,h/2);});
     const sg=new THREE.Mesh(new THREE.PlaneGeometry(7,1.6),new THREE.MeshBasicMaterial({map:st}));sg.position.set(0,5.4,2.6);G.add(sg);W.booth=G;
     W.gang=box(2.2,.2,10,std('#c9ced6',{metalness:.6}),14,3.2,9,S);W.gang.rotation.x=-.12;
     const ws=cvs(512,96,(c,w,h)=>{c.fillStyle='#183b6b';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.font='800 54px Georgia';c.textAlign='center';c.textBaseline='middle';c.fillText('LONG WHARF',w/2,h/2+3);});
@@ -113,7 +114,7 @@ function fyBuild(){if(FY.built)return;FY.built=true;const S=new THREE.Scene();S.
     box(400,2,10,std('#8f8a80'),x-220,1,z+40,S);W.spot.castle=G;}
   /* --- Spectacle Island: a big green drumlin with a beach and a little dock --- */
   {const [x,z]=FY_LM.spect;blob(x,z,170,120,10,'#d9c48f');blob(x,z,140,95,52,'#5f9a48');blob(x+50,z-20,80,60,38,'#6aa552');W.spot.spect={position:new V3(x,40,z)};
-    for(let i=0;i<18;i++){const a=Math.random()*6.283,r=60+Math.random()*60;const tr=new THREE.Mesh(new THREE.IcosahedronGeometry(5,0),std('#3f7a3a'));tr.position.set(x+Math.cos(a)*r*1.1,10+Math.random()*12,z+Math.sin(a)*r*.75);add(tr);}}
+    for(let i=0;i<18;i++){const a=Math.random()*6.283,r=60+Math.random()*60;const tr=new THREE.Mesh(flCrown(6,1),FYLF);tr.position.set(x+Math.cos(a)*r*1.1,10+Math.random()*12,z+Math.sin(a)*r*.75);add(tr);}}
   /* --- Deer Island: the egg-shaped digesters (twelve of them, in pairs) --- */
   {const [x,z]=FY_LM.deer;land([[x-260,z-140],[x+260,z-160],[x+300,z+120],[x-260,z+140]],'#7f8a6a',2);const em=new THREE.MeshPhysicalMaterial({color:C('#c9c2b0'),metalness:.75,roughness:.28,clearcoat:.6});
     for(let i=0;i<12;i++){const e=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),em);e.scale.set(13,26,13);e.position.set(x-110+(i%6)*44,26+2,z-24+((i/6)|0)*48);e.castShadow=true;add(e);cyl(10,10,4,std('#8a8f98'),e.position.x,3.5,e.position.z,S,16);}
@@ -195,7 +196,7 @@ function fyBoat(){const g=new THREE.Group(),P=c=>new THREE.MeshPhysicalMaterial(
 /* ---------- the family ---------- */
 function fyFamily(){const W=FY.W,fam=new THREE.Group();fam.position.set(0,3.1,0);W.boat.g.add(fam);
   const add=o=>{const F=dcFig(o);fam.add(F.g);dcRest(F.cur);dcCalib(F);dcRest(F.cur);F.mv='look';F.px=0;F.pz=0;F.yaw=0;F.g.traverse(m=>m.frustumCulled=false);return F;};
-  const K=add({kid:1,L:.46,T:.34,R:.165,A:.34,W:.155,lr:.06,ar:.044,fh:.05,fl:.14,skin:'#f1c9a5',top:'#ff8fbf',sleeve:'tee',b:'flare',bot:'#8a5ad0',leg:'#f6d6e2',shoe:'#ff5fa8',sole:'#c9ced6',hair:'#6a3a1e'});
+  const K=add({kid:1,L:.46,T:.34,R:.165,A:.34,W:.155,lr:.06,ar:.044,fh:.05,fl:.14,skin:'#f1c9a5',top:'#ff8fbf',sleeve:'tee',b:'flare',bot:'#8a5ad0',leg:'#f6d6e2',shoe:'#ff5fa8',sole:'#c9ced6',hair:'#6a3a1e',hs:'pig',bow:'#ff4f9a'});
   const Mo=add({L:.9,T:.52,R:.15,A:.58,W:.19,lr:.06,ar:.043,fh:.06,fl:.2,skin:'#f0c8a8',top:'#3f8aa0',sleeve:'long',leg:'#2f3a52',shoe:'#e9ecef',sole:'#c9ced6',hair:'#7a4a24',hs:'bun'});
   const Da=add({L:.96,T:.56,R:.155,A:.62,W:.21,lr:.066,ar:.046,fh:.06,fl:.22,skin:'#e0ac85',top:'#5a6f3f',sleeve:'long',leg:'#2a3442',shoe:'#6a4a35',sole:'#2a2018',hair:'#3a2618'});
   /* her orange life jacket (shown once she puts it on) */const lj=new THREE.Group();K.torso.add(lj);const lm=M('#ff6d00',{roughness:.6});const v=box(.36,.34,.24,lm,0,.17,.02,lj);box(.05,.3,.02,M('#222'),0,.17,.15,lj);lj.visible=false;W.lj=lj;
@@ -212,7 +213,7 @@ function fyFamUpd(){const F=FY.W.F;if(!F)return;F.grp.updateMatrixWorld(true);co
 
 /* ---------- the trip, step by step (a generator: yield seconds, or a function that returns true when ready) ---------- */
 const fyW=s=>s,fyUntil=f=>f;
-function fyTalk(k,gap){const q=FY_SAY[k];fyBig(q[0],q[1],Math.max(3400,q[2].length*70));say(q[2]);return Math.max(2.4,q[2].length*.066)+(gap||.4);}
+function fyTalk(k,gap){const q=FY_SAY[k];fyBig(q[0],q[1],Math.max(3400,rvDur(q[2],q[2].length*.066)*1000+500));say(q[2]);return rvDur(q[2],q[2].length*.066)+(gap||.4);}
 function fyAsk(k,btn,lab){fyTalk(k);FY.tap=null;fyBtn(btn,lab);return ()=>FY.tap===btn;}
 function* fyTrip(){const W=FY.W;
   /* on the wharf */
@@ -242,7 +243,7 @@ function* fyTrip(){const W=FY.W;
   const back=[at(2400,'sunset',()=>{FY.toNight=1;}),at(2100,'lights',()=>{FY.view='out';fyShot(null);}),at(1700,'beam',()=>{FY.view='stern';}),at(1300,'rrr2',()=>{FY.view='deck';})];
   for(const q of back){yield ()=>FY.s<=q.s;if(q.fn)q.fn();yield fyTalk(q.k,.2);}
   yield ()=>FY.s<=14;FY.go=false;FY.v=0;fyBtn(null);fyHorn(1.2);
-  FY.phase='done';fyFamAt('wharf');fyFamDo('yay');fyShot('wharf');confetti();snd.fanfare();addStar(3);yield fyTalk('home');FY.fin=true;
+  FY.phase='done';FY.look=null;FY.spy=null;fyFamAt('wharf');fyFamDo('yay');fyShot('wharf');confetti();snd.fanfare();addStar(3);yield fyTalk('home');FY.fin=true;
   FY.homeT=setTimeout(()=>{if(mode==='ferry'&&FY.fin)setMode('menu');},6000);}
 /* the steering part: the captain lets her drive between five pairs of buoys */
 function* fySteer(){const W=FY.W;FY.view='wheel';fyShot(null);yield fyTalk('steer',.2);FY.steer=true;$('fyL').classList.remove('hide');$('fyR').classList.remove('hide');

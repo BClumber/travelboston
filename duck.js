@@ -1,4 +1,5 @@
 'use strict';
+const _dkU=new V3(0,1,0);
 /* =====================================================================
    DUCK BOAT TOUR (mode 'duckboat'): a ride on an amphibious "duck" boat, the kind that drives on the streets and then
    splashes into the Charles River. The girl sits with Mom and Dad on the bench; the captain drives.
@@ -55,28 +56,36 @@ function dkBuild(){if(DK.built)return;DK.built=true;const S=new THREE.Scene();S.
   const W=DK.W={S,hemi,sun,spot:{}};const add=o=>{S.add(o);return o;},std=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:C(c),roughness:.9},o||{}));
   /* water, land and the road */
   const sea=new THREE.Mesh(new THREE.PlaneGeometry(12000,12000),waterHook(new THREE.MeshStandardMaterial({color:C('#1d4a63'),roughness:.12,metalness:.1,envMapIntensity:.7})));sea.rotation.x=-Math.PI/2;add(sea);
-  const land=(pts,col,h)=>{const s=new THREE.Shape();pts.forEach((p,i)=>i?s.lineTo(p[0],-p[1]):s.moveTo(p[0],-p[1]));const g=new THREE.ExtrudeGeometry(s,{depth:h+1,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,-1,0);const m=new THREE.Mesh(g,std(col));m.receiveShadow=true;return add(m);};
+  const land=(pts,col,h)=>{const s=new THREE.Shape();pts.forEach((p,i)=>i?s.lineTo(p[0],-p[1]):s.moveTo(p[0],-p[1]));const g=new THREE.ExtrudeGeometry(s,{depth:h+1,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,-1,0);const m=new THREE.Mesh(flPave(g,h>1&&col==='#8a8f86'?11:9),col==='#8a8f86'?new THREE.MeshStandardMaterial({map:flGround('slab'),roughness:.92}):std(col));m.receiveShadow=true;return add(m);};
   land([[-900,-820],[680,-820],[690,-780],[740,-760],[1500,-760],[1500,500],[-900,500]],'#8a8f86',1.5);land([[-900,-1185],[1500,-1185],[1500,-2000],[-900,-2000]],'#7d8a6a',1.5);
   /* the ramp into the river */{const r=new THREE.Mesh(new THREE.PlaneGeometry(14,80),std('#77736c'));r.rotation.x=-Math.PI/2+Math.atan2(1.5,64);r.rotation.z=Math.atan2(-60,50)*0+.7;r.position.set(735,.6,-775);add(r);}
   const curve=new THREE.CatmullRomCurve3(DK_PATH.map(p=>new V3(p[0],p[1],p[2])),false,'catmullrom',.5);W.curve=curve;W.len=curve.getLength();
   /* find where the splash is and the river part ends */{let sp=0,back=0;for(let i=0;i<=600;i++){const u=i/600,p=curve.getPointAt(u);if(!sp&&p.y<.25)sp=u*W.len;if(sp&&!back&&u*W.len>sp+300&&p.y>.25)back=u*W.len;}W.splashS=sp;W.backS=back||W.len-60;}
   /* road: a dark ribbon along the land part */{const pos=[],idx=[];const n=400,land=W.splashS-20;for(let i=0;i<=n;i++){const s=i/n*land,u=s/W.len,p=curve.getPointAt(u),t=curve.getTangentAt(u),nx=t.z,nz=-t.x;pos.push(p.x+nx*9,1.53,p.z+nz*9,p.x-nx*9,1.53,p.z-nz*9);if(i<n){const a=i*2;idx.push(a,a+2,a+1,a+1,a+2,a+3);}}
-    const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));rg.setIndex(idx);rg.computeVertexNormals();const rm=new THREE.Mesh(rg,std('#45484d',{side:THREE.DoubleSide}));rm.receiveShadow=true;add(rm);}
+    const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));rg.setIndex(idx);rg.computeVertexNormals();flPave(rg,7);const rm=new THREE.Mesh(rg,new THREE.MeshStandardMaterial({map:flGround('road'),roughness:.95,side:THREE.DoubleSide}));rm.receiveShadow=true;add(rm);}
   /* parks: the Public Garden (with its pond) and Boston Common (with the Frog Pond) */
   const park=(x,z,rx,rz)=>{const m=new THREE.Mesh(new THREE.CircleGeometry(1,32),std('#5f9a48'));m.scale.set(rx,rz,1);m.rotation.x=-Math.PI/2;m.position.set(x,1.55,z);add(m);};
   park(DK_LM.garden[0],DK_LM.garden[1]+30,80,55);park(DK_LM.common[0],DK_LM.common[1]+20,95,60);
   {const pd=new THREE.Mesh(new THREE.CircleGeometry(1,24),std('#3b6d94',{roughness:.1,metalness:.3}));pd.scale.set(32,14,1);pd.rotation.x=-Math.PI/2;pd.position.set(DK_LM.garden[0],1.6,DK_LM.garden[1]+30);add(pd);
     W.swans=[];for(let i=0;i<3;i++){const G=new THREE.Group();G.position.set(DK_LM.garden[0]-18+i*16,1.6,DK_LM.garden[1]+30);add(G);box(2.4,.5,4.5,std('#ffffff'),0,.3,0,G);const nk=cyl(.2,.28,1.8,std('#ffffff'),0,1.3,1.8,G,8);nk.rotation.x=-.3;const hd=new THREE.Mesh(new THREE.SphereGeometry(.36,10,8),std('#ffffff'));hd.position.set(0,2.2,2.2);G.add(hd);box(.15,.15,.4,std('#f39c12'),0,2.15,2.55,G);W.swans.push(G);}
     const fp=new THREE.Mesh(new THREE.CircleGeometry(12,24),std('#5b8fb0',{roughness:.1}));fp.rotation.x=-Math.PI/2;fp.position.set(DK_LM.common[0]-20,1.6,DK_LM.common[1]+40);add(fp);}
-  const trees=(x,z,rx,rz,n)=>{const g=new THREE.IcosahedronGeometry(4,0),tm=std('#3f7a3a'),tr=new THREE.CylinderGeometry(.35,.45,4,6),trm=std('#5a3d26');const im=new THREE.InstancedMesh(g,tm,n),it=new THREE.InstancedMesh(tr,trm,n),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new V3();
+  const trees=(x,z,rx,rz,n)=>{const g=flCrown(4.4,2),tm=flFix(flLeaf({color:'#5b9444'})),tr=new THREE.CylinderGeometry(.35,.45,4,6),trm=std('#5a3d26');const im=new THREE.InstancedMesh(g,tm,n),it=new THREE.InstancedMesh(tr,trm,n),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new V3();
     for(let i=0;i<n;i++){const a=Math.random()*6.28,r=Math.sqrt(Math.random());const px=x+Math.cos(a)*rx*r,pz=z+Math.sin(a)*rz*r,k=.8+Math.random()*.6;m4.compose(new V3(px,1.5+6*k,pz),q,s.set(k,k*1.1,k));im.setMatrixAt(i,m4);m4.compose(new V3(px,1.5+2*k,pz),q,s.set(k,k,k));it.setMatrixAt(i,m4);}im.castShadow=true;add(im);add(it);};
   trees(DK_LM.garden[0],DK_LM.garden[1]+30,75,50,40);trees(DK_LM.common[0],DK_LM.common[1]+20,90,55,55);trees(100,-860,500,22,60);
   /* rows of brick and brownstone buildings along the street, leaving room for the landmarks and the parks */
   {const near=(x,z)=>Object.values(DK_LM).some(p=>Array.isArray(p)&&Math.hypot(p[0]-x,p[1]-z)<55)||Math.hypot(x-DK_LM.garden[0],z-DK_LM.garden[1]-30)<95||Math.hypot(x-DK_LM.common[0],z-DK_LM.common[1]-20)<110;
-    const wt=(col)=>{const t=cvs(128,256,(c,w,h)=>{c.fillStyle=col;c.fillRect(0,0,w,h);for(let y=14;y<h-10;y+=30)for(let x=12;x<w-10;x+=30){c.fillStyle='#e9e2d2';c.fillRect(x-3,y-3,20,24);c.fillStyle='#2b3a4a';c.fillRect(x,y,14,18);}c.fillStyle='#3a3230';c.fillRect(0,0,w,6);});t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;};
+    const wt=c=>flFacade(c,{w:3,h:5,kind:c==='#a8a096'?'stone':'brick'}),wt0=(col)=>{const t=cvs(128,256,(c,w,h)=>{c.fillStyle=col;c.fillRect(0,0,w,h);for(let y=14;y<h-10;y+=30)for(let x=12;x<w-10;x+=30){c.fillStyle='#e9e2d2';c.fillRect(x-3,y-3,20,24);c.fillStyle='#2b3a4a';c.fillRect(x,y,14,18);}c.fillStyle='#3a3230';c.fillRect(0,0,w,6);});t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;};
     const mats=['#8a4430','#9a5a3c','#7a3a2c','#b07a5a','#a8a096','#6b4a3a'].map(c=>new THREE.MeshStandardMaterial({map:wt(c),roughness:.85}));
     const land=W.splashS-30;for(let s=30;s<land;s+=16)for(const side of[1,-1]){const u=s/W.len,p=curve.getPointAt(u),t=curve.getTangentAt(u),nx=t.z*side,nz=-t.x*side,x=p.x+nx*24,z=p.z+nz*24;if(near(x,z))continue;
       const h=12+Math.random()*16,b=new THREE.Mesh(new THREE.BoxGeometry(15,h,14),mats[(Math.random()*mats.length)|0]);b.position.set(x,1.5+h/2,z);b.rotation.y=Math.atan2(t.x,t.z);b.castShadow=true;add(b);}}
+  /* the street itself: trees in their pits, lamps, parked cars and people on the pavement */
+  {const r=flRng(41),L=W.splashS-40,T=[],P=[],K=[],F=[],near=(x,z)=>Math.hypot(x-DK_LM.garden[0],z-DK_LM.garden[1]-30)<78||Math.hypot(x-DK_LM.common[0],z-DK_LM.common[1]-20)<88;
+    for(let s=10,i=0;s<L;s+=11,i++)for(const side of[1,-1]){const u=s/W.len,p=curve.getPointAt(u),t=curve.getTangentAt(u),nx=t.z*side,nz=-t.x*side,at=o=>[p.x+nx*o,p.z+nz*o],k=(i+(side>0?0:2))%4;
+      if(k===0){const q=at(12);T.push([q[0],q[1],.8+r()*.4]);}else if(k===1||k===3){if(r()<.75){const q=at(7.4);K.push([q[0],q[1],Math.atan2(t.x,t.z)+(side>0?0:Math.PI),['#b3261f','#1f4f9f','#e6e6e6','#2b2b2b','#8a8f98','#2e6b45'][(r()*6)|0]]);}}
+      if(k===2&&i%3===0){const q=at(10.6);flLamp(S,q[0],q[1],1.5,5);}if(F.length<34&&r()<.42){const q=at(11.5+r()*4);F.push(flSomeone(r,{x:q[0],y:1.5,z:q[1],ry:Math.atan2(-nx,-nz)+(r()-.5),aR:r()<.4?[-2.6,-.5,.3]:[-.1,-.3,0]}));}}
+    const d=new THREE.Object3D(),put=(g,m,A,f)=>{const q=new THREE.InstancedMesh(g,m,Math.max(1,A.length));A.forEach((a,i)=>{d.rotation.set(0,0,0);d.scale.set(1,1,1);f(a,i,q);d.updateMatrix();q.setMatrixAt(i,d.matrix);});q.castShadow=true;add(q);return q;};
+    put(flCrown(3,1),flFix(flLeaf({color:'#66a04c'})),T,a=>{d.position.set(a[0],1.5+5.6*a[2],a[1]);d.scale.setScalar(a[2]);});put(new THREE.CylinderGeometry(.13,.2,4.6,7),std('#5a4636'),T,a=>{d.position.set(a[0],1.5+2.3*a[2],a[1]);d.scale.setScalar(a[2]);});
+    put(flCarBits('lo').paint,flPaint(),K,(a,i,q)=>{d.position.set(a[0],1.55,a[1]);d.rotation.y=a[2];q.setColorAt(i,C(a[3]));});put(flCarDark('lo'),flDarkM(),K,a=>{d.position.set(a[0],1.55,a[1]);d.rotation.y=a[2];});flFolk(S,F);}
   /* --- landmarks --- */
   const glass=new THREE.MeshPhysicalMaterial({color:C('#6f9ec4'),roughness:.05,metalness:.8,envMapIntensity:1.6});
   {const [x,z]=DK_LM.pru;box(34,160,34,std('#9aa4b0'),x,81,z,S).castShadow=true;box(36,6,36,std('#6f7a86'),x,158,z,S);cyl(.8,.8,40,std('#ccc'),x,180,z,S,6);W.spot.pru={position:new V3(x,90,z)};}
@@ -106,9 +115,9 @@ function dkBuild(){if(DK.built)return;DK.built=true;const S=new THREE.Scene();S.
   W.sails=[];for(let i=0;i<10;i++){const G=new THREE.Group();G.position.set(-200+Math.random()*800,0,-860-Math.random()*300);add(G);box(1.6,.8,5,std('#ffffff'),0,.4,0,G);cyl(.06,.06,8,std('#999'),0,4.8,.4,G,6);
     const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(0,7);sh.lineTo(-3.4,0);const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),std(['#ffffff','#f4e04d','#e53935'][i%3],{side:THREE.DoubleSide}));m.rotation.y=Math.PI/2;m.position.set(0,1,.4);G.add(m);G.rotation.y=Math.random()*6;G.userData.ph=Math.random()*6;W.sails.push(G);}
   /* people on the sidewalks (simple figures) who quack back */
-  {const n=70,g1=new THREE.CylinderGeometry(.3,.38,1.8,8),im=new THREE.InstancedMesh(g1,std('#ffffff'),n),hd=new THREE.InstancedMesh(new THREE.SphereGeometry(.28,10,8),std('#e0ac85'),n),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new V3(1,1,1),c=new THREE.Color();W.ppl=[];
-    for(let i=0;i<n;i++){const ss=30+Math.random()*(W.splashS-80),u=ss/W.len,p=curve.getPointAt(u),t=curve.getTangentAt(u),side=Math.random()<.5?1:-1,x=p.x+t.z*side*12.5,z=p.z-t.x*side*12.5;W.ppl.push([x,z,Math.random()*6]);
-      m4.compose(new V3(x,2.5,z),q,s);im.setMatrixAt(i,m4);im.setColorAt(i,c.set(['#e53935','#1e88e5','#fdd835','#43a047','#8e24aa','#fb8c00','#ffffff'][i%7]));m4.compose(new V3(x,3.6,z),q,s);hd.setMatrixAt(i,m4);hd.setColorAt(i,c.set(['#e0ac85','#8d5524','#f1c27d','#c68642'][i%4]));}
+  {dcGeo();const n=70,b1=[],b2=[];[-1,1].forEach(k=>{dcPut(b1,flLimbU(7),'#59607a',k*.1,-.57,0,.095,.84,.1);dcPut(b1,DCG.sphL,'#3a3230',k*.1,-.95,.05,.07,.05,.13);dcPut(b1,flLimbU(6),'#ffffff',k*.27,.22,.05,.055,.6,.055,-.25,0,k*.12);dcPut(b1,DCG.sphL,'#e0ac85',k*.31,-.1,.13,.045,.06,.045);});dcPut(b1,flTorsoU(10),'#ffffff',0,.14,0,.21,.68,.14);dcPut(b1,flLimbU(7),'#e0ac85',0,.53,0,.06,.16,.06);flHeadPut(dcPut,b2,0,.72,0,.15,'#ffffff','#4a3222',1);const vm=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85}),im=new THREE.InstancedMesh(dcBake(b1),vm,n),hd=new THREE.InstancedMesh(dcBake(b2),vm.clone(),n),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new V3(1,1,1),c=new THREE.Color();W.ppl=[];
+    for(let i=0;i<n;i++){const ss=30+Math.random()*(W.splashS-80),u=ss/W.len,p=curve.getPointAt(u),t=curve.getTangentAt(u),side=Math.random()<.5?1:-1,x=p.x+t.z*side*12.5,z=p.z-t.x*side*12.5;W.ppl.push([x,z,Math.random()*6,Math.atan2(-t.z*side,t.x*side)]);q.setFromAxisAngle(new V3(0,1,0),W.ppl[i][3]);
+      m4.compose(new V3(x,2.5,z),q,s);im.setMatrixAt(i,m4);im.setColorAt(i,c.set(['#e53935','#1e88e5','#fdd835','#43a047','#8e24aa','#fb8c00','#ffffff'][i%7]));m4.compose(new V3(x,2.5,z),q,s);hd.setMatrixAt(i,m4);hd.setColorAt(i,c.set(['#e0ac85','#8d5524','#f1c27d','#c68642'][i%4]));}
     add(im);add(hd);W.pim=im;W.phd=hd;}
   /* the duck boat with the family on the bench and the captain up front */
   W.boat=typeof krVehicle==='function'?krVehicle('duck'):new THREE.Group();add(W.boat);W.boat.traverse(o=>{o.frustumCulled=false;});
@@ -119,7 +128,7 @@ function dkBuild(){if(DK.built)return;DK.built=true;const S=new THREE.Scene();S.
   shadowize(W.boat);}
 function dkFamily(){const W=DK.W,fam=new THREE.Group();W.boat.add(fam);fam.position.set(0,2.15,0);
   const add=o=>{const F=dcFig(o);fam.add(F.g);dcRest(F.cur);dcCalib(F);dcRest(F.cur);F.mv='sit';F.px=0;F.pz=0;F.yaw=0;F.g.traverse(m=>m.frustumCulled=false);return F;};
-  const K=add({kid:1,L:.46,T:.34,R:.165,A:.34,W:.155,lr:.06,ar:.044,fh:.05,fl:.14,skin:'#f1c9a5',top:'#ff8fbf',sleeve:'tee',b:'flare',bot:'#8a5ad0',leg:'#f6d6e2',shoe:'#ff5fa8',sole:'#c9ced6',hair:'#6a3a1e'});
+  const K=add({kid:1,L:.46,T:.34,R:.165,A:.34,W:.155,lr:.06,ar:.044,fh:.05,fl:.14,skin:'#f1c9a5',top:'#ff8fbf',sleeve:'tee',b:'flare',bot:'#8a5ad0',leg:'#f6d6e2',shoe:'#ff5fa8',sole:'#c9ced6',hair:'#6a3a1e',hs:'pig',bow:'#ff4f9a'});
   const Mo=add({L:.9,T:.52,R:.15,A:.58,W:.19,lr:.06,ar:.043,fh:.06,fl:.2,skin:'#f0c8a8',top:'#3f8aa0',sleeve:'long',leg:'#2f3a52',shoe:'#e9ecef',sole:'#c9ced6',hair:'#7a4a24',hs:'bun'});
   const Da=add({L:.96,T:.56,R:.155,A:.62,W:.21,lr:.066,ar:.046,fh:.06,fl:.22,skin:'#e0ac85',top:'#5a6f3f',sleeve:'long',leg:'#2a3442',shoe:'#6a4a35',sole:'#2a2018',hair:'#3a2618'});
   const Cp=add({L:.92,T:.54,R:.15,A:.6,W:.2,lr:.062,ar:.044,fh:.06,fl:.21,skin:'#c68642',top:'#f4f4f4',sleeve:'tee',leg:'#1f3a6b',shoe:'#222',sole:'#111',hair:'#1a1a1e'});
@@ -129,7 +138,7 @@ const dkV=new V3();
 function dkFamUpd(){const F=DK.W.F;if(!F)return;F.grp.updateMatrixWorld(true);const py=F.grp.getWorldPosition(dkV).y;for(const f of F.all){if(f.mv==='sit'&&typeof DVPOSE!=='undefined')DVPOSE.sit(f.pb,DK.t*1.2,f);else dcEval(f,f.mv,DK.t*1.2,f.pb);f.cur.set(f.pb);dcApply(f,f.cur);f.g.position.y+=py-(f.mv==='sit'?.0:0);f.g.updateMatrixWorld(true);}}
 
 /* ---------- the tour ---------- */
-function dkTalk(k,gap){const q=DK_SAY[k];dkBig(q[0],q[1],Math.max(3400,q[2].length*70));say(q[2]);return Math.max(2.4,q[2].length*.066)+(gap||.4);}
+function dkTalk(k,gap){const q=DK_SAY[k];dkBig(q[0],q[1],Math.max(3400,rvDur(q[2],q[2].length*.066)*1000+500));say(q[2]);return rvDur(q[2],q[2].length*.066)+(gap||.4);}
 function dkAsk(k,btn,lab){dkTalk(k);DK.tap=null;dkBtn(btn,lab);return ()=>DK.tap===btn;}
 function* dkTour(){const W=DK.W;DK.s=2;DK.v=0;DK.go=false;DK.view='seat';DK.look=null;
   yield dkTalk('hello');yield dkTalk('jackets');yield dkTalk('quackers');DK.go=true;
@@ -142,7 +151,7 @@ function* dkTour(){const W=DK.W;DK.s=2;DK.v=0;DK.go=false;DK.view='seat';DK.look
   const river=[at(W.splashS+60,'river'),at(W.splashS+200,'bridge','bridge'),at(W.splashS+330,'steer'),at(W.splashS+720,'mit','mit'),at(W.splashS+880,'hatch','hatch'),at(W.splashS+1000,'sail')];
   for(const q of river){yield ()=>DK.s>=q.s;DK.look=q.look||null;if(q.k==='bridge')W.redT=0;if(q.k==='steer'){yield* dkSteer();continue;}yield dkTalk(q.k,.2);DK.look=null;}
   yield ()=>DK.s>=W.backS-30;yield dkTalk('back');yield ()=>DK.s>=W.backS+4;DK.water=false;yield ()=>DK.s>=W.len-6;DK.go=false;DK.v=0;
-  W.F&&W.F.all.forEach(f=>f.mv='yay');confetti();snd.fanfare();addStar(3);yield dkTalk('home');DK.fin=true;DK.homeT=setTimeout(()=>{if(mode==='duckboat'&&DK.fin)setMode('menu');},6000);}
+  if(W.F)W.F.K.mv='yay';/* the grown-ups stay seated: standing up puts their heads through the roof */confetti();snd.fanfare();addStar(3);yield dkTalk('home');DK.fin=true;DK.homeT=setTimeout(()=>{if(mode==='duckboat'&&DK.fin)setMode('menu');},6000);}
 function* dkSteer(){const W=DK.W;yield dkTalk('steer',.1);DK.steer=true;$('dkL').classList.remove('hide');$('dkR').classList.remove('hide');DK.view='seat';
   W.rd.forEach((r,i)=>{r.s=DK.s+60+i*45;r.off=(i%2?1:-1)*(6+Math.random()*12);r.got=false;r.G.visible=true;});
   yield ()=>DK.s>=W.rd[W.rd.length-1].s+10;DK.steer=false;$('dkL').classList.add('hide');$('dkR').classList.add('hide');W.rd.forEach(r=>r.G.visible=false);DK.latT=0;yield dkTalk('steerDone');}
@@ -168,7 +177,7 @@ function dkUpd(dt){if(!DK.on||!DK.built)return;const W=DK.W;dt=Math.min(dt,.05)*
   /* the red train on the bridge */if(W.redT!==undefined&&W.redT>=0){W.redT+=dt;W.redline.position.set(DK_LM.longf+4,0,-1210+W.redT*30);if(W.redT>16)W.redT=-1;}else W.redline.position.set(0,-50,0);
   /* swans and sailboats drift, the grasshopper turns, people bob when they quack back */
   W.swans.forEach((g,i)=>{g.position.x=DK_LM.garden[0]-18+i*16+Math.sin(DK.t*.3+i)*6;g.rotation.y=Math.cos(DK.t*.3+i)*.8;});W.sails.forEach(g=>{g.position.y=Math.sin(DK.t+g.userData.ph)*.2;});if(W.hopper)W.hopper.rotation.y=Math.sin(DK.t*.4)*1.2;
-  if(DK.wave>0){DK.wave-=dt;const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new V3(1,1,1);W.ppl.forEach((p,i)=>{const j=Math.max(0,Math.sin(DK.t*10+p[2]))*.5*Math.min(1,DK.wave);m4.compose(new V3(p[0],2.5+j,p[1]),q,s);W.pim.setMatrixAt(i,m4);m4.compose(new V3(p[0],3.6+j,p[1]),q,s);W.phd.setMatrixAt(i,m4);});W.pim.instanceMatrix.needsUpdate=W.phd.instanceMatrix.needsUpdate=true;}
+  if(DK.wave>0){DK.wave-=dt;const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new V3(1,1,1);W.ppl.forEach((p,i)=>{q.setFromAxisAngle(_dkU,p[3]);const j=Math.max(0,Math.sin(DK.t*10+p[2]))*.5*Math.min(1,DK.wave);m4.compose(new V3(p[0],2.5+j,p[1]),q,s);W.pim.setMatrixAt(i,m4);m4.compose(new V3(p[0],2.5+j,p[1]),q,s);W.phd.setMatrixAt(i,m4);});W.pim.instanceMatrix.needsUpdate=W.phd.instanceMatrix.needsUpdate=true;}
   if(W.F)dkFamUpd();
   if(DK.go)engine(.04+DK.v*.004,DK.water?140+DK.v*10:220+DK.v*20,.025+DK.v*.002,DK.water?36+DK.v*2:46+DK.v*4);else engine(.012,150,.008,34);
   dkCam(dt);}

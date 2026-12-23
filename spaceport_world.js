@@ -169,7 +169,7 @@ function spBuildGround(){const root=new THREE.Group(),S=new THREE.Group();root.a
   road(-430,300,-80,0,40,'#c8bfae');road(-80,0,0,0,40,'#c8bfae');road(-300,-430,SP_LZ.x,SP_LZ.z,12,'#55585e');road(-700,-460,-700,SP_RWY.z+50,12,'#55585e');road(-700,-460,-300,-430,12,'#55585e');
   const rw=new THREE.Mesh(new THREE.PlaneGeometry(SP_RWY.len,90),spM('#fff',{map:spTexRunway(),roughness:.9}));rw.material.map.rotation=Math.PI/2;rw.material.map.center.set(.5,.5);rw.rotation.x=-Math.PI/2;rw.position.set(SP_RWY.x0+SP_RWY.len/2,SP_RWY.y,SP_RWY.z);S.add(rw);
   /* trees (low scrub and palms), kept off the pad, the roads and the runway */
-  const tg2=new THREE.ConeGeometry(4,12,6),tr=new THREE.InstancedMesh(tg2,spM('#2f6b33',{roughness:1}),260),dm=new THREE.Object3D();let n=0;
+  const tg2=flPine(4,12,0),tr=new THREE.InstancedMesh(tg2,flNeedle({color:'#6a9a5a'}),260),dm=new THREE.Object3D();let n=0;
   for(let i=0;i<4000&&n<260;i++){const x=rnd(-950,3200),z=rnd(-950,640);if(!pip(x,z,SP_ISLE)||Math.hypot(x,z)<260||Math.abs(z-SP_RWY.z)<120&&x>SP_RWY.x0-200&&x<SP_RWY.x0+SP_RWY.len+200||Math.hypot(x+520,z-380)<200||Math.hypot(x-SP_LZ.x,z-SP_LZ.z)<90||Math.hypot(x+500,z+460)<240)continue;
     dm.position.set(x,5,z);dm.scale.setScalar(rnd(.6,1.5));dm.updateMatrix();tr.setMatrixAt(n++,dm.matrix);}tr.count=n;S.add(tr);
   /* a recovery boat out at sea */

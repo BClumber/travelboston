@@ -144,10 +144,10 @@ function scPartGeos(){const G=SCG,L=SCD.L,T=SCD.T,R=SCD.R,A=SCD.A,W=SCD.W,lr=SCD
   scPut(b,G.tor,3,0,T,0,R*.4,R*.4,1.6,Math.PI/2,0,0);scPut(b,G.box,3,0,T*.6,-W*.725,W*.62,T*.4,.014);scPut(b,G.box,3,W*.42,T*.74,W*.7,.07,.08,.014);scPut(b,G.box,3,0,.14,0,W*1.74,.03,W*1.38);o.torso=b;
   b=[];scPut(b,G.cyl,1,0,-R*1.0,0,R*.36,R*.55,R*.36);scPut(b,G.sph,1,0,0,0,R*.96,R*1.04,R);scPut(b,G.sphL,1,0,-R*.08,R*.99,R*.12,R*.12,R*.1);[-1,1].forEach(k=>{scPut(b,G.sphL,1,k*R*.97,0,0,R*.18,R*.26,R*.12);scPut(b,G.sphL,'#2a1c14',k*R*.36,R*.1,R*.9,R*.13,R*.16,R*.08);});
   scPut(b,G.smile,'#8a3a35',0,-R*.32,R*.9,R*.3,R*.3,R*.3,0,0,Math.PI);scPut(b,G.cap,2,0,R*.03,-R*.02,R*1.05,R*1.1,R*1.07,-.42,0,0);o.head=b;
-  b=[];scPut(b,G.sph,1,0,0,0,ar*1.36,ar*1.36,ar*1.36);scPut(b,G.cyl,1,0,-a1*.25,0,ar*1.22,a1*.5,ar*1.22);scPut(b,G.cyl,2,0,-a1*.72,0,ar,a1*.5,ar);scPut(b,G.sphL,2,0,-a1,0,ar*.98,ar*.98,ar*.98);o.ua=b;
-  b=[];scPut(b,G.cyl,1,0,-a2/2,0,ar*.92,a2,ar*.92);scPut(b,G.sphL,2,0,-a2-.015,0,ar*1.2,ar*1.4,ar*1.15);o.fa=b;
-  b=[];scPut(b,G.cyl,1,0,-L*.1,0,lr*1.34,L*.2,lr*1.34);scPut(b,G.cyl,2,0,-L*.33,0,lr*1.05,L*.27,lr*1.05);scPut(b,G.sphL,2,0,-L/2,0,lr*1.02,lr*1.02,lr*1.02);o.th=b;
-  b=[];scPut(b,G.cyl,2,0,-sl*.07,0,lr*.98,sl*.14,lr*.98);scPut(b,G.cyl,1,0,-sl*.56,0,lr*1.02,sl*.86,lr*1.02);scPut(b,G.sph,3,0,-L/2+.045,.045,lr*1.16,.05,lr*2.25);o.sh=b;return o;}
+  b=[];scPut(b,G.sph,1,0,0,0,ar*1.36,ar*1.36,ar*1.36);scPut(b,flLimbU(9),1,0,-a1*.25,0,ar*1.22,a1*.5,ar*1.22);scPut(b,flLimbU(9),2,0,-a1*.72,0,ar,a1*.5,ar);scPut(b,G.sphL,2,0,-a1,0,ar*.98,ar*.98,ar*.98);o.ua=b;
+  b=[];scPut(b,flLimbU(9),1,0,-a2/2,0,ar*.92,a2,ar*.92);scPut(b,G.sphL,2,0,-a2-.015,0,ar*1.2,ar*1.4,ar*1.15);o.fa=b;
+  b=[];scPut(b,flLimbU(9),1,0,-L*.1,0,lr*1.3,L*.24,lr*1.3);scPut(b,flLimbU(9),2,0,-L*.33,0,lr*1.05,L*.27,lr*1.05);scPut(b,G.sphL,2,0,-L/2,0,lr*1.02,lr*1.02,lr*1.02);o.th=b;
+  b=[];scPut(b,flLimbU(9),2,0,-sl*.07,0,lr*.98,sl*.14,lr*.98);scPut(b,flLimbU(9),1,0,-sl*.56,0,lr*1.02,sl*.86,lr*1.02);scPut(b,G.sph,3,0,-L/2+.045,.045,lr*1.16,.05,lr*2.25);o.sh=b;return o;}
 function scFigBuild(S){const bags=scPartGeos(),n=SCFIG.n,mat=new THREE.MeshLambertMaterial({vertexColors:true});
   mat.onBeforeCompile=s=>{s.vertexShader='attribute float aS;\nattribute vec3 iA;\nattribute vec3 iB;\nattribute vec3 iC;\n'+s.vertexShader.replace('#include <color_vertex>','#include <color_vertex>\n\tvColor=aS<.5?vColor:(aS<1.5?iA:(aS<2.5?iB:iC));');};
   SCFIG.mat=mat;SCPARTS.forEach(k=>{const geo=scBake(bags[k]),cnt=(k==='torso'||k==='head')?n:n*2;['iA','iB','iC'].forEach(a=>geo.setAttribute(a,new THREE.InstancedBufferAttribute(new Float32Array(cnt*3),3)));
@@ -322,17 +322,17 @@ function scBoardDraw(){const c=SCW.sbC.getContext('2d'),w=1024,h=352;c.fillStyle
     c.fillStyle='#ffd23f';c.font='800 120px Arial';c.fillText(n,x,320);};
   team(250,'LIGHTHOUSES','#1d2d5c','#c8323a',SCS.sL);team(774,'SEAGULLS','#2e8b57','#ffffff',SCS.sS);c.fillStyle='#ffffff';c.font='800 40px Arial';c.textAlign='center';c.fillText(SCS.stat,512,118);c.font='800 90px Arial';c.fillText('-',512,290);SCW.sbT.needsUpdate=true;}
 /* outside: the station platform, the special event train, a scarf stand and trees */
-function scOutside(S){const g=new THREE.Group();S.add(g);SCW.out=g;scGround(S,g);const G=SCG,b=[],r=scRng(21);
+function scOutside(S){const g=new THREE.Group();S.add(g);SCW.out=g;scGround(S,g);const G=SCG,b=[],r=scRng(21),scPN=[];
   scPut(b,G.box,'#a9a59e',0,-.45,-121,110,1,40);scPut(b,G.box,'#b7b2a8',0,.15,-146,140,.3,6);scPut(b,G.box,'#ffd23f',0,.31,-148.75,140,.02,.3);scPut(b,G.box,'#6b6258',0,.15,-152.5,160,.3,4.4);[-.72,.72].forEach(o=>scPut(b,G.box,'#9aa0a8',0,.38,-152.5+o,160,.14,.1));
   for(let x=-60;x<=60;x+=20){if(x===0||x===-20)continue;scPut(b,G.cyl,'#5a6472',x,2.6,-144,.08,3.2,.08);scPut(b,G.box,'#1d2d5c',x,4.1,-144,2.6,.7,.12);}
   /* the scarf stand */
   scPut(b,G.box,'#e9e2d2',-6.5,1.0,-136.5,3.2,2,1.6);scPut(b,G.box,'#c8323a',-6.5,2.95,-136.1,3.6,.12,2.4,-.15,0,0);for(let i=0;i<6;i++)scPut(b,G.box,i%2?'#1d2d5c':'#c8323a',-7.9+i*.55,1.95,-135.62,.16,.8,.03);
   for(let i=0;i<60;i++){let x,z,k=0;do{const a=r()*6.2832,d=150+r()*170;x=Math.cos(a)*d;z=Math.sin(a)*d*1.2;k++;}while(k<20&&((Math.abs(z+150)<14)||(Math.abs(x)<26&&z<-80&&z>-170)));
-    const h=6+r()*5;scPut(b,G.cyl,'#5a4030',x,h*.2,z,.3,h*.4,.3);scPut(b,G.cone,r()<.5?'#2f6b34':'#3d7d3a',x,h*.62,z,h*.32,h*.75,h*.32);}
+    const h=6+r()*5;scPut(b,G.cyl,'#5a4030',x,h*.2,z,.3,h*.4,.3);r();scPN.push([x,h*.6,z,h*.32,h*.82]);}
   /* woods along the line the special train comes in on */
-  for(let i=0;i<150;i++){const x=75+r()*560,z=r()<.5?-163-r()*45:-142+r()*(-1)*0+ (r()*30);const h=7+r()*7;if(z>-150&&z<-126)continue;scPut(b,G.cyl,'#5a4030',x,h*.2,z,.32,h*.4,.32);scPut(b,G.cone,r()<.5?'#2f6b34':'#3d7d3a',x,h*.62,z,h*.34,h*.75,h*.34);}
+  for(let i=0;i<150;i++){const x=75+r()*560,z=r()<.5?-163-r()*45:-142+r()*(-1)*0+ (r()*30);const h=7+r()*7;if(z>-150&&z<-126)continue;scPut(b,G.cyl,'#5a4030',x,h*.2,z,.32,h*.4,.32);r();scPN.push([x,h*.6,z,h*.34,h*.82]);}
   scPut(b,G.box,'#6b6258',300,.15,-152.5,560,.3,4.4);[-.72,.72].forEach(o=>scPut(b,G.box,'#9aa0a8',300,.38,-152.5+o,560,.14,.1));
-  scMesh(b,null,g);
+  scMesh(b,null,g);{const m=new THREE.InstancedMesh(flPine(1,1,0),flNeedle({color:'#6a9a5a'}),scPN.length),d=new THREE.Object3D();scPN.forEach((q,i)=>{d.position.set(q[0],q[1],q[2]);d.scale.set(q[3],q[4],q[3]);d.updateMatrix();m.setMatrixAt(i,d.matrix);});g.add(m);}
   /* the train: three silver coaches with a purple stripe, one mesh */
   const t=[];for(let c=0;c<3;c++){const cx=(c-1)*26.2;scPut(t,G.box,'#c9ccd1',cx,2.45,0,25.6,3.5,3.2);scPut(t,G.box,'#80276c',cx,1.45,0,25.62,.5,3.22);scPut(t,G.box,'#2b3440',cx,3.05,0,23.8,.95,3.24);scPut(t,G.box,'#9aa0a8',cx,4.3,0,25,.3,2.8);scPut(t,G.box,'#30343c',cx,.55,0,22,.6,2.4);
     [-6,6].forEach(d=>{scPut(t,G.box,'#141820',cx+d,2.15,1.615,1.5,2.5,.02);});}

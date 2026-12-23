@@ -560,10 +560,10 @@ const zoDm=new THREE.Object3D(),zoCol=new THREE.Color();
 /* big old park trees: a trunk with two big limbs and a crown of leafy blobs (all instanced: 3 draw calls) */
 function zoTrees(g,list,o){o=o||{};const n=list.length,trunk=new THREE.InstancedMesh(zoTpk(.55,1,8),zoStd({color:zoC(o.bark||'#5a4a3c'),roughness:1}),n*3),r=zoRng(o.seed||7);
   const ico=new THREE.IcosahedronGeometry(1,1),p=ico.attributes.position,nm=ico.attributes.normal;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=.85+zoH(Math.round(x*9),Math.round(y*9),Math.round(z*9))*.3;nm.setXYZ(i,x,y,z);p.setXYZ(i,x*k,y*k,z*k);}/* soft, round leaf clumps: normals stay those of the sphere */
-  const nb=o.blobs||5,crown=new THREE.InstancedMesh(ico,zoStd({color:0xffffff,roughness:.95}),n*nb);
+  const nb=o.blobs||5,crown=new THREE.InstancedMesh(flCrown(1.12,n>20?0:1),flLeaf(),n*nb);
   list.forEach((t,i)=>{const s=t[2]||1,h=(o.h||7)*s,x=t[0],z=t[1],y=o.y||0;zoDm.rotation.set(0,0,0);zoDm.scale.set(.5*s*(o.tw||1),h,.5*s*(o.tw||1));zoDm.position.set(x,y+h/2,z);zoDm.updateMatrix();trunk.setMatrixAt(i*3,zoDm.matrix);
     for(let k=1;k<3;k++){const a=r()*6.28,l=h*.55;zoDm.scale.set(.28*s,l,.28*s);zoDm.rotation.set(Math.cos(a)*.7,0,Math.sin(a)*.7);zoDm.position.set(x+Math.sin(a)*.0,y+h*.75+l*.35,z);zoDm.updateMatrix();trunk.setMatrixAt(i*3+k,zoDm.matrix);}
-    for(let k=0;k<nb;k++){const a=k/nb*6.28+r(),R=(o.cr||3.6)*s;zoDm.rotation.set(r()*3,r()*3,0);const fl=o.flat||1;zoDm.scale.set(R*(.7+r()*.4),R*(.55+r()*.3)*fl,R*(.7+r()*.4));
+    for(let k=0;k<nb;k++){const a=k/nb*6.28+r(),R=(o.cr||3.6)*s;zoDm.rotation.set(0,r()*3,0);r();const fl=o.flat||1;zoDm.scale.set(R*(.7+r()*.4),R*(.55+r()*.3)*fl,R*(.7+r()*.4));
       zoDm.position.set(x+Math.cos(a)*R*(k?.8:0),y+h+R*(k?.2+r()*.5:.7)*fl,z+Math.sin(a)*R*(k?.8:0));zoDm.updateMatrix();crown.setMatrixAt(i*nb+k,zoDm.matrix);
       crown.setColorAt(i*nb+k,zoCol.copy(zoC((o.leaf||['#3f7a32','#4c8a3a','#2f6a2a','#5a9440'])[(r()*(o.leaf?o.leaf.length:4))|0])));}});
   g.add(trunk,crown);return [trunk,crown];}
@@ -603,17 +603,9 @@ function zoOutdoor(W,g,cx,cz,o){o=o||{};zoDisc(g,W.grassM,cx,cz,120,-.12,.3,48);
    PLACES
    ===================================================================== */
 /* our black minivan (just the outside: it parks and the family hops out) */
-function zoVanGeo(){const b=[],bk='#121315',gl='#1d2630',tr='#2a2c30';
-  zoPut(b,ZOG.box,bk,0,.78,0,1.96,.92,5.0);zoPut(b,ZOG.box,bk,0,1.5,-.35,1.86,.6,3.9);zoPut(b,ZOG.box,gl,0,1.52,-.35,1.9,.46,3.6);
-  zoPut(b,ZOG.box,gl,0,1.42,1.82,1.8,.5,.5,-.95,0,0);zoPut(b,ZOG.box,bk,0,1.82,-.4,1.8,.08,3.8);zoPut(b,ZOG.box,bk,0,1.05,2.2,1.9,.3,.75,.25,0,0);
-  zoPut(b,ZOG.box,tr,0,.42,0,2.0,.2,5.08);zoPut(b,ZOG.box,'#c9ccd0',0,.62,2.56,1.6,.12,.12);
-  [-1,1].forEach(s=>{zoPut(b,ZOG.box,'#f4f1e2',s*.72,.98,2.53,.36,.16,.12);zoPut(b,ZOG.box,'#b3201c',s*.82,1.05,-2.53,.22,.36,.12);zoPut(b,ZOG.box,bk,s*1.0,1.3,1.35,.12,.1,.18);
-    [-1.62,1.62].forEach(z=>{zoPut(b,ZOG.cyl,'#141414',s*.88,.36,z,.36,.24,.36,0,0,Math.PI/2);zoPut(b,ZOG.cyl,'#a8acb2',s*.99,.36,z,.2,.04,.2,0,0,Math.PI/2);});});
-  return b;}
+function zoVanGeo(){const b=[];flCarPut(zoPut,b,'#17181c',0,0,0,0,1.04,'van');return b;}
 /* parked cars in the lot, baked into one mesh */
-function zoCars(g,list){const b=[];list.forEach(q=>{const[x,z,ry,col]=q,c=Math.cos(ry),s=Math.sin(ry),P=(lx,ly,lz,sx,sy,sz,cl,rz)=>zoPut(b,ZOG.box,cl,x+lx*c+lz*s,ly,z-lx*s+lz*c,sx,sy,sz,0,ry,rz||0);
-    P(0,.7,0,1.8,.6,4.4,col);P(0,1.2,-.2,1.66,.5,2.4,'#24303a');P(0,1.47,-.2,1.6,.06,2.2,col);[-1,1].forEach(sd=>[-1.4,1.4].forEach(zz=>{zoPut(b,ZOG.cyl,'#151515',x+sd*.82*c+zz*s,.34,z-sd*.82*s+zz*c,.34,.2,.34,0,ry,Math.PI/2);}));});
-  return zoMesh(b,ZOG.lit,g);}
+function zoCars(g,list){const b=[];list.forEach(q=>flCarPut(zoPut,b,q[3],q[0],0,q[1],q[2]));return zoMesh(b,zoStd({vertexColors:true,roughness:.24,metalness:.35,envMap:ENV,envMapIntensity:1.3}),g);}
 function zoBuildLot(W){const g=W.areas.lot=new THREE.Group();W.scene.add(g);
   zoOutdoor(W,g,6,4,{seed:4,r0:42,skip:(x,z)=>false,extra:[[-38,-12,1.5],[2,-16,1.6],[30,-20,1.4],[50,-8,1.5],[52,18,1.6],[32,26,1.3],[-6,30,1.5],[-38,30,1.4],[14,-26,1.3],[44,30,1.2],[60,4,1.5]]});
   zoSlab(g,zoMat(zoLotTex()),-32,0,-4,20,0);zoSlab(g,W.pathM,0,23,1.5,6.5,0);zoSlab(g,W.pathM2,23,45,-6,14,0);
@@ -638,7 +630,7 @@ function zoBuildLot(W){const g=W.areas.lot=new THREE.Group();W.scene.add(g);
   {const fm=zoMat(zoMulchTex(),2,1);[[28,13],[38,13]].forEach(q=>{zoSlab(g,fm,q[0]-2.5,q[0]+2.5,q[1]-.6,q[1]+.6,.45,.45);});const fl=[];for(let i=0;i<40;i++)fl.push([25.6+((i*37)%10)*.48+(i>19?10:0),.45,12.5+((i*13)%5)*.22]);
     zoTufts(g,fl,['#e23d6a','#ffd23f','#ff8a2a','#b45ae0','#ffffff'],.35,4);}
   zoCars(g,[[-28,0,0,'#a8adb4'],[-22,0,0,'#7a1f1f'],[-16,16,Math.PI,'#2d5fa8'],[-4,0,0,'#e9e9e6'],[-25,16,Math.PI,'#3a5a3a'],[-7,16,Math.PI,'#5a5a60']]);
-  const van=new THREE.Group();zoMesh(zoVanGeo(),zoStd({vertexColors:true,roughness:.32,metalness:.45}),van);g.add(van);W.van=van;van.position.set(-12,0,8.4);van.rotation.y=Math.PI/2;
+  const van=new THREE.Group();zoMesh(zoVanGeo(),zoStd({vertexColors:true,roughness:.22,metalness:.35,envMap:ENV,envMapIntensity:1.3}),van);g.add(van);W.van=van;van.position.set(-12,0,8.4);van.rotation.y=Math.PI/2;
   const grass=[];for(let i=0;i<90;i++){const r=zoRng(70+i),a=r()*6.283,R=12+r()*30;const x=33+Math.cos(a)*R,z=4+Math.sin(a)*R;if(x>-33&&x<46&&z>-7&&z<21)continue;grass.push([x,-.12,z]);}zoTufts(g,grass,['#4a7a30','#5a8a3a','#3f6a2a'],.45,9);}
 
 /* inside the Tropical Forest: the dome over gorillas, the hippo, the anteater, the snake wall, a waterfall */
@@ -816,7 +808,7 @@ function zoFamPts(pts,side){const n=pts.length,out=[];for(let i=0;i<n;i++){const
 function zoWalkFam(pts,face,speed,gap){const F=ZO.F,g=gap||.56,mp=zoFamPts(pts,g),dp=zoFamPts(pts,-g),rs=[dcRoute(pts,.5),dcRoute(mp,.5),dcRoute(dp,.5)],d=Math.max(.8,Math.max(rs[0].L,rs[1].L,rs[2].L)/(speed||.95)*1.2);
   zoWalk(F.K,pts,0,face,d);zoWalk(F.M,mp,0,face,d);zoWalk(F.D,dp,0,face,d);return d;}
 /* stand the family at a spot, facing yaw */
-function zoPlaceFam(x,z,yaw,gy,gap){const F=ZO.F,g=gap||.56,lx=Math.cos(yaw),lz=-Math.sin(yaw);zoPlace(F.K,x,z,yaw,gy);zoPlace(F.M,x+lx*g,z+lz*g,yaw,gy);zoPlace(F.D,x-lx*g,z-lz*g,yaw,gy);}
+function zoPlaceFam(x,z,yaw,gy,gap){const F=ZO.F;/* skipping past the car park must not leave them hidden */[F.K,F.M,F.D].forEach(f=>{f.g.visible=true;});const g=gap||.56,lx=Math.cos(yaw),lz=-Math.sin(yaw);zoPlace(F.K,x,z,yaw,gy);zoPlace(F.M,x+lx*g,z+lz*g,yaw,gy);zoPlace(F.D,x-lx*g,z-lz*g,yaw,gy);}
 function zoFamFace(yaw){const F=ZO.F;[F.K,F.M,F.D].forEach(f=>{f.yawT=f.face=yaw;});}
 function zoFamDo(k,m,d){const F=ZO.F;zoDo(F.K,k);zoDo(F.M,m||k);zoDo(F.D,d||m||k);}
 const zoRo={x:0,z:0,hx:0,hz:1};

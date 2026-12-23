@@ -237,6 +237,8 @@ function rvTts(t){try{if(!window.speechSynthesis)return;if(!VOX.list.length)voxL
    say() plays the recording through WebAudio, so it works even in app windows that have no speechSynthesis, and the mute
    button silences it. A line with no recording, or the phone's own voice chosen in the Voice panel, uses speechSynthesis. */
 const RV={buf:new Map(),src:null,seq:0,phone:false,cancel:null,log:null,n:0,pend:0};try{RV.phone=localStorage.getItem('tb_rvoice')==='phone';}catch(e){}
+/* how long a line really takes to say (seconds): the recording's own length when there is one, otherwise the guess */
+function rvDur(t,g){const e=window.RVOX&&!RV.phone&&RVOX[rvKey(t)];return e&&e.d?Math.max(1.6,e.d+.2):Math.max(2.4,g);}
 function rvKey(t){t=String(t).replace(/\s+/g,' ').trim();let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193);}return ('0000000'+(h>>>0).toString(16)).slice(-8);}
 function rvHave(){return !!(window.RVOX&&typeof RVOX==='object'&&Object.keys(RVOX).length);}
 function rvSet(phone){RV.phone=!!phone;try{localStorage.setItem('tb_rvoice',phone?'phone':'rec');}catch(e){}}
@@ -268,8 +270,8 @@ function say(t,force,fromQ){try{if(muted&&!force)return;
   const id=RV.seq,L=RV.log&&{t,f:e.f};if(L)RV.log.push(L);RV.pend=id+1;   /* RV.pend: a line is loading (not playing yet) */
   rvGet(e.f).then(b=>{if(L)L.dec=1;if(RV.pend===id+1)RV.pend=0;if(id!==RV.seq||(muted&&!force))return;const s=AC.createBufferSource();s.buffer=b;
       /* a grown-up's voice test (force) is heard even with the game muted */
-      if(muted){const g=AC.createGain();g.gain.value=.8;s.connect(g);g.connect(AC.destination);}else s.connect(master);
-      s.onended=()=>{if(RV.src===s){RV.src=null;rvNext();}};RV.src=s;s.start();if(L){L.on=1;L.dur=b.duration;}})
+      if(muted){const g=AC.createGain();g.gain.value=.8;s.connect(g);g.connect(AC.destination);}else{/* the analyser is how people's lips know how loud the voice is (people.js) */if(!RV.an){RV.an=AC.createAnalyser();RV.an.fftSize=512;RV.an.connect(master);}s.connect(RV.an);}
+      RV.who=e.v;s.onended=()=>{if(RV.src===s){RV.src=null;rvNext();}};RV.src=s;s.start();if(L){L.on=1;L.dur=b.duration;}})
     .catch(err=>{if(L)L.err=String(err);if(RV.pend===id+1)RV.pend=0;if(id===RV.seq)rvTts(t);});
 }catch(x){}}
 /* is anything being said right now (a recording loading or playing, or the phone's voice)? */

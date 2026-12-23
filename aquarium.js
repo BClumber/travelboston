@@ -351,7 +351,7 @@ function aqBuildOut(W){const g=W.areas.out=new THREE.Group();W.scene.add(g);cons
     const r=new THREE.Mesh(new THREE.BoxGeometry(3.8,.22,2.8),bm);r.position.set(-24,2.7,4.6);g.add(r);
     const sg=new THREE.Mesh(new THREE.BoxGeometry(3.4,.62,.24),[bm,bm,bm,bm,sm,sm]);sg.position.set(-24,3.15,4.6);g.add(sg);}
   /* trees, lamp posts, benches */
-  {const b=[];[[-12,-2.5],[-4,-2.5],[-14,11.2],[-2,11.6],[-30,10.5],[-26,-3]].forEach((p,i)=>{dcPut(b,G.cyl,'#5a4030',p[0],1.3,p[1],.14,2.6,.14);dcPut(b,G.sph,i%2?'#4f7f3a':'#5a8a40',p[0],3.4,p[1],1.6,1.5,1.6);dcPut(b,G.sph,'#3f6f30',p[0]+.5,3.0,p[1]+.3,1.1,1.0,1.1);});
+  {const b=[];[[-12,-2.5],[-4,-2.5],[-14,11.2],[-2,11.6],[-30,10.5],[-26,-3]].forEach((p,i)=>{dcPut(b,G.cyl,'#5a4030',p[0],1.3,p[1],.14,2.6,.14);flGrove(g,[[p[0],3.6,p[1],1.8,'#6a9c4a'],[p[0]+.6,3.1,p[1]+.3,1.3,'#5a8c40']]);});
     [[-18,9],[-8,9],[2,9.4]].forEach(p=>{dcPut(b,G.cyl,'#2a3038',p[0],2,p[1],.07,4,.07);dcPut(b,G.sph,'#fff6d8',p[0],4.1,p[1],.22,.22,.22);});
     [[-10,9.6],[-20,9.6]].forEach(p=>{dcPut(b,G.box,'#7a5a3a',p[0],.45,p[1],1.8,.08,.45);dcPut(b,G.box,'#2a3038',p[0]-.75,.22,p[1],.08,.44,.4);dcPut(b,G.box,'#2a3038',p[0]+.75,.22,p[1],.08,.44,.4);});
     aqMesh(b,null,g);}

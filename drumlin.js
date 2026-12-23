@@ -66,13 +66,13 @@ function dfH(x,z){/* welcome hill rising to the Nature Center, the drumlin to th
 function dfBuild(){if(DF.built)return;DF.built=true;dcGeo();const S=new THREE.Scene();S.environment=ENV;
   const ssn=typeof snSeason==='function'?snSeason():'summer',winter=ssn==='winter',fall=ssn==='fall'||ssn==='autumn',spring=ssn==='spring';DF.ssn=ssn;
   S.background=new THREE.Color(winter?0xdfe7ee:0xcfe2f0);S.fog=new THREE.Fog(S.background.clone(),500,3800);
-  const hemi=new THREE.HemisphereLight(0xdde8ff,0x5a6a3a,.95),sun=new THREE.DirectionalLight(0xfff2dc,1.8);sun.position.set(200,300,150);S.add(hemi,sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);{const c=sun.shadow.camera;c.left=c.bottom=-60;c.right=c.top=60;c.near=10;c.far=1000;}
+  const hemi=new THREE.HemisphereLight(0xdde8ff,0x5a6a3a,.95),sun=new THREE.DirectionalLight(0xfff2dc,1.8);sun.position.set(200,300,150);if(winter){hemi.intensity=.5;sun.intensity=1.45;sun.color.set(0xffe6c4);sun.position.set(260,190,190);}S.add(hemi,sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);{const c=sun.shadow.camera;c.left=c.bottom=-60;c.right=c.top=60;c.near=10;c.far=1000;}
   {const sm=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{top:{value:new THREE.Color(winter?0x9bb7cf:0x4f8fd8)},mid:{value:new THREE.Color(winter?0xd5e0ea:0xb6d8f0)},bot:{value:new THREE.Color(winter?0xeef2f6:0xeef4e6)}},
     vertexShader:'varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 top,mid,bot;varying vec3 vP;void main(){float h=vP.y;vec3 c=h>.12?mix(mid,top,smoothstep(.12,.7,h)):mix(bot,mid,smoothstep(-.02,.12,h));gl_FragColor=vec4(c,1.);}'});
     const d=new THREE.Mesh(new THREE.SphereGeometry(4000,32,16),sm);d.frustumCulled=false;d.renderOrder=-10;d.onBeforeRender=(r,sc,c)=>{d.position.copy(c.position);d.updateMatrixWorld();};S.add(d);}
   const W=DF.W={S,sun,spot:{},anim:[]};const add=o=>{S.add(o);return o;},std=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:C(c),roughness:.9},o||{})),VC=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85});W.VC=VC;
   /* ground: a big field with the drumlin and the welcome hill, grass (or snow), mown paths and crop rows painted on */
-  {const g=new THREE.PlaneGeometry(2400,2400,160,160);g.rotateX(-Math.PI/2);const p=g.attributes.position,col=[];const gc=new THREE.Color(winter?'#eef2f5':fall?'#8a9a4a':'#6f9e4a'),gc2=new THREE.Color(winter?'#dfe6ec':fall?'#a08a40':'#5f8f3f');
+  {const g=new THREE.PlaneGeometry(2400,2400,160,160);g.rotateX(-Math.PI/2);const p=g.attributes.position,col=[];const gc=new THREE.Color(winter?'#d5dee8':fall?'#8a9a4a':'#6f9e4a'),gc2=new THREE.Color(winter?'#c3cfdd':fall?'#a08a40':'#5f8f3f');
     for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,dfH(x,z));const n=.5+.5*Math.sin(x*.05)*Math.cos(z*.043);const c=gc.clone().lerp(gc2,n);col.push(c.r,c.g,c.b);}
     g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));m.receiveShadow=true;add(m);}
   const at=(x,z,o)=>{o.position.set(x,dfH(x,z),z);return add(o);};
@@ -83,7 +83,7 @@ function dfBuild(){if(DF.built)return;DF.built=true;dcGeo();const S=new THREE.Sc
   {const pts=[];const tryAdd=(x,z)=>{if(Math.hypot(x-DF_P.barn[0],z-DF_P.barn[1])<70||Math.abs(x)<40&&z>-40&&z<240||x>120&&x<320&&z>-30&&z<130||Math.hypot(x,z+300)<140)return;pts.push([x,z]);};
     for(let i=0;i<500;i++){const a=Math.random()*6.283,r=260+Math.random()*420;tryAdd(Math.cos(a)*r,Math.sin(a)*r);}for(let i=0;i<160;i++){const x=DF_P.forest[0]+(Math.random()-.5)*130,z=DF_P.forest[1]+(Math.random()-.5)*110;if(Math.hypot(x-DF_P.forest[0],z-DF_P.forest[1])>24)tryAdd(x,z);}
     const crownC=winter?'#5a6a5a':fall?'#d0742a':'#3f7a3a',crownC2=winter?'#3f5a45':fall?'#e0a030':'#4f8a40';
-    const tm=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(5,0),std(crownC),pts.length),tm2=new THREE.InstancedMesh(new THREE.ConeGeometry(4,12,8),std(winter?'#2f5a3a':'#2f5a37'),pts.length),tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.4,.55,6,6),std('#5a3d26'),pts.length);
+    const tm=new THREE.InstancedMesh(flCrown(5.4,1),flFix(flLeaf({color:winter?'#ffffff':fall?'#e08a3a':'#5b9444'}),winter?'winter':'summer'),pts.length),tm2=new THREE.InstancedMesh(flPine(3.6,13,1),flFix(flNeedle({color:winter?'#8fae90':'#5f8a5c'}),winter?'winter':'summer'),pts.length),tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.4,.55,6,6),std('#5a3d26'),pts.length);
     const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new V3(),hide=new V3(0,-999,0);pts.forEach((p,i)=>{const k=.8+Math.random()*.7,y=dfH(p[0],p[1]),pine=Math.random()<.35;m4.compose(new V3(p[0],y+3*k,p[1]),q,s.set(k,k,k));tr.setMatrixAt(i,m4);
       m4.compose(pine?hide:new V3(p[0],y+8*k,p[1]),q,s.set(k*1.1,k,k*1.1));tm.setMatrixAt(i,m4);m4.compose(pine?new V3(p[0],y+9*k,p[1]):hide,q,s.set(k,k,k));tm2.setMatrixAt(i,m4);});tm.castShadow=tm2.castShadow=true;add(tm);add(tm2);add(tr);}
   /* farm road: a mown/dirt path down the welcome hill and around the hayride loop */
@@ -99,13 +99,13 @@ function dfBuild(){if(DF.built)return;DF.built=true;dcGeo();const S=new THREE.Sc
     [['#e53935',-3],['#fb8c00',-1],['#43a047',1],['#fdd835',3]].forEach(q=>{for(let k=0;k<4;k++){const f=new THREE.Mesh(new THREE.SphereGeometry(.25,8,6),std(q[0]));f.position.set(q[1]+(k%2)*.4,1.7,2.4+(k>>1)*.4);G.add(f);}});W.spot.stand=G;}
   /* --- buildings --- */
   {/* the Nature Center at the top of the welcome hill: low, wooden, solar panels on the roof, the admission window */
-   const [x,z]=DF_P.nc,G=at(x,z,new THREE.Group());G.rotation.y=Math.PI;box(40,7,14,std('#8a6a4a'),0,3.5,0,G);const rf=box(42,1,16,std('#3a3f47'),0,7.5,0,G);for(let i=0;i<8;i++){const p=box(4,.15,6,new THREE.MeshStandardMaterial({color:C('#1f3a6b'),metalness:.6,roughness:.2}),-15+i*4.3,8.3,0,G);p.rotation.x=-.35;}
+   const [x,z]=DF_P.nc,G=at(x,z,new THREE.Group());G.rotation.y=Math.PI;const wbd=flBoards('#9a7a58');wbd.repeat.set(5,1.6);box(40,7,14,new THREE.MeshStandardMaterial({map:wbd,roughness:.85}),0,3.5,0,G);{const fr=std('#f0ebdf'),gl=new THREE.MeshStandardMaterial({color:C('#30424f'),roughness:.06,metalness:.5});[-17,-11.5,13,17].forEach(x=>{box(3,3,.16,fr,x,3.2,7.06,G);box(2.6,2.6,.18,gl,x,3.2,7.09,G);box(.1,2.6,.2,fr,x,3.2,7.1,G);box(2.6,.1,.2,fr,x,3.2,7.1,G);});box(2.6,4.4,.2,std('#4a5f3f'),0,2.2,7.08,G);box(1.8,2.2,.24,gl,0,2.9,7.1,G);for(let i=0;i<8;i++)box(.3,7,.3,std('#6b5238'),-19.4+i*5.54,3.5,7.6,G);flBench(G,-14.2,8.4,0,0);flBench(G,9.6,8.4,0,0);}const rf=box(42,1,16,std('#3a3f47'),0,7.5,0,G);for(let i=0;i<8;i++){const p=box(4,.15,6,new THREE.MeshStandardMaterial({color:C('#1f3a6b'),metalness:.6,roughness:.2}),-15+i*4.3,8.3,0,G);p.rotation.x=-.35;}
    box(3,2,.2,std('#bfe3f2',{roughness:.1}),6,3,7.1,G);const sg=cvs(512,96,(c,w,h)=>{c.fillStyle='#f4ecdc';c.fillRect(0,0,w,h);c.fillStyle='#3a2a1a';c.font='800 44px Georgia';c.textAlign='center';c.textBaseline='middle';c.fillText('DRUMLIN FARM',w/2,h/2);});
    const s1=new THREE.Mesh(new THREE.PlaneGeometry(14,2.6),new THREE.MeshBasicMaterial({map:sg}));s1.position.set(-6,5.4,7.1);G.add(s1);W.spot.nc=G;}
-  const redBarn=(x,z,w,d,h,rot,col)=>{const G=at(x,z,new THREE.Group());G.rotation.y=rot||0;const rm=std(col||'#a33a2a'),tr=std('#f4f2ea');box(w,h,d,rm,0,h/2,0,G);
+  const redBarn=(x,z,w,d,h,rot,col)=>{const G=at(x,z,new THREE.Group());G.rotation.y=rot||0;const rbd=flBoards(col||'#a33a2a',1);rbd.repeat.set(3,1);const rm=new THREE.MeshStandardMaterial({map:rbd,roughness:.88}),tr=std('#f4f2ea');box(w,h,d,rm,0,h/2,0,G);
     const sh=new THREE.Shape(),r=w/2;sh.moveTo(-r-.5,0);sh.lineTo(-r*.72,h*.42);sh.lineTo(0,h*.62);sh.lineTo(r*.72,h*.42);sh.lineTo(r+.5,0);sh.lineTo(-r-.5,0);
     const e=new THREE.ExtrudeGeometry(sh,{depth:d+1,bevelEnabled:false});e.translate(0,h,-(d+1)/2);const roof=new THREE.Mesh(e,std(winter?'#eef2f6':'#4a4a4a'));G.add(roof);const gab=new THREE.ExtrudeGeometry(sh,{depth:.2,bevelEnabled:false});
-    [d/2+.05,-d/2-.25].forEach(zz=>{const gm=new THREE.Mesh(gab,rm);gm.scale.set(.96,.96,1);gm.position.set(0,h,zz);G.add(gm);});
+    [d/2+.05,-d/2-.25].forEach(zz=>{const gm=new THREE.Mesh(gab,std(col||'#98382a'));gm.scale.set(.96,.96,1);gm.position.set(0,h,zz);G.add(gm);});
     box(w*.32,h*.62,.3,std('#7a2a1e'),0,h*.31,d/2+.1,G);[1,-1].forEach(s=>{const x1=box(w*.32*1.4,.3,.32,tr,0,h*.31,d/2+.18,G);x1.rotation.z=s*.9;});box(w*.32,.3,.34,tr,0,h*.62,d/2+.2,G);box(.3,h*.62,.34,tr,-w*.16,h*.31,d/2+.2,G);box(.3,h*.62,.34,tr,w*.16,h*.31,d/2+.2,G);
     box(w*.12,w*.12,.3,std('#2a2a2a'),0,h*1.25,d/2+.2,G);G.traverse(o=>{if(o.isMesh)o.castShadow=true;});return G;};
   W.spot.barn=redBarn(DF_P.barn[0],DF_P.barn[1],22,30,9,0);redBarn(DF_P.cows[0]-8,DF_P.cows[1]-22,16,14,6,.3,'#8a3a2c');redBarn(DF_P.pigs[0]-14,DF_P.pigs[1]+14,12,10,5,-.4,'#9a4a34');
@@ -184,7 +184,7 @@ function dfBuild(){if(DF.built)return;DF.built=true;dcGeo();const S=new THREE.Sc
   /* the family */if(typeof dcFig==='function')dfFamily();}
 function dfFamily(){const W=DF.W,fam=new THREE.Group();W.S.add(fam);
   const add=o=>{const F=dcFig(o);fam.add(F.g);dcRest(F.cur);dcCalib(F);dcRest(F.cur);F.mv='look';F.px=0;F.pz=0;F.yaw=0;F.g.traverse(m=>m.frustumCulled=false);return F;};
-  const K=add({kid:1,L:.46,T:.34,R:.165,A:.34,W:.155,lr:.06,ar:.044,fh:.05,fl:.14,skin:'#f1c9a5',top:'#ff8fbf',sleeve:'tee',b:'flare',bot:'#8a5ad0',leg:'#f6d6e2',shoe:'#ff5fa8',sole:'#c9ced6',hair:'#6a3a1e'});
+  const K=add({kid:1,L:.46,T:.34,R:.165,A:.34,W:.155,lr:.06,ar:.044,fh:.05,fl:.14,skin:'#f1c9a5',top:'#ff8fbf',sleeve:'tee',b:'flare',bot:'#8a5ad0',leg:'#f6d6e2',shoe:'#ff5fa8',sole:'#c9ced6',hair:'#6a3a1e',hs:'pig',bow:'#ff4f9a'});
   const Mo=add({L:.9,T:.52,R:.15,A:.58,W:.19,lr:.06,ar:.043,fh:.06,fl:.2,skin:'#f0c8a8',top:'#3f8aa0',sleeve:'long',leg:'#2f3a52',shoe:'#e9ecef',sole:'#c9ced6',hair:'#7a4a24',hs:'bun'});
   const Da=add({L:.96,T:.56,R:.155,A:.62,W:.21,lr:.066,ar:.046,fh:.06,fl:.22,skin:'#e0ac85',top:'#5a6f3f',sleeve:'long',leg:'#2a3442',shoe:'#6a4a35',sole:'#2a2018',hair:'#3a2618'});
   if(DF.ssn==='winter'){[K,Mo,Da].forEach(f=>{f.torso.traverse(o=>{if(o.isMesh&&o.material&&o.material.vertexColors)return;});});}
@@ -197,7 +197,7 @@ const dfV=new V3();
 function dfFamUpd(){const F=DF.W.F;if(!F)return;F.grp.updateMatrixWorld(true);const py=F.grp.getWorldPosition(dfV).y;for(const f of F.all){if(f.mv==='sit'&&typeof DVPOSE!=='undefined')DVPOSE.sit(f.pb,DF.t*1.2,f);else dcEval(f,f.mv,DF.t*1.2,f.pb);f.cur.set(f.pb);dcApply(f,f.cur);f.g.position.y+=py;f.g.updateMatrixWorld(true);}}
 
 /* ---------- the visit ---------- */
-function dfTalk(k,gap){const q=DF_SAY[k];dfBig(q[0],q[1],Math.max(3400,q[2].length*70));say(q[2]);return Math.max(2.4,q[2].length*.066)+(gap||.4);}
+function dfTalk(k,gap){const q=DF_SAY[k];dfBig(q[0],q[1],Math.max(3400,rvDur(q[2],q[2].length*.066)*1000+500));say(q[2]);return rvDur(q[2],q[2].length*.066)+(gap||.4);}
 function dfAsk(k,btn,lab){dfTalk(k);DF.tap=null;dfBtn(btn,lab);return ()=>DF.tap===btn;}
 function dfCount(k,n,emo){dfTalk(k);DF.cnt=0;DF.need=n;dfChips(n,emo);return ()=>DF.cnt>=n;}
 function dfPick(k,opts){dfTalk(k);DF.picked=null;dfChoices(opts);return ()=>DF.picked!==null;}

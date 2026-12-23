@@ -124,8 +124,8 @@ function buildLifeShops(){
 const PPL={st:null,dy:null,list:[]};
 function buildPeople(){
   const shirt=['#b5452b','#27578f','#2f7a4a','#c79a1c','#6d3a86','#b65a85','#3b4a6b','#e8e4da','#8a8f98','#1f6f8a','#d4692a','#22252b','#7a9a3a','#a02a4a'],pants=['#2b3040','#3a3a3a','#4a5a78','#5b4a3a','#1d2230','#6b6f78','#8a7a5a'],skin=['#f0cfae','#e8bf9a','#c99772','#a8754f','#8d5e3f','#5f3d28'],hair=['#1b1512','#3a2718','#6b4a2a','#b08a4a','#8a8f98','#e8e4da','#7a2f1a'];
-  const mat=()=>new THREE.MeshStandardMaterial({color:0xffffff,roughness:.85}),legG=new THREE.BoxGeometry(.23,1.12,.27);legG.translate(0,-.56,0);const armG=new THREE.BoxGeometry(.16,.92,.19);armG.translate(0,-.46,0);
-  const torG=new THREE.CylinderGeometry(.3,.33,.92,7);torG.scale(1,1,.62);const headG=new THREE.SphereGeometry(.235,7,5),hairG=new THREE.SphereGeometry(.252,7,3,0,6.283,0,1.75),bagG=new THREE.BoxGeometry(.42,.52,.2);
+  const mat=()=>new THREE.MeshStandardMaterial({color:0xffffff,roughness:.85}),L=(k,r,s)=>flLathe('pp'+k,r,s).clone(),legG=L('leg',[[.03,.09,.1],[-.25,.125,.138],[-1.0,.075,.085],[-1.05,.09,.15,.04],[-1.12,.09,.17,.05]],5);const armG=L('arm',[[.05,.05,.05],[-.02,.087,.09],[-.78,.052,.06],[-.93,.03,.045]],5);
+  const torG=L('tor',[[.55,.09,.09],[.45,.3,.16],[.3,.32,.19],[0,.26,.17],[-.46,.27,.18],[-.47,.02,.02]],7);const headG=L('head',[[.24,.02,.02],[.2,.12,.14],[.08,.185,.21],[-.03,.18,.215],[-.14,.13,.17,.02],[-.36,.08,.08,-.01]],7),hairG=L('hair',[[.25,.02,.02,-.01],[.215,.12,.14,-.015],[.12,.195,.215,-.02],[.02,.205,.17,-.075],[-.13,.1,.06,-.12]],7),bagG=new THREE.BoxGeometry(.42,.52,.2);
   const pick=a=>a[(Math.random()*a.length)|0],mk=(x,y,z,o)=>Object.assign({x,y,z,yaw:rnd(0,6.283),h:Math.random()<.14?rnd(.58,.75):rnd(.92,1.1),w:rnd(.9,1.18),cs:pick(shirt),cp:pick(pants),ck:pick(skin),ch:pick(hair),bag:Math.random()<.3,ph:rnd(0,6)},o||{});
   const stand=PEOPLE.map(p=>mk(p[0],p[1],p[2])),walk=[];
   LIFE.walk.forEach(W=>{const len=Math.hypot(W.b[0]-W.a[0],W.b[2]-W.a[2]);for(let i=0;i<W.n;i++)walk.push(mk(0,0,0,{W,len,t:Math.random(),dir:Math.random()<.5?1:-1,sp:rnd(1.9,2.9),lat:rnd(-1,1)*(W.lat||1)}));});
@@ -180,8 +180,8 @@ function buildLifeFinish(){
   {const tt=cvs(32,96,(g,w,h)=>{g.fillStyle='#16181c';g.fillRect(0,0,w,h);[['#ff3b30',16],['#ffb21a',48],['#35c46a',80]].forEach((c,i)=>{g.fillStyle=i===2?c[0]:shade(c[0],.35);g.beginPath();g.arc(16,c[1],10,0,7);g.fill();});}),tm=[M('#16181c'),M('#16181c'),M('#16181c'),M('#16181c'),new THREE.MeshBasicMaterial({map:tt}),new THREE.MeshBasicMaterial({map:tt})];
     I(new THREE.BoxGeometry(.55,1.6,.5),tm,LIFE.sig,(s,d)=>{d.rotation.set(0,s[2],0);d.position.set(s[0],5.6,s[1]);});}
   /* parked cars */
-  if(LIFE.parked.length){const col=new THREE.Color(),b=I(new THREE.BoxGeometry(1.9,.95,4.4),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.35,metalness:.5}),LIFE.parked,(p,d,i,m)=>{d.rotation.set(0,p[2],0);d.position.set(p[0],.75,p[1]);m.setColorAt(i,col.set(carCols[i%carCols.length]).convertSRGBToLinear());});
-    I(new THREE.BoxGeometry(1.7,.8,2.3),M('#18222e',{roughness:.1,metalness:.8}),LIFE.parked,(p,d)=>{d.rotation.set(0,p[2],0);d.position.set(p[0]-Math.sin(p[2])*.25,1.6,p[1]-Math.cos(p[2])*.25);});}
+  if(LIFE.parked.length){const col=new THREE.Color(),b=I(flCarBits('lo').paint,flPaint(),LIFE.parked,(p,d,i,m)=>{d.rotation.set(0,p[2],0);d.position.set(p[0],.08,p[1]);m.setColorAt(i,col.set(carCols[i%carCols.length]).convertSRGBToLinear());});
+    I(flCarDark('lo'),flDarkM(),LIFE.parked,(p,d)=>{d.rotation.set(0,p[2],0);d.position.set(p[0],.08,p[1]);});}
   buildPeople();
 }
 /* ---------- moving subway + trolleys ---------- */

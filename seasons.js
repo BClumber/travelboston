@@ -43,7 +43,7 @@ const SNFALL=[[.34,24,.82],[.56,8,.74],[.82,44,.86],[.93,33,.72],[1,78,.5]];
 /* class + season + colour (sRGB hsl) + a steady random 0..1 -> _so (linear) */
 function snTx(cls,S,h,s,l,q){let H=h,Sa=s,L=l;
   if(cls==='grass'||cls==='field'){
-    if(S==='winter'){H=.58;Sa=.12;L=snCl(.88+(l-.3)*.3+(q-.5)*.05,.76,.95);}
+    if(S==='winter'){H=.58;Sa=.12;L=snCl(.8+(l-.3)*.3+(q-.5)*.05,.7,.87);}
     else if(cls==='field'){}
     else if(S==='spring'){H=h+(94/360-h)*.6;Sa=Math.min(1,s*1.15+.06);L=Math.min(.74,l*1.2+.03);}
     else if(S==='summer'){Sa=Math.min(1,s*1.06);}
@@ -108,7 +108,7 @@ function snTreeCards(S){if(typeof TREEM==='undefined'||S==='summer')return;TREEM
 
 /* ---------- a plain snow picture for textured grass ---------- */
 let SNSNOW=null;
-function snSnowTex(src){if(!SNSNOW)SNSNOW=noiseTex(128,(u,v)=>{const k=.9+fbm(u,v,8)*.1+(N1(u*64,v*64)-.5)*.06;return [242*k,247*k,252*k];});const t=SNSNOW.clone();t.needsUpdate=true;t.repeat.copy(src.repeat);t.offset.copy(src.offset);t.wrapS=src.wrapS;t.wrapT=src.wrapT;return t;}
+function snSnowTex(src){if(!SNSNOW)SNSNOW=noiseTex(128,(u,v)=>{const k=.9+fbm(u,v,8)*.1+(N1(u*64,v*64)-.5)*.06;return [214*k,223*k,234*k];});const t=SNSNOW.clone();t.needsUpdate=true;t.repeat.copy(src.repeat);t.offset.copy(src.offset);t.wrapS=src.wrapS;t.wrapT=src.wrapT;return t;}
 const SNSN=new WeakMap();
 
 /* ---------- sky, haze, water ripples ---------- */
@@ -118,7 +118,7 @@ function snSky(S){const k=SNSKY[S];if(!k)return;['top','mid','hor','glow'].forEa
 function snHaze(c,S){const k=SNSKY[S];if(!k||!c||!c.isColor)return;c.lerp(C(k.haze[0]),k.haze[1]);}
 
 /* ---------- apply a season to one scene ---------- */
-function snApply(scene,S){const t0=performance.now();S=S||SNST.cur;snRestore();SNST.scene=scene;SNST.applied=S;SNST.vc=[];
+function snApply(scene,S){const t0=performance.now();S=S||SNST.cur;snRestore();flSeason(scene?S:'summer');SNST.scene=scene;SNST.applied=S;SNST.vc=[];
   /* Christmas in winter (xmas.js): show this scene's lights and wreaths, hide the others */
   if(typeof xmApply==='function')try{xmApply(scene,S);}catch(e){console.warn('xmas',e);}
   if(!scene){snPtsTo(null);SNST.ms=performance.now()-t0;return;}

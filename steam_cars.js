@@ -60,14 +60,7 @@ function otcGaps(z0,z1,holes){const hs=holes.map(h=>[h[0]-h[1]/2,h[0]+h[1]/2]).s
 function otcTruck(g,z,r,wb,three){const K=otcX('#232528'),y=.33+r;[wb/2,-wb/2].concat(three?[0]:[]).forEach(dz=>{[1,-1].forEach(s=>{otcCy(r,r,.13,otcX('#2e3035'),s*.75,y,z+dz,g,14,'x');otcCy(r*.45,r*.45,.15,otcX('#50545c'),s*.76,y,z+dz,g,8,'x');box(.12,.2,.26,K,s*.98,y,z+dz,g);});otcCy(.07,.07,1.5,K,0,y,z+dz,g,6,'x');});
   [1,-1].forEach(s=>{box(.1,.22,wb+.9,K,s*.98,y+.2,z,g);box(.14,.16,.5,K,s*.98,y-.02,z,g);});box(2,.2,.5,K,0,y+.15,z,g);}
 /* a person. Faces +z, feet at y=0. o.sit = seat height. aL/aR = [shoulder swing (minus = forward), elbow bend, spread out]. */
-function otcMan(p,x,y,z,ry,o){o=o||{};const g=otcGr(p,x,y,z,ry),I=otcI,sk=I(o.skin||'#f0c9a4'),sh=I(o.shirt||'#3f6ea8'),pa=I(o.pants||'#2b3040'),so=I(o.shoe||'#1c1c1e'),sit=o.sit||0,hip=sit?sit+.06:.8,hy=hip+.78;g.scale.setScalar(o.k||1);
-  [1,-1].forEach(s=>{if(sit){box(.17,.15,.48,pa,s*.11,sit+.08,.2,g);box(.15,sit,.15,pa,s*.11,sit/2,.42,g);box(.16,.08,.26,so,s*.11,.04,.47,g);}else{box(.17,.8,.19,pa,s*.11,.4,0,g);box(.17,.08,.28,so,s*.11,.04,.04,g);}
-    const a=o[s>0?'aL':'aR']||[0,0,0],A=otcGr(g,s*.29,hip+.5,0);A.rotation.set(a[0]||0,0,s*(a[2]||0));box(.12,.3,.13,sh,0,-.15,0,A);const E=otcGr(A,0,-.3,0);E.rotation.x=a[1]||0;box(.11,.28,.12,o.bare?sk:sh,0,-.14,0,E);otcSp(.065,o.glove?I(o.glove):sk,0,-.31,0,E,0,0,0,8,6);
-    if(o.wave===(s>0?'L':'R')){A.userData.dyn=true;g.userData.arm=A;}g.userData[s>0?'hL':'hR']=E;});
-  box(.44,.56,.25,sh,0,hip+.28,0,g);if(o.dress){if(sit)box(.44,.16,.56,I(o.dress),0,sit+.1,.2,g);else cyl(.2,.36,.6,I(o.dress),0,hip-.22,0,g,10);}
-  if(o.apron)box(.38,.7,.03,I(o.apron),0,hip+.05,.14,g);if(o.tie)box(.06,.3,.02,I(o.tie),0,hip+.38,.13,g);if(o.btn)[.1,.25,.4].forEach(q=>box(.04,.04,.02,I(o.btn),0,hip+q,.13,g));
-  cyl(.06,.06,.1,sk,0,hip+.6,0,g,6);otcSp(.155,sk,0,hy,0,g);[1,-1].forEach(s=>box(.035,.035,.02,I('#1b1b1b'),s*.06,hy+.02,.148,g));box(.07,.02,.02,I('#a8322c'),0,hy-.065,.146,g);
-  if(o.hair!==0){otcSp(.165,I(o.hair||'#4a3321'),0,hy+.035,-.035,g,1,.92,1);if(o.long)box(.3,.26,.1,I(o.hair||'#4a3321'),0,hy-.1,-.12,g);}
+function otcMan(p,x,y,z,ry,o){o=o||{};const g=otcGr(p,x,y,z,ry),I=otcI;g.scale.setScalar(o.k||1);flSoft(g,I,otcGr,o);const hy=g.userData.hy,hip=g.userData.hip;
   const h=o.hat,hc=o.hatC||'#2b3040';
   if(h==='cap'){cyl(.165,.17,.1,I(hc),0,hy+.15,0,g,10);box(.22,.02,.14,I(hc),0,hy+.11,.17,g);}
   else if(h==='stripe'){[0,1,2,3].forEach(i=>cyl(.166-i*.004,.17-i*.004,.035,I(i%2?'#f1f3f6':'#3a5fa0'),0,hy+.11+i*.035,0,g,10));cyl(.15,.155,.02,I('#3a5fa0'),0,hy+.25,0,g,10);box(.22,.02,.14,I('#3a5fa0'),0,hy+.1,.17,g);}

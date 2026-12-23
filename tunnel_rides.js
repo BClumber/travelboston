@@ -36,7 +36,7 @@ function trBus(g){const U=g.userData,I=trWrap(g),gl=trGlass(),cr=M('#e9e4d6',{ro
   const rows=[];for(let z=3.6;z>=-5;z-=1.0)rows.push(z);rows.forEach(z=>[1,-1].forEach(s=>{box(1.02,.16,.48,gr,s*.72,1.45,z,I);box(1.02,.62,.12,gr,s*.72,1.81,z-.27,I);box(1.02,.06,.12,M('#245a2f'),s*.72,2.14,z-.27,I);}));
   U.seat=rows[2];
   /* the class: kids in a few seats, the teacher standing at the front, Mom (a chaperone today) next to the girl */
-  [[1,rows[1]],[1,rows[2]],[-1,rows[1]],[1,rows[3]],[-1,rows[4]],[-1,rows[0]]].forEach((q,i)=>{const k=tKid(true);k.position.set(q[0]*.72+(i%2?.2:-.2),1.53,q[1]+.05);I.add(k);});
+  [[1,rows[1]],[1,rows[2]],[-1,rows[1]],[1,rows[3]],[-1,rows[4]],[-1,rows[0]]].forEach((q,i)=>{const k=tKid(true,i%5+1);k.position.set(q[0]*.72+(i%2?.2:-.2),1.53,q[1]+.05);I.add(k);});
   const te=trAdult({top:'#b0427a',hair:'#3a2618',long:1});te.position.set(.15,2.0,4.0);te.rotation.y=Math.PI;te.children.forEach(c=>{});I.add(te);
   const mo=trAdult({top:'#3f8aa0',hair:'#7a4a24',long:1,skin:'#f0c8a8'});mo.position.set(-.48,1.53,U.seat+.03);I.add(mo);
   U.seatEye=new V3(-1.0,2.36,U.seat+.12);U.seatYaw=-1.05;U.seatTun=-.25;U.secMin=-2.8;U.secMax=1.3;U.secWrap=0;U.doorL=new V3(-1.6,0,4.7);U.closeL=new V3(-2.2,2.5,8.4);U.lookL=new V3(-1.3,1.6,4.6);
@@ -130,7 +130,7 @@ function tIntro2(dt){const V=tun.veh[TU.veh],U=V.userData,K=tun.kid,t=(TU.it+=dt
   if(U.stop){const k=clamp((t-3.6)/1,0,1)*(1-clamp((t-17)/1,0,1));U.stop.rotation.y=Math.PI/2*(1-k);U.stop.position.x=1.42+.42*k;U.flash.forEach((m,i)=>m.visible=k>0&&((performance.now()/300|0)+i)%2===0);}
   V.updateMatrixWorld();const W=l=>V.localToWorld(l.clone()),doorP=W(U.doorL),from=doorP.clone().add(W(new V3(-9,0,U.doorL.z)).sub(W(new V3(0,0,U.doorL.z))).setLength(8)),w=clamp((t-.6)/3.4,0,1),c=clamp((t-8.4)/2.6,0,1);
   doorP.y=from.y=uP(TU.d,0,0).y;
-  if(t<11){K.visible=true;const sw=Math.sin(t*9)*(w<1?.55:c>0&&c<1?.4:0);K.userData.legs[0].rotation.x=sw;K.userData.legs[1].rotation.x=-sw;K.userData.arms[0].rotation.x=-sw;K.userData.arms[1].rotation.x=sw;
+  if(t<11){K.visible=true;const sw=Math.sin(t*9)*(w<1?.55:c>0&&c<1?.4:0);K.userData.legs[0].rotation.x=sw;K.userData.legs[1].rotation.x=-sw;K.userData.arms[0].rotation.x=-sw;K.userData.arms[1].rotation.x=sw;K.userData.knees.forEach((q,i)=>q.rotation.x=Math.abs(sw)*(.25+.9*Math.max(0,(i?1:-1)*Math.cos(t*9))));
     if(c<=0){K.position.lerpVectors(from,doorP,w);K.position.y+=Math.abs(Math.sin(t*9))*.04*(w<1?1:0);K.lookAt(doorP.x,K.position.y,doorP.z);if(w>=1){const vp=W(new V3(0,0,U.doorL.z));K.lookAt(vp.x,K.position.y,vp.z);}}
     else{const inP=W(U.seatEye.clone().setY(1.2));K.position.lerpVectors(doorP,inP,c*c*(3-2*c));K.position.y=doorP.y*(1-c)+inP.y*c+Math.sin(c*Math.PI)*.4;K.visible=c<.92;}}
   else K.visible=false;

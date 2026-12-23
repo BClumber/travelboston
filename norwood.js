@@ -150,7 +150,7 @@ function nStd(o){return new THREE.MeshStandardMaterial(Object.assign({roughness:
 /* a tree: trunk, branches and a big leafy crown of overlapping lumps */
 function nTree(bag,x,z,s,seed){const r=nRng(seed);dcPut(bag,dcTp(.6,1,9),'#5a4532',x,1.9*s,z,.32*s,3.8*s,.32*s);
   for(let i=0;i<3;i++){const a=i*2.1+r(),l=1.6*s;nBar(bag,'#5a4532',[x,3.2*s,z],[x+Math.cos(a)*l,4.6*s,z+Math.sin(a)*l],.12*s);}
-  for(let i=0;i<16;i++){const a=r()*6.28,d=r()*2.3*s,y=(4.2+r()*3.2)*s,q=(1.3+r()*1.1)*s;dcPut(bag,DCG.sphL,['#3f7a34','#4d8a3c','#356b2d','#5c9746','#467f37'][i%5],x+Math.cos(a)*d,y,z+Math.sin(a)*d,q,q*.85,q);}}
+  bag.fl=bag.fl||[];for(let i=0;i<3;i++){const a=i*2.09+r(),d=i?1.5*s:.2;bag.fl.push([x+Math.cos(a)*d,(5.9+(i?-.5:.6)+r()*.4)*s,z+Math.sin(a)*d,(i?2.2:2.7)*s,['#5f9a46','#6aa650','#548c40'][i],.88]);}}
 /* a little high-wing plane (parked ones, and the one taking off) */
 function nCessna(col,tail){const b=[];dcPut(b,dcTp(.55,.72,12),'#f4f5f7',0,1.25,.4,1,2.6,1,Math.PI/2,0,0);dcPut(b,dcTp(.18,.55,12),'#f4f5f7',0,1.35,-2.3,1,2.8,1,-Math.PI/2+.05,0,0);dcPut(b,DCG.sph,'#f4f5f7',0,1.25,1.75,.56,.56,.5);
   dcPut(b,DCG.box,'#f4f5f7',0,1.95,.2,10.4,.1,1.4);dcPut(b,DCG.box,col,0,1.96,.2,10.42,.11,.3);dcPut(b,DCG.box,'#2a3a4c',0,1.65,.85,.95,.35,.05,-.5,0,0);
@@ -195,7 +195,7 @@ function nwoBuild(){if(NWO.built)return;NWO.built=true;dcGeo();const G=DCG,S=new
     [-.7,.7].forEach(lx=>{dcPut(fb,G.box,'#1d1f24',x+lx*c,.23,z-lx*s,.06,.46,.06);dcPut(fb,G.box,'#1d1f24',x+lx*c-.25*s,.4,z-lx*s-.25*c,.06,.8,.06);});};
   bench(9,9.1,Math.PI);bench(-2,9.1,Math.PI);bench(10.5,-6.4,0);bench(18.3,1.8,-Math.PI/2);W.bench=[10.5,-6.4+.1];
   [[-10.4,-.6],[19.5,-6.5],[19.5,9.6],[-31.8,2.2]].forEach(q=>{dcPut(fb,G.cyl,'#262a30',q[0],2,q[1],.06,4,.06);dcPut(fb,dcTp(.6,1,10),'#262a30',q[0],4.1,q[1],.25,.25,.25);dcPut(fb,G.sph,'#fff6d8',q[0],3.95,q[1],.13,.1,.13);});
-  dcMesh(fb,null,S);
+  dcMesh(fb,null,S);flGrove(S,fb.fl||[],{q:1});
   /* ---------------- the playground ---------------- */
   nwoBuildPlay(W);
   /* ---------------- the diner ---------------- */

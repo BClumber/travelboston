@@ -1,4 +1,5 @@
 'use strict';
+const MTLF=['#5f9a46','#4f8a3c','#74a850'].map(c=>flFix(flLeaf({color:c}))).concat(flNeedle({color:'#5f8a5c'}));
 /* =====================================================================
    MODEL TRAIN TABLE: terrain, lots of pieces, tunnels, and a wild coaster mode
    ===================================================================== */
@@ -123,8 +124,8 @@ function placeTrain(){runCars(model,model.consist,MT.d);}
 function runCars(o,con,d0){const s=.3;con.cars.forEach((c,i)=>{const cd=d0-(10+i*22)*s,a=o.pos(cd+7*s),b=o.pos(cd-7*s),u=o.up(cd);_mz.subVectors(a,b).normalize();_mx.crossVectors(u,_mz).normalize();_my.crossVectors(_mz,_mx);_mm.makeBasis(_mx,_my,_mz);c.quaternion.setFromRotationMatrix(_mm);c.position.addVectors(a,b).multiplyScalar(.5).addScaledVector(_my,.33);});}
 /* ---------- pieces ---------- */
 const PIECES={
-  tree(g){cyl(.3,.42,2.2,M('#5a4028'),0,1.1,0,g,6);[[0,3.6,0,1.9],[.9,3,.4,1.3],[-.8,3.1,-.5,1.4],[0,4.9,0,1.3]].forEach(a=>{const s=sph(a[3],M(['#3f7a3a','#35692f','#4d8a42'][(Math.random()*3)|0],{roughness:1}),a[0],a[1],a[2],g);s.scale.y=.85;});g.scale.setScalar(rnd(.8,1.25));},
-  pine(g){cyl(.25,.35,1.6,M('#4a3626'),0,.8,0,g,6);[[2,3.2,2.2],[1.5,2.8,4.2],[1,2.4,6]].forEach(a=>{const c=new THREE.Mesh(new THREE.ConeGeometry(a[0],a[1],9),M('#264a2c',{roughness:1}));c.position.y=a[2];g.add(c);});g.scale.setScalar(rnd(.8,1.3));},
+  tree(g){cyl(.3,.42,2.2,M('#5a4028'),0,1.1,0,g,6);{const c=new THREE.Mesh(flCrown(2.5),MTLF[(Math.random()*3)|0]);c.position.y=3.8;c.castShadow=true;g.add(c);}g.scale.setScalar(rnd(.8,1.25));},
+  pine(g){cyl(.25,.35,1.6,M('#4a3626'),0,.8,0,g,6);{const c=new THREE.Mesh(flPine(2.1,6.8),MTLF[3]);c.position.y=4.1;c.castShadow=true;g.add(c);}g.scale.setScalar(rnd(.8,1.3));},
   house(g){box(5,3.2,4,M(['#f3ead7','#d9e6f2','#f7e6a6','#f2c9c2','#b5553f'][(Math.random()*5)|0]),0,1.6,0,g);const r=new THREE.Mesh(gable(5.6,2.2,4.6),M('#5a3a32'));r.position.y=3.2;g.add(r);box(1,1.8,.1,M('#6b4a2f'),0,.9,2.02,g);[-1.5,1.5].forEach(x=>box(1,1,.1,M('#18222e',{roughness:.1,metalness:.8}),x,1.9,2.02,g));box(.6,1.6,.6,M('#8a4a3a'),1.4,4.2,-.6,g);g.rotation.y=rnd(-.4,.4);},
   station(g,x,z){box(14,.7,4.6,M('#b8bcc2'),0,.35,0,g);box(7,3,3,bt[2],0,2.2,.6,g);const r=new THREE.Mesh(gable(14,1.6,5.4),M('#4a3550'));r.position.y=3.9;g.add(r);[-6,6].forEach(q=>cyl(.15,.15,3.4,M('#444b5e'),q,2.2,-1.9,g,6));const sg=new THREE.Mesh(new THREE.PlaneGeometry(4.4,1.1),new THREE.MeshBasicMaterial({map:signTex('STATION')}));sg.position.set(0,3.1,-.95);sg.rotation.y=Math.PI;g.add(sg);
     let b=1e9,bt2=null;for(let i=0;i<240;i++){const p=model.curve.getPointAt(i/240),q=(p.x-x)**2+(p.z-z)**2;if(q<b){b=q;bt2=model.curve.getTangentAt(i/240);}}(model.loops||[]).forEach(o=>{for(let i=0;i<90;i++){const p=o.curve.getPointAt(i/90),q=(p.x-x)**2+(p.z-z)**2;if(q<b){b=q;bt2=o.curve.getTangentAt(i/90);}}});if(bt2)g.rotation.y=Math.atan2(bt2.x,bt2.z)+Math.PI/2;},

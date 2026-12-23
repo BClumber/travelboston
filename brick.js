@@ -173,7 +173,7 @@ function bkFamily(W){const mk=(o,car,x,y,z)=>{const F=dcFig(o);car.add(F.g);dcRe
 function bkPose(F,mv,hip){dcEval(F,mv,BK.t,F.cur);dcApply(F,F.cur);if(hip)F.g.position.y=F.by-F.o.L+.06;else F.g.position.y=F.by;}
 
 /* ---------- the ride ---------- */
-function bkTalk(k,gap){const q=BK_SAY[k];bkBig(q[0],q[1],Math.max(3400,q[2].length*70));say(q[2]);return Math.max(2.4,q[2].length*.066)+(gap||.3);}
+function bkTalk(k,gap){const q=BK_SAY[k];bkBig(q[0],q[1],Math.max(3400,rvDur(q[2],q[2].length*.066)*1000+500));say(q[2]);return rvDur(q[2],q[2].length*.066)+(gap||.3);}
 function bkStopAt(s){BK.stop=s;return ()=>BK.s>=s-.06&&BK.v<.05;}
 function bkGo(){BK.stop=1e9;if(BK.lvl<2)bkLvl(2);}
 /* big answer buttons: opts=[[label, value, colour]]; the right one ends the wait, a wrong one is only named */

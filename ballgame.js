@@ -353,9 +353,9 @@ function bbBuildSeats(g){const W=BBS.W,G=BBG,r=bbRng(42),empty=[],crowd=[];
   W.pan=[BBKX,BBGX,BBDX].map(x=>{const pv=new THREE.Group();pv.position.set(x,bbGRowY(3)+.42,BBSZ+.22);const b=[];bbPut(b,G.box,'#2f6b45',0,.0,-.2,.44,.05,.4);bbPut(b,G.box,'#2f6b45',0,.2,.12,.48,.56,.07);bbPut(b,G.box,'#2a2e2c',0,-.22,.1,.06,.44,.06);bbMesh(b,null,pv);g.add(pv);return pv;});
   /* people */
   const n=crowd.length,dm=new THREE.Object3D(),col=new THREE.Color(),shirts=['#d6262f','#d6262f','#d6262f','#f2f2f2','#f2f2f2','#2457b5','#3a3a44','#ffd23f','#8a8f9a','#b51f2a','#5a6b8a','#2e7d4f','#e77d2a'],skins=['#f1c9a5','#e0ac85','#c68a5f','#8d5a3b','#f6d7bd'],hairs=['#2a1c14','#4a2f1b','#8a5a2b','#c9a24a','#9a9aa2','#1a1a1e'];
-  const bb=[];bbPut(bb,G.box,'#ffffff',0,.8,-.02,.42,.58,.26);bbPut(bb,G.box,'#5a5f78',0,.5,.12,.38,.13,.3);bbPut(bb,G.box,'#5a5f78',0,0,.12,.34,.9,.14);
-  const hb=new THREE.IcosahedronGeometry(.12,0);hb.translate(0,1.24,0);const capG=new THREE.IcosahedronGeometry(1,0);capG.scale(.128,.07,.135);capG.translate(0,1.31,-.01);
-  const ab=[];bbPut(ab,G.box,'#ffffff',-.27,1.32,.02,.09,.55,.09,0,0,-.35);bbPut(ab,G.box,'#ffffff',.27,1.32,.02,.09,.55,.09,0,0,.35);
+  const bb=[];bbPut(bb,flLathe('tb',[[.54,.3,.45],[.46,1,.85],[.1,1,1.05],[-.5,.9,1],[-.52,.2,.2]],6),'#ffffff',0,.8,-.02,.21,.6,.13);bbPut(bb,G.box,'#5a5f78',0,.5,.12,.38,.13,.3);bbPut(bb,G.box,'#5a5f78',0,0,.12,.34,.9,.14);
+  const hb=new THREE.IcosahedronGeometry(.12,1);hb.translate(0,1.24,0);const capG=new THREE.IcosahedronGeometry(1,1);capG.scale(.128,.07,.135);capG.translate(0,1.31,-.01);
+  const ab=[];bbPut(ab,flLimbC(4),'#ffffff',-.27,1.32,.02,.05,.55,.05,0,0,-.35);bbPut(ab,flLimbC(4),'#ffffff',.27,1.32,.02,.05,.55,.05,0,0,.35);
   const mk=()=>new THREE.MeshLambertMaterial({vertexColors:true}),ib=new THREE.InstancedMesh(bbBake(bb),mk(),n),ih=new THREE.InstancedMesh(hb,new THREE.MeshLambertMaterial(),n),ic=new THREE.InstancedMesh(capG,new THREE.MeshLambertMaterial(),n),na=Math.ceil(n/3),ia=new THREE.InstancedMesh(bbBake(ab),mk(),na);
   W.crowd={n,ib,ih,ic,ia,base:new Float32Array(n),ph:new Float32Array(n),fan:new Uint8Array(n),k:-1};
   crowd.forEach((s,i)=>{dm.position.set(s.x,s.y,s.z);dm.rotation.set(0,s.yaw+(r()-.5)*.3,0);dm.scale.setScalar(.92+r()*.16);dm.updateMatrix();[ib,ih,ic].forEach(m=>m.setMatrixAt(i,dm.matrix));if(i%3===0)ia.setMatrixAt(i/3,dm.matrix);

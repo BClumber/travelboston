@@ -45,13 +45,13 @@ function stAt(s,o){const c=stPath(),u=clamp(s/STRD.L,0,1);c.getPointAt(u,o);cons
 function stBuild(){if(STRD.built)return;STRD.built=true;dcGeo();stPath();const S=new THREE.Scene();S.environment=ENV;
   const ssn=typeof snSeason==='function'?snSeason():'summer',winter=ssn==='winter',fall=ssn==='fall'||ssn==='autumn';STRD.ssn=ssn;
   S.background=new THREE.Color(winter?0xdfe7ee:0xcfe2f0);S.fog=new THREE.Fog(S.background.clone(),400,2600);
-  const hemi=new THREE.HemisphereLight(0xdde8ff,0x5a6a3a,.95),sun=new THREE.DirectionalLight(0xfff2dc,1.8);sun.position.set(-150,260,120);S.add(hemi,sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);{const c=sun.shadow.camera;c.left=c.bottom=-30;c.right=c.top=30;c.near=10;c.far=800;}
+  const hemi=new THREE.HemisphereLight(0xdde8ff,0x5a6a3a,.95),sun=new THREE.DirectionalLight(0xfff2dc,1.8);sun.position.set(-150,260,120);if(winter){hemi.intensity=.5;sun.intensity=1.45;sun.color.set(0xffe6c4);sun.position.set(-190,150,150);S.userData.dim=1;}S.add(hemi,sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);{const c=sun.shadow.camera;c.left=c.bottom=-30;c.right=c.top=30;c.near=10;c.far=800;}
   {const sm=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{top:{value:new THREE.Color(winter?0x9bb7cf:0x4f8fd8)},mid:{value:new THREE.Color(winter?0xd5e0ea:0xb6d8f0)},bot:{value:new THREE.Color(winter?0xeef2f6:0xeef4e6)}},
     vertexShader:'varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 top,mid,bot;varying vec3 vP;void main(){float h=vP.y;vec3 c=h>.12?mix(mid,top,smoothstep(.12,.7,h)):mix(bot,mid,smoothstep(-.02,.12,h));gl_FragColor=vec4(c,1.);}'});
     const d=new THREE.Mesh(new THREE.SphereGeometry(3000,32,16),sm);d.frustumCulled=false;d.renderOrder=-10;d.onBeforeRender=(r,sc,c)=>{d.position.copy(c.position);d.updateMatrixWorld();};S.add(d);}
   const W=STRD.W={S,sun,boats:[],cars:[],geese:[],ducks:[]};const add=o=>{S.add(o);return o;},std=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:C(c),roughness:.9},o||{}));
   /* the park: grass (or snow) from the river wall to Storrow Drive, the river, the lagoon */
-  {const g=new THREE.PlaneGeometry(1400,60,140,12);g.rotateX(-Math.PI/2);g.translate(-260,0,8);const p=g.attributes.position,col=[],a=new THREE.Color(winter?'#eef2f5':fall?'#8a9a4a':'#6f9e4a'),b=new THREE.Color(winter?'#dfe6ec':fall?'#9a8a40':'#5f8f3f');
+  {const g=new THREE.PlaneGeometry(1400,60,140,12);g.rotateX(-Math.PI/2);g.translate(-260,0,8);const p=g.attributes.position,col=[],a=new THREE.Color(winter?'#d5dee8':fall?'#8a9a4a':'#6f9e4a'),b=new THREE.Color(winter?'#c3cfdd':fall?'#9a8a40':'#5f8f3f');
     for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),n=.5+.5*Math.sin(x*.08)*Math.cos(z*.2);const c=a.clone().lerp(b,n);col.push(c.r,c.g,c.b);}g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
     const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));m.receiveShadow=true;add(m);}
   const wtr=new THREE.MeshStandardMaterial({color:C('#2b5c7a'),roughness:.15,metalness:.35,envMapIntensity:.6});W.wtr=wtr;
@@ -68,13 +68,13 @@ function stBuild(){if(STRD.built)return;STRD.built=true;dcGeo();stPath();const S
   /* trees: big shady ones along the path and willows by the lagoon (bare in winter) */
   {const pts=[];for(let i=0;i<260;i++){const x=40-Math.random()*700,z=-18+Math.random()*48;let ok=true;for(let s=0;s<STRD.L;s+=6){stAt(s,_stB);if(Math.hypot(_stB.x-x,_stB.z-z)<4.5){ok=false;break;}}
       if(ok&&!(x>-300&&x<-235&&z>-6&&z<26)&&!(x>-140&&x<-95&&z>4&&z<24)&&!(Math.abs(x-STRD_BR[0])<36&&z<-4&&z>-24))pts.push([x,z]);}
-    const crown=winter?'#7a6a5a':fall?'#d0742a':'#3f7a3a',tm=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(3.6,1),std(crown,{transparent:winter,opacity:winter?.35:1}),pts.length),tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.28,.4,6,6),std('#5a4a3a'),pts.length);
+    const crown=winter?'#7a6a5a':fall?'#d0742a':'#3f7a3a',tm=new THREE.InstancedMesh(flCrown(4,2),flFix(flLeaf({color:winter?'#ffffff':fall?'#e08a3a':'#5b9444'}),winter?'winter':'summer'),pts.length),tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.28,.4,6,6),std('#5a4a3a'),pts.length);
     const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new V3();pts.forEach((p,i)=>{const k=.8+Math.random()*.6;m4.compose(new V3(p[0],3*k,p[1]),q,sc.set(k,k,k));tr.setMatrixAt(i,m4);m4.compose(new V3(p[0],6.8*k,p[1]),q,sc.set(k*1.2,k,k*1.2));tm.setMatrixAt(i,m4);});tm.castShadow=true;add(tm);add(tr);}
   /* Storrow Drive with cars, then the Back Bay: brick rows, the Prudential and the Hancock; Beacon Hill's gold dome near the start */
   {box(1400,.1,12,std('#3a3d42'),-260,.05,46,S);box(1400,.6,.4,std('#c9c3b2'),-260,.3,40,S);const cc=['#d9362b','#f4f5f7','#2d7fe0','#22252b','#9aa0a8','#35b45a'];
-    for(let i=0;i<14;i++){const G=add(new THREE.Group());box(1.8,.7,4.2,std(cc[i%6],{roughness:.3,metalness:.4}),0,.6,0,G);box(1.6,.55,2.2,std('#1a222c',{roughness:.1}),0,1.2,-.2,G);W.cars.push({G,x:-700+i*100,v:(i%2?1:-1)*(14+i%3*2),z:i%2?43:49});}
-    const brick=['#8a4a3a','#9a5a44','#7a4234','#a0644a','#b9a48a'];for(let x=60;x>-720;x-=11){const h=12+((x*7)%9+9)%9;box(10.6,h,14,std(brick[((x/11|0)%5+5)%5]),x,h/2,62,S);if(((x/11|0)%3)===0)box(10.6,h*.9,14,std(brick[((x/11|0)%4+4)%4]),x,h*.45,80,S);}
-    box(42,230,42,std('#9aa0a8',{roughness:.5,metalness:.3}),-380,115,330,S);cyl(4,4,40,std('#9aa0a8'),-380,250,330,S,8);
+    for(let i=0;i<14;i++){const G=add(new THREE.Group());G.add(flCar(cc[i%6]));W.cars.push({G,x:-700+i*100,v:(i%2?1:-1)*(14+i%3*2),z:i%2?43:49});}
+    const brick=['#8a4a3a','#9a5a44','#7a4234','#a0644a','#b9a48a'],stBr=brick.map(c=>new THREE.MeshStandardMaterial({map:flFacade(c,{w:3,h:4}),roughness:.88}));for(let x=60;x>-720;x-=11){const h=12+((x*7)%9+9)%9;box(10.6,h,14,stBr[((x/11|0)%5+5)%5],x,h/2,62,S);if(((x/11|0)%3)===0)box(10.6,h*.9,14,stBr[((x/11|0)%4+4)%4],x,h*.45,80,S);}
+    box(42,230,42,(()=>{const t=flFacade('#9aa0a8',{w:8,h:8,kind:'glass'});t.repeat.set(1,5);return new THREE.MeshStandardMaterial({map:t,roughness:.45,metalness:.3});})(),-380,115,330,S);cyl(4,4,40,std('#9aa0a8'),-380,250,330,S,8);
     const hk=box(28,240,58,std('#6a8fb0',{roughness:.05,metalness:.8}),-300,120,400,S);hk.rotation.y=.5;
     const gd=sph(8,std('#e3b24a',{metalness:.85,roughness:.25}),90,34,260,S);gd.scale.y=.8;box(30,26,22,std('#a04a34'),90,13,262,S);}
   /* the Longfellow Bridge: stone piers, steel arches and the four "salt and pepper" towers; the Red Line train crosses */
@@ -122,7 +122,7 @@ function stBike(){const g=new THREE.Group(),fr=new THREE.MeshStandardMaterial({c
   g.traverse(m=>{if(m.isMesh)m.castShadow=true;});return g;}
 function stFamily(){const W=STRD.W,fam=new THREE.Group();W.S.add(fam);
   const add=o=>{const F=dcFig(o);fam.add(F.g);dcRest(F.cur);dcCalib(F);dcRest(F.cur);F.mv='idle';F.px=0;F.pz=0;F.yaw=0;F.dist=0;F.wa=0;F.stride=F.stride||(o.kid?.5:.8);F.g.traverse(m=>m.frustumCulled=false);return F;};
-  const K=add({kid:1,L:.46,T:.34,R:.165,A:.34,W:.155,lr:.06,ar:.044,fh:.05,fl:.14,skin:'#f1c9a5',top:'#ff8fbf',sleeve:'long',b:'flare',bot:'#8a5ad0',leg:'#f6d6e2',shoe:'#ff5fa8',sole:'#c9ced6',hair:'#6a3a1e'});
+  const K=add({kid:1,L:.46,T:.34,R:.165,A:.34,W:.155,lr:.06,ar:.044,fh:.05,fl:.14,skin:'#f1c9a5',top:'#ff8fbf',sleeve:'long',b:'flare',bot:'#8a5ad0',leg:'#f6d6e2',shoe:'#ff5fa8',sole:'#c9ced6',hair:'#6a3a1e',hs:'pig',bow:'#ff4f9a'});
   const Mo=add({L:.9,T:.52,R:.15,A:.58,W:.19,lr:.06,ar:.043,fh:.06,fl:.2,skin:'#f0c8a8',top:'#3f8aa0',sleeve:'long',leg:'#2f3a52',shoe:'#e9ecef',sole:'#c9ced6',hair:'#7a4a24',hs:'bun'});
   const Da=add({L:.96,T:.56,R:.155,A:.62,W:.21,lr:.066,ar:.046,fh:.06,fl:.22,skin:'#e0ac85',top:'#5a6f3f',sleeve:'long',leg:'#2a3442',shoe:'#6a4a35',sole:'#2a2018',hair:'#3a2618'});
   const Wk=add({L:.94,T:.54,R:.15,A:.6,W:.2,lr:.062,ar:.044,fh:.06,fl:.21,skin:'#c99068',top:'#e0703a',sleeve:'long',leg:'#3a3f47',shoe:'#f4f4f4',sole:'#ccc',hair:'#1a1a1a'});
@@ -136,13 +136,13 @@ DCPOSE.stGlide=(o,b,F)=>{dcRest(o);dcLeg(o,0,.95,.16,.55,.2);dcLeg(o,1,.95,.16,.
 DCPOSE.stStand=(o,b,F)=>{dcRest(o);dcLeg(o,0,.2,.16,.12,0);dcLeg(o,1,.2,.16,.12,0);dcArm(o,0,.95,1.3,.5,0);dcArm(o,1,.95,1.3,.5,0);o[DCTX]=.12;};
 
 /* ---------- the ride ---------- */
-function stTalk(k,gap){const q=STRD_SAY[k];stBig(q[0],q[1],Math.max(3400,q[2].length*70));say(q[2]);return Math.max(2.4,q[2].length*.066)+(gap||.4);}
+function stTalk(k,gap){const q=STRD_SAY[k];stBig(q[0],q[1],Math.max(3400,rvDur(q[2],q[2].length*.066)*1000+500));say(q[2]);return rvDur(q[2],q[2].length*.066)+(gap||.4);}
 function stAsk(k,btn){stTalk(k);STRD.tap=null;stNeed(btn);return ()=>STRD.tap===btn;}
 const stAtS=x=>{const L=STRD.L;for(let s=0;s<L;s+=1){stAt(s,_stB);if(_stB.x<=x)return s;}return L;};
 function* stRide(){const W=STRD.W;STRD.cap=0;yield stTalk('hello');yield stAsk('helmet','hel');stNeed(null);W.helm.visible=true;snd.ding();addStar(1);STRD.helmet=true;yield stTalk('helmetok');
   STRD.cap=99;yield stAsk('push','push');stNeed(null);yield ()=>STRD.v>.9;addStar(1);
   yield ()=>STRD.s>stAtS(-10);STRD.look=new V3(60,14,-200);yield stTalk('bridge');STRD.look=null;
-  yield ()=>STRD.s>stAtS(-40)&&STRD.v>1.4;STRD.gok=0;stTalk('glide');STRD.gw=1;yield ()=>STRD.gok;STRD.gw=0;snd.ding();addStar(1);yield stTalk('glideok');
+  yield ()=>STRD.s>stAtS(-40)&&STRD.v>1.4;STRD.gok=0;stTalk('glide');STRD.gw=1;{const g0=STRD.t;/* little ones love the shoe: if she never stops tapping, count it anyway */yield ()=>STRD.gok||STRD.t>g0+9;}STRD.gw=0;snd.ding();addStar(1);yield stTalk('glideok');
   yield ()=>STRD.s>stAtS(-75);yield stTalk('right');
   yield ()=>STRD.s>stAtS(-95);STRD.cap=1.2;STRD.look=STRD.ssn==='winter'?new V3(-152,0,-11):new V3(-120,1,-60);yield stCount(STRD.ssn==='winter'?'geese':'sail',3,STRD.ssn==='winter'?'🪿':'⛵');stChipsOff();addStar(1);yield stTalk('countok');STRD.look=null;STRD.cap=99;
   yield ()=>STRD.s>stAtS(-112);STRD.look=new V3(-118,1,14);yield stTalk('play');STRD.look=null;

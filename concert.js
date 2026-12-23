@@ -264,7 +264,7 @@ function rkBuildNear(g,W,ph){const G=NUTG,L=[];
   W.ourSeats=[RKKX,RKGX,RKDX].map(x=>{const s=new THREE.Group();s.position.set(x,RKKY,RKKZ);s.rotation.y=Math.PI;g.add(s);const b=[];nutPut(b,G.box,'#3a3f52',0,.72,-.25,.46,.5,.05,-.12,0,0);rkBox(b,'#22242c',-.27,-.23,0,.5,-.2,.2);rkBox(b,'#22242c',.23,.27,0,.5,-.2,.2);nutMesh(b,null,s);
     const pv=new THREE.Group();pv.position.set(0,.44,-.2);s.add(pv);const pb=[];rkBox(pb,'#3a3f52',-.23,.23,-.03,.03,0,.42);nutMesh(pb,null,pv);return pv;});
   /* the people sitting: bodies (shirt colours) and heads (skin, with hair) */
-  const bb=[],RG=RKG;nutPut(bb,RG.tap,'#ffffff',0,.31,0,.19,.6,.14);nutPut(bb,RG.sph,'#ffffff',0,.6,0,.22,.09,.14);[-1,1].forEach(k=>{nutPut(bb,RG.cyl,'#4a5068',k*.09,.06,.2,.07,.42,.07,Math.PI/2,0,0);nutPut(bb,RG.cyl,'#4a5068',k*.09,-.17,.4,.062,.44,.062);nutPut(bb,RG.cyl,'#ffffff',k*.22,.36,.1,.05,.46,.05,-.55,0,k*.12);});
+  const bb=[],RG=Object.assign({},RKG,{cyl:flLimbC(5)});nutPut(bb,flTorsoU(7),'#ffffff',0,.33,0,.2,.6,.13);[-1,1].forEach(k=>{nutPut(bb,RG.cyl,'#4a5068',k*.09,.06,.2,.07,.42,.07,Math.PI/2,0,0);nutPut(bb,RG.cyl,'#4a5068',k*.09,-.17,.4,.062,.44,.062);nutPut(bb,RG.cyl,'#ffffff',k*.22,.36,.1,.05,.46,.05,-.55,0,k*.12);});
   const n=ppl.length,bm=new THREE.InstancedMesh(nutBake(bb),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85}),n),hm=new THREE.InstancedMesh(RG.head,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8}),n);
   const skins=['#f1c9a5','#e0ac85','#c68a5f','#8d5a3b','#f6d7bd'],shirts=['#d9362b','#3b6fb5','#ffd23f','#8a3aa8','#2fb5a8','#ff8a3a','#e9ecef','#44506a','#ff6fa5','#7a8ad0','#5a6a3a','#b0457a'],col=new THREE.Color();
   ppl.forEach((p,i)=>{const sy=p.kid?.72:p.s;p.sy=sy;rkDm.rotation.set(0,Math.PI+(r()-.5)*.4,0);rkDm.scale.setScalar(sy);rkDm.position.set(p.x,p.y+.47,p.z);rkDm.updateMatrix();bm.setMatrixAt(i,rkDm.matrix);rkDm.position.y=p.y+.47-.8*sy;rkDm.updateMatrix();hm.setMatrixAt(i,rkDm.matrix);
@@ -275,9 +275,9 @@ function rkBuildNear(g,W,ph){const G=NUTG,L=[];
   W.seatsN=seats.length;}
 
 /* the floor crowd: standing people facing the stage, instanced (bodies + heads share one set of matrices) */
-function rkBuildFloor(g,W,ph){const RG=RKG,r=nutRng(5),P=[];
+function rkBuildFloor(g,W,ph){const RG=Object.assign({},RKG,{cyl:flLimbC(5)}),r=nutRng(5),P=[];
   for(let x=-17.4;x<7.5;x+=1.0)for(let z=-11.6;z<=11.61;z+=1.05){if(r()<.1)continue;P.push({x:x+(r()-.5)*.28,z:z+(r()-.5)*.28,s:.86+r()*.2,ph:r()*6.28,yw:(r()-.5)*.6,glow:r()<.6,gc:(r()*5)|0});}
-  const bb=[];[-1,1].forEach(k=>nutPut(bb,RG.cyl,'#4a5068',k*.09,.45,0,.075,.9,.075));nutPut(bb,RG.tap,'#ffffff',0,1.1,0,.2,.68,.14);nutPut(bb,RG.sph,'#ffffff',0,1.43,0,.23,.1,.14);
+  const bb=[];[-1,1].forEach(k=>nutPut(bb,RG.cyl,'#4a5068',k*.09,.45,0,.075,.9,.075));nutPut(bb,flTorsoU(7),'#ffffff',0,1.14,0,.2,.66,.13);
   [-1,1].forEach(k=>nutPut(bb,RG.cyl,'#ffffff',k*.25,1.13,0,.055,.58,.055,0,0,k*.1));
   const n=P.length,bm=new THREE.InstancedMesh(nutBake(bb),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85}),n),hm=new THREE.InstancedMesh(RG.head,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8}),n);
   const skins=['#f1c9a5','#e0ac85','#c68a5f','#8d5a3b','#f6d7bd'],shirts=['#d9362b','#3b6fb5','#ffd23f','#8a3aa8','#2fb5a8','#ff8a3a','#e9ecef','#44506a','#ff6fa5','#7a8ad0','#ffffff','#b0457a'],col=new THREE.Color();

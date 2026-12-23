@@ -331,7 +331,7 @@ function muBuildOut(W){const g=W.areas.out=new THREE.Group();W.scene.add(g);cons
   {const b=[];for(let x=-88;x<=88;x+=2)dcPut(b,G.box,'#3c4a52',x,.55,1.45,.07,1.1,.07);dcPut(b,G.box,'#3c4a52',0,1.08,1.45,176,.07,.1);dcPut(b,G.box,'#3c4a52',0,.6,1.45,176,.04,.05);
     for(let x=-60;x<=60;x+=12){if(Math.abs(x+40)<3||x===0)continue;dcPut(b,G.cyl,'#2f3a40',x,2.1,1.1,.07,4.2,.07);dcPut(b,G.box,'#2f3a40',x,4.2,.85,.12,.1,.6);dcPut(b,G.sph,'#fff6dc',x,4.1,.6,.18,.12,.18);}
     [[-20,-4.8],[-11,-4.8]].forEach(q=>{dcPut(b,G.box,'#7a5a3a',q[0],.45,q[1],1.8,.08,.5);dcPut(b,G.box,'#7a5a3a',q[0],.75,q[1]-.24,1.8,.45,.07);[-1,1].forEach(s=>dcPut(b,G.box,'#333',q[0]+s*.8,.22,q[1],.08,.44,.45));});
-    [[-27,-5.2],[-24.5,-30],[-15.5,-5.2]].forEach((q,i)=>{dcPut(b,G.cyl,'#6b4a32',q[0],1.5,q[1],.16,3,.16);[[0,3.6,0,1.6],[.7,3.2,.3,1.1],[-.6,3.3,-.2,1.2],[0,4.4,.1,1.1]].forEach(s=>dcPut(b,G.sph,['#5b8a3c','#4f7d35','#6a9945'][(i+s[3]*3|0)%3],q[0]+s[0],s[1],q[1]+s[2],s[3],s[3]*.9,s[3]));});
+    [[-27,-5.2],[-24.5,-30],[-15.5,-5.2]].forEach((q,i)=>{dcPut(b,G.cyl,'#6b4a32',q[0],1.5,q[1],.16,3,.16);flGrove(g,[[q[0],4,q[1],1.9,'#6fa04c'],[q[0]+.8,3.4,q[1]+.4,1.3,'#5f9242']]);});
     dcMesh(b,null,g);}
   /* the Green Line viaduct: a long concrete bridge on piers, across the river to Boston */
   {const b=[],X=-40;dcPut(b,G.box,'#b9b4aa',X,6.9,170,8,1.0,520);dcPut(b,G.box,'#a9a49a',X-3.85,7.75,170,.3,.7,520);dcPut(b,G.box,'#a9a49a',X+3.85,7.75,170,.3,.7,520);

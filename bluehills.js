@@ -343,9 +343,9 @@ function bhGeos(){if(BHGEO)return BHGEO;dcGeo();const G=DCG,ico=new THREE.Icosah
   {const b=[];dcPut(b,dcTp(.6,1,7),'#ffffff',0,.33,0,.024,.66,.024);const r=bhRng(9);for(let i=0;i<7;i++){const a=i*2.4,y=.42+i*.07,l=.16+r()*.14;dcPut(b,dcTp(.4,1,5),'#f2f2f2',Math.cos(a)*l*.45,y+l*.3,Math.sin(a)*l*.45,.012,l,.012,Math.sin(a)*.9,0,-Math.cos(a)*.9);}
     for(let i=0;i<10;i++){const a=i*1.9+.4,y=.6+(i%4)*.07,l=.1+r()*.08;dcPut(b,dcTp(.4,1,4),'#ececec',Math.cos(a)*(.12+l*.4),y+.06+l*.3,Math.sin(a)*(.12+l*.4),.006,l,.006,Math.sin(a)*1.1,0,-Math.cos(a)*1.1);}T.trunk=bhBake(b);}
   /* leafy crown (white: tinted per tree and per season) */
-  {const b=[],r=bhRng(4);[[0,.78,0,.3],[.14,.7,.08,.22],[-.13,.72,-.06,.22],[.04,.9,-.1,.2],[-.06,.68,.15,.2],[.1,.86,.12,.17]].forEach((q,i)=>dcPut(b,ico,['#ffffff','#e6e6e6','#d4d4d4','#f2f2f2'][i%4],q[0],q[1],q[2],q[3]*(1+r()*.1),q[3]*.9,q[3]));T.crown=bhBake(b);}
+  {const b=[],r=bhRng(4);[[0,.78,0,.3],[.14,.7,.08,.22],[-.13,.72,-.06,.22],[.04,.9,-.1,.2],[-.06,.68,.15,.2],[.1,.86,.12,.17]].forEach((q,i)=>dcPut(b,ico,['#ffffff','#e6e6e6','#d4d4d4','#f2f2f2'][i%4],q[0],q[1],q[2],q[3]*(1+r()*.1),q[3]*.9,q[3]));T.crown=flCrown(1,1).clone().scale(.36,.32,.36).translate(0,.76,0);}
   /* pine: trunk and four tiers of needles */
-  {const b=[];dcPut(b,dcTp(.7,1,6),'#5b4630',0,.17,0,.022,.34,.022);[[.34,.42,.24],[.27,.38,.44],[.2,.34,.62],[.12,.3,.8]].forEach((q,i)=>dcPut(b,G.cone,['#2c5434','#305a36','#2a5032','#33603a'][i],0,q[2]+q[1]/2,0,q[0],q[1],q[0]));T.pine=bhBake(b);}
+  {const b=[];dcPut(b,dcTp(.7,1,6),'#5b4630',0,.17,0,.022,.34,.022);T.pine=bhBake(b);T.needle=flPine(.36,.96,1).clone().translate(0,.62,0);}
   /* snow lying on the pine tiers (only shown in winter): steeper and higher than the needles, so they cross cleanly */
   {const b=[];[[.34,.42,.24],[.27,.38,.44],[.2,.34,.62],[.12,.3,.8]].forEach(q=>{const y0=q[2]+q[1]*.42,top=q[2]+q[1]+.025,rb=q[0]*(1-.42)*1.12;dcPut(b,G.cone,'#f4f7fa',0,(y0+top)/2,0,rb,top-y0,rb);});T.snow=bhBake(b);}
   /* boulder: a lumpy icosahedron */
@@ -357,13 +357,13 @@ function bhForest(par,L){const G=bhGeos(),r=bhRng(L.length+5),out={trunk:null,cr
   const P=L.filter(q=>q[3]===0),D=L.filter(q=>q[3]!==0);
   const tm=bhVC({roughness:.95}),nm=bhVC({roughness:.9});
   out.pine=bhInst(G.pine,nm,P.map(q=>[q[0],q[1]-.2,q[2],q[4]*.42,q[4],q[4]*.42,r()*6.28]),par);
-  out.snow=bhInst(G.snow,bhVC({roughness:.7}),P.map(q=>[q[0],q[1]-.2,q[2],q[4]*.42,q[4],q[4]*.42,0]),par);
+  out.needle=bhInst(G.needle,out.nm=flNeedle({color:'#5f8a5c'}),P.map(q=>[q[0],q[1]-.2,q[2],q[4]*.42,q[4],q[4]*.42,0]),par);
   const tc=D.map(q=>q[3]===2?bhC('#e9e5dd'):bhC(['#5b4630','#4f3d2a','#665040'][(r()*3)|0]));
   out.trunk=bhInst(G.trunk,tm,D.map(q=>[q[0],q[1]-.15,q[2],q[4]*(q[3]===2?.8:1),q[4],q[4]*(q[3]===2?.8:1),r()*6.28,(q[5]||0)*.05,(q[5]||0)*.04]),par,tc);
-  out.crown=bhInst(G.crown,bhVC({roughness:.95}),D.map(q=>[q[0],q[1]-.15,q[2],q[4]*(q[3]===2?.62:.95),q[4]*(q[3]===2?1.05:1),q[4]*(q[3]===2?.62:.95),r()*6.28]),par,D.map(()=>bhC('#4d8a3a')));
+  out.crown=bhInst(G.crown,out.lm=flLeaf(),D.map(q=>[q[0],q[1]-.15,q[2],q[4]*(q[3]===2?.62:.95),q[4]*(q[3]===2?1.05:1),q[4]*(q[3]===2?.62:.95),r()*6.28]),par,D.map(()=>bhC('#4d8a3a')));
   out.kinds=D.map(q=>q[3]);out.seed=L.length;BHO.W.forests.push(out);return out;}
 /* season: snow on pines, bare branches in winter, the colour of the leaves */
-function bhForestSeason(f,S){f.snow.visible=S==='winter';f.crown.visible=S!=='winter';if(S==='winter')return;const pal=BHLEAF[S],r=bhRng(f.seed+3);
+function bhForestSeason(f,S){[[f.nm,'pine'],[f.lm,'leaf']].forEach(q=>{q[0].userData.flOwn=true;flSwap(q[0],q[1],S);});f.crown.visible=S!=='winter';if(S==='winter')return;const pal=BHLEAF[S],r=bhRng(f.seed+3);
   for(let i=0;i<f.crown.count;i++){const birch=f.kinds[i]===2;let h=pal[(r()*pal.length)|0];if(S==='fall'&&birch)h='#e6c13a';f.crown.setColorAt(i,bhC(h));}if(f.crown.instanceColor)f.crown.instanceColor.needsUpdate=true;}
 function bhRocks(par,L,mat){return bhInst(bhGeos().rock,mat||BHO.W.graniteM,L.map(q=>[q[0],q[1],q[2],q[3],q[4],q[5],q[6]||0]),par,L.map((q,i)=>bhC(['#d8d2c8','#c4beb4','#e0dcd2','#b8b2a8'][i%4])));}
 /* scatter positions in a ring, avoiding places (fn returns true to skip) */
@@ -382,18 +382,8 @@ function bhGround(par,R,cx,cz,size,tex,y,hole){let g;if(hole){const op=[],hpts=[
 /* =====================================================================
    VEHICLES: our blue minivan and a couple of parked cars (simple and solid)
    ===================================================================== */
-function bhVan(col){dcGeo();const G=DCG,g=new THREE.Group(),b=[],gl='#1c2a36',dk='#1a1b1f';
-  dcPut(b,G.box,col,0,.62,0,1.9,.62,4.9);dcPut(b,G.box,col,0,1.25,-.25,1.84,.7,4.0);dcPut(b,G.sph,col,0,1.0,1.95,.95,.5,.75);   /* body, cabin, rounded nose (front is +z) */
-  dcPut(b,G.box,gl,0,1.32,1.55,1.7,.5,.5,-.75,0,0);dcPut(b,G.box,gl,0,1.3,-2.27,1.66,.48,.08);                                     /* windshield, back window */
-  [-1,1].forEach(k=>{dcPut(b,G.box,gl,k*.93,1.33,.6,.08,.42,.9);dcPut(b,G.box,gl,k*.93,1.33,-.55,.08,.42,1.1);dcPut(b,G.box,gl,k*.93,1.33,-1.7,.08,.42,.9);
-    dcPut(b,G.box,'#d8dde2',k*.97,.82,-.6,.04,.03,.9);dcPut(b,G.box,dk,k*.96,.36,0,.04,.16,4.6);dcPut(b,G.box,'#fff4c8',k*.62,.82,2.47,.36,.14,.06);dcPut(b,G.box,'#c0392b',k*.75,.9,-2.47,.22,.3,.06);});
-  dcPut(b,G.box,dk,0,.42,2.48,1.86,.24,.1);dcPut(b,G.box,dk,0,.42,-2.48,1.86,.24,.1);dcPut(b,G.box,'#cfd6dc',0,.62,2.5,.9,.16,.05);
-  dcMesh(b,bhVC({roughness:.32,metalness:.45,envMapIntensity:.9}),g);
-  const w=[];[[-.86,1.55],[.86,1.55],[-.86,-1.6],[.86,-1.6]].forEach(q=>{dcPut(w,G.cyl,'#15161a',q[0],.36,q[1],.36,.26,.36,0,0,Math.PI/2);dcPut(w,G.cyl,'#aeb3bb',q[0]*1.03,.36,q[1],.2,.25,.2,0,0,Math.PI/2);});dcMesh(w,bhVC({roughness:.6,metalness:.3}),g);
-  return g;}
-function bhCar(col){dcGeo();const G=DCG,g=new THREE.Group(),b=[],gl='#1c2a36';dcPut(b,G.box,col,0,.6,0,1.8,.55,4.4);dcPut(b,G.box,col,0,1.08,-.3,1.66,.5,2.3);dcPut(b,G.box,gl,0,1.1,.9,1.6,.4,.3,-.6,0,0);
-  [-1,1].forEach(k=>{dcPut(b,G.box,gl,k*.84,1.1,-.3,.06,.36,2.0);});[[-.84,1.4],[.84,1.4],[-.84,-1.4],[.84,-1.4]].forEach(q=>dcPut(b,G.cyl,'#15161a',q[0],.34,q[1],.34,.24,.34,0,0,Math.PI/2));
-  dcMesh(b,bhVC({roughness:.35,metalness:.4}),g);return g;}
+function bhVan(col){return flCar(col,'van');}
+function bhCar(col){return flCar(col);}
 
 /* =====================================================================
    SEASONAL TEXTURES: painted once per season when first needed, swapped on the materials

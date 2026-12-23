@@ -99,7 +99,7 @@ function goldLights(hemi,sun){hemi.color.copy(C(LOOK.fill));hemi.groundColor.cop
 const GOLD={h:.95,s:2.7};
 function waterHook(m,sc){const uS={value:sc||1};m.normalMap=waterN;m.onBeforeCompile=s=>{s.uniforms.uT=WU.uT;s.uniforms.uN=WU.uN;s.uniforms.uS=uS;
   s.vertexShader='uniform float uS;varying vec2 vW;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xz/150.*uS;');
-  s.fragmentShader='uniform float uT,uN;varying vec2 vW;\n'+s.fragmentShader.replace('#include <normal_fragment_maps>','{vec2 wa=(texture2D(normalMap,vW+vec2(uT*.012,uT*.007)).xy*2.-1.)+(texture2D(normalMap,vW*2.7+vec2(-uT*.021,uT*.016)).xy*2.-1.)*.8+(texture2D(normalMap,vW*.23+vec2(uT*.004,-uT*.003)).xy*2.-1.)*.5;normal=normalize((viewMatrix*vec4(normalize(vec3(wa.x*uN,1.,wa.y*uN)),0.)).xyz);}');};return m;}
+  s.fragmentShader='uniform float uT,uN;varying vec2 vW;\n'+s.fragmentShader.replace('#include <normal_fragment_maps>','{vec2 wa=(texture2D(normalMap,vW+vec2(uT*.012,uT*.007)).xy*2.-1.)+(texture2D(normalMap,vW*2.7+vec2(-uT*.021,uT*.016)).xy*2.-1.)*.8+(texture2D(normalMap,vW*.23+vec2(uT*.004,-uT*.003)).xy*2.-1.)*.5;float gD=length(vViewPosition);wa+=((texture2D(normalMap,vW*13.+vec2(uT*.05,-uT*.04)).xy*2.-1.)*.55+(texture2D(normalMap,vW*31.+vec2(-uT*.09,uT*.07)).xy*2.-1.)*.4)*(1.-smoothstep(20.,140.,gD));wa*=mix(1.,.45,smoothstep(150.,1500.,gD));roughnessFactor=mix(roughnessFactor,.3,smoothstep(120.,1400.,gD));diffuseColor.rgb*=.8+.45*texture2D(normalMap,vW*.09).x+.0*gD;normal=normalize((viewMatrix*vec4(normalize(vec3(wa.x*uN,1.,wa.y*uN)),0.)).xyz);}').replace('#include <lights_fragment_end>','#include <lights_fragment_end>\nreflectedLight.indirectSpecular*=vec3(.62,.7,.8);');};return m;}
 function dataTex(c){const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=ANISO;return t;}
 function mkCan(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);return c;}
 function normalFrom(hc,k){const w=hc.width,h=hc.height,s=hc.getContext('2d').getImageData(0,0,w,h).data,H=(x,y)=>s[(((y+h)%h)*w+((x+w)%w))*4]/255;
@@ -129,7 +129,7 @@ const XMBOX=[];let XMHOUSE=[];
 function sbox(w,h,d,x,y,z,ry,mat,k){XMBOX.push([w,h,d,x,y,z,ry||0,mat||null]);const g=new THREE.BoxGeometry(w,h,d),uv=g.attributes.uv,s=k||12;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*Math.max(w,d)/s,uv.getY(i)*h/s);const m=new THREE.Mesh(g,mat||stoneM);m.position.set(x,y,z);m.rotation.y=ry||0;world.add(m);return m;}
 let bt=[],tower=null;
 const carCols=['#b3261f','#1f4f9f','#e6e6e6','#2b2b2b','#8a8f98','#d9b21a','#2e6b45'];
-function car(parent,x,y,z,ry){const g=new THREE.Group(),c=M(carCols[(Math.random()*carCols.length)|0],{roughness:.3,metalness:.5});box(1.9,.9,4.4,c,0,.75,0,g);box(1.7,.8,2.3,M('#18222e',{roughness:.1,metalness:.8}),0,1.55,-.2,g);[[.95,1.4],[-.95,1.4],[.95,-1.4],[-.95,-1.4]].forEach(a=>{const w=cyl(.36,.36,.25,M('#111'),a[0],.36,a[1],g,10);w.rotation.z=Math.PI/2;});g.position.set(x,y,z);g.rotation.y=ry||0;parent.add(g);return g;}
+function car(parent,x,y,z,ry){const g=flCar(carCols[(Math.random()*carCols.length)|0]);g.position.set(x,y,z);g.rotation.y=ry||0;parent.add(g);return g;}
 
 function buildCity(){
   {const R=[[-4500,-760],[-2500,-700],[-1500,-650],[-700,-800],[-250,-1000],[230,-1060]];for(let i=0;i<R.length-1;i++)EXS.push([R[i][0],R[i][1],R[i+1][0],R[i+1][1],112]);}
