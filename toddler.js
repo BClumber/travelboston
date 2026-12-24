@@ -89,7 +89,9 @@ window.tdSet=function(v){TD.on=v;try{localStorage.setItem('tb_tod',v?'on':'off')
 gb.onclick=()=>{if(!TD.on)tdSet(true);};
 
 /* ---------- 6. three rides at a time ---------- */
-function cards(){const all=[...document.querySelectorAll('#cards .card')],n=b=>TD.book[b.dataset.m]||0,ord=all.map((b,i)=>[b,n(b)*10+(b.dataset.m===TD.last?5:0)+i/10]).sort((a,b)=>a[1]-b[1]).slice(0,3).map(q=>q[0]);all.forEach(b=>b.classList.toggle('td3',ord.includes(b)));
+const TD3=['fly','train','subway'];/* the three big pictures, always the same, in this order */
+function cards(){const all=[...document.querySelectorAll('#cards .card')],ord=all.filter(b=>TD3.includes(b.dataset.m));ord.forEach(b=>b.style.order=TD.on&&!document.body.classList.contains('grown')?TD3.indexOf(b.dataset.m)-3:'');
+  /* the finger points at the one she has played least */const low=ord.slice().sort((a,b)=>(TD.book[a.dataset.m]||0)-(TD.book[b.dataset.m]||0)||(a.dataset.m===TD.last)-(b.dataset.m===TD.last)||TD3.indexOf(a.dataset.m)-TD3.indexOf(b.dataset.m))[0];all.forEach(b=>b.classList.toggle('tdn',b===low));all.forEach(b=>b.classList.toggle('td3',ord.includes(b)));
   book.innerHTML=Object.keys(TD.book).filter(k=>TDM[k]).slice(-9).map(k=>'<span>'+TDM[k][0]+'</span>').join('');}
 
 /* ---------- 5. the sticker at the end ---------- */
@@ -113,7 +115,7 @@ let ptB=null;function point(b){if(ptB===b&&b){place();return;}if(ptB)ptB.classLi
 function place(){const r=ptB.getBoundingClientRect(),up=r.top>innerHeight*.5;pt.textContent=up?'👇':'👆';pt.style.left=Math.max(34,Math.min(innerWidth-34,r.left+r.width/2))+'px';pt.style.top=(up?Math.max(4,r.top-86):Math.min(innerHeight-70,r.bottom+4))+'px';}
 /* what the story is waiting for her to tap, best first */
 const ACT='.pulse,.need,.glow,#fyAct.glow,#dkAct,#dfAct,#mpRow button,#bkRow button,#dfRow button,#stRow button,#mvbtns button,#scdir button,#scact,.aqb,.bhb,.clb,.dcb,.dvb,.nwb,.mub,.zob,.spb,#spGo,#spick button,#pAC button,#krGo,#dvdiv,.fgAct,.fgbig';
-function wants(){if(mode==='menu')return document.querySelector('.card.td3');if(mode==='strider'&&STRD.helmet&&STRD.cap>.5&&STRD.v<.35&&!STRD.tapK&&!STRD.done){const b=$('st_push');if(vis(b))return b;}
+function wants(){if(mode==='menu')return document.querySelector('.card.tdn');if(mode==='strider'&&STRD.helmet&&STRD.cap>.5&&STRD.v<.35&&!STRD.tapK&&!STRD.done){const b=$('st_push');if(vis(b))return b;}
   const L=[...document.querySelectorAll(ACT)].filter(b=>b.tagName==='BUTTON'&&!b.classList.contains('done')&&!b.classList.contains('no')&&!gate(b)&&(b.matches('.pulse,.need')||!/^(🐢|🛑|✋)$/.test(b.textContent.trim()))&&vis(b));return L.find(b=>b.matches('.pulse,.need,.glow'))||L.find(b=>b.matches('.home,#spGo'))||L.find(b=>b.matches('.bhb,.mub,.zob,.aqb')&&!b.classList.contains('seen'))||L[TD.press%Math.max(1,L.length)]||null;}
 
 /* ---------- 4. little jobs ---------- */
